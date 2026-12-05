@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.parse
 
 import moderacao as md
 import moderar
@@ -64,6 +65,8 @@ class Regras(unittest.TestCase):
         self.assertEqual(mod.classificacao_fonte("alanzoka"), "14")
         self.assertIsNone(mod.motivo(ep("a" * 11, "Faça um bolo de cenoura"), KIDS))  # 'faça' ≠ palavra proibida
         self.assertEqual(mod.motivo(ep("a" * 11, "vídeo PORNÔ"), ADULTO), "palavra")
+        self.assertEqual(mod.motivo(ep("a" * 11, "Conteúdo +18 liberado"), ADULTO), "palavra")
+        self.assertIsNone(mod.motivo(ep("a" * 11, "Novidades do React"), ADULTO, "Requer React 18+"))
 
 
 def grade(eps):
@@ -111,6 +114,56 @@ class Montar(unittest.TestCase):
         self.assertEqual([e["videoId"] for e in canal["episodios"]], ["a" * 11])
         self.assertEqual(canal["classificacao"], "livre")
         self.assertEqual(mod.resumo()["porMotivo"], {"kidsNaoInfantil": 1, "palavra": 1, "bloqueado": 1})
+
+
+class Kids(unittest.TestCase):
+    def test_busca_fundo_e_balanceia_ate_o_alvo(self):
+        """Criador A só tem não-infantis; B tem infantis em várias páginas: B é lido até o alvo."""
+        def it(v, mfk):
+            x = video(v, dur="PT30M")
+            x["status"]["madeForKids"] = mfk
+            return x
+        paginas = {"UUA": [["A%010d" % (p * 2 + i) for i in range(2)] for p in range(3)],
+                   "UUB": [["B%010d" % (p * 2 + i) for i in range(2)] for p in range(10)]}
+        vids = {v: it(v, v[0] == "B") for pl in paginas.values() for pg in pl for v in pg}
+
+        class Http(FakeHttp):
+            def __call__(self, url):
+                if "/playlistItems?" in url:
+                    q = dict(urllib.parse.parse_qsl(url.split("?")[1]))
+                    n = int(q.get("pageToken", 0))
+                    pl = paginas[q["playlistId"]]
+                    r = {"items": [{"contentDetails": {"videoId": v}} for v in pl[n]]}
+                    if n + 1 < len(pl):
+                        r["nextPageToken"] = str(n + 1)
+                    return r
+                return super().__call__(url)
+        mod = md.Moderador(CFG)
+        c = {"id": "kids", "kids": True, "fontes": [{"nome": "A", "channelId": "UCA"}, {"nome": "B", "channelId": "UCB"}]}
+        api = mg.Api("k", Http(vids, set()))
+        canal, sem, _ = mg.montar_canal(c, {"UCA": "UUA", "UCB": "UUB"}, 3 * 3600, api, mod)
+        self.assertEqual(sem, ["A"])
+        self.assertEqual(sum(e["duracao"] for e in canal["episodios"]), 3 * 3600)
+        self.assertTrue(all(e["madeForKids"] for e in canal["episodios"]))
+        self.assertEqual(mod.resumo()["porMotivo"], {"kidsNaoInfantil": 4})  # A desiste após 2 páginas vazias
+
+    def test_respeita_limite_de_cota(self):
+        api = mg.Api("k", lambda u: {"items": [], "nextPageToken": "x"})
+        api.cota = 99
+        listas, pags = mg.videos_kids([{"channelId": "UC1"}], {"UC1": "UU1"}, 3600, api, md.Moderador(CFG), KIDS,
+                                      limite_cota=100)
+        self.assertEqual(pags, [0])
+
+
+class Mesclar(unittest.TestCase):
+    def test_troca_so_os_canais_pedidos_e_modera_o_resto(self):
+        base = {"versao": 1, "validadoEm": "x", "canais": [
+            {"id": "kids", "kids": True, "episodios": [ep("a" * 11)]},
+            {"id": "jazz", "episodios": [ep("BLOQ0000001"), ep("b" * 11)]}]}
+        nova = {"validadoEm": "y", "canais": [{"id": "kids", "kids": True, "episodios": [ep("c" * 11)]}]}
+        g = mg.mesclar(base, nova, {"kids"}, md.Moderador(CFG))
+        self.assertEqual([[e["videoId"] for e in c["episodios"]] for c in g["canais"]], [["c" * 11], ["b" * 11]])
+        self.assertEqual((g["validadoEm"], g["canais"][1]["classificacao"]), ("y", "14"))
 
 
 class Cli(unittest.TestCase):

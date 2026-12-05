@@ -38,6 +38,7 @@ class Moderador:
         pal = cfg.get("bloqueioPalavras", {})
         prep = lambda ws: [normalizar(w) for w in ws if normalizar(w).strip()]
         self.pal_todos, self.pal_kids = prep(pal.get("todos", [])), prep(pal.get("kids", []))
+        self.pal_titulo = prep(pal.get("soTitulo", []))
         k = cfg.get("kids", {})
         self.exigir_mfk = k.get("exigirMadeForKids", True)
         self.max_kids = int(k.get("duracaoMaxMin", 60)) * 60
@@ -74,6 +75,8 @@ class Moderador:
             return "bloqueado"
         kids = bool(canal.get("kids"))
         texto = normalizar(f"{ep.get('titulo', '')} {descricao or ''}")
+        if self._tem(normalizar(ep.get("titulo", "")), self.pal_titulo):
+            return "palavra"
         if self._tem(texto, self.pal_todos) or (kids and self._tem(texto, self.pal_kids)):
             return "palavra"
         if kids:
