@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "titulo": "Sintoniza — TV ao vivo com canais do YouTube",
+    "descricao": "Canais temáticos com programação contínua. Escolha um canal e assista ao que está passando agora."
+  },
+  "nav": {
+    "pular": "Pular para o guia de programação",
+    "tema": "Alternar tema claro/escuro",
+    "temaClaro": "Usar tema claro",
+    "temaEscuro": "Usar tema escuro",
+    "kids": "Modo kids",
+    "idioma": "Idioma"
+  },
+  "player": {
+    "regiao": "Canal no ar",
+    "aoVivo": "Ao vivo",
+    "sincronizar": "Voltar ao ao vivo",
+    "sincronizado": "No horário da programação",
+    "anterior": "canal anterior",
+    "proximo": "próximo canal",
+    "som": "Ativar som",
+    "semSom": "Silenciar",
+    "favoritar": "Favoritar {canal}",
+    "desfavoritar": "Remover {canal} dos favoritos",
+    "compartilhar": "Copiar link do canal",
+    "copiado": "Link copiado",
+    "restam": "faltam {min} min",
+    "aSeguir": "A seguir, às {hora}: {titulo}",
+    "por": "de {criador}",
+    "carregando": "Sintonizando…",
+    "erroVideo": "Este vídeo não pode ser exibido aqui. Pulando para o próximo.",
+    "erroGrade": "Não foi possível carregar a programação. Verifique a conexão e recarregue a página.",
+    "canal": "Canal {numero}"
+  },
+  "dial": {
+    "rotulo": "Escolher canal"
+  },
+  "timer": {
+    "rotulo": "Desligar TV em",
+    "nunca": "Não desligar",
+    "min": "{n} min",
+    "desligada": "TV desligada pelo timer. Escolha um canal para voltar.",
+    "ativo": "A TV desliga em {n} min"
+  },
+  "guia": {
+    "titulo": "Guia de programação",
+    "todos": "Todos",
+    "favoritos": "Favoritos",
+    "semFavoritos": "Você ainda não favoritou canais. Use a estrela no player.",
+    "agora": "Agora",
+    "assistir": "Assistir {canal}",
+    "filtro": "Filtrar por categoria",
+    "assistirCurto": "Assistir",
+    "programacaoDe": "Programação de {canal}",
+    "agoraAte": "Agora, até {hora}"
+  },
+  "categorias": {
+    "kids": "Infantil",
+    "tech": "Tecnologia",
+    "ciencia": "Ciência",
+    "musica": "Música"
+  },
+  "kids": {
+    "titulo": "Sintoniza Kids",
+    "conforto": "Conforto sensorial",
+    "confortoDica": "Cores suaves, sem animação e volume mais baixo",
+    "prancha": "Prancha de comunicação",
+    "pranchaDica": "Toque num cartão para ouvir a frase",
+    "sair": "Sair do modo kids",
+    "portaoTitulo": "Área dos adultos",
+    "portaoPergunta": "Quanto é {a} + {b}?",
+    "portaoResposta": "Resposta",
+    "portaoErro": "Resposta incorreta. Tente de novo.",
+    "confirmar": "Confirmar",
+    "cancelar": "Cancelar",
+    "cartoes": {
+      "agua": [
+        "Água",
+        "Quero beber água"
+      ],
+      "fome": [
+        "Comer",
+        "Estou com fome"
+      ],
+      "banheiro": [
+        "Banheiro",
+        "Preciso ir ao banheiro"
+      ],
+      "pausa": [
+        "Pausa",
+        "Quero uma pausa"
+      ],
+      "ajuda": [
+        "Ajuda",
+        "Preciso de ajuda"
+      ],
+      "abraco": [
+        "Abraço",
+        "Quero um abraço"
+      ],
+      "sim": [
+        "Sim",
+        "Sim"
+      ],
+      "nao": [
+        "Não",
+        "Não"
+      ]
+    }
+  },
+  "anuncio": {
+    "rotulo": "Publicidade"
+  },
+  "rodape": {
+    "aviso": "Os vídeos são públicos e exibidos pelo player oficial do YouTube. Todos os direitos pertencem aos seus criadores."
+  }
+}

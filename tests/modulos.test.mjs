@@ -20,6 +20,7 @@ test('traduzir com fallback e interpolação', () => {
   assert.equal(traduzir(dic, 'a.b', { nome: 'Ana' }), 'Olá Ana');
   assert.equal(traduzir(dic, 'x.y', {}, { x: { y: 'reserva' } }), 'reserva');
   assert.equal(traduzir(dic, 'nada'), 'nada');
+  assert.equal(traduzir({ a: '' }, 'a', {}, { a: 'pt' }), 'pt');
 });
 
 test('carregarGrade usa cache quando ETag não mudou', async () => {

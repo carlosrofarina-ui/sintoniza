@@ -14,8 +14,9 @@ const buscar = (dic, chave) => chave.split('.').reduce((o, k) => (o == null ? o 
 
 export function traduzir(dic, chave, vars = {}, reserva = null) {
   let t = buscar(dic, chave);
-  if (typeof t !== 'string' && reserva) t = buscar(reserva, chave);
-  if (typeof t !== 'string') return chave;
+  const vazio = (x) => typeof x !== 'string' || x === '';
+  if (vazio(t) && reserva) t = buscar(reserva, chave);
+  if (vazio(t)) return chave;
   return t.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 }
 
