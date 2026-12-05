@@ -156,7 +156,7 @@ function desenharDial() {
     const n = document.createElement('span'); n.className = 'numero'; n.textContent = c.numero;
     const s = document.createElement('small'); s.textContent = c.nome;
     b.append(n, s);
-    if (eh14(c)) { const selo = seloIdade(t); selo.setAttribute('aria-hidden', 'true'); s.append(' ', selo); b.setAttribute('aria-label', `${c.numero} ${c.nome}, ${t('classificacao.rotulo14')}`); }
+    if (eh14(c)) { const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = `, ${t('classificacao.rotulo14')}`; s.append(' ', seloIdade(t), sr); }
     b.addEventListener('click', () => sintonizar(c.id));
     const li = document.createElement('li'); li.append(b); ol.append(li);
   }
