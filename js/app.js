@@ -9,6 +9,7 @@ import { GuiaGrade } from './epg.js';
 import { montarAnuncios } from './anuncios.js';
 import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
+import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -21,7 +22,7 @@ let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
-let player, guia, recursos; // recurso:foco-lembretes
+let player, guia, recursos, zap; // recurso:foco-lembretes (recursos), recurso:zapping (zap)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -65,6 +66,7 @@ function sintonizar(id) {
   document.querySelector(`.dial-botao[data-id="${c.id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
   aviso('');
   guia?.definirAtual(c.id);
+  zap?.aoSintonizar(c, p); // recurso:zapping
 }
 
 function atualizarFav() {
@@ -252,6 +254,7 @@ async function iniciar() {
   montarAnuncios(config, modoKids, t);
   if (modoKids) montarKids();
   montarGuia();
+  if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();
