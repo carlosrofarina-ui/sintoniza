@@ -12,6 +12,12 @@
   },
   {
    "id": "musica"
+  },
+  {
+   "id": "culinaria"
+  },
+  {
+   "id": "ambiente"
   }
  ],
  "canais": [
@@ -106,6 +112,29 @@
    ]
   },
   {
+   "id": "cantigas",
+   "numero": 102,
+   "nome": "Cantigas",
+   "categoria": "kids",
+   "idioma": "pt",
+   "kids": true,
+   "fontes": [
+    {
+     "nome": "Galinha Pintadinha",
+     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg"
+    },
+    {
+     "nome": "Bob Zoom",
+     "channelId": "UCZcsG6kUpOLQZZpTMSAernw"
+    },
+    {
+     "nome": "Patati Patatá",
+     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw"
+    }
+   ],
+   "paginas": 10
+  },
+  {
    "id": "dev",
    "numero": 200,
    "nome": "Dev & Código",
@@ -162,6 +191,14 @@
      "nome": "Lucas Montano",
      "videoExemplo": "smSMfq2Pphc",
      "channelId": "UCyHOBY6IDZF9zOKJPou2Rgg"
+    },
+    {
+     "nome": "Rocketseat",
+     "channelId": "UCSfwM5u0Kce6Cce8_S72olg"
+    },
+    {
+     "nome": "Loiane Groner",
+     "channelId": "UCqQn92noBhY9VKQy4xCHPsg"
     }
    ]
   },
@@ -312,6 +349,47 @@
      "nome": "Numberphile",
      "videoExemplo": "dDl7g_2x74Q",
      "channelId": "UCoxcjq-8xIDTYp3uz647V5A"
+    },
+    {
+     "nome": "Mark Rober",
+     "channelId": "UCY1kMZp36IQSyNx_9h4mpCg"
+    },
+    {
+     "nome": "Vsauce",
+     "channelId": "UC6nSFpj9HTCZ5t-N3Rm3-HA"
+    },
+    {
+     "nome": "minutephysics",
+     "channelId": "UCUHW94eEFW7hkUMVaZz4eDg"
+    },
+    {
+     "nome": "NASA",
+     "channelId": "UCLA_DiR1FfKNvjuUpBHmylQ"
+    }
+   ]
+  },
+  {
+   "id": "curiosidades",
+   "numero": 302,
+   "nome": "Curiosidades & História",
+   "categoria": "ciencia",
+   "idioma": "pt",
+   "fontes": [
+    {
+     "nome": "Você Sabia?",
+     "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ"
+    },
+    {
+     "nome": "Buenas Ideias",
+     "channelId": "UCQRPDZMSwXFEDS67uc7kIdg"
+    },
+    {
+     "nome": "Canal do Pirulla",
+     "channelId": "UCdGpd0gNn38UKwoncZd9rmA"
+    },
+    {
+     "nome": "Meteoro Brasil",
+     "channelId": "UCk5BcU1rOy6hepflk7_q_Pw"
     }
    ]
   },
@@ -343,7 +421,12 @@
      "videoExemplo": "Rb0UmrCXxVA",
      "channelId": "UCyOfqgtsQaM3S-VZnsYnHjQ"
     }
-   ]
+   ],
+   "live": {
+    "nome": "Lofi Girl",
+    "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+    "preferir": "lofi hip hop radio"
+   }
   },
   {
    "id": "acustico",
@@ -382,6 +465,74 @@
      "nome": "KEXP",
      "videoExemplo": "J5vFMnMvW78",
      "channelId": "UC3I2GFN_F8WudD_2jUZbojA"
+    },
+    {
+     "nome": "COLORS",
+     "channelId": "UC2Qw1dzXDBAZPwS7zm37g8g"
+    }
+   ]
+  },
+  {
+   "id": "jazz",
+   "numero": 402,
+   "nome": "Jazz & Chill",
+   "categoria": "musica",
+   "idioma": "en",
+   "fontes": [
+    {
+     "nome": "Chillhop Music",
+     "channelId": "UCOxqgCwgOqC2lMqC5PYz_Dg"
+    },
+    {
+     "nome": "The Jazz Hop Café",
+     "channelId": "UCi8wqezBudeAiTdKOX571ug"
+    },
+    {
+     "nome": "College Music",
+     "channelId": "UCWzZ5TIGoZ6o-KtbGCyhnhg"
+    }
+   ],
+   "live": {
+    "nome": "Chillhop Music",
+    "channelId": "UCOxqgCwgOqC2lMqC5PYz_Dg",
+    "preferir": "chillhop radio"
+   }
+  },
+  {
+   "id": "cozinha",
+   "numero": 500,
+   "nome": "Na Cozinha",
+   "categoria": "culinaria",
+   "idioma": "pt",
+   "fontes": [
+    {
+     "nome": "Panelinha",
+     "channelId": "UCfSPnAlDUTiIOAvNOI-a4yQ"
+    },
+    {
+     "nome": "Receitas de Pai",
+     "channelId": "UCF5WzS-iBJRfp_EcFI-GT1w"
+    },
+    {
+     "nome": "Ana Maria Brogui",
+     "channelId": "UCh8qpZhEwzejZ55cajXimqQ"
+    }
+   ]
+  },
+  {
+   "id": "janela",
+   "numero": 600,
+   "nome": "Janela do Mundo",
+   "categoria": "ambiente",
+   "idioma": "en",
+   "fontes": [
+    {
+     "nome": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag"
+    },
+    {
+     "nome": "4K Urban Life",
+     "channelId": "UCQ-JKqNo_T0yoeDZff1y7Kw"
     }
    ]
   }

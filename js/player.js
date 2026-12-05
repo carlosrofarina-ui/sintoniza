@@ -22,11 +22,12 @@ export class Player {
 
   async tocar(videoId, startSeconds) {
     const YT = await carregarApi();
-    if (this.yt) { this.yt.loadVideoById({ videoId, startSeconds }); this.#aplicarSom(); return; }
+    const ini = startSeconds == null ? {} : { startSeconds }; // live: sem startSeconds
+    if (this.yt) { this.yt.loadVideoById({ videoId, ...ini }); this.#aplicarSom(); return; }
     await new Promise((resolve) => {
       this.yt = new YT.Player(this.el, {
         host: 'https://www.youtube-nocookie.com', videoId,
-        playerVars: { autoplay: 1, start: Math.floor(startSeconds), playsinline: 1, rel: 0, modestbranding: 1, mute: 1 },
+        playerVars: { autoplay: 1, ...(startSeconds == null ? {} : { start: Math.floor(startSeconds) }), playsinline: 1, rel: 0, modestbranding: 1, mute: 1 },
         events: {
           onReady: () => { this.#aplicarSom(); this.yt.playVideo(); resolve(); },
           onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) this.aoTerminar?.(); },

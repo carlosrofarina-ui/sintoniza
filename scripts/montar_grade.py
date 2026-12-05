@@ -120,9 +120,9 @@ def playlists_de_uploads(ids, api):
     return out
 
 
-def videos_do_criador(playlist, meta_seg, api):
+def videos_do_criador(playlist, meta_seg, api, max_paginas=MAX_PAGINAS):
     eps, token = [], None
-    for _ in range(MAX_PAGINAS):
+    for _ in range(max_paginas):
         params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
         if token:
             params["pageToken"] = token
@@ -144,6 +144,41 @@ def intercalar(listas):
     return out
 
 
+def ordenar_kids(listas, kids):
+    """Infantil: madeForKids primeiro, dentro de cada criador e no geral."""
+    if kids:
+        listas = [sorted(l, key=lambda e: not e["madeForKids"]) for l in listas]
+    todos = intercalar(listas)
+    if kids:
+        todos.sort(key=lambda e: not e["madeForKids"])
+    return todos
+
+
+def cortar(todos, alvo):
+    eps, total = [], 0
+    for e in todos:
+        if total >= alvo:
+            break
+        eps.append(e)
+        total += e["duracao"]
+    return eps
+
+
+def montar_canal(c, uploads, alvo, api):
+    """(canal da grade | None, criadores sem vídeos, motivo)."""
+    fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
+    paginas = c.get("paginas", MAX_PAGINAS)
+    listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api, paginas) for f in fs]
+    sem = [f["nome"] for f, l in zip(fs, listas) if not l]
+    eps = cortar(ordenar_kids(listas, c.get("kids")), alvo)
+    if not eps:
+        return None, sem, "sem fontes resolvidas" if not fs else "sem vídeos válidos"
+    canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
+    canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
+    canal["episodios"] = eps
+    return canal, sem, ""
+
+
 def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
     api = Api(chave, http_get)
     hoje = hoje or datetime.date.today().isoformat()
@@ -154,28 +189,12 @@ def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
     uploads = playlists_de_uploads(cids, api)
     canais, removidos, sem_videos = [], [], []
     for c in fontes["canais"]:
-        fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
-        listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api) for f in fs]
-        sem_videos += [f["nome"] for f, l in zip(fs, listas) if not l]
-        if c.get("kids"):  # infantil: madeForKids primeiro, dentro de cada criador e no geral
-            listas = [sorted(l, key=lambda e: not e["madeForKids"]) for l in listas]
-        todos = intercalar(listas)
-        if c.get("kids"):
-            todos.sort(key=lambda e: not e["madeForKids"])
-        eps, total = [], 0
-        for e in todos:
-            if total >= alvo:
-                break
-            eps.append(e)
-            total += e["duracao"]
-        if not eps:
-            removidos.append({"id": c["id"], "motivo": "sem fontes resolvidas" if not fs
-                              else "sem vídeos válidos"})
-            continue
-        canal = {k: v for k, v in c.items() if k != "fontes"}
-        canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
-        canal["episodios"] = eps
-        canais.append(canal)
+        canal, sem, motivo = montar_canal(c, uploads, alvo, api)
+        sem_videos += sem
+        if canal:
+            canais.append(canal)
+        else:
+            removidos.append({"id": c["id"], "motivo": motivo})
     grade = {"versao": 1, "epoca": fontes["epoca"], "validadoEm": hoje,
              "categorias": fontes["categorias"], "canais": canais}
     rel = {"resolvidos": resolvidos, "naoResolvidos": falhas, "canaisRemovidos": removidos,

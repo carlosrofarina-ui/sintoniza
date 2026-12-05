@@ -11,17 +11,19 @@
   --condensada: "Chakra Petch", "Bahnschrift", "Arial Narrow", sans-serif;
   --corpo: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r-1: 10px; --r-2: 20px;
+  --estado-ok: #34D399; --estado-ok-texto: #6EE7B7; --estado-alerta: #FBBF24; --estado-alerta-texto: #FCD34D; --estado-fora-texto: #FF8FA3;
+  --cat-kids: #FBBF24; --cat-tech: #22D3EE; --cat-ciencia: #A78BFA; --cat-musica: #F472B6; --cat-culinaria: #FB923C; --cat-ambiente: #4ADE80;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-tema="escuro"]) {
     --fundo: #EEF3FA; --superficie: rgb(255 255 255 / .78); --superficie-2: #E1EAF6; --solido: #FFFFFF; --texto: #071330; --texto-2: #3A4A6B;
-    --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); color-scheme: light;
+    --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); --estado-ok: #059669; --estado-ok-texto: #04694A; --estado-alerta: #D97706; --estado-alerta-texto: #8A4B00; --estado-fora-texto: #A11A33; --cat-kids: #B7791F; --cat-tech: #0B6A82; --cat-ciencia: #6D4FC2; --cat-musica: #B83280; --cat-culinaria: #C05621; --cat-ambiente: #2F855A; color-scheme: light;
   }
 }
 :root[data-tema="claro"] {
   --fundo: #EEF3FA; --superficie: rgb(255 255 255 / .78); --superficie-2: #E1EAF6; --solido: #FFFFFF; --texto: #071330; --texto-2: #3A4A6B;
-  --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); color-scheme: light;
+  --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); --estado-ok: #059669; --estado-ok-texto: #04694A; --estado-alerta: #D97706; --estado-alerta-texto: #8A4B00; --estado-fora-texto: #A11A33; --cat-kids: #B7791F; --cat-tech: #0B6A82; --cat-ciencia: #6D4FC2; --cat-musica: #B83280; --cat-culinaria: #C05621; --cat-ambiente: #2F855A; color-scheme: light;
 }
 /* Conforto sensorial (kids): sem neon, menos contraste de brilho */
 :root.conforto { --sinal: #8FC9D6; --sinal-texto: #A9D8E2; --vivo: #D9A5B0; --brilho: transparent; --superficie: #13213F; --fundo: #0D1830; }
@@ -398,3 +400,29 @@ select { border-radius: 12px; background: var(--solido); }
   .hero-acoes { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (max-width: 999px) { .hero-acoes { margin-top: .75rem; } }
+
+/* Categorias: cor + ícone (ponto) no guia e nos filtros */
+[data-cat] { --cat: var(--texto-2); }
+[data-cat="kids"] { --cat: var(--cat-kids); } [data-cat="tech"] { --cat: var(--cat-tech); } [data-cat="ciencia"] { --cat: var(--cat-ciencia); }
+[data-cat="musica"] { --cat: var(--cat-musica); } [data-cat="culinaria"] { --cat: var(--cat-culinaria); } [data-cat="ambiente"] { --cat: var(--cat-ambiente); }
+.canal-cat[data-cat]::before, .filtros .botao[data-cat]::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; border-radius: 2px; background: var(--cat); transform: rotate(45deg); vertical-align: .08em; }
+
+/* 24h ao vivo */
+.selo-24h { display: inline-flex; align-items: center; gap: .3rem; color: var(--vivo); font-weight: 700; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
+.selo-24h::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--vivo); }
+.bloco.live .bloco-texto { background: color-mix(in srgb, var(--vivo) 14%, var(--superficie-2)); box-shadow: inset 3px 0 0 var(--vivo); }
+.bloco.live .bloco-hora { color: var(--vivo); font-weight: 700; }
+
+/* Aviso discreto de erro do player e OSD "sem sinal" do canal */
+.aviso-player { position: absolute; top: .75rem; left: 50%; transform: translateX(-50%); z-index: 4; max-width: calc(100% - 1.5rem); margin: 0; padding: .4rem .8rem;
+  background: rgb(5 11 31 / .86); color: #E6F3FF; border: 1px solid rgb(120 170 230 / .3); border-left: 3px solid var(--estado-alerta, #FBBF24); border-radius: var(--r-1); font-size: .85rem; pointer-events: none; animation: aviso-entra .2s ease-out; }
+@keyframes aviso-entra { from { opacity: 0; transform: translate(-50%, -4px); } }
+.sem-sinal-osd { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 1rem; text-align: center;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / .03) 0 2px, transparent 2px 4px), #050B1F; color: #E6F3FF; }
+.sem-sinal-osd h3 { margin: 0; font-family: var(--condensada); font-size: clamp(1.6rem, 5vw, 2.6rem); letter-spacing: .04em; color: #FF8FA3; }
+.sem-sinal-osd p { margin: 0; color: #C9D3E6; }
+.sem-sinal-osd .botao { color: #E6F3FF; border-color: rgb(120 170 230 / .4); }
+@media (prefers-reduced-motion: reduce) { .aviso-player { animation: none; } }
+:root.conforto .aviso-player { animation: none; }
+:root.conforto .sem-sinal-osd { background: #13213F; }
+.rodape-saude { margin-left: auto; color: var(--texto-2); font-size: .8rem; }

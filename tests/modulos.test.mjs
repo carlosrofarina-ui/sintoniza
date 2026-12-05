@@ -64,7 +64,7 @@ test('favoritos persistem', () => {
 });
 
 test('kids: só canais kids, CAA com frases e portão', () => {
-  const c = filtrarCanaisKids([{ id: 'a', kids: true }, { id: 'b', kids: false }]);
+  const c = filtrarCanaisKids([{ id: 'a', kids: true, numero: 100 }, { id: 'b', kids: false }]);
   assert.deepEqual(c.map(x => x.id), ['a']);
   assert.ok(CARTOES_CAA.length >= 5);
   for (const k of CARTOES_CAA) assert.ok(k.id && k.emoji);

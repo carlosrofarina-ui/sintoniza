@@ -1,0 +1,10 @@
+[Unit]
+Description=Sintoniza Play: atualizar (diário, 04:00 de Brasília)
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 America/Sao_Paulo
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

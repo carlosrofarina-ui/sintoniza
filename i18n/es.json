@@ -35,7 +35,11 @@
     "legendas": "",
     "telaCheia": "",
     "controles": "",
-    "maisControles": ""
+    "maisControles": "",
+    "liveSeguir": "Transmisión 24 horas en vivo",
+    "liveCaiu": "La transmisión en vivo se cayó. Volviendo a la programación del canal.",
+    "canalFalhou": "Ningún video del canal {numero} {nome} se puede mostrar ahora.",
+    "sugerir": "Ir al canal {numero} {nome}"
   },
   "dial": {
     "rotulo": ""
@@ -87,13 +91,16 @@
     "fecharDetalhe": "",
     "agoraPassando": "",
     "voltar": "",
-    "avancar": ""
+    "avancar": "",
+    "aoVivo24": "24h en vivo"
   },
   "categorias": {
     "kids": "",
     "tech": "",
     "ciencia": "",
-    "musica": ""
+    "musica": "",
+    "culinaria": "Cocina",
+    "ambiente": "Ambiente"
   },
   "kids": {
     "titulo": "",
@@ -150,7 +157,8 @@
     "rotulo": ""
   },
   "rodape": {
-    "aviso": ""
+    "aviso": "",
+    "saude": "Estado de los canales"
   },
   "hero": {
     "titulo": "",

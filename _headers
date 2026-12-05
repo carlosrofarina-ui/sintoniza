@@ -6,3 +6,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /data/grade.json
   Cache-Control: no-cache
+/data/status.json
+  Cache-Control: no-cache
+/saude.html
+  X-Robots-Tag: noindex, nofollow

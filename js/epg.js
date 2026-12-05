@@ -1,5 +1,5 @@
 // Guia de programação em grade de horários (EPG). Renderiza só a janela visível (tempo × canais).
-import { programacao } from './agenda.js';
+import { programacao, emLive } from './agenda.js';
 import { MEIA_HORA, marcas, posicao, estadoBloco, progresso, diasGuia, faixaVisivel, blocoNoTempo } from './grade-tempo.js';
 
 const MIN = 60_000;
@@ -126,7 +126,7 @@ export class GuiaGrade {
     const fav = this.favs.tem(c.id);
     const idiomaTxt = c.idioma ? this.t(`guia.idioma.${c.idioma}`) : '';
     cab.setAttribute('aria-label', this.t('guia.canalRotulo', { numero: c.numero, nome: c.nome, categoria: this.t(`categorias.${c.categoria}`), idioma: idiomaTxt ? `, ${idiomaTxt}` : '' })
-      + (fav ? `, ${this.t('guia.favorito')}` : '') + (c.id === this.atualId ? `, ${this.t('guia.sintonizado')}` : ''));
+      + (emLive(c) ? `, ${this.t('guia.aoVivo24')}` : '') + (fav ? `, ${this.t('guia.favorito')}` : '') + (c.id === this.atualId ? `, ${this.t('guia.sintonizado')}` : ''));
     cab.setAttribute('aria-keyshortcuts', 'F');
     const estrela = el('button', 'estrela'); estrela.type = 'button'; estrela.tabIndex = -1;
     estrela.dataset.fav = c.id;
@@ -137,7 +137,9 @@ export class GuiaGrade {
     const l1 = el('span', 'canal-l1'); l1.append(el('span', 'numero', String(c.numero)), el('span', 'canal-nome', c.nome));
     const l2 = el('span', 'canal-l2');
     if (c.idioma) l2.append(el('span', 'selo-idioma', c.idioma.toUpperCase()));
-    l2.append(el('span', 'canal-cat', this.t(`categorias.${c.categoria}`)));
+    const cat = el('span', 'canal-cat', this.t(`categorias.${c.categoria}`)); cat.dataset.cat = c.categoria;
+    l2.append(cat);
+    if (emLive(c)) { const s = el('span', 'selo-24h', '24h'); s.title = this.t('guia.aoVivo24'); l2.append(s); }
     info.append(l1, l2);
     cab.append(info, estrela);
 
@@ -146,7 +148,7 @@ export class GuiaGrade {
       const pos = posicao(b, d.inicioMs, d.fimMs, px);
       if (!pos) continue;
       const est = estadoBloco(b, agora);
-      const cel = el('div', `bloco ${est}${pos.w < 44 ? ' estreito' : ''}`);
+      const cel = el('div', `bloco ${est}${b.live ? ' live' : ''}${pos.w < 44 ? ' estreito' : ''}`);
       cel.setAttribute('role', 'gridcell'); cel.tabIndex = -1;
       cel.dataset.linha = String(i); cel.dataset.col = String(b.inicio); cel.dataset.fim = String(b.fim);
       cel.style.setProperty('--x', `${pos.x}px`); cel.style.setProperty('--w', `${pos.w}px`);
@@ -158,7 +160,7 @@ export class GuiaGrade {
         cel.append(el('span', 'bloco-barra'));
       }
       const tx = el('span', 'bloco-texto');
-      tx.append(el('span', 'bloco-hora', ini), el('span', 'bloco-titulo', b.episodio.titulo),
+      tx.append(el('span', 'bloco-hora', b.live ? this.t('guia.aoVivo24') : ini), el('span', 'bloco-titulo', b.episodio.titulo),
         el('span', 'sr', ` ${this.t('guia.blocoRotulo', { fim, criador: b.episodio.canal, estado: this.t(`guia.estado.${est}`) })}`));
       cel.append(tx);
       faixa.append(cel);
