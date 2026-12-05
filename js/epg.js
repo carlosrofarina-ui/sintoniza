@@ -146,7 +146,7 @@ export class GuiaGrade {
       const pos = posicao(b, d.inicioMs, d.fimMs, px);
       if (!pos) continue;
       const est = estadoBloco(b, agora);
-      const cel = el('div', `bloco ${est}`);
+      const cel = el('div', `bloco ${est}${pos.w < 44 ? ' estreito' : ''}`);
       cel.setAttribute('role', 'gridcell'); cel.tabIndex = -1;
       cel.dataset.linha = String(i); cel.dataset.col = String(b.inicio); cel.dataset.fim = String(b.fim);
       cel.style.setProperty('--x', `${pos.x}px`); cel.style.setProperty('--w', `${pos.w}px`);
@@ -271,7 +271,7 @@ export class GuiaGrade {
     this.aoDetalhe({
       canal: `${c.numero} ${c.nome}`, quando: this.t('guia.detalheQuando', { dia, inicio: this.horaFmt.format(b.inicio), fim: this.horaFmt.format(b.fim) }),
       titulo: ep?.titulo ?? '', criador: ep ? this.t('player.por', { criador: ep.canal }) : '',
-      futuro: b.inicio > this.agora(),
+      futuro: b.inicio > this.agora(), canalId: c.id, inicio: b.inicio, // recurso:lembretes
     });
   }
 }

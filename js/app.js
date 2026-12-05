@@ -7,6 +7,8 @@ import { CARTOES_CAA, filtrarCanaisKids, novoDesafio, conferirPortao, falar } fr
 import { Player } from './player.js';
 import { GuiaGrade } from './epg.js';
 import { montarAnuncios } from './anuncios.js';
+import { sintonia } from './movimento.js';
+import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -19,7 +21,7 @@ let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
-let player, guia;
+let player, guia, recursos; // recurso:foco-lembretes
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -42,6 +44,7 @@ function canalPorId(id) { return estado.canais.find((c) => c.id === id) ?? estad
 
 function sintonizar(id) {
   const c = canalPorId(id);
+  if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.moldura'));
   estado.atual = c;
   const p = pontoAtual(c, estado.epocaMs, Date.now());
   if (!p) return;
@@ -146,6 +149,7 @@ function mostrarDetalhe(d) {
   fechar.addEventListener('click', () => box.replaceChildren());
   box.append(mk('p', 'detalhe-canal', d.canal), mk('p', 'detalhe-quando', d.quando), mk('p', 'detalhe-titulo', d.titulo),
     mk('p', 'detalhe-criador', d.criador), mk('p', 'detalhe-nota', t(d.futuro ? 'guia.detalheFuturo' : 'guia.detalhePassado')), fechar);
+  recursos?.aoDetalhe(d, box); // recurso:foco-lembretes
 }
 function montarGuia() {
   guia = new GuiaGrade($('guia-corpo'), {
@@ -251,6 +255,8 @@ async function iniciar() {
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();
+  if (!modoKids) montarRecursos({ idioma, moldura: document.querySelector('.moldura'), controles: $('controles') ?? document.querySelector('.controles'), sintonizar, // recurso:foco-lembretes
+    info: () => estado.ponto && { proximo: estado.ponto.proximo.titulo, proximoMs: estado.ponto.inicioMs + estado.ponto.episodio.duracao * 1000 } }).then((r) => { recursos = r; }).catch(() => {});
   setInterval(tique, 1000); tique();
   setInterval(() => guia.tique(), 30_000);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
