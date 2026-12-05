@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { obterAudiencia, AUDIENCIA_MIN, AUDIENCIA_MAX, INTERVALO_MS, JANELA_MS } from '../js/recursos/audiencia.js';
-import { canalPorNumero, sortearCanal, BufferNumerico } from '../js/recursos/zapping.js';
+import { canalPorNumero, sortearCanal, BufferNumerico, setasTrocamCanal, emCampoDeTexto } from '../js/recursos/zapping.js';
 
 const IDS = ['kids', 'curiosos', 'dev', 'tech', 'ciencia', 'science', 'lofi', 'acustico', 'x', 'canal-muito-longo-123'];
 const T0 = Date.parse('2026-12-05T10:00:00Z');
@@ -95,4 +95,23 @@ test('BufferNumerico: 2-0-1 → 201 (3 dígitos confirmam na hora)', () => {
   b.digito('2'); b.digito('0'); b.digito('1');
   assert.equal(confirmado, '201');
   b.digito('9'); assert.equal(b.valor, '9');
+});
+
+// alvo falso com closest(seletor) sobre uma lista de "ancestrais" (cada um casa com os seletores dados)
+const alvo = (...casam) => ({ closest: (sel) => (casam.some((c) => sel.split(',').map((x) => x.trim()).includes(c)) ? {} : null) });
+
+test('setas: só trocam de canal na área do player ou em tela cheia; no resto rolam a página', () => {
+  assert.equal(setasTrocamCanal(alvo('#player-area')), true);
+  assert.equal(setasTrocamCanal(alvo()), false, 'body/página: rola');
+  assert.equal(setasTrocamCanal(null), false);
+  assert.equal(setasTrocamCanal(alvo(), { tela: 1 }), true, 'tela cheia');
+  assert.equal(setasTrocamCanal(alvo('#player-area', 'select')), false, 'select do timer');
+  assert.equal(setasTrocamCanal(alvo('input'), { tela: 1 }), false);
+});
+
+test('números: zapping fora de campos de texto', () => {
+  assert.equal(emCampoDeTexto(alvo()), false);
+  assert.equal(emCampoDeTexto(alvo('input')), true);
+  assert.equal(emCampoDeTexto(alvo('textarea')), true);
+  assert.equal(emCampoDeTexto(alvo('[contenteditable="true"]')), true);
 });

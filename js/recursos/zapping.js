@@ -44,6 +44,17 @@ export class BufferNumerico {
   }
 }
 
+const CAMPOS = 'input, select, textarea, dialog, [contenteditable=""], [contenteditable="true"]';
+export const emCampoDeTexto = (alvo) => !!alvo?.closest?.(CAMPOS);
+
+// Setas ↑/↓ só trocam de canal com o foco na área do player (#player-area) ou em tela cheia;
+// no resto da página elas rolam normalmente (acessibilidade).
+export function setasTrocamCanal(alvo, telaCheia = null) {
+  if (emCampoDeTexto(alvo)) return false;
+  if (telaCheia) return true;
+  return !!alvo?.closest?.('#player-area');
+}
+
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
 export function montarZapping({ obterCanais, obterFiltrados, obterAtual, sintonizar, passo, t, idioma }) {
@@ -121,11 +132,15 @@ export function montarZapping({ obterCanais, obterFiltrados, obterAtual, sintoni
   });
   document.getElementById('ch-mais')?.after(surpresa);
 
+  // A moldura vira um alvo de foco para o zapping por setas (sem quebrar a rolagem da página).
+  moldura.tabIndex = 0; moldura.setAttribute('role', 'group'); moldura.setAttribute('aria-label', t('zapping.areaPlayer'));
+
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target.closest?.('input, select, textarea, dialog, .grade, [contenteditable="true"]')) return;
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); buffer.digito(e.key); }
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); passo(e.key === 'ArrowUp' ? 1 : -1); }
+    if (/^[0-9]$/.test(e.key)) { if (!emCampoDeTexto(e.target)) { e.preventDefault(); buffer.digito(e.key); } }
+    else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && setasTrocamCanal(e.target, document.fullscreenElement)) {
+      e.preventDefault(); passo(e.key === 'ArrowUp' ? 1 : -1);
+    }
   });
 
   return {

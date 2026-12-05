@@ -163,7 +163,8 @@
     "digitando": "Canal…",
     "semSinal": "Sin señal",
     "semSinalDica": "El canal {numero} no existe",
-    "aSeguir": "A continuación, {hora}: {titulo}"
+    "aSeguir": "A continuación, {hora}: {titulo}",
+    "areaPlayer": "Reproductor. Usa las flechas arriba y abajo o escribe el número para cambiar de canal"
   },
   "audiencia": {
     "vendo": "{n} personas viendo ahora"
