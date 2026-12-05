@@ -53,12 +53,12 @@ function inertizarEmVolta(manter) {
 }
 
 /**
-
  * CH−/CH+ (`chs`) continuam ativos com a trava: a criança troca de canal (só kids: estado.canais já é filtrado).
- * @param {object} o { t, player, chs ([#ch-menos, #ch-mais]), trocar(delta) → canal sintonizado, (com .retomar()), acoes (.faixa-acoes, onde fica o cadeado), barra (.barra-ctrl, onde abrem os diálogos), tela (.tela-video), aviso(msg) }
+ * @param {object} o { t, player, chs ([#ch-menos, #ch-mais]), trocar(delta) → canal sintonizado, (com .retomar()), acoes (.faixa-acoes, onde fica o cadeado), barra (.barra-ctrl, onde abrem os diálogos), tela (.tela-video), aviso(msg),
+ *   aoMudar(ativo) — no app Android fixa/solta a tela (js/nativo/trava-tela.js); no navegador não é passado }
  * @returns {{ aoEstado(estado:number):void, travado():boolean }}
  */
-export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, aviso = () => {}, chs = [], trocar = null, atual = () => null }) {
+export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, aviso = () => {}, chs = [], trocar = null, atual = () => null, aoMudar = () => {} }) {
   chs = chs.filter(Boolean);
   let ativo = false, engolirClique = false, desfazer = null, raf = 0, inicio = 0, desafio = null;
   const raiz = document.documentElement;
@@ -119,13 +119,13 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
     desfazer = inertizarEmVolta([tela, grupo, dlgConta, ...chs]); dlg.close();
     botao.setAttribute('aria-pressed', 'true'); botao.setAttribute('aria-label', t('trava.segurar')); conta.hidden = false;
     window.addEventListener('keydown', bloquearTeclas, true);
-    aviso(t('trava.ativada')); anunciar(t('trava.ativada'));
+    aoMudar(true); aviso(t('trava.ativada')); anunciar(t('trava.ativada'));
   }
   function destravar() {
     ativo = false; parar(); raiz.classList.remove('trava-ativa'); desfazer?.(); desfazer = null;
     botao.setAttribute('aria-pressed', 'false'); botao.setAttribute('aria-label', t('trava.ativar')); conta.hidden = true;
     window.removeEventListener('keydown', bloquearTeclas, true);
-    retomador.aoEstado(-1); botao.focus(); aviso(t('trava.desativada')); anunciar(t('trava.desativada'));
+    retomador.aoEstado(-1); aoMudar(false); botao.focus(); aviso(t('trava.desativada')); anunciar(t('trava.desativada'));
   }
   function comecar() {
     if (!ativo || raf) return;

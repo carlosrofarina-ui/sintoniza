@@ -224,5 +224,8 @@
     "ativada": "Trava infantil ativada",
     "desativada": "Trava infantil desativada",
     "canal": "Canal {numero} — {nome}"
+  },
+  "nativo": {
+    "voltarSair": "Toque em Voltar de novo para sair"
   }
 }

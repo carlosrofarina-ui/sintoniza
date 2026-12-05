@@ -15,6 +15,7 @@ import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
 import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
 import { vigiarAtualizacao } from './atualizacao.js';
+import { montarNativo } from './nativo/index.js'; // nativo: app Android (no-op no navegador)
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -28,7 +29,7 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
-let player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
+let nativo, player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -78,6 +79,7 @@ function sintonizar(id) {
   aviso('');
   guia?.definirAtual(c.id);
   zap?.aoSintonizar(c, p); // recurso:zapping
+  nativo?.aoSintonizar(c.id); // nativo:voltar (canal anterior)
 }
 
 let avisoTimer;
@@ -308,25 +310,26 @@ async function iniciar() {
   player = new Player($('player'), {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
     aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
-    aoEstado: (s) => trava?.aoEstado(s), // recurso:trava-kids
+    aoEstado: (s) => { trava?.aoEstado(s); nativo?.aoEstado(s); }, // recurso:trava-kids; nativo:tela-acesa
   });
   ligarControles();
   try { estado.grade = await carregarGrade(config.grade); }
   catch { $('player').replaceChildren(Object.assign(document.createElement('p'), { className: 'player-msg', textContent: t('player.erroGrade') })); return; }
   estado.epocaMs = Date.parse(estado.grade.epoca);
   estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
+  nativo = montarNativo({ t, sintonizar, canais: () => estado.canais });
   anuncios = montarAnuncios(config, modoKids, t);
   if (modoKids) montarKids();
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
   chFaixa = montarChFaixa({ t }); // recurso:ch-faixa — CH± e ações (cinema/trava) na faixa abaixo do vídeo
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
-  if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso });
+  if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on) });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();
-  if (!modoKids) montarRecursos({ idioma, moldura: document.querySelector('.moldura'), controles: $('controles') ?? document.querySelector('.controles'), sintonizar, // recurso:foco-lembretes
+  if (!modoKids) montarRecursos({ idioma, moldura: document.querySelector('.moldura'), controles: $('controles') ?? document.querySelector('.controles'), sintonizar, lembretesNativos: nativo.lembretes, // recurso:foco-lembretes
     info: () => estado.ponto && { proximo: estado.ponto.proximo.titulo, proximoMs: estado.ponto.inicioMs + estado.ponto.episodio.duracao * 1000 } }).then((r) => { recursos = r; }).catch(() => {});
   setInterval(tique, 1000); tique();
   setInterval(() => guia.tique(), 30_000);

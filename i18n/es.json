@@ -225,5 +225,8 @@
     "ativada": "Bloqueo infantil activado",
     "desativada": "Bloqueo infantil desactivado",
     "canal": "Canal {numero} — {nome}"
+  },
+  "nativo": {
+    "voltarSair": "Toca Atrás de nuevo para salir"
   }
 }
