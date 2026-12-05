@@ -98,3 +98,10 @@ test('páginas legais: rascunho, links obrigatórios e contato placeholder', () 
   assert.match(ler('termos.html'), /https:\/\/policies.google.com\/privacy/);
   assert.match(ler('privacidade.html'), /localStorage/);
 });
+
+test('grade: todo canal infantil (incl. 102) bloqueia anúncio no modo normal', () => {
+  const g = JSON.parse(ler('data/grade.json'));
+  const c102 = g.canais.find((c) => c.numero === 102);
+  assert.ok(c102 && canalInfantil(c102), 'canal 102 é infantil');
+  for (const c of g.canais.filter(canalInfantil)) assert.equal(anunciosPermitidos(ligado, false, c), false, c.id);
+});

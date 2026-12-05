@@ -16,7 +16,7 @@ await ctx.route(/^https:\/\/(?!localhost)/, (r) => { externos.push(r.request().u
 const p = await ctx.newPage();
 const visiveis = () => p.evaluate(() => [...document.querySelectorAll('.anuncio')].filter((a) => !a.hidden || a.childElementCount).length);
 
-await p.goto(BASE + '?canal=kids'); await p.waitForSelector('#canal-nome:not(:empty)'); await p.waitForTimeout(500);
+await p.goto(BASE + '?canal=cantigas'); // canal 102 await p.waitForSelector('#canal-nome:not(:empty)'); await p.waitForTimeout(500);
 relatar('canal kids no modo normal: sem anúncio', (await visiveis()) === 0);
 relatar('canal kids: nenhum script de anúncio pedido', !externos.some((u) => /googlesyndication|fundingchoices/.test(u)), externos.join(' '));
 await p.screenshot({ path: `${OUT}/anuncios-canal-kids.png`, fullPage: true });
