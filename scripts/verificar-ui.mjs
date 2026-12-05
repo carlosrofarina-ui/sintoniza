@@ -26,6 +26,8 @@ const casos = [
   // Conformidade YouTube: estados com OSD/painéis — o teste de sobreposição roda em todos os casos
   { nome: 'zapping-osd', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.focus('.moldura'); await p.keyboard.press('3'); await p.waitForTimeout(300); } },
   { nome: 'troca-canal', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.click('#ch-mais'); await p.waitForTimeout(120); }, conferirApos: 1200 },
+  // recurso:ch-faixa — CH± na faixa abaixo do vídeo (celular), troca por toque
+  { nome: 'ch-faixa-celular', url: base + '?canal=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, passos: async (p) => { await p.click('#ch-mais'); await p.waitForTimeout(120); }, conferirApos: 1200 },
   { nome: 'modo-foco', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-foco-celular', url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-ambiente', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+A'); await p.waitForTimeout(800); } },

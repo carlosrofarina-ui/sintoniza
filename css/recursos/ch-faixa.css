@@ -1,0 +1,41 @@
+/* recurso:ch-faixa — CH−/CH+ na faixa da TV, logo abaixo do vídeo (nada sobre o iframe). */
+.faixa-tv.com-ch { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: .6rem; padding: .5rem; min-height: 0; }
+.faixa-meio { position: relative; min-width: 0; align-self: stretch; display: flex; align-items: center; }
+.faixa-meio .zap-osd { inset: -.5rem 0; border-radius: 12px; } /* OSD só no meio: CH± e ações sempre visíveis */
+.faixa-acoes { display: flex; gap: .4rem; align-items: center; }
+.faixa-acoes:empty { display: none; }
+
+.botao.ch-faixa { min-height: 56px; min-width: 56px; padding: .35rem .8rem; gap: .5rem; border-radius: 14px;
+  color: #E6F3FF; border: 1px solid rgb(120 220 255 / .45);
+  background: linear-gradient(180deg, rgb(40 200 255 / .22), rgb(40 200 255 / .06)), #0B1A3A;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 0 18px -6px var(--brilho, rgb(40 200 255 / .6));
+  transition: transform .12s ease, box-shadow .2s ease, background-color .2s ease; }
+.botao.ch-faixa:hover { background-color: #12275A; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 0 24px -4px var(--brilho, rgb(40 200 255 / .8)); }
+.botao.ch-faixa:active { transform: scale(.96); }
+.botao.ch-faixa:focus-visible { outline: 3px solid #7FE3FF; outline-offset: 2px; }
+.ch-faixa svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #5FD8FF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ch-faixa-txt { display: grid; grid-template-columns: auto minmax(0, auto); column-gap: .35rem; align-items: baseline; text-align: start; line-height: 1.05; }
+.ch-faixa-rot { grid-column: 1 / -1; font-family: var(--condensada); font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: #9FE9FF; }
+.ch-faixa-num { font-family: var(--condensada); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.ch-faixa-nome { font-size: .8rem; max-width: 9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #C9D3E6; }
+.ch-faixa-mais .ch-faixa-txt { text-align: end; }
+@media (max-width: 699px) {
+  .faixa-tv.com-ch { gap: .4rem; padding: .45rem; }
+  .botao.ch-faixa { padding-inline: .45rem; gap: .25rem; }
+  .ch-faixa-nome { max-width: 4.2rem; }
+  .faixa-meio .selo-vivo { flex-wrap: wrap; row-gap: 0; font-size: .8rem; }
+}
+@media (max-width: 519px) { .ch-faixa-nome { display: none; } .botao.ch-faixa { min-width: 64px; } }
+
+/* Celular: sem o vão grande entre a barra de controles e o guia (aviso vazio + área de anúncio oculta) */
+@media (max-width: 699px) {
+  .palco { row-gap: .5rem; }
+  .aviso:empty { min-height: 0; margin: 0; }
+  .barra-ctrl ~ .aviso:empty { margin-bottom: -.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .botao.ch-faixa { transition: none; } .botao.ch-faixa:active { transform: none; } }
+
+/* "Ao vivo" só uma vez (selo da faixa): o botão de sincronizar vira ícone + ponto */
+#sync.sync-icone { padding-inline: .6rem; }
+#sync.sync-icone > [data-i18n] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#sync.sync-icone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
