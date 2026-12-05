@@ -1,11 +1,12 @@
 // recurso:lembretes — "Lembrar-me" nos blocos futuros do EPG + lista "Meus lembretes".
 // Limitação: sem servidor/push. Os avisos só disparam com a aba aberta (setTimeout reagendado ao voltar à aba).
+// No app Android (`nativo`, js/nativo/lembretes-nativos.js) viram notificações locais agendadas: disparam com o app fechado.
 import { Lembretes, proximoAtraso, ANTECEDENCIA_MS } from './lembretes-logica.js';
 import { el, toast, icone } from './ui.js';
 
 const MAX_ATRASO = 2 ** 31 - 1;
 
-export function montarLembretes({ t, idioma, botoes, st, sintonizar }) {
+export function montarLembretes({ t, idioma, botoes, st, sintonizar, nativo = null }) {
   const lembretes = new Lembretes(st);
   const quandoFmt = new Intl.DateTimeFormat(idioma, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
   const temNotificacao = () => 'Notification' in globalThis;
@@ -41,8 +42,8 @@ export function montarLembretes({ t, idioma, botoes, st, sintonizar }) {
   function avisar(l) {
     const minutos = Math.max(0, Math.round((l.inicio - Date.now()) / 60_000));
     const corpo = minutos ? t('lembretes.emMinutos', { titulo: l.titulo, canal: l.canal, min: minutos }) : t('lembretes.comecou', { titulo: l.titulo, canal: l.canal });
-    let mostrado = false;
-    if (temNotificacao() && Notification.permission === 'granted') {
+    let mostrado = Boolean(nativo?.ativo); // no app a notificação local já foi agendada pelo sistema
+    if (!mostrado && temNotificacao() && Notification.permission === 'granted') {
       try {
         const n = new Notification(t('lembretes.notificacaoTitulo'), { body: corpo, tag: l.id, icon: 'img/icone.svg' });
         n.onclick = () => { globalThis.focus?.(); sintonizar(l.canalId); n.close(); };
@@ -58,6 +59,7 @@ export function montarLembretes({ t, idioma, botoes, st, sintonizar }) {
     const agora = Date.now();
     for (const l of lembretes.devidos(agora)) { avisar(l); lembretes.marcarAvisado(l.id); }
     lembretes.limpar(agora); rotular();
+    nativo?.sincronizar(lembretes.lista, agora);
     const atraso = proximoAtraso(lembretes.lista, agora);
     if (atraso != null) timer = setTimeout(agendar, Math.min(MAX_ATRASO, Math.max(1000, atraso)));
   }
@@ -73,9 +75,11 @@ export function montarLembretes({ t, idioma, botoes, st, sintonizar }) {
     b.addEventListener('click', async () => {
       if (lembretes.tem(d.canalId, d.inicio)) { lembretes.remover(`${d.canalId}@${d.inicio}`); toast(t('lembretes.cancelado', { titulo: d.titulo })); }
       else {
-        if (temNotificacao() && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch { /* ignora */ } }
+        let permitido = false;
+        if (nativo?.ativo) permitido = await nativo.pedirPermissao();
+        else if (temNotificacao() && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch { /* ignora */ } }
         lembretes.adicionar({ canalId: d.canalId, canal: d.canal, titulo: d.titulo, inicio: d.inicio }, Date.now());
-        const semPermissao = !temNotificacao() || Notification.permission !== 'granted';
+        const semPermissao = nativo?.ativo ? !permitido : !temNotificacao() || Notification.permission !== 'granted';
         toast(t(semPermissao ? 'lembretes.criadoSemNotificacao' : 'lembretes.criado', { titulo: d.titulo, min: ANTECEDENCIA_MS / 60_000 }));
       }
       marcar(); agendar();
