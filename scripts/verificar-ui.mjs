@@ -26,12 +26,27 @@ const casos = [
   // Conformidade YouTube: estados com OSD/painéis — o teste de sobreposição roda em todos os casos
   { nome: 'zapping-osd', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.focus('.moldura'); await p.keyboard.press('3'); await p.waitForTimeout(300); } },
   { nome: 'troca-canal', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.click('#ch-mais'); await p.waitForTimeout(120); }, conferirApos: 1200 },
+  // recurso:ch-faixa — CH± na faixa abaixo do vídeo (celular), troca por toque
+  { nome: 'ch-faixa-celular', url: base + '?canal=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, passos: async (p) => { await p.click('#ch-mais'); await p.waitForTimeout(120); }, conferirApos: 1200 },
+  { nome: 'ch-faixa-osd-360', url: base + '?canal=kids', vp: { width: 360, height: 780 }, scheme: 'dark', mobile: true, passos: async (p) => { await p.focus('.moldura'); await p.keyboard.press('1'); await p.waitForTimeout(300); } },
+  { nome: 'ch-faixa-erro-celular', url: base + '?canal=dev', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, aguardar: '.aviso-player:not([hidden])', grade: (g) => quebrar(g, 'dev', 3) },
   { nome: 'modo-foco', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-foco-celular', url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-ambiente', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+A'); await p.waitForTimeout(800); } },
   { nome: 'selo-14', url: base + '?canal=games', vp: { width: 1440, height: 900 }, scheme: 'dark' },
   { nome: 'player-sem-sinal', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', grade: (g) => quebrar(g, 'dev', Infinity) },
 ];
+// recurso:ch-faixa — o centro de cada botão CH± tem de ser o próprio botão (nada por cima, nada cortado)
+async function chLivres(p) {
+  return p.evaluate(() => ['#ch-menos', '#ch-mais'].flatMap((s) => {
+    const b = document.querySelector(s); if (!b || !b.closest('.faixa-tv')) return [];
+    const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return [];
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const e = document.elementFromPoint(x, y);
+    const fora = r.left < 0 || r.right > innerWidth;
+    return (!e || !b.contains(e) || fora) ? [`${s} coberto/cortado por ${e ? e.tagName.toLowerCase() + '.' + [...e.classList].join('.') : 'nada'}`] : [];
+  }));
+}
 function quebrar(g, id, n) { // troca os n primeiros itens a partir do que está no ar por IDs inexistentes
   const c = g.canais.find((x) => x.id === id);
   c.episodios.forEach((e, i) => { if (i < n || n === Infinity) e.videoId = `zzzzzzzz${String(i).padStart(3, '0')}`; });
@@ -57,10 +72,13 @@ for (const c of casos) {
   if (c.passos) await c.passos(p);
   if (c.rolar) await p.locator(c.rolar).screenshot({ path: `${OUT}/${c.nome}.png` });
   else await p.screenshot({ path: `${OUT}/${c.nome}.png`, fullPage: true });
+  const chP = await chLivres(p); // no estado da screenshot (OSD/aviso visíveis)
   const ctxA = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, bypassCSP: true, locale: 'pt-BR' });
   const pa = await ctxA.newPage(); await rotear(pa, c); await pa.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);
+  if (c.aguardar) await pa.waitForSelector(c.aguardar, { timeout: 30000 }).catch(() => {});
   if (c.passos) await c.passos(pa);
   const sob = await sobreposicoes(pa);
+  sob.push(...chP, ...await chLivres(pa)); // recurso:ch-faixa: CH± visíveis e clicáveis (também durante OSD/aviso)
   if (c.conferirApos) { await pa.waitForTimeout(c.conferirApos); sob.push(...await sobreposicoes(pa)); }
   await pa.addScriptTag({ content: axe });
   const r = await pa.evaluate(async () => { const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }); return r.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.length} — ${v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(', ')}`); }).catch(e => ['axe erro: ' + e.message]);

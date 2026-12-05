@@ -17,8 +17,8 @@
     "aoVivo": "",
     "sincronizar": "",
     "sincronizado": "",
-    "anterior": "",
-    "proximo": "",
+    "anterior": "canal anterior",
+    "proximo": "siguiente canal",
     "som": "",
     "semSom": "",
     "favoritar": "",
@@ -201,5 +201,8 @@
   "classificacao": {
     "selo14": "+14",
     "rotulo14": "No recomendado para menores de 14 años"
+  },
+  "chFaixa": {
+    "acoes": "Modos de visualización"
   }
 }

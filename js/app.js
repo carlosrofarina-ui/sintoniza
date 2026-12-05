@@ -11,6 +11,7 @@ import { montarAnuncios } from './anuncios.js';
 import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
+import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
 import { vigiarAtualizacao } from './atualizacao.js';
 
 const $ = (id) => document.getElementById(id);
@@ -25,12 +26,12 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
-let player, guia, recursos, zap, anuncios; // recurso:foco-lembretes (recursos), recurso:zapping (zap)
+let player, guia, recursos, zap, anuncios, chFaixa; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
 const hora = (ms) => new Date(ms).toLocaleTimeString(idioma, { hour: '2-digit', minute: '2-digit' });
-const aviso = (msg) => { $('aviso').textContent = msg; };
+const aviso = (msg) => { $('aviso').classList.remove('sr'); $('aviso').textContent = msg; };
 
 function traduzirPagina() {
   raiz.lang = idioma;
@@ -50,6 +51,7 @@ function sintonizar(id) {
   const c = canalPorId(id);
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
   estado.atual = c;
+  chFaixa?.atualizar(estado.canais, c); // recurso:ch-faixa
   anuncios?.aplicar(c);
   const agora = Date.now();
   const p = pularFalhas(c, pontoAtual(c, estado.epocaMs, agora), falhas, agora);
@@ -79,10 +81,10 @@ function sintonizar(id) {
 let avisoTimer;
 /** Aviso discreto na faixa abaixo do vídeo (nunca sobre o iframe); some sozinho e vai também para a região de status. */
 function avisoPlayer(msg) {
-  const m = document.querySelector('.faixa-tv');
+  const m = document.querySelector('.faixa-meio') ?? document.querySelector('.faixa-tv'); // recurso:ch-faixa: no centro, entre CH− e CH+
   let a = m.querySelector('.aviso-player');
   if (!a) { a = Object.assign(document.createElement('p'), { className: 'aviso-player' }); a.setAttribute('aria-hidden', 'true'); m.append(a); }
-  a.textContent = msg; a.hidden = false; aviso(msg);
+  a.textContent = msg; a.hidden = false; aviso(msg); $('aviso').classList.add('sr'); // um só aviso visível (o da faixa); #aviso fica só p/ leitor de tela
   clearTimeout(avisoTimer); avisoTimer = setTimeout(() => { a.hidden = true; }, 6000);
 }
 
@@ -276,7 +278,7 @@ function ligarControles() {
   $('ch-mais').addEventListener('click', () => passo(1));
   $('sync').addEventListener('click', () => { sintonizar(estado.atual.id); aviso(t('player.sincronizado')); });
   $('som').addEventListener('click', () => { const on = player.alternarSom(); $('som').setAttribute('aria-pressed', String(on)); $('som').setAttribute('aria-label', t(on ? 'player.semSom' : 'player.som')); });
-  $('legendas').addEventListener('click', () => { const on = player.alternarLegendas(idioma); $('legendas').setAttribute('aria-pressed', String(on)); });
+  $('legendas').addEventListener('click', () => { const on = player.alternarLegendas(); gravarLegendas(localStorage, on); $('legendas').setAttribute('aria-pressed', String(on)); });
   $('tela-cheia').addEventListener('click', () => {
     const m = document.querySelector('.moldura');
     if (document.fullscreenElement) document.exitFullscreen?.(); else m.requestFullscreen?.().catch(() => {});
@@ -303,7 +305,7 @@ async function iniciar() {
   const config = await carregarConfig();
   player = new Player($('player'), {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
-    aoErro: aoErroPlayer,
+    aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
   });
   ligarControles();
   try { estado.grade = await carregarGrade(config.grade); }
@@ -314,6 +316,7 @@ async function iniciar() {
   if (modoKids) montarKids();
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
+  chFaixa = montarChFaixa({ t }); // recurso:ch-faixa — CH± e ações (cinema/trava) na faixa abaixo do vídeo
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();
