@@ -100,7 +100,11 @@
     "ciencia": "",
     "musica": "",
     "culinaria": "Cocina",
-    "ambiente": "Ambiente"
+    "ambiente": "Ambiente",
+    "games": "Videojuegos",
+    "esportes": "Deportes",
+    "viagem": "Viajes",
+    "bemestar": "Bienestar"
   },
   "kids": {
     "titulo": "",

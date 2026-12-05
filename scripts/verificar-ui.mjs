@@ -12,6 +12,8 @@ const casos = [
   { nome: 'kids', url: base + '?modo=kids', vp: { width: 1280, height: 900 }, scheme: 'light' },
   { nome: 'kids-celular-escuro', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true },
   { nome: 'epg-categorias', url: base + '?canal=cozinha', vp: { width: 1440, height: 900 }, scheme: 'dark', rolar: '#guia' },
+  { nome: 'epg-categorias-celular', url: base + '?canal=games', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, rolar: '#guia' },
+  { nome: 'canal-ambient-live', url: base + '?canal=ambient', vp: { width: 1440, height: 900 }, scheme: 'light' },
   { nome: 'canal-24h-ao-vivo', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark' },
   { nome: 'saude', url: base + 'saude.html', vp: { width: 1280, height: 900 }, scheme: 'dark' },
   { nome: 'saude-claro-celular', url: base + 'saude.html', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true },

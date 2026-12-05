@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-05T15:35:38Z",
+ "geradoEm": "2026-12-05T16:26:37Z",
  "modo": "checagem",
  "cota": {
-  "execucao": 29,
-  "ultimaChecagem": 29,
+  "execucao": 39,
+  "ultimaChecagem": 39,
   "ultimaCompleta": 113,
-  "estimadaDia": 229
+  "estimadaDia": 269
  },
  "canais": {
   "kids": {
@@ -18,7 +18,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "curiosos": {
@@ -31,7 +31,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "cantigas": {
@@ -39,12 +39,12 @@
    "numero": 102,
    "categoria": "kids",
    "estado": "ok",
-   "horasDisponiveis": 24.5,
-   "videos": 229,
+   "horasDisponiveis": 26.6,
+   "videos": 219,
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "dev": {
@@ -57,7 +57,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "tech": {
@@ -70,7 +70,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "ciencia": {
@@ -83,7 +83,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "science": {
@@ -96,7 +96,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "curiosidades": {
@@ -104,12 +104,38 @@
    "numero": 302,
    "categoria": "ciencia",
    "estado": "ok",
-   "horasDisponiveis": 26.3,
-   "videos": 35,
+   "horasDisponiveis": 27.5,
+   "videos": 62,
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "historia": {
+   "nome": "História do Mundo",
+   "numero": 303,
+   "categoria": "ciencia",
+   "estado": "ok",
+   "horasDisponiveis": 24.2,
+   "videos": 64,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "planeta": {
+   "nome": "Planeta Terra",
+   "numero": 304,
+   "categoria": "ciencia",
+   "estado": "ok",
+   "horasDisponiveis": 24.0,
+   "videos": 57,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "lofi": {
@@ -122,7 +148,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "no_ar",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "acustico": {
@@ -135,7 +161,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "jazz": {
@@ -148,7 +174,20 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "no_ar",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "ambient": {
+   "nome": "Ambient & Chill",
+   "numero": 403,
+   "categoria": "musica",
+   "estado": "ok",
+   "horasDisponiveis": 27.4,
+   "videos": 8,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "no_ar",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "cozinha": {
@@ -161,7 +200,7 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   },
   "janela": {
@@ -174,12 +213,60 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "n/a",
-   "ultimaChecagem": "2026-12-05T15:35:38Z",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "games": {
+   "nome": "Games",
+   "numero": 700,
+   "categoria": "games",
+   "estado": "ok",
+   "horasDisponiveis": 24.1,
+   "videos": 17,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "esportes": {
+   "nome": "Esportes",
+   "numero": 800,
+   "categoria": "esportes",
+   "estado": "ok",
+   "horasDisponiveis": 25.1,
+   "videos": 103,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "viagem": {
+   "nome": "Viagem",
+   "numero": 900,
+   "categoria": "viagem",
+   "estado": "ok",
+   "horasDisponiveis": 24.1,
+   "videos": 44,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
+   "motivo": ""
+  },
+  "bemestar": {
+   "nome": "Bem-estar",
+   "numero": 950,
+   "categoria": "bemestar",
+   "estado": "ok",
+   "horasDisponiveis": 24.1,
+   "videos": 84,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": ""
   }
- },
- "ultimoErro": {
-  "em": "2026-12-05T15:35:47Z",
-  "erro": "HTTPError"
  }
 }
