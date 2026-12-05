@@ -41,9 +41,9 @@ export function montarChFaixa({ t }) {
     b.className = `botao ch-faixa ch-faixa-${delta < 0 ? 'menos' : 'mais'}`;
     const num = el('span', 'ch-faixa-num'), nome = el('span', 'ch-faixa-nome');
     const txt = el('span', 'ch-faixa-txt'); txt.append(el('span', 'ch-faixa-rot', delta < 0 ? 'CH −' : 'CH +'), num, nome);
-    txt.setAttribute('aria-hidden', 'true');
-    b.replaceChildren(icone(SETA[delta]), txt);
-    if (delta > 0) b.append(b.firstChild); // seta à direita no CH+
+    // nome acessível = texto visível + dica (WCAG 2.5.3 rótulo no nome)
+    b.replaceChildren(icone(SETA[delta]), txt, el('span', 'sr', t(delta < 0 ? 'player.anterior' : 'player.proximo')));
+    if (delta > 0) txt.after(b.firstChild); // seta à direita no CH+
     return { num, nome };
   };
   const partes = { menos: montar(menos, -1), mais: montar(mais, 1) };
@@ -58,17 +58,16 @@ export function montarChFaixa({ t }) {
   const sync = document.getElementById('sync');
   if (sync) { sync.classList.add('sync-icone'); sync.prepend(icone('M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5')); }
 
-  const rotular = (b, p, c, chave) => {
+  const rotular = (b, p, c) => {
     p.num.textContent = c ? String(c.numero) : ''; p.nome.textContent = c?.nome ?? '';
-    b.setAttribute('aria-label', c ? t(chave, { numero: c.numero, nome: c.nome }) : t(chave === 'chFaixa.anterior' ? 'player.anterior' : 'player.proximo'));
     b.title = c ? `${c.numero} · ${c.nome}` : '';
   };
   return {
     acoes,
     atualizar(canais, atual) {
       const v = vizinhos(canais, atual);
-      rotular(menos, partes.menos, v.anterior, 'chFaixa.anterior');
-      rotular(mais, partes.mais, v.proximo, 'chFaixa.proximo');
+      rotular(menos, partes.menos, v.anterior);
+      rotular(mais, partes.mais, v.proximo);
     },
   };
 }

@@ -202,8 +202,6 @@
     "rotulo14": "Não recomendado para menores de 14 anos"
   },
   "chFaixa": {
-    "anterior": "Canal anterior: {numero} {nome}",
-    "proximo": "Próximo canal: {numero} {nome}",
     "acoes": "Modos de exibição"
   }
 }
