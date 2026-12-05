@@ -1,0 +1,396 @@
+{
+ "versao": 1,
+ "epoca": "2026-01-01T00:00:00Z",
+ "categorias": [
+  {
+   "id": "kids"
+  },
+  {
+   "id": "tech"
+  },
+  {
+   "id": "ciencia"
+  },
+  {
+   "id": "musica"
+  }
+ ],
+ "canais": [
+  {
+   "id": "kids",
+   "numero": 100,
+   "nome": "Turminha",
+   "categoria": "kids",
+   "idioma": "pt",
+   "kids": true,
+   "episodios": [
+    {
+     "videoId": "ky53h68zgCA",
+     "titulo": "Maratona Quase-Banho no Cascão",
+     "canal": "Turma da Mônica",
+     "duracao": 1233,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "96QRhdSpBWU",
+     "titulo": "Onde Tudo Começou",
+     "canal": "Mundo Bita",
+     "duracao": 3219,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "1IVHsvPqEkA",
+     "titulo": "Coletânea 30 Minutos para Brincar",
+     "canal": "Palavra Cantada",
+     "duracao": 1812,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "uB6SiBInwK0",
+     "titulo": "A Noite no Castelo",
+     "canal": "ZiS",
+     "duracao": 188,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "D3LZ-ZeZeoo",
+     "titulo": "Noites Mágicas (Especial)",
+     "canal": "O Show da Luna!",
+     "duracao": 3404,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "qRjEa67vzV0",
+     "titulo": "É Festa na Escola!",
+     "canal": "Bia&Nino",
+     "duracao": 1171,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "curiosos",
+   "numero": 101,
+   "nome": "Pequenos Curiosos",
+   "categoria": "kids",
+   "idioma": "pt",
+   "kids": true,
+   "episodios": [
+    {
+     "videoId": "y53uJbnzvjs",
+     "titulo": "Comemos um Ovo de 100 Anos!",
+     "canal": "Manual do Mundo",
+     "duracao": 1481,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "2mADWTE2hLg",
+     "titulo": "É REAL ou é CHOCOLATE?!",
+     "canal": "Gato Galactico",
+     "duracao": 1298,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "BnJPBv14G_k",
+     "titulo": "Mix Músicas e Canções para Crianças",
+     "canal": "Toobys Português",
+     "duracao": 1796,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "VpH7f6BumA0",
+     "titulo": "Aprendendo as Cores com Trenzinhos",
+     "canal": "Bento e Totó",
+     "duracao": 442,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "dev",
+   "numero": 200,
+   "nome": "Dev & Código",
+   "categoria": "tech",
+   "idioma": "pt",
+   "kids": false,
+   "episodios": [
+    {
+     "videoId": "HEaIsKm-pao",
+     "titulo": "A Dor de Aprender (Cursos & Livros)",
+     "canal": "Fabio Akita",
+     "duracao": 3840,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "vGuqKIRWosk",
+     "titulo": "API // Dicionário do Programador",
+     "canal": "Código Fonte TV",
+     "duracao": 740,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "S9uPNppGsGo",
+     "titulo": "Seja um Programador! (Python #01)",
+     "canal": "Curso em Vídeo",
+     "duracao": 1500,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "QZ2nyxzZXPY",
+     "titulo": "30 Comandos do Terminal Linux",
+     "canal": "Diolinux",
+     "duracao": 2026,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "DqTITcMq68k",
+     "titulo": "O que é Git e GitHub?",
+     "canal": "Rafaella Ballerini",
+     "duracao": 736,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "numero": 201,
+   "nome": "Tech por Dentro",
+   "categoria": "tech",
+   "idioma": "en",
+   "kids": false,
+   "episodios": [
+    {
+     "videoId": "aircAruvnKk",
+     "titulo": "But what is a neural network?",
+     "canal": "3Blue1Brown",
+     "duracao": 1120,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "dX9CGRZwD-w",
+     "titulo": "How are Microchips Made?",
+     "canal": "Branch Education",
+     "duracao": 1668,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "BTjxUS_PylA",
+     "titulo": "8 Most Important System Design Concepts",
+     "canal": "ByteByteGo",
+     "duracao": 364,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "ySN5Wnu88nE",
+     "titulo": "A* Search Algorithm",
+     "canal": "Computerphile",
+     "duracao": 844,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "kRlSFm519Bo",
+     "titulo": "Astable 555 timer — 8-bit computer clock",
+     "canal": "Ben Eater",
+     "duracao": 1670,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "ms8uu0zeU88",
+     "titulo": "Video projectors used to be ridiculously cool",
+     "canal": "Technology Connections",
+     "duracao": 2080,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "ciencia",
+   "numero": 300,
+   "nome": "Ciência & Universo",
+   "categoria": "ciencia",
+   "idioma": "pt",
+   "kids": false,
+   "episodios": [
+    {
+     "videoId": "8UqNVzY0EVg",
+     "titulo": "Uma Breve História do Universo",
+     "canal": "Ciência Todo Dia",
+     "duracao": 895,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "B_hS-zAbklk",
+     "titulo": "James Webb Detecta Par de Quasares",
+     "canal": "SpaceToday",
+     "duracao": 920,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "e7w9JpuSL4k",
+     "titulo": "A Guerra Naval na Guerra do Paraguai",
+     "canal": "Nerdologia",
+     "duracao": 544,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "hfTx75Do99E",
+     "titulo": "Expedição Aves Raras na Amazônia",
+     "canal": "Planeta Aves",
+     "duracao": 1450,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "numero": 301,
+   "nome": "Mundo da Ciência",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "episodios": [
+    {
+     "videoId": "Cyl3X88KEgg",
+     "titulo": "Why Humanity Will Never Leave The Solar System",
+     "canal": "Kurzgesagt",
+     "duracao": 764,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "DxL2HoqLbyA",
+     "titulo": "The Most Misunderstood Concept in Physics",
+     "canal": "Veritasium",
+     "duracao": 1634,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "pZh5BWCNmmE",
+     "titulo": "Uranus: The Weirdest Planet",
+     "canal": "Astrum",
+     "duracao": 2396,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "dDl7g_2x74Q",
+     "titulo": "Infinity Paradoxes",
+     "canal": "Numberphile",
+     "duracao": 585,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "FIuItUNbmOA",
+     "titulo": "How Old-Growth Forests Protect Our Climate",
+     "canal": "DW Documentary",
+     "duracao": 1706,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "lofi",
+   "numero": 400,
+   "nome": "Lo-fi & Foco",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "episodios": [
+    {
+     "videoId": "lTRiuFIWV54",
+     "titulo": "1 A.M Study Session",
+     "canal": "Lofi Girl",
+     "duracao": 3674,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "lCOF9LN_Zxs",
+     "titulo": "Beautiful Piano Music for Focus",
+     "canal": "Soothing Relaxation",
+     "duracao": 3521,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "neV3EPgvZ3g",
+     "titulo": "Relaxing Jazz for Work & Study",
+     "canal": "Cafe Music BGM",
+     "duracao": 12788,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  },
+  {
+   "id": "acustico",
+   "numero": 401,
+   "nome": "Sessões Acústicas",
+   "categoria": "musica",
+   "idioma": "pt",
+   "kids": false,
+   "episodios": [
+    {
+     "videoId": "Lxn4T-K8FMM",
+     "titulo": "Zé da Velha e Silvério Pontes",
+     "canal": "Instrumental Sesc Brasil",
+     "duracao": 3118,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "KXwZMMvs4C4",
+     "titulo": "Digo Policiano — Narradores de Trovões",
+     "canal": "Sofar Sounds",
+     "duracao": 298,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "ZmUENUZx2w0",
+     "titulo": "Love on Top (funk cover)",
+     "canal": "Scary Pockets",
+     "duracao": 221,
+     "embeddable": true,
+     "revalidar": true
+    },
+    {
+     "videoId": "J5vFMnMvW78",
+     "titulo": "Chanel Beads — Full Performance",
+     "canal": "KEXP",
+     "duracao": 1580,
+     "embeddable": true,
+     "revalidar": true
+    }
+   ]
+  }
+ ]
+}
