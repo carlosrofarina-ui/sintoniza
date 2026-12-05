@@ -5,27 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; img-src 'self' data: https://i.ytimg.com; style-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Sintoniza — TV ao vivo com canais do YouTube</title>
+<title>Sintoniza Play — TV ao vivo com canais do YouTube</title>
 <meta name="description" content="Canais temáticos com programação contínua. Escolha um canal e assista ao que está passando agora.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1D2142">
+<meta name="theme-color" content="#050B1F">
+<meta property="og:title" content="Sintoniza Play — TV ao vivo com canais do YouTube">
+<meta property="og:site_name" content="Sintoniza Play">
+<meta property="og:image" content="img/icone-512.png">
+<meta name="application-name" content="Sintoniza Play">
+<meta name="apple-mobile-web-app-title" content="Sintoniza Play">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 <script src="js/tema-inicial.js"></script>
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/movimento.js"></script>
 </head>
 <body>
 <a class="pular" href="#guia" data-i18n="nav.pular">Pular para o guia de programação</a>
 
 <header class="topo">
   <a class="marca" href="./">
-    <svg class="marca-icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
-      <path d="M20 20 L31 11" stroke="var(--sinal)" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
-    </svg>
-    <span class="marca-nome">Sintoniza</span><span class="marca-kids" data-i18n="kids.titulo" hidden>Sintoniza Kids</span>
+    <svg class="marca-icone" aria-hidden="true" focusable="false" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M226 150 L194 104 M286 150 L318 104"/><path d="M222 168 a34 30 0 0 1 68 0"/>
+  <rect x="150" y="168" width="212" height="170" rx="40"/>
+  <ellipse cx="256" cy="262" rx="200" ry="76" transform="rotate(-28 256 262)"/>
+  <ellipse cx="256" cy="262" rx="200" ry="76" transform="rotate(28 256 262)"/>
+  <path d="M236 224 L294 256 L236 288 Z" fill="currentColor"/>
+</svg>
+    <span class="marca-texto marca-nome">SINTONIZA <span class="marca-selo">PLAY</span></span><span class="marca-texto marca-kids" hidden><span data-i18n="kids.marca">SINTONIZA</span> <span class="marca-selo">KIDS</span></span>
   </a>
   <nav class="topo-acoes" aria-label="Preferências">
     <label class="idioma"><span class="sr" data-i18n="nav.idioma">Idioma</span>
@@ -40,7 +52,30 @@
 </header>
 
 <main id="conteudo" class="palco">
-  <section class="tela" aria-labelledby="canal-nome">
+  <section class="hero" aria-labelledby="hero-titulo" data-revelar>
+    <div class="hero-texto">
+      <h1 id="hero-titulo" class="hero-titulo" data-i18n="hero.titulo">Canais do YouTube, ao vivo, como na TV.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Escolha um canal e entre no que está passando agora. Programação contínua de tecnologia, ciência, música e infantil.</p>
+      <div class="hero-acoes">
+        <a id="cta-assistir" class="botao botao-forte cta" href="#player-area"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="hero.cta">Assistir agora</span></a>
+        <a class="botao" href="#guia" data-i18n="hero.guia">Ver a programação</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="hero-camada hero-orbita" viewBox="-60 -60 632 632" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="hero-onda" d="M10 262 h50 l14 -40 l16 80 l14 -60 l10 20 h30 M352 262 h30 l10 -20 l14 60 l16 -80 l14 40 h66" stroke-width="5" opacity=".7"/>
+        <ellipse class="orbita-a" cx="256" cy="262" rx="200" ry="76" transform="rotate(-28 256 262)" stroke-width="9"/>
+        <ellipse class="orbita-b" cx="256" cy="262" rx="200" ry="76" transform="rotate(28 256 262)" stroke-width="9"/>
+      </svg>
+      <svg class="hero-camada hero-tv" viewBox="-60 -60 632 632" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M226 150 L194 104 M286 150 L318 104"/><circle cx="190" cy="98" r="10" fill="currentColor"/><circle cx="322" cy="98" r="10" fill="currentColor"/>
+        <path d="M222 168 a34 30 0 0 1 68 0"/>
+        <rect x="150" y="168" width="212" height="170" rx="40"/><rect x="180" y="194" width="152" height="118" rx="26" stroke-width="8"/>
+        <path d="M238 228 L290 256 L238 284 Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+  <section id="player-area" class="tela" aria-labelledby="canal-nome" tabindex="-1">
     <div class="moldura">
       <div id="player" class="player"><p class="player-msg" data-i18n="player.carregando">Sintonizando…</p></div>
       <p class="selo-vivo"><span class="ponto" aria-hidden="true"></span><span data-i18n="player.aoVivo">Ao vivo</span></p>
@@ -69,7 +104,7 @@
 
     <div class="info">
       <p class="info-canal"><span id="canal-numero" class="numero">—</span> <span id="canal-nome" class="canal-nome">—</span></p>
-      <h1 id="ep-titulo" class="ep-titulo">—</h1>
+      <h2 id="ep-titulo" class="ep-titulo">—</h2>
       <p id="ep-criador" class="ep-criador"></p>
       <div class="progresso"><div id="barra" class="barra"></div></div>
       <p class="tempos"><span id="ep-tempo">00:00 / 00:00</span> <span id="ep-restam"></span></p>
@@ -94,7 +129,7 @@
     <aside id="anuncio-player" class="anuncio anuncio-player" data-slot="player" hidden></aside>
   </section>
 
-  <section id="guia" class="guia" tabindex="-1" aria-labelledby="guia-titulo">
+  <section id="guia" class="guia" tabindex="-1" aria-labelledby="guia-titulo" data-revelar>
     <div class="guia-topo">
       <h2 id="guia-titulo"><span data-i18n="guia.titulo">Guia de programação</span> <span id="guia-contagem" class="guia-contagem"></span></h2>
       <div id="kids-atalhos" class="kids-atalhos" hidden>
@@ -119,7 +154,7 @@
     <aside id="anuncio-guia" class="anuncio anuncio-guia" data-slot="guia" hidden></aside>
   </section>
 
-  <section id="kids-painel" class="kids-painel" hidden aria-labelledby="prancha-titulo">
+  <section id="kids-painel" class="kids-painel" hidden aria-labelledby="prancha-titulo" data-revelar>
     <div class="kids-topo">
       <h2 id="prancha-titulo" data-i18n="kids.prancha">Prancha de comunicação</h2>
       <label class="chave"><input id="conforto" type="checkbox"> <span data-i18n="kids.conforto">Conforto sensorial</span></label>
@@ -129,7 +164,7 @@
   </section>
 </main>
 
-<footer class="rodape"><p data-i18n="rodape.aviso">Os vídeos são públicos e exibidos pelo player oficial do YouTube.</p></footer>
+<footer class="rodape" data-revelar><svg class="rodape-icone" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icone-mono.svg#i"/></svg><p data-i18n="rodape.aviso">Os vídeos são públicos e exibidos pelo player oficial do YouTube.</p></footer>
 
 <dialog id="portao" class="portao" aria-labelledby="portao-titulo">
   <form id="portao-form" method="dialog">

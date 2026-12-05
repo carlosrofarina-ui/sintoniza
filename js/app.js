@@ -7,6 +7,7 @@ import { CARTOES_CAA, filtrarCanaisKids, novoDesafio, conferirPortao, falar } fr
 import { Player } from './player.js';
 import { GuiaGrade } from './epg.js';
 import { montarAnuncios } from './anuncios.js';
+import { sintonia } from './movimento.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -42,6 +43,7 @@ function canalPorId(id) { return estado.canais.find((c) => c.id === id) ?? estad
 
 function sintonizar(id) {
   const c = canalPorId(id);
+  if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.moldura'));
   estado.atual = c;
   const p = pontoAtual(c, estado.epocaMs, Date.now());
   if (!p) return;
