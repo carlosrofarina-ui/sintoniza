@@ -80,7 +80,7 @@
   <section id="player-area" class="tela" aria-labelledby="canal-nome" tabindex="-1">
     <div class="moldura">
       <div class="tela-video"><div id="player" class="player"><p class="player-msg" data-i18n="player.carregando">Sintonizando…</p></div></div>
-      <div class="faixa-tv"><p class="selo-vivo"><span class="ponto" aria-hidden="true"></span><span data-i18n="player.aoVivo">Ao vivo</span></p></div>
+      <div class="faixa-tv"><p class="selo-vivo"><span class="ponto" aria-hidden="true"></span><span data-i18n="player.aoVivo">Ao vivo</span></p><span id="barra-idade" class="selo-14" hidden><span aria-hidden="true" data-i18n="classificacao.selo14">+14</span><span class="sr" data-i18n="classificacao.rotulo14">Não recomendado para menores de 14 anos</span></span></div>
     </div>
 
     <div class="barra-ctrl" role="group" data-i18n-aria="player.controles" aria-label="Controles do player">
@@ -105,7 +105,7 @@
     <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
 
     <div class="info">
-      <p class="info-canal"><span id="canal-numero" class="numero">—</span> <span id="canal-nome" class="canal-nome">—</span></p>
+      <p class="info-canal"><span id="canal-numero" class="numero">—</span> <span id="canal-nome" class="canal-nome">—</span> <span id="canal-idade" class="selo-14" hidden><span aria-hidden="true" data-i18n="classificacao.selo14">+14</span><span class="sr" data-i18n="classificacao.rotulo14">Não recomendado para menores de 14 anos</span></span></p>
       <h2 id="ep-titulo" class="ep-titulo">—</h2>
       <p id="ep-criador" class="ep-criador"></p>
       <div class="progresso"><div id="barra" class="barra"></div></div>

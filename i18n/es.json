@@ -197,5 +197,9 @@
     "privacidade": "Política de privacidad",
     "termos": "Términos de uso",
     "criadores": "Para creadores"
+  },
+  "classificacao": {
+    "selo14": "+14",
+    "rotulo14": "No recomendado para menores de 14 años"
   }
 }

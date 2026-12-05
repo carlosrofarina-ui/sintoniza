@@ -1,4 +1,5 @@
 // Guia de programação em grade de horários (EPG). Renderiza só a janela visível (tempo × canais).
+import { eh14, seloIdade } from './classificacao.js';
 import { programacao, emLive } from './agenda.js';
 import { MEIA_HORA, marcas, posicao, estadoBloco, progresso, diasGuia, faixaVisivel, blocoNoTempo } from './grade-tempo.js';
 
@@ -126,7 +127,7 @@ export class GuiaGrade {
     const fav = this.favs.tem(c.id);
     const idiomaTxt = c.idioma ? this.t(`guia.idioma.${c.idioma}`) : '';
     cab.setAttribute('aria-label', this.t('guia.canalRotulo', { numero: c.numero, nome: c.nome, categoria: this.t(`categorias.${c.categoria}`), idioma: idiomaTxt ? `, ${idiomaTxt}` : '' })
-      + (emLive(c) ? `, ${this.t('guia.aoVivo24')}` : '') + (fav ? `, ${this.t('guia.favorito')}` : '') + (c.id === this.atualId ? `, ${this.t('guia.sintonizado')}` : ''));
+      + (eh14(c) ? `, ${this.t('classificacao.rotulo14')}` : '') + (emLive(c) ? `, ${this.t('guia.aoVivo24')}` : '') + (fav ? `, ${this.t('guia.favorito')}` : '') + (c.id === this.atualId ? `, ${this.t('guia.sintonizado')}` : ''));
     cab.setAttribute('aria-keyshortcuts', 'F');
     const estrela = el('button', 'estrela'); estrela.type = 'button'; estrela.tabIndex = -1;
     estrela.dataset.fav = c.id;
@@ -139,6 +140,7 @@ export class GuiaGrade {
     if (c.idioma) l2.append(el('span', 'selo-idioma', c.idioma.toUpperCase()));
     const cat = el('span', 'canal-cat', this.t(`categorias.${c.categoria}`)); cat.dataset.cat = c.categoria;
     l2.append(cat);
+    if (eh14(c)) l2.append(seloIdade(this.t));
     if (emLive(c)) { const s = el('span', 'selo-24h', '24h'); s.title = this.t('guia.aoVivo24'); l2.append(s); }
     info.append(l1, l2);
     cab.append(info, estrela);

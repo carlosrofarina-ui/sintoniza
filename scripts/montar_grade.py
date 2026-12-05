@@ -17,11 +17,14 @@ import sys
 import urllib.parse
 import urllib.request
 
+import moderacao
+
 BASE = "https://www.googleapis.com/youtube/v3"
 API = BASE + "/videos"
 LOTE = 50
 MIN_SEGUNDOS = 60        # abaixo disso é short
 MAX_PAGINAS = 4          # playlistItems por criador (1 unidade cada)
+KIDS_MAX_PAGINAS = 8     # canais kids filtrados: busca mais fundo, balanceando criadores
 CUSTO = {"search": 100}  # demais endpoints usados custam 1 unidade
 _ISO = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$")
 
@@ -120,20 +123,53 @@ def playlists_de_uploads(ids, api):
     return out
 
 
-def videos_do_criador(playlist, meta_seg, api, max_paginas=MAX_PAGINAS):
+def pagina_do_criador(playlist, api, token=None, mod=None, canal=None):
+    """Uma página de uploads: (episódios válidos e permitidos pela moderação, próximo token)."""
+    params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
+    if token:
+        params["pageToken"] = token
+    r = api.get("playlistItems", **params)
+    ids = [x["contentDetails"]["videoId"] for x in r.get("items", [])]
+    info = consultar_videos(ids, None, api=api)
+    novos = [e for e in (episodio_valido(info[v]) for v in ids if v in info) if e]
+    if mod:
+        desc = {v: info[v].get("snippet", {}).get("description", "") for v in ids if v in info}
+        novos = mod.filtrar(novos, canal or {}, desc)
+    return novos, r.get("nextPageToken")
+
+
+def videos_do_criador(playlist, meta_seg, api, max_paginas=MAX_PAGINAS, mod=None, canal=None):
+    """Episódios válidos e permitidos pela moderação (mod) para o canal."""
     eps, token = [], None
     for _ in range(max_paginas):
-        params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
-        if token:
-            params["pageToken"] = token
-        r = api.get("playlistItems", **params)
-        ids = [x["contentDetails"]["videoId"] for x in r.get("items", [])]
-        info = consultar_videos(ids, None, api=api)
-        eps += [e for e in (episodio_valido(info[v]) for v in ids if v in info) if e]
-        token = r.get("nextPageToken")
+        novos, token = pagina_do_criador(playlist, api, token, mod, canal)
+        eps += novos
         if not token or sum(e["duracao"] for e in eps) >= meta_seg:
             break
     return eps
+
+
+def videos_kids(fs, uploads, alvo, api, mod, canal, max_paginas=KIDS_MAX_PAGINAS, limite_cota=None):
+    """Canal kids: com a moderação, muitos uploads são descartados (não madeForKids, longos).
+
+    Busca página a página, sempre no criador com menos horas aproveitadas que ainda tem
+    uploads, até o canal somar alvo (com folga), cada criador esgotar max_paginas ou a cota
+    passar de limite_cota. Retorna (listas por criador, páginas lidas por criador)."""
+    listas = [[] for _ in fs]
+    tokens, paginas = [None] * len(fs), [0] * len(fs)
+    ativos = set(range(len(fs)))
+    meta = alvo * 1.1
+    while ativos and sum(e["duracao"] for l in listas for e in l) < meta:
+        if limite_cota is not None and api.cota + 2 > limite_cota:
+            break
+        i = min(ativos, key=lambda k: (sum(e["duracao"] for e in listas[k]), k))
+        novos, tokens[i] = pagina_do_criador(uploads[fs[i]["channelId"]], api, tokens[i], mod, canal)
+        listas[i] += novos
+        paginas[i] += 1
+        sem_infantil = paginas[i] >= 2 and not listas[i]  # criador sem nada aproveitável: não insiste
+        if not tokens[i] or paginas[i] >= max_paginas or sem_infantil:
+            ativos.discard(i)
+    return listas, paginas
 
 
 def intercalar(listas):
@@ -164,11 +200,16 @@ def cortar(todos, alvo):
     return eps
 
 
-def montar_canal(c, uploads, alvo, api):
+def montar_canal(c, uploads, alvo, api, mod=None, limite_cota=None):
     """(canal da grade | None, criadores sem vídeos, motivo)."""
     fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
-    paginas = c.get("paginas", MAX_PAGINAS)
-    listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api, paginas) for f in fs]
+    if c.get("kids") and mod and fs:
+        listas, _ = videos_kids(fs, uploads, alvo, api, mod, c, max(c.get("paginas", 0), KIDS_MAX_PAGINAS),
+                                limite_cota)
+    else:
+        paginas = c.get("paginas", MAX_PAGINAS)
+        listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api, paginas, mod, c)
+                  for f in fs]
     sem = [f["nome"] for f, l in zip(fs, listas) if not l]
     eps = cortar(ordenar_kids(listas, c.get("kids")), alvo)
     if not eps:
@@ -176,10 +217,12 @@ def montar_canal(c, uploads, alvo, api):
     canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
     canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
     canal["episodios"] = eps
+    if mod:
+        canal["classificacao"] = mod.classificacao_canal(c)
     return canal, sem, ""
 
 
-def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
+def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24, mod=None, limite_cota=None):
     api = Api(chave, http_get)
     hoje = hoje or datetime.date.today().isoformat()
     alvo = alvo_horas * 3600
@@ -188,8 +231,12 @@ def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
                               if f.get("channelId")))
     uploads = playlists_de_uploads(cids, api)
     canais, removidos, sem_videos = [], [], []
+    # kids por último: a busca funda deles usa só a cota que sobrar até limite_cota
+    feitos = {}
+    for c in sorted(fontes["canais"], key=lambda c: bool(c.get("kids"))):
+        feitos[c["id"]] = montar_canal(c, uploads, alvo, api, mod, limite_cota)
     for c in fontes["canais"]:
-        canal, sem, motivo = montar_canal(c, uploads, alvo, api)
+        canal, sem, motivo = feitos[c["id"]]
         sem_videos += sem
         if canal:
             canais.append(canal)
@@ -200,7 +247,28 @@ def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
     rel = {"resolvidos": resolvidos, "naoResolvidos": falhas, "canaisRemovidos": removidos,
            "criadoresSemVideos": sem_videos,
            "cota": api.cota}
+    if mod:
+        rel["moderacao"] = mod.resumo()
     return grade, rel
+
+
+def mesclar(base, nova, ids, mod=None):
+    """Grade com os canais `ids` vindos de `nova` e os demais de `base` (moderados offline)."""
+    novos = {c["id"]: c for c in nova["canais"]}
+    canais = []
+    for c in base["canais"]:
+        if c["id"] in ids:
+            if c["id"] in novos:
+                canais.append(novos.pop(c["id"]))
+            continue
+        c = dict(c)
+        if mod:
+            c["episodios"] = mod.filtrar(c["episodios"], c)
+            c["classificacao"] = mod.classificacao_canal(c)
+        if c["episodios"]:
+            canais.append(c)
+    canais += novos.values()
+    return dict(base, validadoEm=nova["validadoEm"], canais=canais)
 
 
 def validar_grade(grade):
@@ -225,6 +293,9 @@ def main(argv=None, env=None):
     p.add_argument("--fontes", default="data/fontes.json")
     p.add_argument("--saida", default="data/grade.json")
     p.add_argument("--validar", metavar="GRADE")
+    p.add_argument("--moderacao", default=moderacao.PADRAO)
+    p.add_argument("--limite-cota", type=int, default=None, help="teto de unidades para as buscas extras dos canais kids")
+    p.add_argument("--so-canais", metavar="IDS", help="remonta só estes canais (vírgula); os demais vêm de --saida, moderados")
     a = p.parse_args(argv)
     if a.validar:
         with open(a.validar, encoding="utf-8") as f:
@@ -240,7 +311,14 @@ def main(argv=None, env=None):
         return 2
     with open(a.fontes, encoding="utf-8") as f:
         fontes = json.load(f)
-    grade, rel = montar(fontes, chave, http_get=lambda u: _http_get(u))
+    mod = moderacao.Moderador(moderacao.carregar(a.moderacao))
+    ids = set(a.so_canais.split(",")) if a.so_canais else None
+    alvo_fontes = dict(fontes, canais=[c for c in fontes["canais"] if c["id"] in ids]) if ids else fontes
+    grade, rel = montar(alvo_fontes, chave, http_get=lambda u: _http_get(u), mod=mod, limite_cota=a.limite_cota)
+    if ids:
+        with open(a.saida, encoding="utf-8") as f:
+            grade = mesclar(json.load(f), grade, ids, mod)
+        rel["moderacao"] = mod.resumo()
     with open(a.saida, "w", encoding="utf-8") as f:
         json.dump(grade, f, ensure_ascii=False, indent=1)
         f.write("\n")

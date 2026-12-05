@@ -1,3 +1,4 @@
+import { eh14, seloIdade } from './classificacao.js';
 import { pontoAtual, pularFalhas, ERROS_PULAR } from './agenda.js';
 import { carregarGrade } from './cache.js';
 import { CONFIG_PADRAO } from './config.js';
@@ -63,6 +64,7 @@ function sintonizar(id) {
   $('ep-criador').textContent = t('player.por', { criador: p.episodio.canal });
   $('barra-titulo').textContent = p.episodio.titulo;
   $('barra-criador').textContent = p.episodio.canal;
+  $('barra-idade').hidden = $('canal-idade').hidden = !eh14(c);
   const anuncio = t('guia.agoraPassando', { numero: c.numero, nome: c.nome, titulo: p.episodio.titulo });
   if ($('agora-passando').textContent !== anuncio) $('agora-passando').textContent = anuncio;
   $('ep-seguir').textContent = p.live ? t('player.liveSeguir') : t('player.aSeguir', { hora: hora(p.inicioMs + p.episodio.duracao * 1000), titulo: p.proximo.titulo });
@@ -154,6 +156,7 @@ function desenharDial() {
     const n = document.createElement('span'); n.className = 'numero'; n.textContent = c.numero;
     const s = document.createElement('small'); s.textContent = c.nome;
     b.append(n, s);
+    if (eh14(c)) { const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = `, ${t('classificacao.rotulo14')}`; s.append(' ', seloIdade(t), sr); }
     b.addEventListener('click', () => sintonizar(c.id));
     const li = document.createElement('li'); li.append(b); ol.append(li);
   }

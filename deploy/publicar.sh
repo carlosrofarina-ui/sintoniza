@@ -27,7 +27,24 @@ exec 9>"$ESTADO/.lock"
 if ! flock -w 900 9; then echo "outra execução do Sintoniza ainda está rodando; desistindo" >&2; exit 75; fi
 
 if [[ -f "$ENV_FILE" ]]; then set -a; . "$ENV_FILE"; set +a; fi
-[[ -s "$ESTADO/grade.json" ]] || cp "$REPO/data/grade.json" "$ESTADO/grade.json"
+# Merge com canais novos ou moderação nova vale já na próxima execução (não só no "atualizar" diário):
+# adota a grade do repositório se fontes.json/moderacao.json mudaram desde a última vez
+# ou se a grade do repo foi validada depois da do ESTADO.
+HASH_ENTRADAS="$(cat "$REPO/data/fontes.json" "$REPO/data/moderacao.json" 2>/dev/null | sha256sum | cut -d' ' -f1)"
+adotar=0
+[[ -s "$ESTADO/grade.json" ]] || adotar=1
+[[ "$(cat "$ESTADO/.entradas.sha256" 2>/dev/null)" == "$HASH_ENTRADAS" ]] || adotar=1
+if [[ $adotar -eq 0 ]] && python3 - "$REPO/data/grade.json" "$ESTADO/grade.json" <<'PY'
+import json, sys
+v = lambda p: json.load(open(p, encoding="utf-8")).get("validadoEm", "")
+sys.exit(0 if v(sys.argv[1]) > v(sys.argv[2]) else 1)
+PY
+then adotar=1; fi
+if [[ $adotar -eq 1 ]]; then
+  cp "$REPO/data/grade.json" "$ESTADO/.grade.json.tmp" && mv -f "$ESTADO/.grade.json.tmp" "$ESTADO/grade.json"
+  echo "$HASH_ENTRADAS" > "$ESTADO/.entradas.sha256"
+  echo "grade do repositório adotada (fontes/moderação mudaram ou grade do repo mais nova)"
+fi
 
 rc=0
 python3 "$REPO/scripts/monitorar.py" "${ARGS[@]}" --grade "$ESTADO/grade.json" --status "$ESTADO/status.json" \

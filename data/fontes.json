@@ -97,11 +97,6 @@
    "kids": true,
    "fontes": [
     {
-     "nome": "Manual do Mundo",
-     "videoExemplo": "y53uJbnzvjs",
-     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ"
-    },
-    {
      "nome": "Gato Galactico",
      "videoExemplo": "2mADWTE2hLg",
      "channelId": "UCbt4SegZBQLeXMTMvnrfZtw"
@@ -418,6 +413,11 @@
     {
      "nome": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA"
+    },
+    {
+     "nome": "Manual do Mundo",
+     "videoExemplo": "y53uJbnzvjs",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ"
     }
    ]
   },

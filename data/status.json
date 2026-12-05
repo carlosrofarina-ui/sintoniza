@@ -19,7 +19,13 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {
+    "kidsDuracao": 43,
+    "palavra": 2,
+    "kidsNaoInfantil": 2
+   }
   },
   "curiosos": {
    "nome": "Pequenos Curiosos",
@@ -32,7 +38,13 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {
+    "kidsNaoInfantil": 166,
+    "palavra": 15,
+    "kidsDuracao": 1
+   }
   },
   "cantigas": {
    "nome": "Cantigas",
@@ -45,7 +57,13 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {
+    "kidsNaoInfantil": 19,
+    "kidsDuracao": 22,
+    "palavra": 3
+   }
   },
   "dev": {
    "nome": "Dev & Código",
@@ -58,7 +76,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "tech": {
    "nome": "Tech por Dentro",
@@ -71,7 +91,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "ciencia": {
    "nome": "Ciência & Universo",
@@ -84,7 +106,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "science": {
    "nome": "Mundo da Ciência",
@@ -97,7 +121,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "curiosidades": {
    "nome": "Curiosidades & História",
@@ -110,7 +136,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "historia": {
    "nome": "História do Mundo",
@@ -123,7 +151,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "planeta": {
    "nome": "Planeta Terra",
@@ -136,7 +166,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "lofi": {
    "nome": "Lo-fi & Foco",
@@ -149,7 +181,9 @@
    "removidosNestaChecagem": 0,
    "live": "no_ar",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "acustico": {
    "nome": "Sessões Acústicas",
@@ -162,7 +196,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "jazz": {
    "nome": "Jazz & Chill",
@@ -175,7 +211,9 @@
    "removidosNestaChecagem": 0,
    "live": "no_ar",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "ambient": {
    "nome": "Ambient & Chill",
@@ -188,7 +226,9 @@
    "removidosNestaChecagem": 0,
    "live": "no_ar",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "cozinha": {
    "nome": "Na Cozinha",
@@ -201,7 +241,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "janela": {
    "nome": "Janela do Mundo",
@@ -214,7 +256,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "games": {
    "nome": "Games",
@@ -227,7 +271,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "14",
+   "filtrados": {}
   },
   "esportes": {
    "nome": "Esportes",
@@ -240,7 +286,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "14",
+   "filtrados": {}
   },
   "viagem": {
    "nome": "Viagem",
@@ -253,7 +301,9 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   },
   "bemestar": {
    "nome": "Bem-estar",
@@ -266,7 +316,17 @@
    "removidosNestaChecagem": 0,
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
-   "motivo": ""
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
+  }
+ },
+ "moderacao": {
+  "filtradosNestaExecucao": {},
+  "filtradosTotal": {
+   "kidsDuracao": 66,
+   "palavra": 20,
+   "kidsNaoInfantil": 187
   }
  }
 }
