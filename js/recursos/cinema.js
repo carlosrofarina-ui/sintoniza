@@ -19,7 +19,8 @@ export function montarCinema({ t, barra = document.querySelector('.faixa-acoes')
   const manter = [document.querySelector('.moldura'), document.querySelector('.barra-ctrl'), barra, veu].filter(Boolean);
   const fundo = () => {
     const out = [];
-    for (const m of manter) for (let e = m; e && e !== document.body; e = e.parentElement)
+    const raizes = manter.filter((m) => !manter.some((k) => k !== m && k.contains(m))); // não inertizar CH± dentro da moldura
+    for (const m of raizes) for (let e = m; e && e !== document.body; e = e.parentElement)
       for (const irmao of e.parentElement.children) if (!manter.some((k) => irmao.contains(k)) && irmao.tagName !== 'SCRIPT') out.push(irmao);
     return [...new Set(out)];
   };
