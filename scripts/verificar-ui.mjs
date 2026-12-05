@@ -38,6 +38,10 @@ const casos = [
   { nome: 'trava-kids-dialogo-celular', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.click('#trava-kids'); await p.click('.trava-dica summary'); await p.waitForTimeout(300); } },
   { nome: 'trava-kids-celular', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, passos: travarKids },
   { nome: 'trava-kids', url: base + '?modo=kids', vp: { width: 1280, height: 900 }, scheme: 'light', passos: travarKids },
+  { nome: 'modo-cinema', janela: true, url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.click('#cinema'); await p.waitForTimeout(500); } },
+  { nome: 'modo-cinema-claro', janela: true, url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'light', passos: async (p) => { await p.keyboard.press('Alt+Shift+C'); await p.waitForTimeout(500); } },
+  { nome: 'modo-cinema-celular', janela: true, url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, passos: async (p) => { await p.click('#cinema'); await p.waitForTimeout(500); } },
+  { nome: 'modo-cinema-kids', janela: true, url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.click('#cinema'); await p.waitForTimeout(500); } },
   { nome: 'player-sem-sinal', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', grade: (g) => quebrar(g, 'dev', Infinity) },
 ];
 // recurso:ch-faixa — o centro de cada botão CH± tem de ser o próprio botão (nada por cima, nada cortado)
@@ -76,7 +80,7 @@ for (const c of casos) {
   else { await p.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await p.waitForTimeout(6000); }
   if (c.passos) await c.passos(p);
   if (c.rolar) await p.locator(c.rolar).screenshot({ path: `${OUT}/${c.nome}.png` });
-  else await p.screenshot({ path: `${OUT}/${c.nome}.png`, fullPage: true });
+  else await p.screenshot({ path: `${OUT}/${c.nome}.png`, fullPage: !c.janela });
   const chP = await chLivres(p); // no estado da screenshot (OSD/aviso visíveis)
   const ctxA = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, bypassCSP: true, locale: 'pt-BR' });
   const pa = await ctxA.newPage(); await rotear(pa, c); await pa.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);

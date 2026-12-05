@@ -38,7 +38,9 @@
     "liveSeguir": "Transmissão 24 horas ao vivo",
     "liveCaiu": "A transmissão ao vivo caiu. Voltando para a programação do canal.",
     "canalFalhou": "Nenhum vídeo do canal {numero} {nome} pode ser exibido agora.",
-    "sugerir": "Ir para o canal {numero} {nome}"
+    "sugerir": "Ir para o canal {numero} {nome}",
+    "cinema": "Modo cinema",
+    "cinemaSair": "Sair do modo cinema"
   },
   "dial": {
     "rotulo": "Escolher canal"

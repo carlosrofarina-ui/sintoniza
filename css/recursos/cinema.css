@@ -1,0 +1,13 @@
+/* recurso:cinema — véu atrás do player; o player e a barra sobem acima dele. Nada cobre o iframe. */
+.cinema-veu { position: fixed; inset: 0; z-index: 900; background: rgb(3 8 20 / .78); backdrop-filter: blur(10px) saturate(70%); -webkit-backdrop-filter: blur(10px) saturate(70%); cursor: zoom-out; animation: cinema-entra .3s ease-out; }
+.cinema-veu[hidden] { display: none; }
+:root[data-tema="claro"] .cinema-veu { background: rgb(7 19 48 / .72); }
+body.em-cinema { overflow: hidden; }
+body.em-cinema .moldura { position: fixed; z-index: 901; left: 50%; top: max(1rem, 3vh); transform: translateX(-50%);
+  width: min(96vw, calc((100vh - 11rem) * 16 / 9)); box-shadow: 0 0 0 1px var(--borda-forte), 0 0 120px -20px var(--brilho); }
+body.em-cinema .barra-ctrl { position: fixed; z-index: 901; left: 50%; bottom: max(.75rem, 2vh); transform: translateX(-50%);
+  width: min(96vw, 60rem); background: var(--solido); border-radius: var(--r-2); padding: .4rem .6rem; box-shadow: 0 0 0 1px var(--borda); }
+#cinema[aria-pressed="true"] { background: var(--sinal); color: var(--sobre-sinal); border-color: var(--sinal); }
+@media (max-width: 700px) { body.em-cinema .moldura { width: 100vw; top: 20vh; border-radius: 0; } }
+@keyframes cinema-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cinema-veu { animation: none; } }

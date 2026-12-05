@@ -39,7 +39,9 @@
     "liveSeguir": "Transmisión 24 horas en vivo",
     "liveCaiu": "La transmisión en vivo se cayó. Volviendo a la programación del canal.",
     "canalFalhou": "Ningún video del canal {numero} {nome} se puede mostrar ahora.",
-    "sugerir": "Ir al canal {numero} {nome}"
+    "sugerir": "Ir al canal {numero} {nome}",
+    "cinema": "Modo cine",
+    "cinemaSair": "Salir del modo cine"
   },
   "dial": {
     "rotulo": ""
