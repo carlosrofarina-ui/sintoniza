@@ -35,7 +35,10 @@ python3 "$REPO/scripts/monitorar.py" "${ARGS[@]}" --grade "$ESTADO/grade.json" -
 [[ $rc -ne 0 ]] && echo "monitor terminou com código $rc; publicando a última grade boa" >&2
 
 rsync -a --delete --exclude .git --exclude '.env*' --exclude docs --exclude tests --exclude scripts --exclude deploy \
-  --exclude node_modules --exclude data/grade.json --exclude data/status.json "$REPO/" "$DESTINO/"
+  --exclude node_modules --exclude /sw.js --exclude data/grade.json --exclude data/status.json "$REPO/" "$DESTINO/"
+# sw.js com versão/casca carimbadas: muda só quando a casca (HTML/JS/CSS/fontes/imagens) muda.
+# O rsync acima não toca em sw.js (evita servir o modelo sem carimbo); escrevemos só no destino, nunca no repositório.
+python3 "$REPO/scripts/carimbar_sw.py" --destino "$DESTINO" --repo "$REPO"
 for f in grade.json status.json; do
   [[ -s "$ESTADO/$f" ]] || continue
   cp "$ESTADO/$f" "$DESTINO/data/.$f.tmp" && mv -f "$DESTINO/data/.$f.tmp" "$DESTINO/data/$f"

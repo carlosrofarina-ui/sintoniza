@@ -12,6 +12,7 @@ python3 -m http.server 8080   # abra http://localhost:8080/  (kids: /?modo=kids)
 npm test          # JS (node --test, sem dependências)
 npm run test:py   # Python (unittest)
 SHOTS=/tmp/shots node scripts/verificar-ui.mjs   # axe + CSP + screenshots (playwright, servidor em :8080)
+SHOTS=/tmp/shots node tests/sw-atualizacao.mjs   # SW: publica A e B com publicar.sh em pasta temporária e confere a atualização
 python3 scripts/montar_grade.py --validar data/grade.json
 ```
 

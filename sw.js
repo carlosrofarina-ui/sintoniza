@@ -1,17 +1,48 @@
-// Service worker: casca do app em cache; grade e i18n sempre tentam a rede primeiro.
-const VERSAO = 'sintoniza-play-v4'; // recurso:zapping (novos arquivos na casca);
-const CASCA = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/agenda.js', 'js/cache.js', 'js/config.js', 'js/i18n.js',
-  'js/favoritos.js', 'js/kids.js', 'js/player.js', 'js/epg.js', 'js/anuncios.js', 'js/tema-inicial.js', 'img/icone.svg', 'img/icone-mono.svg', 'manifest.webmanifest',
-  'js/grade-tempo.js', 'js/movimento.js', 'fonts/chakra-petch-latin-600-normal.woff2', 'fonts/chakra-petch-latin-700-normal.woff2', 'fonts/manrope-latin-wght-normal.woff2',
-  'js/recursos/zapping.js', 'js/recursos/audiencia.js', 'css/recursos/zapping.css']; // recurso:zapping
+// Service worker do Sintoniza Play.
+// VERSAO e CASCA são carimbadas por scripts/carimbar_sw.py em cada publicação (deploy/publicar.sh),
+// a partir do commit + hash do conteúdo da casca: código novo => sw.js novo => caches antigos apagados.
+// Não edite à mão; no repositório ficam os valores de desenvolvimento.
+const VERSAO = 'sintoniza-dev'; // @carimbo:versao
+const CASCA = ['./', 'index.html']; // @carimbo:casca
 
-self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(CASCA)).then(() => self.skipWaiting())));
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+// Estratégia por caminho (pura, testada em tests/sw.test.mjs):
+//   'rede'  — rede primeiro, cache só offline: navegação/HTML, grade, i18n, config
+//   'swr'   — cache na hora e revalida em segundo plano: JS/CSS (a versão carimbada troca o cache inteiro)
+//   'cache' — cache primeiro: fontes, imagens, manifesto
+function estrategia(pathname, modo) {
+  if (modo === 'navigate' || /\/$|\.html$/.test(pathname)) return 'rede';
+  if (/\/(data|i18n)\/|\/config\.json$/.test(pathname)) return 'rede';
+  if (/\.(m?js|css)$/.test(pathname)) return 'swr';
+  return 'cache';
+}
+
+const guardar = (req, res) => {
+  if (res && res.ok && res.type === 'basic') { const c = res.clone(); caches.open(VERSAO).then((k) => k.put(req, c)); }
+  return res;
+};
+const daRede = (req) => fetch(req).then((r) => guardar(req, r));
+
+function responder(req, modo) {
+  if (modo === 'rede') {
+    return daRede(req).catch(() => caches.match(req).then((r) => r ?? (req.mode === 'navigate' ? caches.match('index.html') : Response.error())));
+  }
+  return caches.match(req).then((emCache) => {
+    if (modo === 'cache' && emCache) return emCache;
+    const viaRede = daRede(req);
+    if (emCache) { viaRede.catch(() => {}); return emCache; }
+    return viaRede;
+  });
+}
+
+self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSAO)
+  .then((c) => c.addAll(CASCA.map((u) => new Request(u, { cache: 'reload' }))))
+  .then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
+  .then((ks) => Promise.all(ks.filter((k) => k !== VERSAO).map((k) => caches.delete(k))))
+  .then(() => self.clients.claim())));
+self.addEventListener('message', (e) => { if (e.data === 'versao') e.source?.postMessage({ versao: VERSAO }); });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const dinamico = /\/(data|i18n)\/|config\.json$/.test(url.pathname);
-  e.respondWith(dinamico
-    ? fetch(e.request).catch(() => caches.match(e.request))
-    : caches.match(e.request).then((r) => r ?? fetch(e.request)));
+  e.respondWith(responder(e.request, estrategia(url.pathname, e.request.mode)));
 });

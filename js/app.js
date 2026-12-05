@@ -10,6 +10,7 @@ import { montarAnuncios } from './anuncios.js';
 import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
+import { vigiarAtualizacao } from './atualizacao.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -315,7 +316,7 @@ async function iniciar() {
     info: () => estado.ponto && { proximo: estado.ponto.proximo.titulo, proximoMs: estado.ponto.inicioMs + estado.ponto.episodio.duracao * 1000 } }).then((r) => { recursos = r; }).catch(() => {});
   setInterval(tique, 1000); tique();
   setInterval(() => guia.tique(), 30_000);
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') vigiarAtualizacao({ t });
 }
 
 iniciar();
