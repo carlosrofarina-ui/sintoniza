@@ -156,5 +156,15 @@
     "sub": "Escolha um canal e entre no que está passando agora. Programação contínua de tecnologia, ciência, música e infantil.",
     "cta": "Assistir agora",
     "guia": "Ver a programação"
+  },
+  "zapping": {
+    "surpreenda": "Surpreenda-me",
+    "digitando": "Canal…",
+    "semSinal": "Sem sinal",
+    "semSinalDica": "Canal {numero} não existe",
+    "aSeguir": "A seguir, {hora}: {titulo}"
+  },
+  "audiencia": {
+    "vendo": "{n} pessoas vendo agora"
   }
 }
