@@ -30,7 +30,11 @@
     "carregando": "Sintonizando…",
     "erroVideo": "Este vídeo não pode ser exibido aqui. Pulando para o próximo.",
     "erroGrade": "Não foi possível carregar a programação. Verifique a conexão e recarregue a página.",
-    "canal": "Canal {numero}"
+    "canal": "Canal {numero}",
+    "legendas": "Legendas",
+    "telaCheia": "Tela cheia",
+    "controles": "Controles do player",
+    "maisControles": "Canal e timer"
   },
   "dial": {
     "rotulo": "Escolher canal"
@@ -52,7 +56,37 @@
     "filtro": "Filtrar por categoria",
     "assistirCurto": "Assistir",
     "programacaoDe": "Programação de {canal}",
-    "agoraAte": "Agora, até {hora}"
+    "agoraAte": "Agora, até {hora}",
+    "hoje": "Hoje",
+    "canais": "Canais ({n})",
+    "ocultar": "Ocultar guia",
+    "mostrar": "Mostrar guia",
+    "navTempo": "Navegar no horário",
+    "dias": "Dia da programação",
+    "grade": "Grade de programação por canal e horário",
+    "agoraLinha": "Agora",
+    "dicaTeclado": "Use as setas para navegar. Enter sintoniza o canal ou mostra os detalhes. F favorita o canal.",
+    "canalRotulo": "Canal {numero}, {nome}, {categoria}{idioma}",
+    "favorito": "favorito",
+    "sintonizado": "sintonizado agora",
+    "idioma": {
+      "pt": "em português",
+      "en": "em inglês",
+      "es": "em espanhol"
+    },
+    "blocoRotulo": "até {fim}, de {criador}. {estado}",
+    "estado": {
+      "atual": "No ar. Enter para assistir.",
+      "futuro": "A seguir. Enter para ver detalhes.",
+      "passado": "Já exibido."
+    },
+    "detalheQuando": "{dia}, das {inicio} às {fim}",
+    "detalheFuturo": "Ainda não começou. Volte nesse horário para assistir.",
+    "detalhePassado": "Este programa já foi exibido.",
+    "fecharDetalhe": "Fechar detalhes",
+    "agoraPassando": "Agora passando no canal {numero}, {nome}: {titulo}",
+    "voltar": "Voltar",
+    "avancar": "Avançar"
   },
   "categorias": {
     "kids": "Infantil",
@@ -106,7 +140,9 @@
         "Não",
         "Não"
       ]
-    }
+    },
+    "atalhoConforto": "Conforto/TEA",
+    "atalhoComunicar": "Comunicar"
   },
   "anuncio": {
     "rotulo": "Publicidade"

@@ -71,3 +71,12 @@ test('kids: só canais kids, CAA com frases e portão', () => {
   assert.equal(conferirPortao({ a: 3, b: 4 }, '7'), true);
   assert.equal(conferirPortao({ a: 3, b: 4 }, '8'), false);
 });
+
+test('es.json tem as mesmas chaves que pt-BR.json', async () => {
+  const fs = await import('node:fs');
+  const ler = (f) => JSON.parse(fs.readFileSync(new URL(`../i18n/${f}`, import.meta.url), 'utf8'));
+  const chaves = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? chaves(v, `${p}${k}.`) : [`${p}${k}`]));
+  const es = new Set(chaves(ler('es.json')));
+  const faltam = chaves(ler('pt-BR.json')).filter((k) => !es.has(k));
+  assert.deepEqual(faltam, []);
+});

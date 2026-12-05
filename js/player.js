@@ -42,6 +42,15 @@ export class Player {
   buscar(s) { this.yt?.seekTo?.(s, true); }
   alternarSom() { this.mudo = !this.mudo; this.#aplicarSom(); return !this.mudo; }
   limitarVolume(max) { this.volumeMax = max; this.#aplicarSom(); }
+  /** Liga/desliga legendas do YouTube (módulo captions). Retorna o novo estado. */
+  alternarLegendas(idioma = 'pt-BR') {
+    this.legendas = !this.legendas;
+    if (this.yt?.loadModule) {
+      if (this.legendas) { this.yt.loadModule('captions'); this.yt.setOption?.('captions', 'track', { languageCode: idioma.split('-')[0] }); }
+      else this.yt.unloadModule('captions');
+    }
+    return this.legendas;
+  }
   parar() { this.yt?.stopVideo?.(); }
   #aplicarSom() {
     if (!this.yt?.mute) return;

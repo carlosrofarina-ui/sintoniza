@@ -5,7 +5,7 @@ import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { Favoritos } from './favoritos.js';
 import { CARTOES_CAA, filtrarCanaisKids, novoDesafio, conferirPortao, falar } from './kids.js';
 import { Player } from './player.js';
-import { renderGuia } from './epg.js';
+import { GuiaGrade } from './epg.js';
 import { montarAnuncios } from './anuncios.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,7 +19,7 @@ let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
-let player;
+let player, guia;
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -52,16 +52,23 @@ function sintonizar(id) {
   $('canal-nome').textContent = c.nome;
   $('ep-titulo').textContent = p.episodio.titulo;
   $('ep-criador').textContent = t('player.por', { criador: p.episodio.canal });
+  $('barra-titulo').textContent = p.episodio.titulo;
+  $('barra-criador').textContent = p.episodio.canal;
+  const anuncio = t('guia.agoraPassando', { numero: c.numero, nome: c.nome, titulo: p.episodio.titulo });
+  if ($('agora-passando').textContent !== anuncio) $('agora-passando').textContent = anuncio;
   $('ep-seguir').textContent = t('player.aSeguir', { hora: hora(p.inicioMs + p.episodio.duracao * 1000), titulo: p.proximo.titulo });
-  const fav = favs.tem(c.id);
-  $('fav').setAttribute('aria-pressed', String(fav));
-  $('fav').setAttribute('aria-label', t(fav ? 'player.desfavoritar' : 'player.favoritar', { canal: c.nome }));
+  atualizarFav();
   document.querySelectorAll('.dial-botao').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === c.id)));
   document.querySelector(`.dial-botao[data-id="${c.id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
   aviso('');
-  desenharGuia();
+  guia?.definirAtual(c.id);
 }
 
+function atualizarFav() {
+  const c = estado.atual; const fav = favs.tem(c.id);
+  $('fav').setAttribute('aria-pressed', String(fav));
+  $('fav').setAttribute('aria-label', t(fav ? 'player.desfavoritar' : 'player.favoritar', { canal: c.nome }));
+}
 function passo(delta) {
   const i = estado.canais.indexOf(estado.atual);
   sintonizar(estado.canais[(i + delta + estado.canais.length) % estado.canais.length].id);
@@ -105,12 +112,61 @@ function desenharFiltros() {
   }
 }
 
-function desenharGuia() {
+const canaisFiltrados = () => {
   const f = estado.filtro;
-  const canais = estado.canais.filter((c) => f === 'todos' || (f === 'favoritos' ? favs.tem(c.id) : c.categoria === f));
-  renderGuia($('guia-grade'), { canais, epocaMs: estado.epocaMs, agoraMs: Date.now(), atualId: estado.atual?.id, idioma, t, aoEscolher: (id) => { sintonizar(id); $('ep-titulo').scrollIntoView({ block: 'center' }); } });
+  return estado.canais.filter((c) => f === 'todos' || (f === 'favoritos' ? favs.tem(c.id) : c.categoria === f));
+};
+function desenharGuia() {
+  const canais = canaisFiltrados();
+  $('guia-contagem').textContent = t('guia.canais', { n: canais.length });
+  guia.definirCanais(canais);
 }
-
+function alternarFavorito(id) {
+  favs.alternar(id);
+  if (id === estado.atual?.id) atualizarFav();
+  guia.render(true);
+  if (estado.filtro === 'favoritos') desenharGuia();
+}
+function desenharDias() {
+  const box = $('guia-dias'); box.replaceChildren();
+  guia.dias.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'botao aba-dia'; b.textContent = d.rotulo;
+    b.setAttribute('aria-pressed', String(guia.dia === i));
+    b.addEventListener('click', () => { guia.irPara(i, i === 0 ? Date.now() : null); desenharDias(); });
+    box.append(b);
+  });
+}
+function mostrarDetalhe(d) {
+  const box = $('guia-detalhe'); box.replaceChildren();
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; return e; };
+  const fechar = document.createElement('button');
+  fechar.type = 'button'; fechar.className = 'botao botao-leve botao-icone detalhe-fechar';
+  fechar.setAttribute('aria-label', t('guia.fecharDetalhe')); fechar.textContent = '×';
+  fechar.addEventListener('click', () => box.replaceChildren());
+  box.append(mk('p', 'detalhe-canal', d.canal), mk('p', 'detalhe-quando', d.quando), mk('p', 'detalhe-titulo', d.titulo),
+    mk('p', 'detalhe-criador', d.criador), mk('p', 'detalhe-nota', t(d.futuro ? 'guia.detalheFuturo' : 'guia.detalhePassado')), fechar);
+}
+function montarGuia() {
+  guia = new GuiaGrade($('guia-corpo'), {
+    epocaMs: estado.epocaMs, idioma, t, favs,
+    aoSintonizar: (id) => { $('guia-detalhe').replaceChildren(); sintonizar(id); },
+    aoFavoritar: alternarFavorito,
+    aoDetalhe: mostrarDetalhe,
+  });
+  $('guia-voltar').addEventListener('click', () => guia.deslocar(-30));
+  $('guia-avancar').addEventListener('click', () => guia.deslocar(30));
+  $('guia-agora').addEventListener('click', () => { guia.agoraJa(); desenharDias(); });
+  const alt = $('guia-alternar');
+  alt.addEventListener('click', () => {
+    const aberto = alt.getAttribute('aria-expanded') !== 'true';
+    alt.setAttribute('aria-expanded', String(aberto));
+    alt.textContent = t(aberto ? 'guia.ocultar' : 'guia.mostrar');
+    for (const id of ['guia-corpo', 'filtros', 'guia-detalhe']) $(id).hidden = !aberto;
+    document.querySelector('.guia-nav').hidden = !aberto;
+    if (aberto) guia.render(true);
+  });
+}
 function montarKids() {
   $('kids-painel').hidden = false; $('link-kids').hidden = true; $('sair-kids').hidden = false;
   document.querySelector('.marca-nome').hidden = true; document.querySelector('.marca-kids').hidden = false;
@@ -128,7 +184,15 @@ function montarKids() {
   const conf = $('conforto');
   conf.checked = localStorage.getItem('sintoniza:conforto') !== '0';
   const aplicar = () => { raiz.classList.toggle('conforto', conf.checked); player.limitarVolume(conf.checked ? 40 : 100); localStorage.setItem('sintoniza:conforto', conf.checked ? '1' : '0'); };
-  conf.addEventListener('change', aplicar); aplicar();
+  const atalho = $('atalho-conforto');
+  const sincronizarAtalho = () => atalho.setAttribute('aria-pressed', String(conf.checked));
+  conf.addEventListener('change', () => { aplicar(); sincronizarAtalho(); }); aplicar(); sincronizarAtalho();
+  $('kids-atalhos').hidden = false;
+  atalho.addEventListener('click', () => { conf.checked = !conf.checked; aplicar(); sincronizarAtalho(); });
+  $('atalho-comunicar').addEventListener('click', () => {
+    $('kids-painel').scrollIntoView({ block: 'start', behavior: 'auto' });
+    document.querySelector('#prancha .cartao')?.focus({ preventScroll: true });
+  });
 
   const dlg = $('portao'); let desafio;
   $('sair-kids').addEventListener('click', () => {
@@ -146,8 +210,13 @@ function ligarControles() {
   $('ch-menos').addEventListener('click', () => passo(-1));
   $('ch-mais').addEventListener('click', () => passo(1));
   $('sync').addEventListener('click', () => { sintonizar(estado.atual.id); aviso(t('player.sincronizado')); });
-  $('som').addEventListener('click', () => { const on = player.alternarSom(); $('som').setAttribute('aria-pressed', String(on)); $('som').textContent = t(on ? 'player.semSom' : 'player.som'); });
-  $('fav').addEventListener('click', () => { favs.alternar(estado.atual.id); sintonizar(estado.atual.id); });
+  $('som').addEventListener('click', () => { const on = player.alternarSom(); $('som').setAttribute('aria-pressed', String(on)); $('som').setAttribute('aria-label', t(on ? 'player.semSom' : 'player.som')); });
+  $('legendas').addEventListener('click', () => { const on = player.alternarLegendas(idioma); $('legendas').setAttribute('aria-pressed', String(on)); });
+  $('tela-cheia').addEventListener('click', () => {
+    const m = document.querySelector('.moldura');
+    if (document.fullscreenElement) document.exitFullscreen?.(); else m.requestFullscreen?.().catch(() => {});
+  });
+  $('fav').addEventListener('click', () => alternarFavorito(estado.atual.id));
   $('compartilhar').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); aviso(t('player.copiado')); } catch { aviso(location.href); } });
   $('timer').addEventListener('change', (e) => { const n = Number(e.target.value); estado.timerFim = n ? Date.now() + n * 60_000 : 0; aviso(n ? t('timer.ativo', { n }) : ''); });
   $('idioma').value = idioma;
@@ -158,7 +227,7 @@ function ligarControles() {
   btnTema.addEventListener('click', () => { const novo = escuroAtual() ? 'claro' : 'escuro'; raiz.dataset.tema = novo; localStorage.setItem('sintoniza:tema', novo); rotular(); });
   rotular();
   document.addEventListener('keydown', (e) => {
-    if (e.target.closest('input, select, textarea, dialog')) return;
+    if (e.target.closest('input, select, textarea, dialog, .grade')) return;
     if (e.key === 'PageUp') passo(1); else if (e.key === 'PageDown') passo(-1);
   });
 }
@@ -178,10 +247,12 @@ async function iniciar() {
   estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
   montarAnuncios(config, modoKids, t);
   if (modoKids) montarKids();
-  desenharDial(); desenharFiltros();
+  montarGuia();
+  desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
+  guia.irPara(0, Date.now()); desenharDias();
   setInterval(tique, 1000); tique();
-  setInterval(desenharGuia, 60_000);
+  setInterval(() => guia.tique(), 30_000);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
