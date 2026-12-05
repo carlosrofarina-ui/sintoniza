@@ -22,9 +22,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Spike: local = assets em https://localhost; dominio = assets servidos sob o hostname do site;
-        # ua = dominio + user agent sem o marcador "wv"; remota = server.url (sem diagnóstico).
-        variante: [local, dominio, ua, remota]
+        # Spike: local = assets em https://localhost; pacote = origin https://app.sintonizaplay
+        # (identidade do app, recomendação do YouTube p/ WebView); ua = pacote + UA sem "wv";
+        # remota = server.url (sem diagnóstico, só screenshot).
+        variante: [local, pacote, ua, remota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,8 +40,8 @@ jobs:
         run: |
           UA='Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36'
           case "$V" in
-            dominio) jq --arg h "$H" '.server.hostname = $h' ;;
-            ua) jq --arg h "$H" --arg ua "$UA" '.server.hostname = $h | .overrideUserAgent = $ua' ;;
+            pacote) jq '.server.hostname = "app.sintonizaplay"' ;;
+            ua) jq --arg ua "$UA" '.server.hostname = "app.sintonizaplay" | .overrideUserAgent = $ua' ;;
             remota) jq --arg h "$H" '.server.url = "https://" + $h' ;;
             *) cat ;;
           esac < capacitor.config.json > c.json && mv c.json capacitor.config.json && cat capacitor.config.json
@@ -68,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variante: [local, dominio, ua, remota]
+        variante: [local, pacote, ua, remota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -89,3 +90,21 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'smoke-emulador-${{ matrix.variante }}', path: smoke, if-no-files-found: ignore }
+
+  controle:
+    # Controle do spike: o mesmo site real em Chromium (Playwright) no mesmo tipo de runner.
+    # Se aqui também der erro 150, a causa é o ambiente (IP do runner), não o WebView.
+    name: Controle (Chromium, site real)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    defaults: { run: { working-directory: . } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: node app/scripts/controle-youtube.mjs https://sintoniza.38.49.216.109.sslip.io/ controle
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: controle-chromium, path: controle, if-no-files-found: ignore }
