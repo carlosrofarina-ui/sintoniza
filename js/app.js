@@ -12,6 +12,7 @@ import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
 import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
+import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
 import { vigiarAtualizacao } from './atualizacao.js';
 
 const $ = (id) => document.getElementById(id);
@@ -26,7 +27,7 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
-let player, guia, recursos, zap, anuncios, chFaixa; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa)
+let player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -306,6 +307,7 @@ async function iniciar() {
   player = new Player($('player'), {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
     aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
+    aoEstado: (s) => trava?.aoEstado(s), // recurso:trava-kids
   });
   ligarControles();
   try { estado.grade = await carregarGrade(config.grade); }
@@ -317,6 +319,8 @@ async function iniciar() {
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
   chFaixa = montarChFaixa({ t }); // recurso:ch-faixa — CH± e ações (cinema/trava) na faixa abaixo do vídeo
+  // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
+  if (modoKids) trava = montarTravaKids({ t, player, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso });
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();

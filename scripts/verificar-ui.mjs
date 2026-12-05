@@ -34,12 +34,16 @@ const casos = [
   { nome: 'modo-foco-celular', url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-ambiente', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+A'); await p.waitForTimeout(800); } },
   { nome: 'selo-14', url: base + '?canal=games', vp: { width: 1440, height: 900 }, scheme: 'dark' },
+  // trava infantil (kids): nada sobre o player com a trava ativa nem com o diálogo de ativação aberto
+  { nome: 'trava-kids-dialogo-celular', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.click('#trava-kids'); await p.click('.trava-dica summary'); await p.waitForTimeout(300); } },
+  { nome: 'trava-kids-celular', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true, passos: travarKids },
+  { nome: 'trava-kids', url: base + '?modo=kids', vp: { width: 1280, height: 900 }, scheme: 'light', passos: travarKids },
   { nome: 'player-sem-sinal', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', grade: (g) => quebrar(g, 'dev', Infinity) },
 ];
 // recurso:ch-faixa — o centro de cada botão CH± tem de ser o próprio botão (nada por cima, nada cortado)
 async function chLivres(p) {
   return p.evaluate(() => ['#ch-menos', '#ch-mais'].flatMap((s) => {
-    const b = document.querySelector(s); if (!b || !b.closest('.faixa-tv')) return [];
+    const b = document.querySelector(s); if (!b || !b.closest('.faixa-tv') || b.closest('[inert]')) return []; // trava infantil: CH± inertes de propósito
     const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return [];
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const e = document.elementFromPoint(x, y);
@@ -47,6 +51,7 @@ async function chLivres(p) {
     return (!e || !b.contains(e) || fora) ? [`${s} coberto/cortado por ${e ? e.tagName.toLowerCase() + '.' + [...e.classList].join('.') : 'nada'}`] : [];
   }));
 }
+async function travarKids(p) { await p.click('#trava-kids'); await p.click('.trava-dlg button[value=travar]'); await p.waitForTimeout(500); }
 function quebrar(g, id, n) { // troca os n primeiros itens a partir do que está no ar por IDs inexistentes
   const c = g.canais.find((x) => x.id === id);
   c.episodios.forEach((e, i) => { if (i < n || n === Infinity) e.videoId = `zzzzzzzz${String(i).padStart(3, '0')}`; });
