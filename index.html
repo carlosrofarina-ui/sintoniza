@@ -46,6 +46,27 @@
       <p class="selo-vivo"><span class="ponto" aria-hidden="true"></span><span data-i18n="player.aoVivo">Ao vivo</span></p>
     </div>
 
+    <div class="barra-ctrl" role="group" data-i18n-aria="player.controles" aria-label="Controles do player">
+      <button id="sync" class="botao botao-vivo" type="button" data-i18n-aria="player.sincronizar" aria-label="Voltar ao ao vivo"><span class="ponto" aria-hidden="true"></span><span data-i18n="player.aoVivo">Ao vivo</span></button>
+      <button id="fav" class="botao botao-icone" type="button" aria-pressed="false" aria-label="Favoritar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+      </button>
+      <button id="compartilhar" class="botao botao-icone" type="button" data-i18n-aria="player.compartilhar" aria-label="Copiar link do canal">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg>
+      </button>
+      <p class="barra-ep" aria-hidden="true"><span id="barra-titulo" class="barra-titulo">—</span><span id="barra-criador" class="barra-criador"></span></p>
+      <button id="som" class="botao botao-icone" type="button" aria-pressed="false" data-i18n-aria="player.som" aria-label="Ativar som">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="som-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="som-off" d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+      <button id="legendas" class="botao botao-icone" type="button" aria-pressed="false" data-i18n-aria="player.legendas" aria-label="Legendas">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6"/></svg>
+      </button>
+      <button id="tela-cheia" class="botao botao-icone" type="button" data-i18n-aria="player.telaCheia" aria-label="Tela cheia">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
     <div class="info">
       <p class="info-canal"><span id="canal-numero" class="numero">—</span> <span id="canal-nome" class="canal-nome">—</span></p>
       <h1 id="ep-titulo" class="ep-titulo">—</h1>
@@ -53,18 +74,10 @@
       <div class="progresso"><div id="barra" class="barra"></div></div>
       <p class="tempos"><span id="ep-tempo">00:00 / 00:00</span> <span id="ep-restam"></span></p>
       <p id="ep-seguir" class="seguir"></p>
-      <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
     </div>
-
-    <div class="controles" role="group" aria-label="Controles">
+    <div class="controles" role="group" data-i18n-aria="player.maisControles" aria-label="Canal e timer">
       <button id="ch-menos" class="botao" type="button">CH − <span class="sr" data-i18n="player.anterior">canal anterior</span></button>
       <button id="ch-mais" class="botao" type="button">CH + <span class="sr" data-i18n="player.proximo">próximo canal</span></button>
-      <button id="som" class="botao" type="button" aria-pressed="false" data-i18n="player.som">Ativar som</button>
-      <button id="sync" class="botao" type="button" data-i18n="player.sincronizar">Voltar ao ao vivo</button>
-      <button id="fav" class="botao botao-icone" type="button" aria-pressed="false" aria-label="Favoritar">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
-      </button>
-      <button id="compartilhar" class="botao" type="button" data-i18n="player.compartilhar">Copiar link do canal</button>
       <label class="timer"><span data-i18n="timer.rotulo">Desligar TV em</span>
         <select id="timer">
           <option value="0" data-i18n="timer.nunca">Não desligar</option>
@@ -81,6 +94,31 @@
     <aside id="anuncio-player" class="anuncio anuncio-player" data-slot="player" hidden></aside>
   </section>
 
+  <section id="guia" class="guia" tabindex="-1" aria-labelledby="guia-titulo">
+    <div class="guia-topo">
+      <h2 id="guia-titulo"><span data-i18n="guia.titulo">Guia de programação</span> <span id="guia-contagem" class="guia-contagem"></span></h2>
+      <div id="kids-atalhos" class="kids-atalhos" hidden>
+        <button id="atalho-conforto" class="botao" type="button" aria-pressed="false" data-i18n="kids.atalhoConforto">Conforto/TEA</button>
+        <button id="atalho-comunicar" class="botao" type="button" data-i18n="kids.atalhoComunicar">Comunicar</button>
+      </div>
+      <button id="guia-alternar" class="botao botao-leve" type="button" aria-expanded="true" aria-controls="guia-corpo" data-i18n="guia.ocultar">Ocultar guia</button>
+    </div>
+    <div id="filtros" class="filtros" role="group" data-i18n-aria="guia.filtro" aria-label="Filtrar por categoria"></div>
+    <div class="guia-nav">
+      <div class="guia-tempo" role="group" data-i18n-aria="guia.navTempo" aria-label="Navegar no horário">
+        <button id="guia-voltar" class="botao" type="button"><span aria-hidden="true">‹</span><span class="sr" data-i18n="guia.voltar">Voltar</span> 30 min</button>
+        <button id="guia-agora" class="botao botao-forte" type="button" data-i18n="guia.agora">Agora</button>
+        <button id="guia-avancar" class="botao" type="button"><span class="sr" data-i18n="guia.avancar">Avançar</span> 30 min <span aria-hidden="true">›</span></button>
+      </div>
+      <div id="guia-dias" class="guia-dias" role="group" data-i18n-aria="guia.dias" aria-label="Dia da programação"></div>
+    </div>
+    <p id="guia-dica" class="sr" data-i18n="guia.dicaTeclado">Use as setas para navegar. Enter sintoniza o canal ou mostra os detalhes. F favorita o canal.</p>
+    <div id="guia-corpo" class="guia-corpo"></div>
+    <div id="guia-detalhe" class="guia-detalhe" role="status" aria-live="polite"></div>
+    <p id="agora-passando" class="sr" aria-live="polite"></p>
+    <aside id="anuncio-guia" class="anuncio anuncio-guia" data-slot="guia" hidden></aside>
+  </section>
+
   <section id="kids-painel" class="kids-painel" hidden aria-labelledby="prancha-titulo">
     <div class="kids-topo">
       <h2 id="prancha-titulo" data-i18n="kids.prancha">Prancha de comunicação</h2>
@@ -88,15 +126,6 @@
     </div>
     <p class="dica" data-i18n="kids.pranchaDica">Toque num cartão para ouvir a frase</p>
     <ul id="prancha" class="prancha"></ul>
-  </section>
-
-  <section id="guia" class="guia" tabindex="-1" aria-labelledby="guia-titulo">
-    <div class="guia-topo">
-      <h2 id="guia-titulo" data-i18n="guia.titulo">Guia de programação</h2>
-      <div id="filtros" class="filtros" role="group" data-i18n-aria="guia.filtro" aria-label="Filtrar por categoria"></div>
-    </div>
-    <div id="guia-grade" class="guia-grade"></div>
-    <aside id="anuncio-guia" class="anuncio anuncio-guia" data-slot="guia" hidden></aside>
   </section>
 </main>
 

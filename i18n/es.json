@@ -31,7 +31,11 @@
     "carregando": "",
     "erroVideo": "",
     "erroGrade": "",
-    "canal": ""
+    "canal": "",
+    "legendas": "",
+    "telaCheia": "",
+    "controles": "",
+    "maisControles": ""
   },
   "dial": {
     "rotulo": ""
@@ -53,7 +57,37 @@
     "filtro": "",
     "assistirCurto": "",
     "programacaoDe": "",
-    "agoraAte": ""
+    "agoraAte": "",
+    "hoje": "",
+    "canais": "",
+    "ocultar": "",
+    "mostrar": "",
+    "navTempo": "",
+    "dias": "",
+    "grade": "",
+    "agoraLinha": "",
+    "dicaTeclado": "",
+    "canalRotulo": "",
+    "favorito": "",
+    "sintonizado": "",
+    "idioma": {
+      "pt": "",
+      "en": "",
+      "es": ""
+    },
+    "blocoRotulo": "",
+    "estado": {
+      "atual": "",
+      "futuro": "",
+      "passado": ""
+    },
+    "detalheQuando": "",
+    "detalheFuturo": "",
+    "detalhePassado": "",
+    "fecharDetalhe": "",
+    "agoraPassando": "",
+    "voltar": "",
+    "avancar": ""
   },
   "categorias": {
     "kids": "",
@@ -107,7 +141,9 @@
         "",
         ""
       ]
-    }
+    },
+    "atalhoConforto": "",
+    "atalhoComunicar": ""
   },
   "anuncio": {
     "rotulo": ""
