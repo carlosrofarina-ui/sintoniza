@@ -1,0 +1,11 @@
+{
+  "name": "Sintoniza — TV ao vivo",
+  "short_name": "Sintoniza",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1D2142",
+  "theme_color": "#1D2142",
+  "icons": [{ "src": "img/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
