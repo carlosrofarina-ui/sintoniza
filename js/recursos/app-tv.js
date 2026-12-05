@@ -140,6 +140,10 @@ export function montarAppTV({ passo, t, zappingAtivo = false, doc = document, w 
     if (VOLTAR.has(e.key)) {
       if (e.key === 'Backspace' && emCampo(alvo)) return;
       if (doc.querySelector('dialog[open]')) return; // o <dialog> fecha sozinho com Esc
+      if (doc.body.classList.contains('em-cinema')) { // modo cinema: Voltar sai dele (Esc já é tratado pelo cinema)
+        if (e.key !== 'Escape') { e.preventDefault(); doc.getElementById('cinema')?.click(); }
+        return;
+      }
       e.preventDefault();
       if (doc.fullscreenElement) { doc.exitFullscreen?.().catch?.(() => {}); return; }
       const aberto = alvo?.closest?.('details[open]');

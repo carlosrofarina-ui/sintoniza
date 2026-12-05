@@ -59,7 +59,7 @@ const TV = { width: 1920, height: 1080 };
   const urlAntes = p.url();
   // ← até a coluna de canais (sempre sintoniza com Enter)
   for (let i = 0; i < 8 && !(await p.evaluate(() => document.activeElement.classList.contains('canal'))); i++) await p.keyboard.press('ArrowLeft');
-  await p.screenshot({ path: `${OUT}/app-tv-foco-epg.png` });
+  await p.screenshot({ path: `${OUT}/app-tv-foco-epg-canal.png` });
   await p.keyboard.press('Enter'); await p.waitForTimeout(800);
   relatar('Enter no EPG sintoniza', `linha ${linha}: ${urlAntes} → ${p.url()}`, p.url() !== urlAntes);
 
@@ -95,6 +95,57 @@ const TV = { width: 1920, height: 1080 };
   await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowDown');
   relatar('↓ do CH− desce para os controles', await ativo(p), await p.evaluate(() => !!document.activeElement.closest('.barra-ctrl, .controles, .faixa-acoes')));
   await conferir('tv', p, erros);
+  await ctx.close();
+}
+// ---------- EPG legível a 3 m: opacidade efetiva ≥ 0.95 e contraste AA com o foco no guia ----------
+{
+  const { ctx, p } = await abrir(TV, '?tv=1&canal=lofi', {}, true);
+  // medido logo após o salto de foco (como o D-pad faz): nada de fade-in/véu enquanto o guia aparece
+  await p.evaluate(() => scrollTo(0, 0));
+  await p.focus('.grade [tabindex="0"]'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150);
+  const op = await p.evaluate(() => {
+    const efetiva = (e) => { let o = 1; for (; e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+    const alvos = [...document.querySelectorAll('#guia, #guia h2, .grade .canal, .grade .bloco-texto, .filtros .botao')].filter((e) => e.getClientRects().length);
+    const min = Math.min(...alvos.map(efetiva)); return { n: alvos.length, min };
+  });
+  relatar('EPG opacidade efetiva ≥ 0.95', JSON.stringify(op), op.n > 10 && op.min >= 0.95);
+  await p.screenshot({ path: `${OUT}/app-tv-foco-epg.png` });
+  await p.addScriptTag({ content: axeSrc });
+  const cc = await p.evaluate(async () => (await axe.run({ include: [['#guia']] }, { runOnly: ['color-contrast'] }))
+    .violations.flatMap((x) => x.nodes.slice(0, 5).map((n) => n.target.join(' '))));
+  relatar('EPG contraste AA (axe color-contrast)', cc.length ? cc.join(', ') : '0 violações', !cc.length);
+  await ctx.close();
+}
+
+// ---------- modo cinema por D-pad (botão na faixa) e Voltar sai dele ----------
+{
+  const { ctx, p, erros } = await abrir(TV, '?tv=1&canal=lofi');
+  await p.focus('.moldura'); await p.keyboard.press('ArrowRight');
+  for (let i = 0; i < 6 && (await ativo(p)) !== 'cinema'; i++) await p.keyboard.press('ArrowLeft');
+  relatar('D-pad chega ao botão do modo cinema', await ativo(p), (await ativo(p)) === 'cinema');
+  await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+  relatar('Enter liga o modo cinema', 'body.em-cinema', await p.evaluate(() => document.body.classList.contains('em-cinema')));
+  await p.screenshot({ path: `${OUT}/app-tv-cinema.png` });
+  await p.keyboard.press('ArrowUp');
+  relatar('cinema: ↑ volta ao player', await ativo(p), await p.evaluate(() => document.activeElement.classList.contains('moldura')));
+  await p.keyboard.press('ArrowRight');
+  relatar('cinema: → no player = CH+', await ativo(p), (await ativo(p)) === 'ch-mais');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  relatar('Voltar sai do modo cinema', 'sem em-cinema', !(await p.evaluate(() => document.body.classList.contains('em-cinema'))));
+  await conferir('tv-cinema', p, erros);
+  await ctx.close();
+}
+await axeEPlayer('tv-cinema', TV, '?tv=1&canal=lofi', {}, async (p) => { await p.click('#cinema'); await p.waitForTimeout(400); });
+
+// ---------- kids na TV: cadeado alcançável pelo D-pad; CH± seguem no ←/→ ----------
+{
+  const { ctx, p, erros } = await abrir(TV, '?tv=1&modo=kids');
+  await p.focus('.moldura'); await p.keyboard.press('ArrowLeft');
+  relatar('kids: ← no player = CH−', await ativo(p), (await ativo(p)) === 'ch-menos');
+  for (let i = 0; i < 6 && (await ativo(p)) !== 'trava-kids'; i++) await p.keyboard.press('ArrowRight');
+  relatar('D-pad chega ao cadeado', await ativo(p), (await ativo(p)) === 'trava-kids');
+  await p.screenshot({ path: `${OUT}/app-tv-kids-cadeado.png` });
+  await conferir('tv-kids', p, erros);
   await ctx.close();
 }
 await axeEPlayer('tv', TV, '?tv=1&canal=lofi', {}, async (p) => { await p.keyboard.press('ArrowRight'); });

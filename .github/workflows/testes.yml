@@ -26,12 +26,52 @@ jobs:
         run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
       - name: Anúncios (Playwright, rede externa bloqueada)
         run: node tests/ui-anuncios.mjs
-      - name: Recursos foco/ambiente/lembretes (Playwright + axe)
-        run: timeout 300 node tests/ui-recursos.mjs
-      - name: App/TV (D-pad, celular deitado, axe, CSP, player-limpo)
-        run: node tests/ui-app-tv.mjs
       - name: verificar-ui (axe + CSP)
         run: node scripts/verificar-ui.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: shots, if-no-files-found: ignore }
+
+  # recurso:app-tv — em paralelo ao job "testes" (não alonga o tempo total)
+  app-tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: http://127.0.0.1:8080/
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Servidor estático
+        run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+      - name: App/TV (D-pad, cinema, kids, celular deitado, opacidade/contraste do EPG, axe, CSP, player-limpo)
+        run: node tests/ui-app-tv.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots-app-tv, path: shots, if-no-files-found: ignore }
+
+  # recurso:foco-lembretes — em paralelo ao job "testes"
+  ui-recursos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: http://127.0.0.1:8080/
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Servidor estático
+        run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+      - name: Recursos foco/ambiente/lembretes (Playwright + axe)
+        run: timeout 300 node tests/ui-recursos.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots-ui-recursos, path: shots, if-no-files-found: ignore }

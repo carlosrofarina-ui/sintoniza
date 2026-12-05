@@ -60,3 +60,6 @@
 @media (prefers-reduced-motion: no-preference) { :root.modo-tv :focus-visible { transition: outline-offset .12s ease-out, box-shadow .12s ease-out; } }
 :root.modo-tv.conforto :focus-visible { box-shadow: none; }
 :root.modo-tv .ep-titulo { font-size: 1.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Na TV nada fica apagado: a revelação por rolagem (opacity 0 até cruzar a tela) não dispara com o foco
+   movido por D-pad + scrollIntoView em listas altas; o destaque é só do anel de foco. */
+:root.modo-tv [data-revelar] { opacity: 1 !important; transform: none !important; transition: none !important; }
