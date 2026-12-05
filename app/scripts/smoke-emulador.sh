@@ -3,14 +3,22 @@
 # chegar a PLAYING (log "[sintoniza-app] yt-estado 1" vindo de nativo/diagnostico.js).
 # Uso: smoke-emulador.sh <apk> <pasta-saida>
 set -u
-APK="$1"; OUT="$2"; ESPERA="${ESPERA:-180}"
+APK="$1"; OUT="$2"; ESPERA="${ESPERA:-300}"
 mkdir -p "$OUT"
 adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+sleep "${ASSENTAR:-60}" # o emulador do CI fica sobrecarregado (ANRs do sistema) logo após o boot
 adb install -r "$APK"
 adb logcat -c
-adb shell am start -n app.sintonizaplay/.MainActivity
+abrir() {
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
+  adb shell am start -n app.sintonizaplay/.MainActivity >/dev/null
+}
+abrir
 ok=1
 for i in $(seq 1 "$ESPERA"); do
+  # reabre se um diálogo do sistema ou ANR tirou o app da frente
+  if [ $((i % 20)) -eq 0 ] && ! adb shell dumpsys activity activities | grep -q 'ResumedActivity.*app.sintonizaplay'; then echo "reabrindo ($i s)"; abrir; fi
   if adb logcat -d -s Capacitor/Console:* chromium:* | grep -q '\[sintoniza-app\] yt-estado 1'; then ok=0; break; fi
   sleep 1
 done
