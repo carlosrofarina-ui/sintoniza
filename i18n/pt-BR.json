@@ -38,7 +38,9 @@
     "liveSeguir": "Transmissão 24 horas ao vivo",
     "liveCaiu": "A transmissão ao vivo caiu. Voltando para a programação do canal.",
     "canalFalhou": "Nenhum vídeo do canal {numero} {nome} pode ser exibido agora.",
-    "sugerir": "Ir para o canal {numero} {nome}"
+    "sugerir": "Ir para o canal {numero} {nome}",
+    "cinema": "Modo cinema",
+    "cinemaSair": "Sair do modo cinema"
   },
   "dial": {
     "rotulo": "Escolher canal"
@@ -211,7 +213,7 @@
     "usarConta": "Destravar com conta",
     "destravar": "Destravar",
     "titulo": "Travar o toque?",
-    "explica": "Os botões, a rolagem e a troca de canal ficam bloqueados e, se o vídeo for pausado, ele volta a tocar sozinho. Para destravar, um adulto segura o cadeado por 3 segundos ou responde a uma conta.",
+    "explica": "Os botões e a rolagem ficam bloqueados (só CH− e CH+ continuam trocando entre os canais infantis) e, se o vídeo for pausado, ele volta a tocar sozinho. Para destravar, um adulto segura o cadeado por 3 segundos ou responde a uma conta.",
     "dicaTitulo": "Travar também o toque no vídeo",
     "dicaIntro": "O player do YouTube não pode ser coberto. Para bloquear o toque nele, use o recurso do aparelho:",
     "android": "Fixar app",
@@ -220,6 +222,7 @@
     "passosIphone": "Ajustes › Acessibilidade › Acesso Guiado: ative e crie um código | No Sintoniza, clique 3 vezes no botão lateral › Iniciar | Para sair: clique 3 vezes e digite o código",
     "confirmar": "Travar",
     "ativada": "Trava infantil ativada",
-    "desativada": "Trava infantil desativada"
+    "desativada": "Trava infantil desativada",
+    "canal": "Canal {numero} — {nome}"
   }
 }

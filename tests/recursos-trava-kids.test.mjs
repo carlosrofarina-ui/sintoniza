@@ -47,3 +47,19 @@ test('progresso de segurar: 0..1, limitado', () => {
   assert.equal(progressoSegurar(1000, 9000), 1);
   assert.equal(progressoSegurar(1000, 500), 0);
 });
+
+// Pedido do dono: CH± liberados com a trava, só entre canais kids, em ciclo.
+import { teclaCanalTrava } from '../js/recursos/trava-kids.js';
+import { filtrarCanaisKids } from '../js/kids.js';
+test('trava: só setas/PageUp/PageDown trocam canal; números e o resto bloqueados', () => {
+  assert.equal(teclaCanalTrava('ArrowUp'), 1); assert.equal(teclaCanalTrava('PageUp'), 1);
+  assert.equal(teclaCanalTrava('ArrowDown'), -1); assert.equal(teclaCanalTrava('PageDown'), -1);
+  for (const k of ['1', '0', 'Enter', 'ArrowLeft', 'f']) assert.equal(teclaCanalTrava(k), 0);
+});
+test('trava: ciclo de CH± fica só nos canais kids (nunca +14 nem não-kids)', () => {
+  const canais = [{ numero: 100, kids: true }, { numero: 101, kids: true }, { numero: 102, kids: true, classificacao: '14' }, { numero: 200 }, { numero: 102, kids: true, id: 'ok' }];
+  const lista = filtrarCanaisKids(canais);
+  let i = 0; const vistos = new Set();
+  for (let n = 0; n < 7; n++) { i = (i + 1 + lista.length) % lista.length; vistos.add(lista[i]); }
+  assert.ok([...vistos].every((c) => c.kids && c.classificacao !== '14' && c.numero >= 100 && c.numero <= 102));
+});

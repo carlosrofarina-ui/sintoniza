@@ -13,6 +13,7 @@ import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
 import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
+import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
 import { vigiarAtualizacao } from './atualizacao.js';
 
 const $ = (id) => document.getElementById(id);
@@ -320,7 +321,8 @@ async function iniciar() {
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
   chFaixa = montarChFaixa({ t }); // recurso:ch-faixa — CH± e ações (cinema/trava) na faixa abaixo do vídeo
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
-  if (modoKids) trava = montarTravaKids({ t, player, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso });
+  if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso });
+  montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();
