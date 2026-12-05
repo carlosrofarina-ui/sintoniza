@@ -17,6 +17,7 @@
 
 /* Trava ativa: sem rolagem, e o que está em volta do player fica apagado (é inert, não uma camada) */
 .trava-ativa, .trava-ativa body { overflow: hidden; overscroll-behavior: none; }
+.trava-ativa .faixa-tv .ch-faixa { display: none; } /* inertes; com o cadeado + "Destravar com conta" não caberiam no celular */
 .trava-ativa .trava-fora { opacity: .3; filter: grayscale(1); transition: opacity .25s ease; }
 
 .barra-ctrl.trava-aberta, .trava-ativa .barra-ctrl { flex-wrap: wrap; }
