@@ -271,7 +271,7 @@ export class GuiaGrade {
     this.aoDetalhe({
       canal: `${c.numero} ${c.nome}`, quando: this.t('guia.detalheQuando', { dia, inicio: this.horaFmt.format(b.inicio), fim: this.horaFmt.format(b.fim) }),
       titulo: ep?.titulo ?? '', criador: ep ? this.t('player.por', { criador: ep.canal }) : '',
-      futuro: b.inicio > this.agora(),
+      futuro: b.inicio > this.agora(), canalId: c.id, inicio: b.inicio, // recurso:lembretes
     });
   }
 }

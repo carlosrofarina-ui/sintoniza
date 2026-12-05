@@ -1,0 +1,27 @@
+{
+  "recursos": { "grupo": "Foco, ambiente y recordatorios" },
+  "foco": {
+    "abrir": "Modo foco", "titulo": "Modo foco", "atalho": "Modo foco (Alt+Shift+F)", "fechar": "Cerrar modo foco",
+    "iniciar": "Empezar foco", "pausar": "Pausar", "retomar": "Continuar", "zerar": "Reiniciar",
+    "fase": { "foco": "Foco", "pausa": "Descanso" }, "ciclos": "{n} ciclos",
+    "ajustes": "Ajustar tiempos", "minFoco": "Minutos de foco", "minPausa": "Minutos de descanso", "som": "Pitido al cambiar de fase",
+    "fimFoco": "Foco terminado. Hora del descanso.", "fimPausa": "Descanso terminado. De vuelta al foco.",
+    "tarefas": "Tareas", "semTarefas": "Anota hasta 7 tareas para esta sesión.", "tarefaExemplo": "Ej.: repasar el capítulo 3",
+    "novaTarefa": "Nueva tarea", "adicionar": "Añadir", "remover": "Quitar tarea: {tarefa}"
+  },
+  "ambiente": {
+    "abrir": "Modo ambiente", "atalho": "Modo ambiente (Alt+Shift+A)", "sair": "Salir del modo ambiente (Esc)",
+    "aSeguir": "A continuación, {hora}: {titulo}"
+  },
+  "lembretes": {
+    "botao": "Mis recordatorios", "botaoN": "Mis recordatorios ({n})", "titulo": "Mis recordatorios", "fechar": "Cerrar",
+    "vazio": "Sin recordatorios. En la guía, abre un programa que aún no empezó y elige «Recordármelo».",
+    "limitacao": "Los avisos llegan 5 minutos antes, solo mientras Sintoniza esté abierto en alguna pestaña.",
+    "lembrar": "Recordármelo", "lembrado": "Recordatorio activo (cancelar)",
+    "cancelar": "Cancelar", "cancelarRotulo": "Cancelar recordatorio de {titulo}", "cancelado": "Recordatorio cancelado: {titulo}",
+    "criado": "Recordatorio creado: te avisaremos {min} minutos antes de {titulo}.",
+    "criadoSemNotificacao": "Recordatorio creado: el aviso de {titulo} aparece aquí en el sitio {min} minutos antes. Mantén la pestaña abierta.",
+    "notificacaoTitulo": "Sintoniza: está por empezar",
+    "emMinutos": "{titulo} empieza en {min} min en el canal {canal}.", "comecou": "{titulo} está empezando en el canal {canal}."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "recursos": { "grupo": "Foco, ambiente e lembretes" },
+  "foco": {
+    "abrir": "Modo foco", "titulo": "Modo foco", "atalho": "Modo foco (Alt+Shift+F)", "fechar": "Fechar modo foco",
+    "iniciar": "Começar foco", "pausar": "Pausar", "retomar": "Continuar", "zerar": "Recomeçar",
+    "fase": { "foco": "Foco", "pausa": "Pausa" }, "ciclos": "{n} ciclos",
+    "ajustes": "Ajustar tempos", "minFoco": "Minutos de foco", "minPausa": "Minutos de pausa", "som": "Bipe ao trocar de fase",
+    "fimFoco": "Foco concluído. Hora da pausa.", "fimPausa": "Pausa concluída. De volta ao foco.",
+    "tarefas": "Tarefas", "semTarefas": "Anote até 7 tarefas para esta sessão.", "tarefaExemplo": "Ex.: revisar o capítulo 3",
+    "novaTarefa": "Nova tarefa", "adicionar": "Adicionar", "remover": "Remover tarefa: {tarefa}"
+  },
+  "ambiente": {
+    "abrir": "Modo ambiente", "atalho": "Modo ambiente (Alt+Shift+A)", "sair": "Sair do modo ambiente (Esc)",
+    "aSeguir": "A seguir, {hora}: {titulo}"
+  },
+  "lembretes": {
+    "botao": "Meus lembretes", "botaoN": "Meus lembretes ({n})", "titulo": "Meus lembretes", "fechar": "Fechar",
+    "vazio": "Nenhum lembrete. No guia, abra um programa que ainda vai começar e escolha “Lembrar-me”.",
+    "limitacao": "Os avisos chegam 5 minutos antes, só enquanto o Sintoniza estiver aberto em alguma aba.",
+    "lembrar": "Lembrar-me", "lembrado": "Lembrete ativo (cancelar)",
+    "cancelar": "Cancelar", "cancelarRotulo": "Cancelar lembrete de {titulo}", "cancelado": "Lembrete cancelado: {titulo}",
+    "criado": "Lembrete criado: avisaremos {min} minutos antes de {titulo}.",
+    "criadoSemNotificacao": "Lembrete criado: o aviso de {titulo} aparece aqui no site {min} minutos antes. Mantenha a aba aberta.",
+    "notificacaoTitulo": "Sintoniza: vai começar",
+    "emMinutos": "{titulo} começa em {min} min no canal {canal}.", "comecou": "{titulo} está começando no canal {canal}."
+  }
+}
