@@ -1,0 +1,13 @@
+[Unit]
+Description=Sintoniza Play: atualização diária da grade (uploads novos) e publica
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/sintoniza
+ExecStart=/root/sintoniza/deploy/publicar.sh atualizar
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=sintoniza
+TimeoutStartSec=30min
+Nice=10

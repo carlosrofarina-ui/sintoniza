@@ -1,4 +1,4 @@
-import { pontoAtual } from './agenda.js';
+import { pontoAtual, pularFalhas, ERROS_PULAR } from './agenda.js';
 import { carregarGrade } from './cache.js';
 import { CONFIG_PADRAO } from './config.js';
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
@@ -22,6 +22,7 @@ let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
+const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
 let player, guia, recursos, zap; // recurso:foco-lembretes (recursos), recurso:zapping (zap)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
@@ -47,9 +48,11 @@ function sintonizar(id) {
   const c = canalPorId(id);
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.moldura'));
   estado.atual = c;
-  const p = pontoAtual(c, estado.epocaMs, Date.now());
-  if (!p) return;
+  const agora = Date.now();
+  const p = pularFalhas(c, pontoAtual(c, estado.epocaMs, agora), falhas, agora);
+  semSinal(p ? null : c);
   estado.ponto = p;
+  if (!p) return;
   player.tocar(p.episodio.videoId, p.startSeconds).catch(() => aviso(t('player.erroGrade')));
   const url = new URL(location.href); url.searchParams.set('canal', c.id); history.replaceState(null, '', url);
   $('canal-numero').textContent = t('player.canal', { numero: c.numero });
@@ -60,13 +63,58 @@ function sintonizar(id) {
   $('barra-criador').textContent = p.episodio.canal;
   const anuncio = t('guia.agoraPassando', { numero: c.numero, nome: c.nome, titulo: p.episodio.titulo });
   if ($('agora-passando').textContent !== anuncio) $('agora-passando').textContent = anuncio;
-  $('ep-seguir').textContent = t('player.aSeguir', { hora: hora(p.inicioMs + p.episodio.duracao * 1000), titulo: p.proximo.titulo });
+  $('ep-seguir').textContent = p.live ? t('player.liveSeguir') : t('player.aSeguir', { hora: hora(p.inicioMs + p.episodio.duracao * 1000), titulo: p.proximo.titulo });
   atualizarFav();
   document.querySelectorAll('.dial-botao').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === c.id)));
   document.querySelector(`.dial-botao[data-id="${c.id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
   aviso('');
   guia?.definirAtual(c.id);
   zap?.aoSintonizar(c, p); // recurso:zapping
+}
+
+let avisoTimer;
+/** Aviso discreto sobre o vídeo (some sozinho); o texto também vai para a região de status. */
+function avisoPlayer(msg) {
+  const m = document.querySelector('.moldura');
+  let a = m.querySelector('.aviso-player');
+  if (!a) { a = Object.assign(document.createElement('p'), { className: 'aviso-player' }); a.setAttribute('aria-hidden', 'true'); m.append(a); }
+  a.textContent = msg; a.hidden = false; aviso(msg);
+  clearTimeout(avisoTimer); avisoTimer = setTimeout(() => { a.hidden = true; }, 6000);
+}
+
+/** OSD "sem sinal" quando nenhum item do canal funciona; sugere outro canal. `null` esconde. */
+function semSinal(c) {
+  const m = document.querySelector('.moldura');
+  let o = m.querySelector('.sem-sinal-osd');
+  if (!c) { if (o) o.hidden = true; return; }
+  player.parar();
+  const ok = (x) => x.id !== c.id && x.episodios.some((e) => !falhas.has(e.videoId));
+  const i = estado.canais.indexOf(c);
+  const sug = [...estado.canais.slice(i + 1), ...estado.canais.slice(0, i)].find(ok);
+  if (!o) { o = document.createElement('div'); o.className = 'sem-sinal-osd'; m.append(o); }
+  o.replaceChildren();
+  const h = document.createElement('h3'); h.textContent = t('zapping.semSinal');
+  const p = document.createElement('p'); p.textContent = t('player.canalFalhou', { numero: c.numero, nome: c.nome });
+  o.append(h, p);
+  if (sug) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'botao';
+    b.textContent = t('player.sugerir', { numero: sug.numero, nome: sug.nome });
+    b.addEventListener('click', () => sintonizar(sug.id));
+    o.append(b);
+  }
+  o.hidden = false;
+  aviso(`${t('zapping.semSinal')}. ${p.textContent}`);
+}
+
+/** Erro do IFrame: live cai para a programação gravada; vídeo ruim pula já para o próximo item. */
+function aoErroPlayer(codigo) {
+  const c = estado.atual, p = estado.ponto;
+  if (!c || !p) return;
+  if (p.live) { c.live.falhou = true; sintonizar(c.id); avisoPlayer(t('player.liveCaiu')); guia?.render(true); return; }
+  if (!ERROS_PULAR.has(codigo)) return;
+  falhas.add(p.episodio.videoId);
+  sintonizar(c.id);
+  if (estado.ponto?.pulado) avisoPlayer(t('player.erroVideo')); // sem sinal já tem seu próprio OSD
 }
 
 function atualizarFav() {
@@ -82,6 +130,10 @@ function passo(delta) {
 function tique() {
   const p = estado.ponto; if (!p) return;
   const decorrido = (Date.now() - p.inicioMs) / 1000;
+  if (p.live) {
+    $('ep-tempo').textContent = t('guia.aoVivo24'); $('ep-restam').textContent = ''; $('barra').style.width = '100%';
+    return;
+  }
   if (decorrido >= p.episodio.duracao) { sintonizar(estado.atual.id); return; }
   $('ep-tempo').textContent = `${fmt(decorrido)} / ${fmt(p.episodio.duracao)}`;
   $('ep-restam').textContent = t('player.restam', { min: Math.ceil((p.episodio.duracao - decorrido) / 60) });
@@ -111,6 +163,7 @@ function desenharFiltros() {
   for (const [id, rotulo] of opcoes) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'botao'; b.textContent = rotulo;
+    if (!['todos', 'favoritos'].includes(id)) b.dataset.cat = id;
     b.setAttribute('aria-pressed', String(estado.filtro === id));
     b.addEventListener('click', () => { estado.filtro = id; desenharFiltros(); desenharGuia(); });
     box.append(b);
@@ -243,8 +296,8 @@ async function iniciar() {
   traduzirPagina();
   const config = await carregarConfig();
   player = new Player($('player'), {
-    aoTerminar: () => sintonizar(estado.atual.id),
-    aoErro: () => { aviso(t('player.erroVideo')); const e = estado.ponto.episodio; e.embeddable = false; sintonizar(estado.atual.id); },
+    aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
+    aoErro: aoErroPlayer,
   });
   ligarControles();
   try { estado.grade = await carregarGrade(config.grade); }

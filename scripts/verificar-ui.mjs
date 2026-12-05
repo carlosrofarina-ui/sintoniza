@@ -4,14 +4,31 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 const axe = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const OUT = process.env.SHOTS ?? 'shots';
-const base = 'http://localhost:8080/';
+const base = process.env.BASE ?? 'http://localhost:8080/';
 const casos = [
   { nome: 'desktop-claro', url: base, vp: { width: 1440, height: 900 }, scheme: 'light' },
   { nome: 'desktop-escuro', url: base, vp: { width: 1440, height: 900 }, scheme: 'dark' },
   { nome: 'celular', url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true },
   { nome: 'kids', url: base + '?modo=kids', vp: { width: 1280, height: 900 }, scheme: 'light' },
   { nome: 'kids-celular-escuro', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true },
+  { nome: 'epg-categorias', url: base + '?canal=cozinha', vp: { width: 1440, height: 900 }, scheme: 'dark', rolar: '#guia' },
+  { nome: 'canal-24h-ao-vivo', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark' },
+  { nome: 'saude', url: base + 'saude.html', vp: { width: 1280, height: 900 }, scheme: 'dark' },
+  { nome: 'saude-claro-celular', url: base + 'saude.html', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true },
+  // vídeos inexistentes no ar: o IFrame dá erro e o player pula para o próximo item com aviso
+  { nome: 'player-erro-pula', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', aguardar: '.aviso-player:not([hidden])', grade: (g) => quebrar(g, 'dev', 3) },
+  { nome: 'player-sem-sinal', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', grade: (g) => quebrar(g, 'dev', Infinity) },
 ];
+function quebrar(g, id, n) { // troca os n primeiros itens a partir do que está no ar por IDs inexistentes
+  const c = g.canais.find((x) => x.id === id);
+  c.episodios.forEach((e, i) => { if (i < n || n === Infinity) e.videoId = `zzzzzzzz${String(i).padStart(3, '0')}`; });
+  c.deslocamento = Math.floor((Date.now() - Date.parse(g.epoca)) / 1000) % c.episodios.reduce((s, e) => s + e.duracao, 0);
+  return g;
+}
+async function rotear(p, c) {
+  if (!c.grade) return;
+  await p.route('**/data/grade.json*', async (r) => { const res = await r.fetch(); const g = c.grade(await res.json()); await r.fulfill({ response: res, json: g }); });
+}
 const b = await chromium.launch();
 let falhas = 0;
 for (const c of casos) {
@@ -20,11 +37,13 @@ for (const c of casos) {
   const erros = [];
   p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
   p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
-  await p.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {});
-  await p.waitForTimeout(4000);
-  await p.screenshot({ path: `${OUT}/${c.nome}.png`, fullPage: true });
+  await rotear(p, c);
+  if (c.aguardar) { await p.goto(c.url).catch(() => {}); await p.waitForSelector(c.aguardar, { timeout: 30000 }).catch(() => erros.push('não apareceu: ' + c.aguardar)); await p.waitForTimeout(500); }
+  else { await p.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await p.waitForTimeout(6000); }
+  if (c.rolar) await p.locator(c.rolar).screenshot({ path: `${OUT}/${c.nome}.png` });
+  else await p.screenshot({ path: `${OUT}/${c.nome}.png`, fullPage: true });
   const ctxA = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, bypassCSP: true, locale: 'pt-BR' });
-  const pa = await ctxA.newPage(); await pa.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);
+  const pa = await ctxA.newPage(); await rotear(pa, c); await pa.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);
   await pa.addScriptTag({ content: axe });
   const r = await pa.evaluate(async () => { const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }); return r.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.length} — ${v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(', ')}`); }).catch(e => ['axe erro: ' + e.message]);
   const csp = erros.filter(e => /Content Security Policy|CSP/i.test(e));

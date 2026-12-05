@@ -34,7 +34,11 @@
     "legendas": "Legendas",
     "telaCheia": "Tela cheia",
     "controles": "Controles do player",
-    "maisControles": "Canal e timer"
+    "maisControles": "Canal e timer",
+    "liveSeguir": "Transmissão 24 horas ao vivo",
+    "liveCaiu": "A transmissão ao vivo caiu. Voltando para a programação do canal.",
+    "canalFalhou": "Nenhum vídeo do canal {numero} {nome} pode ser exibido agora.",
+    "sugerir": "Ir para o canal {numero} {nome}"
   },
   "dial": {
     "rotulo": "Escolher canal"
@@ -86,13 +90,16 @@
     "fecharDetalhe": "Fechar detalhes",
     "agoraPassando": "Agora passando no canal {numero}, {nome}: {titulo}",
     "voltar": "Voltar",
-    "avancar": "Avançar"
+    "avancar": "Avançar",
+    "aoVivo24": "24h ao vivo"
   },
   "categorias": {
     "kids": "Infantil",
     "tech": "Tecnologia",
     "ciencia": "Ciência",
-    "musica": "Música"
+    "musica": "Música",
+    "culinaria": "Culinária",
+    "ambiente": "Ambiente"
   },
   "kids": {
     "titulo": "Sintoniza Play Kids",
@@ -149,7 +156,8 @@
     "rotulo": "Publicidade"
   },
   "rodape": {
-    "aviso": "Os vídeos são públicos e exibidos pelo player oficial do YouTube. Todos os direitos pertencem aos seus criadores."
+    "aviso": "Os vídeos são públicos e exibidos pelo player oficial do YouTube. Todos os direitos pertencem aos seus criadores.",
+    "saude": "Status dos canais"
   },
   "hero": {
     "titulo": "Canais do YouTube, ao vivo, como na TV.",
