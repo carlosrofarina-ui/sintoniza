@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; img-src 'self' data: https://i.ytimg.com; style-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sintoniza — TV ao vivo com canais do YouTube</title>
+<meta name="description" content="Canais temáticos com programação contínua. Escolha um canal e assista ao que está passando agora.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1D2142">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/tema-inicial.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="pular" href="#guia" data-i18n="nav.pular">Pular para o guia de programação</a>
+
+<header class="topo">
+  <a class="marca" href="./">
+    <svg class="marca-icone" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M20 20 L31 11" stroke="var(--sinal)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
+    </svg>
+    <span class="marca-nome">Sintoniza</span><span class="marca-kids" data-i18n="kids.titulo" hidden>Sintoniza Kids</span>
+  </a>
+  <nav class="topo-acoes" aria-label="Preferências">
+    <label class="idioma"><span class="sr" data-i18n="nav.idioma">Idioma</span>
+      <select id="idioma"><option value="pt-BR">PT</option><option value="es">ES</option></select>
+    </label>
+    <a id="link-kids" class="botao botao-leve" href="?modo=kids" data-i18n="nav.kids">Modo kids</a>
+    <button id="sair-kids" class="botao botao-leve" type="button" data-i18n="kids.sair" hidden>Sair do modo kids</button>
+    <button id="tema" class="botao botao-icone" type="button" aria-pressed="false" data-i18n-aria="nav.tema" aria-label="Alternar tema claro/escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="conteudo" class="palco">
+  <section class="tela" aria-labelledby="canal-nome">
+    <div class="moldura">
+      <div id="player" class="player"><p class="player-msg" data-i18n="player.carregando">Sintonizando…</p></div>
+      <p class="selo-vivo"><span class="ponto" aria-hidden="true"></span><span data-i18n="player.aoVivo">Ao vivo</span></p>
+    </div>
+
+    <div class="info">
+      <p class="info-canal"><span id="canal-numero" class="numero">—</span> <span id="canal-nome" class="canal-nome">—</span></p>
+      <h1 id="ep-titulo" class="ep-titulo">—</h1>
+      <p id="ep-criador" class="ep-criador"></p>
+      <div class="progresso"><div id="barra" class="barra"></div></div>
+      <p class="tempos"><span id="ep-tempo">00:00 / 00:00</span> <span id="ep-restam"></span></p>
+      <p id="ep-seguir" class="seguir"></p>
+      <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="controles" role="group" aria-label="Controles">
+      <button id="ch-menos" class="botao" type="button">CH − <span class="sr" data-i18n="player.anterior">canal anterior</span></button>
+      <button id="ch-mais" class="botao" type="button">CH + <span class="sr" data-i18n="player.proximo">próximo canal</span></button>
+      <button id="som" class="botao" type="button" aria-pressed="false" data-i18n="player.som">Ativar som</button>
+      <button id="sync" class="botao" type="button" data-i18n="player.sincronizar">Voltar ao ao vivo</button>
+      <button id="fav" class="botao botao-icone" type="button" aria-pressed="false" aria-label="Favoritar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+      </button>
+      <button id="compartilhar" class="botao" type="button" data-i18n="player.compartilhar">Copiar link do canal</button>
+      <label class="timer"><span data-i18n="timer.rotulo">Desligar TV em</span>
+        <select id="timer">
+          <option value="0" data-i18n="timer.nunca">Não desligar</option>
+          <option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option><option value="90">90 min</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="dial" role="group" aria-labelledby="dial-rotulo">
+      <p id="dial-rotulo" class="sr" data-i18n="dial.rotulo">Escolher canal</p>
+      <ol id="dial-lista" class="dial-lista"></ol>
+    </div>
+
+    <aside id="anuncio-player" class="anuncio anuncio-player" data-slot="player" hidden></aside>
+  </section>
+
+  <section id="kids-painel" class="kids-painel" hidden aria-labelledby="prancha-titulo">
+    <div class="kids-topo">
+      <h2 id="prancha-titulo" data-i18n="kids.prancha">Prancha de comunicação</h2>
+      <label class="chave"><input id="conforto" type="checkbox"> <span data-i18n="kids.conforto">Conforto sensorial</span></label>
+    </div>
+    <p class="dica" data-i18n="kids.pranchaDica">Toque num cartão para ouvir a frase</p>
+    <ul id="prancha" class="prancha"></ul>
+  </section>
+
+  <section id="guia" class="guia" tabindex="-1" aria-labelledby="guia-titulo">
+    <div class="guia-topo">
+      <h2 id="guia-titulo" data-i18n="guia.titulo">Guia de programação</h2>
+      <div id="filtros" class="filtros" role="group" data-i18n-aria="guia.filtro" aria-label="Filtrar por categoria"></div>
+    </div>
+    <div id="guia-grade" class="guia-grade"></div>
+    <aside id="anuncio-guia" class="anuncio anuncio-guia" data-slot="guia" hidden></aside>
+  </section>
+</main>
+
+<footer class="rodape"><p data-i18n="rodape.aviso">Os vídeos são públicos e exibidos pelo player oficial do YouTube.</p></footer>
+
+<dialog id="portao" class="portao" aria-labelledby="portao-titulo">
+  <form id="portao-form" method="dialog">
+    <h2 id="portao-titulo" data-i18n="kids.portaoTitulo">Área dos adultos</h2>
+    <label for="portao-resposta" id="portao-pergunta"></label>
+    <input id="portao-resposta" inputmode="numeric" autocomplete="off" required>
+    <p id="portao-erro" class="aviso" role="alert"></p>
+    <div class="portao-acoes">
+      <button class="botao" type="button" id="portao-cancelar" data-i18n="kids.cancelar">Cancelar</button>
+      <button class="botao botao-forte" type="submit" data-i18n="kids.confirmar">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "_status": "esqueleto: textos vazios caem no pt-BR",
+  "meta": {
+    "titulo": "",
+    "descricao": ""
+  },
+  "nav": {
+    "pular": "",
+    "tema": "",
+    "temaClaro": "",
+    "temaEscuro": "",
+    "kids": "",
+    "idioma": ""
+  },
+  "player": {
+    "regiao": "",
+    "aoVivo": "",
+    "sincronizar": "",
+    "sincronizado": "",
+    "anterior": "",
+    "proximo": "",
+    "som": "",
+    "semSom": "",
+    "favoritar": "",
+    "desfavoritar": "",
+    "compartilhar": "",
+    "copiado": "",
+    "restam": "",
+    "aSeguir": "",
+    "por": "",
+    "carregando": "",
+    "erroVideo": "",
+    "erroGrade": "",
+    "canal": ""
+  },
+  "dial": {
+    "rotulo": ""
+  },
+  "timer": {
+    "rotulo": "",
+    "nunca": "",
+    "min": "",
+    "desligada": "",
+    "ativo": ""
+  },
+  "guia": {
+    "titulo": "",
+    "todos": "",
+    "favoritos": "",
+    "semFavoritos": "",
+    "agora": "",
+    "assistir": "",
+    "filtro": "",
+    "assistirCurto": "",
+    "programacaoDe": "",
+    "agoraAte": ""
+  },
+  "categorias": {
+    "kids": "",
+    "tech": "",
+    "ciencia": "",
+    "musica": ""
+  },
+  "kids": {
+    "titulo": "",
+    "conforto": "",
+    "confortoDica": "",
+    "prancha": "",
+    "pranchaDica": "",
+    "sair": "",
+    "portaoTitulo": "",
+    "portaoPergunta": "",
+    "portaoResposta": "",
+    "portaoErro": "",
+    "confirmar": "",
+    "cancelar": "",
+    "cartoes": {
+      "agua": [
+        "",
+        ""
+      ],
+      "fome": [
+        "",
+        ""
+      ],
+      "banheiro": [
+        "",
+        ""
+      ],
+      "pausa": [
+        "",
+        ""
+      ],
+      "ajuda": [
+        "",
+        ""
+      ],
+      "abraco": [
+        "",
+        ""
+      ],
+      "sim": [
+        "",
+        ""
+      ],
+      "nao": [
+        "",
+        ""
+      ]
+    }
+  },
+  "anuncio": {
+    "rotulo": ""
+  },
+  "rodape": {
+    "aviso": ""
+  }
+}

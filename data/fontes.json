@@ -1,0 +1,136 @@
+{
+ "epoca": "2026-01-01T00:00:00Z",
+ "categorias": [
+  {
+   "id": "kids"
+  },
+  {
+   "id": "tech"
+  },
+  {
+   "id": "ciencia"
+  },
+  {
+   "id": "musica"
+  }
+ ],
+ "canais": [
+  {
+   "id": "kids",
+   "numero": 100,
+   "nome": "Turminha",
+   "categoria": "kids",
+   "idioma": "pt",
+   "kids": true,
+   "videos": [
+    "ky53h68zgCA",
+    "96QRhdSpBWU",
+    "1IVHsvPqEkA",
+    "uB6SiBInwK0",
+    "D3LZ-ZeZeoo",
+    "qRjEa67vzV0"
+   ]
+  },
+  {
+   "id": "curiosos",
+   "numero": 101,
+   "nome": "Pequenos Curiosos",
+   "categoria": "kids",
+   "idioma": "pt",
+   "kids": true,
+   "videos": [
+    "y53uJbnzvjs",
+    "2mADWTE2hLg",
+    "BnJPBv14G_k",
+    "VpH7f6BumA0"
+   ]
+  },
+  {
+   "id": "dev",
+   "numero": 200,
+   "nome": "Dev & Código",
+   "categoria": "tech",
+   "idioma": "pt",
+   "kids": false,
+   "videos": [
+    "HEaIsKm-pao",
+    "vGuqKIRWosk",
+    "S9uPNppGsGo",
+    "QZ2nyxzZXPY",
+    "DqTITcMq68k"
+   ]
+  },
+  {
+   "id": "tech",
+   "numero": 201,
+   "nome": "Tech por Dentro",
+   "categoria": "tech",
+   "idioma": "en",
+   "kids": false,
+   "videos": [
+    "aircAruvnKk",
+    "dX9CGRZwD-w",
+    "BTjxUS_PylA",
+    "ySN5Wnu88nE",
+    "kRlSFm519Bo",
+    "ms8uu0zeU88"
+   ]
+  },
+  {
+   "id": "ciencia",
+   "numero": 300,
+   "nome": "Ciência & Universo",
+   "categoria": "ciencia",
+   "idioma": "pt",
+   "kids": false,
+   "videos": [
+    "8UqNVzY0EVg",
+    "B_hS-zAbklk",
+    "e7w9JpuSL4k",
+    "hfTx75Do99E"
+   ]
+  },
+  {
+   "id": "science",
+   "numero": 301,
+   "nome": "Mundo da Ciência",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "videos": [
+    "Cyl3X88KEgg",
+    "DxL2HoqLbyA",
+    "pZh5BWCNmmE",
+    "dDl7g_2x74Q",
+    "FIuItUNbmOA"
+   ]
+  },
+  {
+   "id": "lofi",
+   "numero": 400,
+   "nome": "Lo-fi & Foco",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "videos": [
+    "lTRiuFIWV54",
+    "lCOF9LN_Zxs",
+    "neV3EPgvZ3g"
+   ]
+  },
+  {
+   "id": "acustico",
+   "numero": 401,
+   "nome": "Sessões Acústicas",
+   "categoria": "musica",
+   "idioma": "pt",
+   "kids": false,
+   "videos": [
+    "Lxn4T-K8FMM",
+    "KXwZMMvs4C4",
+    "ZmUENUZx2w0",
+    "J5vFMnMvW78"
+   ]
+  }
+ ]
+}

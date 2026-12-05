@@ -1,0 +1,73 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { escolherIdioma, traduzir, IDIOMAS } from '../js/i18n.js';
+import { carregarGrade } from '../js/cache.js';
+import { anunciosPermitidos, CONFIG_PADRAO } from '../js/config.js';
+import { Favoritos } from '../js/favoritos.js';
+import { CARTOES_CAA, filtrarCanaisKids, conferirPortao } from '../js/kids.js';
+
+class Mem { constructor() { this.m = new Map(); } getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { this.m.set(k, String(v)); } removeItem(k) { this.m.delete(k); } }
+
+test('escolherIdioma: parâmetro > navegador > padrão', () => {
+  assert.equal(escolherIdioma('?lang=es', ['pt-BR']), 'es');
+  assert.equal(escolherIdioma('', ['es-AR']), 'es');
+  assert.equal(escolherIdioma('?lang=fr', ['en-US']), 'pt-BR');
+  assert.deepEqual(IDIOMAS, ['pt-BR', 'es']);
+});
+
+test('traduzir com fallback e interpolação', () => {
+  const dic = { a: { b: 'Olá {nome}' } };
+  assert.equal(traduzir(dic, 'a.b', { nome: 'Ana' }), 'Olá Ana');
+  assert.equal(traduzir(dic, 'x.y', {}, { x: { y: 'reserva' } }), 'reserva');
+  assert.equal(traduzir(dic, 'nada'), 'nada');
+  assert.equal(traduzir({ a: '' }, 'a', {}, { a: 'pt' }), 'pt');
+});
+
+test('carregarGrade usa cache quando ETag não mudou', async () => {
+  const st = new Mem();
+  let gets = 0;
+  const fetchFalso = async (url, op = {}) => {
+    if (op.method === 'HEAD') return { ok: true, headers: new Map([['etag', '"v1"']]) };
+    gets++;
+    return { ok: true, headers: new Map([['etag', '"v1"']]), json: async () => ({ versao: 1 }) };
+  };
+  const a = await carregarGrade('g.json', { fetch: fetchFalso, storage: st });
+  const b = await carregarGrade('g.json', { fetch: fetchFalso, storage: st });
+  assert.deepEqual(a, { versao: 1 }); assert.deepEqual(b, { versao: 1 });
+  assert.equal(gets, 1);
+});
+
+test('carregarGrade baixa de novo com ETag diferente e cai no cache offline', async () => {
+  const st = new Mem();
+  st.setItem('sintoniza:grade', JSON.stringify({ etag: '"v1"', dados: { versao: 1 } }));
+  const novo = async (url, op = {}) => ({ ok: true, headers: new Map([['etag', '"v2"']]), json: async () => ({ versao: 2 }) });
+  assert.equal((await carregarGrade('g.json', { fetch: novo, storage: st })).versao, 2);
+  const offline = async () => { throw new Error('rede'); };
+  assert.equal((await carregarGrade('g.json', { fetch: offline, storage: st })).versao, 2);
+});
+
+test('anúncios desligados por padrão e nunca no kids', () => {
+  assert.equal(CONFIG_PADRAO.ads.enabled, false);
+  assert.equal(CONFIG_PADRAO.ads.client, '');
+  assert.equal(anunciosPermitidos(CONFIG_PADRAO, false), false);
+  const on = { ads: { enabled: true, client: 'ca-pub-1' } };
+  assert.equal(anunciosPermitidos(on, false), true);
+  assert.equal(anunciosPermitidos(on, true), false);
+  assert.equal(anunciosPermitidos({ ads: { enabled: true, client: '' } }, false), false);
+});
+
+test('favoritos persistem', () => {
+  const st = new Mem();
+  const f = new Favoritos(st);
+  f.alternar('dev'); f.alternar('lofi'); f.alternar('dev');
+  assert.deepEqual(new Favoritos(st).lista(), ['lofi']);
+});
+
+test('kids: só canais kids, CAA com frases e portão', () => {
+  const c = filtrarCanaisKids([{ id: 'a', kids: true }, { id: 'b', kids: false }]);
+  assert.deepEqual(c.map(x => x.id), ['a']);
+  assert.ok(CARTOES_CAA.length >= 5);
+  for (const k of CARTOES_CAA) assert.ok(k.id && k.emoji);
+  assert.equal(conferirPortao({ a: 3, b: 4 }, '7'), true);
+  assert.equal(conferirPortao({ a: 3, b: 4 }, '8'), false);
+});
