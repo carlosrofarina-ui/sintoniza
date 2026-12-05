@@ -176,5 +176,10 @@
   },
   "audiencia": {
     "vendo": "{n} personas viendo ahora"
+  },
+  "atualizacao": {
+    "disponivel": "Nueva versión disponible",
+    "atualizar": "Actualizar",
+    "depois": "Descartar aviso"
   }
 }
