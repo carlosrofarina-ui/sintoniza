@@ -376,3 +376,25 @@ select { border-radius: 12px; background: var(--solido); }
 :root.kids .bloco-texto::before, :root.kids .brilho::before { display: none; }
 :root.kids .moldura { box-shadow: 0 0 0 1px var(--borda); }
 @media (prefers-reduced-motion: reduce) { .hero-camada { transform: none; } :root.anima [data-revelar] { opacity: 1; transform: none; } }
+
+/* Hero compacto: faixa de boas-vindas; o player aparece já na primeira tela */
+.hero { grid-template-columns: minmax(0, 1fr) auto auto; padding: 1rem clamp(1.1rem, 3vw, 2rem); border-radius: 22px; gap: .5rem 1.5rem; }
+.hero-titulo { font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.08; }
+.hero-sub { margin: .3rem 0 0; font-size: .98rem; max-width: 60ch; }
+.hero-acoes { flex-wrap: nowrap; }
+.hero-acoes .botao { min-height: 46px; }
+.hero-visual { width: 6.5rem; order: -1; }
+@media (max-width: 999px) { .hero { grid-template-columns: auto minmax(0, 1fr); } .hero-acoes { grid-column: 1 / -1; flex-wrap: wrap; } }
+@media (max-width: 699px) { .hero { grid-template-columns: 4.5rem minmax(0, 1fr); } .hero-visual { width: 4.5rem; } }
+
+/* Programas muito curtos: sem texto (aria e tooltip mantidos), viram hachura contínua */
+.bloco.estreito { padding: 0; }
+.bloco.estreito .bloco-texto { padding: 0; border-radius: 3px; background: repeating-linear-gradient(135deg, var(--superficie-2) 0 4px, transparent 4px 7px); }
+.bloco.estreito .bloco-hora, .bloco.estreito .bloco-titulo { display: none; }
+.hero { grid-template-columns: auto minmax(0, 1fr); }
+.hero-texto { max-width: none; }
+@media (min-width: 1000px) {
+  .hero-texto { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2rem; }
+  .hero-acoes { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 999px) { .hero-acoes { margin-top: .75rem; } }
