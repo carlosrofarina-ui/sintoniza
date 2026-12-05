@@ -87,7 +87,13 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
   const cancelarConta = el('button', { class: 'botao', type: 'button' }, t('kids.cancelar'));
   acoesConta.append(cancelarConta, el('button', { class: 'botao botao-forte', type: 'submit' }, t('trava.destravar')));
   formConta.append(el('h2', { id: 'trava-conta-titulo' }, t('kids.portaoTitulo')), pergunta, resposta, erro, acoesConta); dlgConta.append(formConta);
-  document.body.append(dlg, dlgConta);
+  // Diálogos em linha, na barra abaixo do player (não-modais): um modal cobriria o iframe no celular.
+  barra.append(dlg, dlgConta);
+  const abrir = (d, foco) => { d.show(); barra.classList.add('trava-aberta'); (foco ?? d.querySelector('button, summary')).focus(); d.scrollIntoView({ block: 'nearest' }); };
+  for (const d of [dlg, dlgConta]) {
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); d.close(); } });
+    d.addEventListener('close', () => { if (!dlg.open && !dlgConta.open) barra.classList.remove('trava-aberta'); if (!ativo || d === dlgConta) botao.focus(); });
+  }
 
   const anel = (p) => botao.style.setProperty('--trava-p', String(p));
   const parar = () => { cancelAnimationFrame(raf); raf = 0; anel(0); botao.classList.remove('segurando'); };
@@ -101,7 +107,7 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
   function travar() {
     ativo = true; raiz.classList.add('trava-ativa');
     tela.scrollIntoView({ block: 'start', behavior: 'auto' });
-    desfazer = inertizarEmVolta([tela, grupo, dlgConta]);
+    desfazer = inertizarEmVolta([tela, grupo, dlgConta]); dlg.close();
     botao.setAttribute('aria-pressed', 'true'); botao.setAttribute('aria-label', t('trava.segurar')); conta.hidden = false;
     window.addEventListener('keydown', bloquearTeclas, true);
     aviso(t('trava.ativada')); anunciar(t('trava.ativada'));
@@ -119,7 +125,7 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
     raf = requestAnimationFrame(passo);
   }
 
-  botao.addEventListener('click', () => { if (engolirClique) { engolirClique = false; return; } if (!ativo) dlg.showModal(); else if (!raf) anunciar(t('trava.segurar')); });
+  botao.addEventListener('click', () => { if (engolirClique) { engolirClique = false; return; } if (!ativo) abrir(dlg); else if (!raf) anunciar(t('trava.segurar')); });
   botao.addEventListener('pointerdown', (e) => { if (ativo) { e.preventDefault(); botao.setPointerCapture?.(e.pointerId); comecar(); } });
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) botao.addEventListener(ev, () => { if (ativo) parar(); });
   botao.addEventListener('contextmenu', (e) => { if (ativo) e.preventDefault(); });
@@ -129,7 +135,7 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
   dlg.addEventListener('close', () => { if (dlg.returnValue === 'travar') travar(); dlg.returnValue = ''; });
   conta.addEventListener('click', () => {
     desafio = novoDesafio(); pergunta.textContent = t('kids.portaoPergunta', desafio);
-    erro.textContent = ''; resposta.value = ''; dlgConta.showModal();
+    erro.textContent = ''; resposta.value = ''; abrir(dlgConta, resposta);
   });
   cancelarConta.addEventListener('click', () => dlgConta.close());
   formConta.addEventListener('submit', (ev) => {

@@ -19,7 +19,8 @@
 .trava-ativa, .trava-ativa body { overflow: hidden; overscroll-behavior: none; }
 .trava-ativa .trava-fora { opacity: .3; filter: grayscale(1); transition: opacity .25s ease; }
 
-.trava-dlg { max-width: 26rem; }
+.barra-ctrl.trava-aberta, .trava-ativa .barra-ctrl { flex-wrap: wrap; }
+.trava-dlg[open] { position: static; display: block; flex: 1 1 100%; max-width: none; margin: .5rem 0 0; box-shadow: none; }
 .trava-dica { margin-top: .5rem; border-top: 1px solid var(--borda); padding-top: .5rem; font-size: .92rem; }
 .trava-dica summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 .trava-dica h3 { font-size: .95rem; margin: .6rem 0 .2rem; }
