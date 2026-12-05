@@ -1992,10 +1992,6 @@
    "kids": true,
    "fontes": [
     {
-     "nome": "Manual do Mundo",
-     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ"
-    },
-    {
      "nome": "Gato Galactico",
      "channelId": "UCbt4SegZBQLeXMTMvnrfZtw"
     },
@@ -8334,24 +8330,19 @@
     {
      "nome": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA"
+    },
+    {
+     "nome": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ"
     }
    ],
    "episodios": [
     {
-     "videoId": "o-ZNfe5_uGc",
-     "titulo": "Por que o GÁS NATURAL pode evitar APAGÃO no Brasil?",
+     "videoId": "5LyQp4l6xuw",
+     "titulo": "Por que NÃO COLOCAMOS BATERIA em TUDO?",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 497,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "LsE3_riQux4",
-     "titulo": "VOCÊ NÃO CONTROLA AS SITUAÇÕES, SÓ SUAS REAÇÕES A ELAS?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 719,
+     "duracao": 491,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8365,29 +8356,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "U5OXEQD4qzw",
-     "titulo": "PSICÓLOGOS DEVERIAM APOIAR O LULA?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 680,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "6KbZczLmJXY",
      "titulo": "Três objetos vieram de outras estrelas. O que eles são? - @felipehime",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 5802,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "yBYWlrOUhlE",
-     "titulo": "PSICÓLOGO DE DIREITA É CONTRADITÓRIO?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 566,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8401,29 +8374,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "kUV_tq0y4pk",
-     "titulo": "QUANDO UMA CONVERSA SOBRE POLÍTICA AINDA VALE A PENA?",
+     "videoId": "LsE3_riQux4",
+     "titulo": "VOCÊ NÃO CONTROLA AS SITUAÇÕES, SÓ SUAS REAÇÕES A ELAS?",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 64,
+     "duracao": 719,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "Ssd0z1S8YIo",
-     "titulo": "67 MONSTROS que DOMINAVAM a TERRA antes dos HUMANOS!",
+     "videoId": "1-JEDHlh1xg",
+     "titulo": "COCA-COLA tira FERRUGEM ou é MITO?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 1802,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "o-ZNfe5_uGc",
+     "titulo": "Por que o GÁS NATURAL pode evitar APAGÃO no Brasil?",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 2060,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "4TRXO9T-Kx0",
-     "titulo": "NÃO COMECE COM \"VOCÊ ESTÁ ERRADO\"!",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 62,
+     "duracao": 497,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8437,29 +8410,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "sryn1hfYLTU",
-     "titulo": "O QUE FARIA VOCÊ MUDAR DE IDEIA?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 61,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "M5AvHK5k3C4",
      "titulo": "Pergunte ao Pirulla: 50 perguntas respondidas",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 1092,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "L-vWL0kXCrU",
-     "titulo": "Por que é tão difícil mudar a opinião de alguém?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 75,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8473,29 +8428,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "LtuYAub_X38",
-     "titulo": "4 FORMAS DE DEIXAR ALGUÉM AINDA MAIS CONVENCIDO DA PRÓPRIA VISÃO POLÍTICA",
+     "videoId": "U5OXEQD4qzw",
+     "titulo": "PSICÓLOGOS DEVERIAM APOIAR O LULA?",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 68,
+     "duracao": 680,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "Y8ySyQ1VPow",
-     "titulo": "PÉ de ELEFANTE de CHERNOBYL está se DESFAZENDO? O QUE VAI ACONTECER?",
+     "videoId": "XxQ484rCT0U",
+     "titulo": "Essa BACTÉRIA pode causar várias DOENÇAS!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ssd0z1S8YIo",
+     "titulo": "67 MONSTROS que DOMINAVAM a TERRA antes dos HUMANOS!",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 540,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "o8ocigg6E10",
-     "titulo": "6 SINAIS DE SAÚDE MENTAL DE ACORDO COM CARL ROGERS",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 72,
+     "duracao": 2060,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8509,29 +8464,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "B-FHz4cj4YM",
-     "titulo": "VOCÊ TEM LIVRE-ARBÍTRIO OU NÃO?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 691,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "AfO0QyXyDzM",
      "titulo": "O que é, e o que NÃO é FÍSICA QUÂNTICA - Prof. César Lenzi",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 6785,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "Z8muFwpQggw",
-     "titulo": "O AQUECIMENTO GLOBAL ESTÁ MUDANDO SUA MENTE?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 626,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8545,29 +8482,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "jMjPAkT6SG0",
-     "titulo": "O QUE COLOCA CRIANÇAS EM RISCO (E O QUE PROTEGE)",
+     "videoId": "yBYWlrOUhlE",
+     "titulo": "PSICÓLOGO DE DIREITA É CONTRADITÓRIO?",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 714,
+     "duracao": 566,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "hoLpR57ofU4",
-     "titulo": "A VIDA e a MORTE do PLANETA TERRA - Do PRIMEIRO ao ÚLTIMO DIA",
+     "videoId": "zJFNgELCh28",
+     "titulo": "ESCONDEMOS um TESOURO na AVENIDA PAULISTA!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 209,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Y8ySyQ1VPow",
+     "titulo": "PÉ de ELEFANTE de CHERNOBYL está se DESFAZENDO? O QUE VAI ACONTECER?",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 3188,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "D_CVDT1qbvQ",
-     "titulo": "O CHATGPT É UM BOM TERAPEUTA?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 783,
+     "duracao": 540,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8581,29 +8518,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "-8Ny_kSiQ6g",
-     "titulo": "6 SINAIS DE UM SEM NOÇÃO",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 678,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "ogub_Unxudk",
      "titulo": "POR QUE A MEGAFAUNA SOBREVIVEU NA ÁFRICA? - @Zoomundo",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 7343,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "OuUN7bVbwN0",
-     "titulo": "COMO O CAPITALISMO AFETA SUA MENTE (E A PSICOLOGIA)",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 736,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8617,29 +8536,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "CZ9kP5bXLcI",
-     "titulo": "5 SINAIS DE RIGIDEZ COGNITVA",
+     "videoId": "kUV_tq0y4pk",
+     "titulo": "QUANDO UMA CONVERSA SOBRE POLÍTICA AINDA VALE A PENA?",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 705,
+     "duracao": 64,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "OeXhPMhTUBI",
-     "titulo": "CIENTISTAS ENCONTRARAM A ARCA DE NOÉ? A Nova Descoberta na Turquia",
+     "videoId": "tRMHQTTDiSU",
+     "titulo": "ESCONDEMOS um TESOURO na PAULISTA!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hoLpR57ofU4",
+     "titulo": "A VIDA e a MORTE do PLANETA TERRA - Do PRIMEIRO ao ÚLTIMO DIA",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 617,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "qfB4YxWrCnk",
-     "titulo": "DESABAFAR FAZ BEM MESMO?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 631,
+     "duracao": 3188,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8653,29 +8572,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "zYqcpwYgPow",
-     "titulo": "SER HOMEM NÃO É FÁCIL",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 673,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "nY0CYXBBef0",
      "titulo": "ESPECIAL HALLOWEEN - ANA BONASSA (@nuncavi1cientista)",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 6815,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "JyH3CAen_H8",
-     "titulo": "LANCEI MAIS UM LIVRO, O \"PARA SEUS DIAS MAIS DIFÍCEIS\"!",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 1023,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8689,29 +8590,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "0r2LPpe5uG0",
-     "titulo": "POR QUE HOMENS MAT4M TANTAS MULHERES NO BRASIL?",
+     "videoId": "4TRXO9T-Kx0",
+     "titulo": "NÃO COMECE COM \"VOCÊ ESTÁ ERRADO\"!",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 536,
+     "duracao": 62,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "bCTlF0Jpss8",
-     "titulo": "14 SINAIS do SEU CORPO que VOCÊ NÃO DEVE IGNORAR",
+     "videoId": "tNKShSG6ewE",
+     "titulo": "O que uma BORBOLETA tem a ver com um TORNADO?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 151,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OeXhPMhTUBI",
+     "titulo": "CIENTISTAS ENCONTRARAM A ARCA DE NOÉ? A Nova Descoberta na Turquia",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 612,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "Fw4-bRcv8xA",
-     "titulo": "VOCÊ NÃO É TÃO IMPORTANTE ASSIM (E ISSO É ÓTIMO)",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 1096,
+     "duracao": 617,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8725,29 +8626,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "wQ-dnrxmvQs",
-     "titulo": "A LEITURA MENTAL PODE ARRUINAR SUAS RELAÇÕES",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 1209,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "PZOiqvIOwYk",
      "titulo": "O que são os OVNIS liberados pelo governo dos EUA? - @CanaldoSchwarza",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 3716,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "lkhBGZnJ9kA",
-     "titulo": "3 FATOS SOBRE VÍCI0 EM DR0GAS",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 158,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8761,29 +8644,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "hK1r8HCsRQ8",
-     "titulo": "O TAL DO \"SEGREDO\" DO SUCESSO",
+     "videoId": "sryn1hfYLTU",
+     "titulo": "O QUE FARIA VOCÊ MUDAR DE IDEIA?",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 448,
+     "duracao": 61,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "fBCyP35nE3E",
-     "titulo": "16 MOMENTOS PERTURBADORES da HISTÓRIA",
+     "videoId": "y53uJbnzvjs",
+     "titulo": "COMEMOS um OVO de 100 ANOS!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 1482,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bCTlF0Jpss8",
+     "titulo": "14 SINAIS do SEU CORPO que VOCÊ NÃO DEVE IGNORAR",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 2599,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "eEWC1iaJrRk",
-     "titulo": "DINHEIRO COMPRA FELICIDADE SIM!",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 836,
+     "duracao": 612,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8797,29 +8680,11 @@
      "madeForKids": false
     },
     {
-     "videoId": "WuAzvBRhA_I",
-     "titulo": "O QUE É ALEXITIMIA?",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 1097,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "sQkpGsqUjys",
      "titulo": "ELEIÇÃO: AS PROPOSTAS PARA AS UNIVERSIDADES - @Betolindneryt (CAFÉ COM DARWIN)",
      "canal": "Canal do Pirulla",
      "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
      "duracao": 11308,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "CHY3R7cX1jk",
-     "titulo": "EU CANSEI DAS REDES SOCIAIS",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 1516,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8833,29 +8698,29 @@
      "madeForKids": false
     },
     {
-     "videoId": "HPkya74S4I4",
-     "titulo": "COMO AJUDAR PESSOAS QUE ESTÃO DEPRESSIVAS?",
+     "videoId": "L-vWL0kXCrU",
+     "titulo": "Por que é tão difícil mudar a opinião de alguém?",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 568,
+     "duracao": 75,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "YkFClXIwIko",
-     "titulo": "POR QUE foi tão DIFÍCIL INVENTAR A TV COLORIDA?",
+     "videoId": "lCZ1zWWwiss",
+     "titulo": "PQ SOVIÉTICOS DESISTIRAM do BURACO mais FUNDO do PLANETA?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 1274,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fBCyP35nE3E",
+     "titulo": "16 MOMENTOS PERTURBADORES da HISTÓRIA",
      "canal": "Você Sabia?",
      "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 687,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
-     "videoId": "D0VhzJC2DEs",
-     "titulo": "COMO VOCÊ ATRAI AQUILO QUE MAIS TEMIA SEM PERCEBER",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 613,
+     "duracao": 2599,
      "embeddable": true,
      "madeForKids": false
     },
@@ -8869,15 +8734,6 @@
      "madeForKids": false
     },
     {
-     "videoId": "oO6iSA5ko5E",
-     "titulo": "O GRANDE ESTIGMA DO BORDERLINE",
-     "canal": "Minutos Psíquicos",
-     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 1149,
-     "embeddable": true,
-     "madeForKids": false
-    },
-    {
      "videoId": "chB-XQBTrm4",
      "titulo": "Pirula fala sobre o AVC pela primeira vez",
      "canal": "Canal do Pirulla",
@@ -8887,16 +8743,60 @@
      "madeForKids": false
     },
     {
-     "videoId": "16raDCVx3cM",
-     "titulo": "ÚLTIMA LIVE DE 2023 - LIVES PSÍQUICAS #25",
+     "videoId": "0wTtdo63nTQ",
+     "titulo": "LULA FEZ JAZZ NO FLOW",
+     "canal": "Meteoro Brasil",
+     "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
+     "duracao": 482,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LtuYAub_X38",
+     "titulo": "4 FORMAS DE DEIXAR ALGUÉM AINDA MAIS CONVENCIDO DA PRÓPRIA VISÃO POLÍTICA",
      "canal": "Minutos Psíquicos",
      "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
-     "duracao": 4465,
+     "duracao": 68,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rgXLT8AHubo",
+     "titulo": "NÃO é SÓ TAMANHO! QUAL a DIFERENÇA entre o CAMINHÃO e o CARRO?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YkFClXIwIko",
+     "titulo": "POR QUE foi tão DIFÍCIL INVENTAR A TV COLORIDA?",
+     "canal": "Você Sabia?",
+     "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
+     "duracao": 687,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qNOmjFqKFPw",
+     "titulo": "FORA, IANQUES! - Eduardo Bueno",
+     "canal": "Buenas Ideias",
+     "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
+     "duracao": 1726,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bdC2bnvH7iE",
+     "titulo": "TUDO SOBRE PALEOARTE - @the_mingau (MUNDO DOS MORTOS)",
+     "canal": "Canal do Pirulla",
+     "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
+     "duracao": 14783,
      "embeddable": true,
      "madeForKids": false
     }
    ],
-   "deslocamento": 0,
    "classificacao": "livre"
   },
   {
