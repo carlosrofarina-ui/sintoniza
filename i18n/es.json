@@ -162,7 +162,11 @@
   },
   "rodape": {
     "aviso": "",
-    "saude": "Estado de los canales"
+    "saude": "Estado de los canales",
+    "privacidade": "Privacidad",
+    "termos": "Términos de uso",
+    "criadores": "Para creadores",
+    "links": "Enlaces del sitio"
   },
   "hero": {
     "titulo": "",
@@ -185,5 +189,13 @@
     "disponivel": "Nueva versión disponible",
     "atualizar": "Actualizar",
     "depois": "Descartar aviso"
+  },
+  "legal": {
+    "voltar": "Volver a la TV",
+    "rascunho": "Borrador — revisar con abogado antes de publicar.",
+    "atualizado": "Última actualización",
+    "privacidade": "Política de privacidad",
+    "termos": "Términos de uso",
+    "criadores": "Para creadores"
   }
 }

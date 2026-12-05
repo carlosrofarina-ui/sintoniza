@@ -452,3 +452,8 @@ select { border-radius: 12px; background: var(--solido); }
   .filtros::-webkit-scrollbar { display: none; }
   .filtros .botao { flex: none; scroll-snap-align: start; white-space: nowrap; }
 }
+/* Anúncio fora do bloco do player, com distância mínima; rodapé com links legais */
+.anuncio-player { margin-block-start: 2rem; justify-self: center; }
+.rodape-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.rodape-links a { color: var(--texto-2); font-size: .8rem; padding-block: .35rem; }
+.rodape-links a:hover { color: var(--sinal-texto); }

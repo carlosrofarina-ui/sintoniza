@@ -1,3 +1,5 @@
 {
-  "ads": { "enabled": false, "client": "", "slots": { "player": "", "guia": "" } }
+  "ads": { "enabled": false, "client": "", "slots": { "player": "", "guia": "" } },
+  "consentimento": { "cmp": false },
+  "contato": { "email": "CONTATO_EMAIL" }
 }

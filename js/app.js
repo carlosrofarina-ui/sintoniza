@@ -24,7 +24,7 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
-let player, guia, recursos, zap; // recurso:foco-lembretes (recursos), recurso:zapping (zap)
+let player, guia, recursos, zap, anuncios; // recurso:foco-lembretes (recursos), recurso:zapping (zap)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -39,7 +39,7 @@ function traduzirPagina() {
 }
 
 async function carregarConfig() {
-  try { const r = await fetch('config.json', { cache: 'no-cache' }); if (r.ok) { const c = await r.json(); return { ...CONFIG_PADRAO, ...c, ads: { ...CONFIG_PADRAO.ads, ...c.ads } }; } } catch { /* usa padrão */ }
+  try { const r = await fetch('config.json', { cache: 'no-cache' }); if (r.ok) { const c = await r.json(); return { ...CONFIG_PADRAO, ...c, ads: { ...CONFIG_PADRAO.ads, ...c.ads }, consentimento: { ...CONFIG_PADRAO.consentimento, ...c.consentimento } }; } } catch { /* usa padrão */ }
   return CONFIG_PADRAO;
 }
 
@@ -49,6 +49,7 @@ function sintonizar(id) {
   const c = canalPorId(id);
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.moldura'));
   estado.atual = c;
+  anuncios?.aplicar(c);
   const agora = Date.now();
   const p = pularFalhas(c, pontoAtual(c, estado.epocaMs, agora), falhas, agora);
   semSinal(p ? null : c);
@@ -305,7 +306,7 @@ async function iniciar() {
   catch { $('player').replaceChildren(Object.assign(document.createElement('p'), { className: 'player-msg', textContent: t('player.erroGrade') })); return; }
   estado.epocaMs = Date.parse(estado.grade.epoca);
   estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
-  montarAnuncios(config, modoKids, t);
+  anuncios = montarAnuncios(config, modoKids, t);
   if (modoKids) montarKids();
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
