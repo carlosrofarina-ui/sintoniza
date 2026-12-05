@@ -22,8 +22,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # local = casca nos assets do APK (escolhida); remota = server.url (comparação do spike)
-        variante: [local, remota]
+        # Spike: local = assets em https://localhost; dominio = assets servidos sob o hostname do site;
+        # ua = dominio + user agent sem o marcador "wv"; remota = server.url (sem diagnóstico).
+        variante: [local, dominio, ua, remota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,10 +34,16 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run copiar
-      - name: Variante remota (server.url)
-        if: matrix.variante == 'remota'
+      - name: Variante do spike
+        env: { V: '${{ matrix.variante }}', H: sintoniza.38.49.216.109.sslip.io }
         run: |
-          jq '.server.url = "https://sintoniza.38.49.216.109.sslip.io"' capacitor.config.json > c.json && mv c.json capacitor.config.json
+          UA='Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36'
+          case "$V" in
+            dominio) jq --arg h "$H" '.server.hostname = $h' ;;
+            ua) jq --arg h "$H" --arg ua "$UA" '.server.hostname = $h | .overrideUserAgent = $ua' ;;
+            remota) jq --arg h "$H" '.server.url = "https://" + $h' ;;
+            *) cat ;;
+          esac < capacitor.config.json > c.json && mv c.json capacitor.config.json && cat capacitor.config.json
       - run: npx cap sync android
       - name: Ícone e splash provisórios (img/icone-512.png)
         run: |
@@ -57,11 +64,11 @@ jobs:
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    continue-on-error: ${{ matrix.variante == 'remota' }}
+    continue-on-error: ${{ matrix.variante != 'local' }}
     strategy:
       fail-fast: false
       matrix:
-        variante: [local, remota]
+        variante: [local, dominio, ua, remota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
