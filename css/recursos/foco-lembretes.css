@@ -7,7 +7,8 @@
 .rec-foco {
   position: absolute; inset: 0 0 0 auto; width: min(24rem, 100%); z-index: 2; overflow-y: auto;
   display: grid; align-content: start; gap: .75rem; padding: .9rem 1.25rem 1rem;
-  background: color-mix(in srgb, var(--superficie) 94%, transparent); color: var(--texto);
+  background: color-mix(in srgb, var(--solido, var(--superficie)) 90%, transparent); color: var(--texto);
+  -webkit-backdrop-filter: var(--vidro, none); backdrop-filter: var(--vidro, none);
   border-inline-start: 1px solid var(--borda);
 }
 /* Celular: o vídeo é baixo demais para sobrepor — o painel desce para baixo do player, dentro da moldura. */
@@ -34,7 +35,6 @@
 .rec-agulha::after { content: ""; position: absolute; top: 0; bottom: -1px; left: calc(var(--p) * (100% - 3px)); width: 3px; border-radius: 2px; background: var(--sinal);
   transition: left 1s linear; }
 .rec-acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
-.rec-acoes .botao-forte:hover { background: var(--sinal); color: #1D2142; filter: brightness(1.08); } /* .botao:hover do app apagaria o contraste */
 .rec-ajustes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--texto-2); }
 .rec-ajustes p { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: .35rem 0; }
 .rec-ajustes input[type="number"] { width: 5rem; min-height: 44px; padding: .3rem .5rem; border: 1px solid var(--borda); border-radius: var(--r-1); background: var(--fundo); }
@@ -58,7 +58,7 @@
 .rec-amb-info p { margin: 0; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
 .rec-amb-relogio { font-family: var(--condensada); font-stretch: condensed; font-weight: 700; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .rec-amb-seguir { font-size: clamp(1rem, 1.6vw, 1.35rem); opacity: .9; }
-.rec-amb-sair { pointer-events: auto; background: rgb(29 33 66 / .85); color: #ECEBF6; }
+.rec-amb-sair { pointer-events: auto; }
 .moldura.rec-ocioso { cursor: none; }
 .moldura.rec-ocioso .rec-amb-sair { opacity: 0; }
 .moldura.rec-ocioso .rec-amb { background: none; }
@@ -67,7 +67,7 @@
 /* ---------- Lembretes ---------- */
 .rec-lembrar { margin-top: .6rem; }
 .rec-lembrar[aria-pressed="true"] svg { fill: currentColor; }
-.rec-dialogo { width: min(32rem, calc(100vw - 2rem)); border: 1px solid var(--borda); border-radius: var(--r-2); background: var(--superficie); color: var(--texto); padding: 1.25rem; }
+.rec-dialogo { width: min(32rem, calc(100vw - 2rem)); border: 1px solid var(--borda); border-radius: var(--r-2); background: var(--solido, var(--superficie)); color: var(--texto); padding: 1.25rem; }
 .rec-dialogo::backdrop { background: rgb(0 0 0 / .55); }
 .rec-dialogo h2 { margin: 0 0 .25rem; font-family: var(--condensada); }
 .rec-nota { margin: 0 0 1rem; color: var(--texto-2); font-size: .9rem; }
@@ -78,7 +78,7 @@
 .rec-dialogo-acoes { display: flex; justify-content: flex-end; margin-top: 1rem; }
 
 .rec-toasts { position: fixed; z-index: 60; inset: auto 1rem 1rem auto; display: grid; gap: .5rem; max-width: min(24rem, calc(100vw - 2rem)); }
-.rec-toast { margin: 0; padding: .75rem 1rem; border-radius: var(--r-1); background: var(--superficie-2); color: var(--texto);
-  border-inline-start: 4px solid var(--sinal-texto); box-shadow: 0 6px 20px rgb(0 0 0 / .3); }
+.rec-toast { margin: 0; padding: .75rem 1rem; border-radius: var(--r-1); background: var(--solido, var(--superficie-2)); color: var(--texto);
+  border: 1px solid var(--borda); border-inline-start: 4px solid var(--sinal-texto); box-shadow: 0 6px 20px rgb(0 0 0 / .3); }
 
 @media (prefers-reduced-motion: reduce) { .rec-agulha::after, .rec-amb { transition: none; } }
