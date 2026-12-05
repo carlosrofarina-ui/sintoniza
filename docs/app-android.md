@@ -57,3 +57,22 @@ cd app && npm ci && npm run android:debug   # APK em android/app/build/outputs/a
   `app/package.json` (`dependencies` + `capacitorPlugins.lista`).
 - No site, código nativo só por detecção: `window.Capacitor?.isNativePlatform?.()`.
 - Nunca versionar keystore/senhas (`app/.gitignore` bloqueia `*.jks`/`*.keystore`).
+
+## Resultado do spike (2026-12-05) — bloqueado pelo ambiente do CI
+
+Run: https://github.com/carlosrofarina-ui/sintoniza/actions/runs/47582757899
+
+| Variante | Origin | Resultado no emulador (GitHub Actions) |
+|---|---|---|
+| local | https://localhost | BUFFERING (3) → erro 150 em todo canal |
+| pacote | https://app.sintonizaplay | BUFFERING (3) → erro 150 |
+| ua | app.sintonizaplay + UA sem "wv" | BUFFERING (3) → erro 150 |
+| remota | site via server.url | "Este vídeo não pode ser exibido aqui" (screenshot) |
+| **controle** | site real em Chromium desktop no runner | **erro 150 também** |
+| controle na VPS | site real em Chromium (mesmo script) | **PLAYING (1)** |
+
+Conclusão: o erro 150 vem da rede do GitHub Actions (IPs de datacenter recusados pelo YouTube),
+não do WebView nem do origin: o mesmo site falha em Chromium puro no runner e toca da VPS. O WebView
+carrega a IFrame API, cria o player e recebe eventos em todas as variantes. **Ainda não está provado
+que o vídeo toca no WebView.** Próximo passo possível: APK num aparelho real, ou o emulador do CI com saída pela VPS (exige
+um proxy na VPS: decisão do dono).
