@@ -31,7 +31,7 @@ let player, guia, recursos, zap, anuncios, chFaixa; // recurso:foco-lembretes (r
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
 const hora = (ms) => new Date(ms).toLocaleTimeString(idioma, { hour: '2-digit', minute: '2-digit' });
-const aviso = (msg) => { $('aviso').textContent = msg; };
+const aviso = (msg) => { $('aviso').classList.remove('sr'); $('aviso').textContent = msg; };
 
 function traduzirPagina() {
   raiz.lang = idioma;
@@ -81,10 +81,10 @@ function sintonizar(id) {
 let avisoTimer;
 /** Aviso discreto na faixa abaixo do vídeo (nunca sobre o iframe); some sozinho e vai também para a região de status. */
 function avisoPlayer(msg) {
-  const m = document.querySelector('.faixa-tv');
+  const m = document.querySelector('.faixa-meio') ?? document.querySelector('.faixa-tv'); // recurso:ch-faixa: no centro, entre CH− e CH+
   let a = m.querySelector('.aviso-player');
   if (!a) { a = Object.assign(document.createElement('p'), { className: 'aviso-player' }); a.setAttribute('aria-hidden', 'true'); m.append(a); }
-  a.textContent = msg; a.hidden = false; aviso(msg);
+  a.textContent = msg; a.hidden = false; aviso(msg); $('aviso').classList.add('sr'); // um só aviso visível (o da faixa); #aviso fica só p/ leitor de tela
   clearTimeout(avisoTimer); avisoTimer = setTimeout(() => { a.hidden = true; }, 6000);
 }
 
