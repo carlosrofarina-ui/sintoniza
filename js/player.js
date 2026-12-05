@@ -16,8 +16,8 @@ function carregarApi() {
 }
 
 export class Player {
-  constructor(elemento, { aoTerminar, aoErro, idioma = 'pt-BR', legendas = false } = {}) {
-    this.el = elemento; this.aoTerminar = aoTerminar; this.aoErro = aoErro;
+  constructor(elemento, { aoTerminar, aoErro, idioma = 'pt-BR', legendas = false, aoEstado } = {}) {
+    this.el = elemento; this.aoTerminar = aoTerminar; this.aoErro = aoErro; this.aoEstado = aoEstado;
     this.idioma = idioma; this.legendas = legendas; // legenda: desligada salvo preferência do usuário
     this.yt = null; this.mudo = true; this.volumeMax = 100;
   }
@@ -32,7 +32,7 @@ export class Player {
         playerVars: { autoplay: 1, ...(startSeconds == null ? {} : { start: Math.floor(startSeconds) }), playsinline: 1, rel: 0, mute: 1, ...varsLegenda(this.idioma, this.legendas) },
         events: {
           onReady: () => { this.#aplicarSom(); this.#aplicarLegendas(); this.yt.playVideo(); resolve(); },
-          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) this.aoTerminar?.(); },
+          onStateChange: (e) => { this.aoEstado?.(e.data); if (e.data === YT.PlayerState.ENDED) this.aoTerminar?.(); },
           onError: (e) => this.aoErro?.(e.data),
         },
       });
@@ -47,6 +47,7 @@ export class Player {
   limitarVolume(max) { this.volumeMax = max; this.#aplicarSom(); }
   /** Liga/desliga legendas do YouTube (módulo captions). Retorna o novo estado. */
   alternarLegendas() { this.legendas = !this.legendas; this.#aplicarLegendas(); return this.legendas; }
+  retomar() { this.yt?.playVideo?.(); }
   parar() { this.yt?.stopVideo?.(); }
   #aplicarLegendas() {
     if (!this.yt?.loadModule) return;

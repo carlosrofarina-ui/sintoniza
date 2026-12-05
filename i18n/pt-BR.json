@@ -203,5 +203,23 @@
   },
   "chFaixa": {
     "acoes": "Modos de exibição"
+  },
+  "trava": {
+    "grupo": "Trava infantil",
+    "ativar": "Travar toque (trava infantil)",
+    "segurar": "Trava ativa. Segure o cadeado por 3 segundos para destravar",
+    "usarConta": "Destravar com conta",
+    "destravar": "Destravar",
+    "titulo": "Travar o toque?",
+    "explica": "Os botões, a rolagem e a troca de canal ficam bloqueados e, se o vídeo for pausado, ele volta a tocar sozinho. Para destravar, um adulto segura o cadeado por 3 segundos ou responde a uma conta.",
+    "dicaTitulo": "Travar também o toque no vídeo",
+    "dicaIntro": "O player do YouTube não pode ser coberto. Para bloquear o toque nele, use o recurso do aparelho:",
+    "android": "Fixar app",
+    "iphone": "Acesso Guiado",
+    "passosAndroid": "Configurações › Segurança › Fixar app: ative | Abra os apps recentes, toque no ícone do Sintoniza › Fixar | Para soltar: segure Voltar + Visão geral",
+    "passosIphone": "Ajustes › Acessibilidade › Acesso Guiado: ative e crie um código | No Sintoniza, clique 3 vezes no botão lateral › Iniciar | Para sair: clique 3 vezes e digite o código",
+    "confirmar": "Travar",
+    "ativada": "Trava infantil ativada",
+    "desativada": "Trava infantil desativada"
   }
 }
