@@ -22,13 +22,52 @@
    "categoria": "kids",
    "idioma": "pt",
    "kids": true,
-   "videos": [
-    "ky53h68zgCA",
-    "96QRhdSpBWU",
-    "1IVHsvPqEkA",
-    "uB6SiBInwK0",
-    "D3LZ-ZeZeoo",
-    "qRjEa67vzV0"
+   "fontes": [
+    {
+     "nome": "Turma da Mônica",
+     "videoExemplo": "ky53h68zgCA",
+     "channelId": "UCV4XcEqBswMCryorV_gNENw"
+    },
+    {
+     "nome": "Mundo Bita",
+     "videoExemplo": "96QRhdSpBWU",
+     "channelId": "UC0cGVh96osM7yqMu0ENSKKQ"
+    },
+    {
+     "nome": "Palavra Cantada",
+     "videoExemplo": "1IVHsvPqEkA",
+     "channelId": "UCGs6qb1ohFhDzeHbYeJlsAA"
+    },
+    {
+     "nome": "ZiS",
+     "videoExemplo": "uB6SiBInwK0",
+     "channelId": "UCOTrtO54roYEm9C8Tgxnjdg"
+    },
+    {
+     "nome": "Peppa Pig (PT)",
+     "videoExemplo": "UfuQeDSlhag",
+     "channelId": "UCvD9GB-E4q_TuMpwUtFBhLA"
+    },
+    {
+     "nome": "Bia&Nino",
+     "videoExemplo": "qRjEa67vzV0",
+     "channelId": "UCerEuo5beXIb--qBaiDhSQA"
+    },
+    {
+     "nome": "O Show da Luna!",
+     "videoExemplo": "D3LZ-ZeZeoo",
+     "channelId": "UC-adUJnjdrRnRlOJGoDtTqw"
+    },
+    {
+     "nome": "Gugu DadaTV",
+     "videoExemplo": "QRj2sYOmwnE",
+     "channelId": "UCtK643oS4BsoYJPoyxFLC_w"
+    },
+    {
+     "nome": "Pocoyo Brasil",
+     "videoExemplo": "D6CV3MFCSrA",
+     "channelId": "UCEnXFTwKRy4zSafAGPkooNA"
+    }
    ]
   },
   {
@@ -38,11 +77,32 @@
    "categoria": "kids",
    "idioma": "pt",
    "kids": true,
-   "videos": [
-    "y53uJbnzvjs",
-    "2mADWTE2hLg",
-    "BnJPBv14G_k",
-    "VpH7f6BumA0"
+   "fontes": [
+    {
+     "nome": "Manual do Mundo",
+     "videoExemplo": "y53uJbnzvjs",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ"
+    },
+    {
+     "nome": "Gato Galactico",
+     "videoExemplo": "2mADWTE2hLg",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw"
+    },
+    {
+     "nome": "Toobys Português",
+     "videoExemplo": "BnJPBv14G_k",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw"
+    },
+    {
+     "nome": "Bento e Totó",
+     "videoExemplo": "VpH7f6BumA0",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg"
+    },
+    {
+     "nome": "O Diário de Mika",
+     "videoExemplo": "tOqF3du7JBM",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g"
+    }
    ]
   },
   {
@@ -52,12 +112,57 @@
    "categoria": "tech",
    "idioma": "pt",
    "kids": false,
-   "videos": [
-    "HEaIsKm-pao",
-    "vGuqKIRWosk",
-    "S9uPNppGsGo",
-    "QZ2nyxzZXPY",
-    "DqTITcMq68k"
+   "fontes": [
+    {
+     "nome": "Fabio Akita",
+     "videoExemplo": "HEaIsKm-pao",
+     "channelId": "UCib793mnUOhWymCh2VJKplQ"
+    },
+    {
+     "nome": "Código Fonte TV",
+     "videoExemplo": "vGuqKIRWosk",
+     "channelId": "UCFuIUoyHB12qpYa8Jpxoxow"
+    },
+    {
+     "nome": "Renato Augusto",
+     "videoExemplo": "m_anIoKW7Jg",
+     "channelId": "UC9iusg9ZUmiSqXmppE9J1IQ"
+    },
+    {
+     "nome": "Curso em Vídeo / Gustavo Guanabara",
+     "videoExemplo": "S9uPNppGsGo",
+     "channelId": "UCrWvhVmt0Qac3HgsjQK62FQ"
+    },
+    {
+     "nome": "Fernanda Kipper",
+     "videoExemplo": "YY_hf0FOIcU",
+     "channelId": "UCpKvMmsF6QrkVr_zWaLGK-A"
+    },
+    {
+     "nome": "Attekita Dev",
+     "videoExemplo": "coM7enZIFvI",
+     "channelId": "UCetRsdZxDQDcgVDJd6erz6g"
+    },
+    {
+     "nome": "Rafaella Ballerini",
+     "videoExemplo": "DqTITcMq68k",
+     "channelId": "UC_-uuuZbY0AAt9CViNzvc-Q"
+    },
+    {
+     "nome": "Filipe Deschamps",
+     "videoExemplo": "r18Bvr3Dyfg",
+     "channelId": "UCU5JicSrEM5A63jkJ2QvGYw"
+    },
+    {
+     "nome": "Diolinux",
+     "videoExemplo": "QZ2nyxzZXPY",
+     "channelId": "UCEf5U1dB5a2e2S-XUlnhxSA"
+    },
+    {
+     "nome": "Lucas Montano",
+     "videoExemplo": "smSMfq2Pphc",
+     "channelId": "UCyHOBY6IDZF9zOKJPou2Rgg"
+    }
    ]
   },
   {
@@ -67,13 +172,52 @@
    "categoria": "tech",
    "idioma": "en",
    "kids": false,
-   "videos": [
-    "aircAruvnKk",
-    "dX9CGRZwD-w",
-    "BTjxUS_PylA",
-    "ySN5Wnu88nE",
-    "kRlSFm519Bo",
-    "ms8uu0zeU88"
+   "fontes": [
+    {
+     "nome": "Technology Connections",
+     "videoExemplo": "ms8uu0zeU88",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q"
+    },
+    {
+     "nome": "Branch Education",
+     "videoExemplo": "dX9CGRZwD-w",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ"
+    },
+    {
+     "nome": "ByteByteGo",
+     "videoExemplo": "BTjxUS_PylA",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw"
+    },
+    {
+     "nome": "Web Dev Simplified",
+     "videoExemplo": "mUdAoSwJ8Uw",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw"
+    },
+    {
+     "nome": "CS50",
+     "videoExemplo": "2WtPyqwTLKM",
+     "channelId": "UCcabW7890RKJzL968QWEykA"
+    },
+    {
+     "nome": "Computerphile",
+     "videoExemplo": "ySN5Wnu88nE",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA"
+    },
+    {
+     "nome": "3Blue1Brown",
+     "videoExemplo": "aircAruvnKk",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw"
+    },
+    {
+     "nome": "Ben Eater",
+     "videoExemplo": "kRlSFm519Bo",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA"
+    },
+    {
+     "nome": "Stuff Made Here",
+     "videoExemplo": "2OfjZ3ORJfc",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ"
+    }
    ]
   },
   {
@@ -83,11 +227,37 @@
    "categoria": "ciencia",
    "idioma": "pt",
    "kids": false,
-   "videos": [
-    "8UqNVzY0EVg",
-    "B_hS-zAbklk",
-    "e7w9JpuSL4k",
-    "hfTx75Do99E"
+   "fontes": [
+    {
+     "nome": "Ciência Todo Dia",
+     "videoExemplo": "8UqNVzY0EVg",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g"
+    },
+    {
+     "nome": "SpaceToday",
+     "videoExemplo": "B_hS-zAbklk",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A"
+    },
+    {
+     "nome": "Mundo Sem Fim",
+     "videoExemplo": "_tKxoqeP33s",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q"
+    },
+    {
+     "nome": "DW Brasil",
+     "videoExemplo": "OYNchdlp8IY",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww"
+    },
+    {
+     "nome": "Planeta Aves",
+     "videoExemplo": "hfTx75Do99E",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg"
+    },
+    {
+     "nome": "Nerdologia",
+     "videoExemplo": "e7w9JpuSL4k",
+     "channelId": "UClu474HMt895mVxZdlIHXEA"
+    }
    ]
   },
   {
@@ -97,12 +267,52 @@
    "categoria": "ciencia",
    "idioma": "en",
    "kids": false,
-   "videos": [
-    "Cyl3X88KEgg",
-    "DxL2HoqLbyA",
-    "pZh5BWCNmmE",
-    "dDl7g_2x74Q",
-    "FIuItUNbmOA"
+   "fontes": [
+    {
+     "nome": "Kurzgesagt",
+     "videoExemplo": "Cyl3X88KEgg",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q"
+    },
+    {
+     "nome": "Astrum",
+     "videoExemplo": "pZh5BWCNmmE",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw"
+    },
+    {
+     "nome": "DW Documentary",
+     "videoExemplo": "FIuItUNbmOA",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q"
+    },
+    {
+     "nome": "Free Documentary Nature",
+     "videoExemplo": "5xdZNHf5T2k",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg"
+    },
+    {
+     "nome": "Veritasium",
+     "videoExemplo": "DxL2HoqLbyA",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA"
+    },
+    {
+     "nome": "SmarterEveryDay",
+     "videoExemplo": "Bh7Xf3Ox7K8",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA"
+    },
+    {
+     "nome": "CrashCourse",
+     "videoExemplo": "Yocja_N5s1I",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q"
+    },
+    {
+     "nome": "TED-Ed",
+     "videoExemplo": "9N8hsXQapjY",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA"
+    },
+    {
+     "nome": "Numberphile",
+     "videoExemplo": "dDl7g_2x74Q",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A"
+    }
    ]
   },
   {
@@ -112,10 +322,27 @@
    "categoria": "musica",
    "idioma": "en",
    "kids": false,
-   "videos": [
-    "lTRiuFIWV54",
-    "lCOF9LN_Zxs",
-    "neV3EPgvZ3g"
+   "fontes": [
+    {
+     "nome": "Lofi Girl",
+     "videoExemplo": "lTRiuFIWV54",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow"
+    },
+    {
+     "nome": "Cafe Music BGM",
+     "videoExemplo": "neV3EPgvZ3g",
+     "channelId": "UCJhjE7wbdYAae1G25m0tHAA"
+    },
+    {
+     "nome": "Soothing Relaxation",
+     "videoExemplo": "lCOF9LN_Zxs",
+     "channelId": "UCjzHeG1KWoonmf9d5KBvSiw"
+    },
+    {
+     "nome": "Halidon Classical",
+     "videoExemplo": "Rb0UmrCXxVA",
+     "channelId": "UCyOfqgtsQaM3S-VZnsYnHjQ"
+    }
    ]
   },
   {
@@ -125,11 +352,37 @@
    "categoria": "musica",
    "idioma": "pt",
    "kids": false,
-   "videos": [
-    "Lxn4T-K8FMM",
-    "KXwZMMvs4C4",
-    "ZmUENUZx2w0",
-    "J5vFMnMvW78"
+   "fontes": [
+    {
+     "nome": "Instrumental Sesc Brasil",
+     "videoExemplo": "Lxn4T-K8FMM",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ"
+    },
+    {
+     "nome": "Sofar Sounds",
+     "videoExemplo": "KXwZMMvs4C4",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A"
+    },
+    {
+     "nome": "Scary Pockets",
+     "videoExemplo": "ZmUENUZx2w0",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw"
+    },
+    {
+     "nome": "Postmodern Jukebox",
+     "videoExemplo": "m3lF2qEA2cw",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg"
+    },
+    {
+     "nome": "NPR Music (Tiny Desk)",
+     "videoExemplo": "j82L3pLjb_0",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A"
+    },
+    {
+     "nome": "KEXP",
+     "videoExemplo": "J5vFMnMvW78",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA"
+    }
    ]
   }
  ]

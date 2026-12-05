@@ -5,9 +5,11 @@ Uso:
   YOUTUBE_API_KEY=... python3 scripts/montar_grade.py [--fontes data/fontes.json] [--saida data/grade.json]
   python3 scripts/montar_grade.py --validar data/grade.json   # checagem offline, sem chave
 
-Mantém só vídeos públicos com status.embeddable == true.
+Resolve channelIds, lê a playlist de uploads de cada criador e mantém só vídeos
+públicos, incorporáveis, não-live e com duração >= 60 s, até ~24 h por canal.
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -15,8 +17,12 @@ import sys
 import urllib.parse
 import urllib.request
 
-API = "https://www.googleapis.com/youtube/v3/videos"
+BASE = "https://www.googleapis.com/youtube/v3"
+API = BASE + "/videos"
 LOTE = 50
+MIN_SEGUNDOS = 60        # abaixo disso é short
+MAX_PAGINAS = 4          # playlistItems por criador (1 unidade cada)
+CUSTO = {"search": 100}  # demais endpoints usados custam 1 unidade
 _ISO = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$")
 
 
@@ -44,40 +50,138 @@ def _http_get(url):
         return json.load(r)
 
 
-def consultar_videos(ids, chave, http_get=None):
-    http_get = http_get or _http_get
+class Api:
+    """Cliente mínimo da Data API v3 que estima a cota gasta."""
+
+    def __init__(self, chave, http_get=None):
+        self.chave = chave
+        self.http_get = http_get or _http_get
+        self.cota = 0
+
+    def get(self, rota, **params):
+        params["key"] = self.chave
+        self.cota += CUSTO.get(rota, 1)
+        return self.http_get(f"{BASE}/{rota}?{urllib.parse.urlencode(params)}")
+
+
+def consultar_videos(ids, chave, http_get=None, api=None):
+    api = api or Api(chave, http_get)
     itens = {}
     for i in range(0, len(ids), LOTE):
-        q = urllib.parse.urlencode({"part": "contentDetails,status,snippet",
-                                    "id": ",".join(ids[i:i + LOTE]), "key": chave})
-        for it in http_get(f"{API}?{q}").get("items", []):
+        r = api.get("videos", part="contentDetails,status,snippet", id=",".join(ids[i:i + LOTE]))
+        for it in r.get("items", []):
             itens[it["id"]] = it
     return itens
 
 
-def montar(fontes, chave, http_get=None):
-    todos = list(dict.fromkeys(v for c in fontes["canais"] for v in c["videos"]))
-    info = consultar_videos(todos, chave, http_get)
-    removidos = set()
-    canais = []
+def episodio_valido(it):
+    """Retorna o episódio se o vídeo serve para a grade; senão None."""
+    st, sn = it.get("status", {}), it.get("snippet", {})
+    if st.get("privacyStatus") != "public" or st.get("embeddable") is not True:
+        return None
+    if sn.get("liveBroadcastContent", "none") != "none":
+        return None
+    try:
+        dur = iso8601_para_segundos(it.get("contentDetails", {}).get("duration"))
+    except ValueError:
+        return None
+    if dur < MIN_SEGUNDOS:
+        return None
+    return {"videoId": it["id"], "titulo": sn.get("title", ""),
+            "canal": sn.get("channelTitle", ""), "channelId": sn.get("channelId", ""),
+            "duracao": dur, "embeddable": True, "madeForKids": bool(st.get("madeForKids"))}
+
+
+def resolver_canais(fontes, api):
+    """Preenche channelId pelo vídeo de exemplo; search.list só como último recurso."""
+    pendentes = [f for c in fontes["canais"] for f in c["fontes"] if not f.get("channelId")]
+    info = consultar_videos([f["videoExemplo"] for f in pendentes], None, api=api)
+    resolvidos, falhas = {}, []
+    for f in pendentes:
+        it = info.get(f["videoExemplo"])
+        cid = it and it["snippet"].get("channelId")
+        if not cid:
+            r = api.get("search", part="snippet", type="channel", q=f["nome"], maxResults=1)
+            itens = r.get("items", [])
+            cid = itens[0]["id"].get("channelId") if itens else None
+        if cid:
+            f["channelId"] = resolvidos[f["nome"]] = cid
+        else:
+            falhas.append(f["nome"])
+    return resolvidos, falhas
+
+
+def playlists_de_uploads(ids, api):
+    out = {}
+    for i in range(0, len(ids), LOTE):
+        r = api.get("channels", part="contentDetails", id=",".join(ids[i:i + LOTE]), maxResults=LOTE)
+        for it in r.get("items", []):
+            out[it["id"]] = it["contentDetails"]["relatedPlaylists"]["uploads"]
+    return out
+
+
+def videos_do_criador(playlist, meta_seg, api):
+    eps, token = [], None
+    for _ in range(MAX_PAGINAS):
+        params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
+        if token:
+            params["pageToken"] = token
+        r = api.get("playlistItems", **params)
+        ids = [x["contentDetails"]["videoId"] for x in r.get("items", [])]
+        info = consultar_videos(ids, None, api=api)
+        eps += [e for e in (episodio_valido(info[v]) for v in ids if v in info) if e]
+        token = r.get("nextPageToken")
+        if not token or sum(e["duracao"] for e in eps) >= meta_seg:
+            break
+    return eps
+
+
+def intercalar(listas):
+    out, i = [], 0
+    while any(i < len(l) for l in listas):
+        out += [l[i] for l in listas if i < len(l)]
+        i += 1
+    return out
+
+
+def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
+    api = Api(chave, http_get)
+    hoje = hoje or datetime.date.today().isoformat()
+    alvo = alvo_horas * 3600
+    resolvidos, falhas = resolver_canais(fontes, api)
+    cids = list(dict.fromkeys(f["channelId"] for c in fontes["canais"] for f in c["fontes"]
+                              if f.get("channelId")))
+    uploads = playlists_de_uploads(cids, api)
+    canais, removidos, sem_videos = [], [], []
     for c in fontes["canais"]:
-        eps = []
-        for vid in c["videos"]:
-            it = info.get(vid)
-            ok = it and it["status"].get("embeddable") and it["status"].get("privacyStatus") == "public"
-            if not ok:
-                removidos.add(vid)
-                continue
-            eps.append({"videoId": vid, "titulo": it["snippet"]["title"],
-                        "canal": it["snippet"].get("channelTitle", ""),
-                        "channelId": it["snippet"].get("channelId", ""),
-                        "duracao": iso8601_para_segundos(it["contentDetails"]["duration"]),
-                        "embeddable": True, "revalidar": False})
-        canal = {k: v for k, v in c.items() if k != "videos"}
+        fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
+        listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api) for f in fs]
+        sem_videos += [f["nome"] for f, l in zip(fs, listas) if not l]
+        if c.get("kids"):  # infantil: madeForKids primeiro, dentro de cada criador e no geral
+            listas = [sorted(l, key=lambda e: not e["madeForKids"]) for l in listas]
+        todos = intercalar(listas)
+        if c.get("kids"):
+            todos.sort(key=lambda e: not e["madeForKids"])
+        eps, total = [], 0
+        for e in todos:
+            if total >= alvo:
+                break
+            eps.append(e)
+            total += e["duracao"]
+        if not eps:
+            removidos.append({"id": c["id"], "motivo": "sem fontes resolvidas" if not fs
+                              else "sem vídeos válidos"})
+            continue
+        canal = {k: v for k, v in c.items() if k != "fontes"}
+        canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
         canal["episodios"] = eps
         canais.append(canal)
-    grade = {"versao": 1, "epoca": fontes["epoca"], "categorias": fontes["categorias"], "canais": canais}
-    return grade, {"removidos": sorted(removidos)}
+    grade = {"versao": 1, "epoca": fontes["epoca"], "validadoEm": hoje,
+             "categorias": fontes["categorias"], "canais": canais}
+    rel = {"resolvidos": resolvidos, "naoResolvidos": falhas, "canaisRemovidos": removidos,
+           "criadoresSemVideos": sem_videos,
+           "cota": api.cota}
+    return grade, rel
 
 
 def validar_grade(grade):
@@ -120,7 +224,17 @@ def main(argv=None, env=None):
     grade, rel = montar(fontes, chave, http_get=lambda u: _http_get(u))
     with open(a.saida, "w", encoding="utf-8") as f:
         json.dump(grade, f, ensure_ascii=False, indent=1)
-    print(f"grade gravada em {a.saida}; removidos (não incorporáveis/ausentes): {rel['removidos']}")
+        f.write("\n")
+    if rel["resolvidos"]:  # guarda os channelIds para não gastar cota de novo
+        with open(a.fontes, "w", encoding="utf-8") as f:
+            json.dump(fontes, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    print(f"grade gravada em {a.saida}")
+    for c in grade["canais"]:
+        h = sum(e["duracao"] for e in c["episodios"]) / 3600
+        print(f"  {c['id']}: {len(c['episodios'])} vídeos, {h:.1f} h, {len(c['fontes'])} criadores")
+    print(json.dumps(rel, ensure_ascii=False, indent=1))
+    print(f"cota estimada: {rel['cota']} unidades")
     return 0
 
 

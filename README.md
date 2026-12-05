@@ -16,7 +16,7 @@ python3 scripts/montar_grade.py --validar data/grade.json
 
 ## Como funciona
 - **Ao vivo**: `js/agenda.js` calcula `(agora − época) mod duraçãoTotal` e inicia o vídeo no `startSeconds` certo; todos veem o mesmo ponto.
-- **Grade**: `data/grade.json`. Para regenerar com a YouTube Data API v3 (só vídeos `embeddable`): `YOUTUBE_API_KEY=... python3 scripts/montar_grade.py` (fontes em `data/fontes.json`). Os vídeos atuais estão marcados `"revalidar": true`.
+- **Grade**: `data/grade.json`. Para regenerar com a YouTube Data API v3 (só vídeos `embeddable`): `YOUTUBE_API_KEY=... python3 scripts/montar_grade.py` (fontes em `data/fontes.json`). A chave fica em `.env.local` (ignorado pelo git). A grade guarda `validadoEm`; cada canal tem ~24 h de vídeos públicos, incorporáveis, não-live e ≥ 60 s.
 - **Cache**: `js/cache.js` guarda a grade no localStorage e checa o ETag com `HEAD`; sem rede, usa a cópia salva. PWA com `sw.js`.
 - **Modo kids** (`?modo=kids`): só canais infantis, conforto sensorial, prancha de comunicação com voz (speechSynthesis), saída com pergunta para adultos. Nunca exibe anúncios.
 - **i18n**: `i18n/pt-BR.json`; `i18n/es.json` é esqueleto (vazio → cai no PT). Idioma por `?lang=es` ou pelo navegador.

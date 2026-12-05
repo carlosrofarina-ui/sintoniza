@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.parse
 from unittest import mock
 
 import montar_grade as mg
@@ -9,15 +10,6 @@ import montar_grade as mg
 
 def resposta_api(itens):
     return {"items": itens}
-
-
-def item(vid, dur="PT10M5S", embeddable=True, canal="UCx", titulo="T"):
-    return {
-        "id": vid,
-        "contentDetails": {"duration": dur},
-        "status": {"embeddable": embeddable, "privacyStatus": "public"},
-        "snippet": {"title": titulo, "channelId": canal, "channelTitle": "Criador"},
-    }
 
 
 class TestDuracao(unittest.TestCase):
@@ -52,27 +44,117 @@ class TestConsulta(unittest.TestCase):
         self.assertEqual(mg.chave_api({"YOUTUBE_API_KEY": "k"}), "k")
 
 
-class TestMontagem(unittest.TestCase):
-    fontes = {
-        "epoca": "2026-01-01T00:00:00Z",
-        "categorias": [{"id": "tech"}],
-        "canais": [{"id": "dev", "numero": 200, "nome": "Dev", "categoria": "tech",
-                     "idioma": "pt", "kids": False,
-                     "videos": ["ok1", "bloq", "sumiu", "ok2"]}],
+def item(vid, dur="PT10M5S", embeddable=True, canal="UCx", titulo="T", kids=None,
+         live="none", privacidade="public"):
+    st = {"embeddable": embeddable, "privacyStatus": privacidade}
+    if kids is not None:
+        st["madeForKids"] = kids
+    return {
+        "id": vid,
+        "contentDetails": {"duration": dur},
+        "status": st,
+        "snippet": {"title": titulo, "channelId": canal, "channelTitle": "Criador",
+                    "liveBroadcastContent": live},
     }
 
-    def test_filtra_embeddable_e_ausentes(self):
-        def falso_get(url):
-            return resposta_api([item("ok1"), item("bloq", embeddable=False),
-                                 item("ok2", dur="PT1H", titulo="Dois")])
 
-        grade, relatorio = mg.montar(self.fontes, "k", http_get=falso_get)
+class ApiFalsa:
+    """Roteia URLs da API para dados em memória e registra as chamadas."""
+
+    def __init__(self, videos, uploads, busca=None):
+        self.videos = {v["id"]: v for v in videos}
+        self.uploads = uploads  # channelId -> [videoIds]
+        self.busca = busca or {}
+        self.chamadas = []
+
+    def __call__(self, url):
+        u = urllib.parse.urlparse(url)
+        q = dict(urllib.parse.parse_qsl(u.query))
+        rota = u.path.rsplit("/", 1)[-1]
+        self.chamadas.append(rota)
+        if rota == "videos":
+            return {"items": [self.videos[i] for i in q["id"].split(",") if i in self.videos]}
+        if rota == "channels":
+            return {"items": [{"id": c, "contentDetails": {"relatedPlaylists": {"uploads": "UU" + c[2:]}}}
+                              for c in q["id"].split(",") if c in self.uploads]}
+        if rota == "playlistItems":
+            canal = "UC" + q["playlistId"][2:]
+            ids = self.uploads.get(canal, [])
+            ini = int(q.get("pageToken") or 0)
+            pag = ids[ini:ini + 50]
+            r = {"items": [{"contentDetails": {"videoId": v}} for v in pag]}
+            if ini + 50 < len(ids):
+                r["nextPageToken"] = str(ini + 50)
+            return r
+        if rota == "search":
+            cid = self.busca.get(q["q"])
+            return {"items": [{"id": {"channelId": cid}}] if cid else []}
+        raise AssertionError(rota)
+
+
+class TestMontagem(unittest.TestCase):
+    def fontes(self, kids=False, fontes=None):
+        return {
+            "epoca": "2026-01-01T00:00:00Z",
+            "categorias": [{"id": "tech"}],
+            "canais": [{"id": "dev", "numero": 200, "nome": "Dev", "categoria": "tech",
+                        "idioma": "pt", "kids": kids,
+                        "fontes": fontes or [{"nome": "A", "videoExemplo": "exA"},
+                                             {"nome": "B", "videoExemplo": "exB"}]}],
+        }
+
+    def test_filtra_e_intercala_criadores(self):
+        api = ApiFalsa(
+            [item("exA", canal="UCa"), item("exB", canal="UCb"),
+             item("a1", canal="UCa"), item("a2", canal="UCa", embeddable=False),
+             item("a3", canal="UCa", dur="PT45S"),               # short
+             item("a4", canal="UCa", live="upcoming", dur="P0D"),  # agendado
+             item("a5", canal="UCa", privacidade="unlisted"),
+             item("b1", canal="UCb", dur="PT1H"), item("b2", canal="UCb")],
+            {"UCa": ["a1", "a2", "a3", "a4", "a5", "sumiu"], "UCb": ["b1", "b2"]})
+        grade, rel = mg.montar(self.fontes(), "k", http_get=api, hoje="2026-12-05")
         eps = grade["canais"][0]["episodios"]
-        self.assertEqual([e["videoId"] for e in eps], ["ok1", "ok2"])
+        self.assertEqual([e["videoId"] for e in eps], ["a1", "b1", "b2"])
         self.assertEqual(eps[0]["duracao"], 605)
-        self.assertTrue(all(e["embeddable"] and not e["revalidar"] for e in eps))
-        self.assertEqual(sorted(relatorio["removidos"]), ["bloq", "sumiu"])
+        self.assertTrue(all(e["embeddable"] and "revalidar" not in e for e in eps))
+        self.assertEqual(grade["validadoEm"], "2026-12-05")
         self.assertEqual(grade["epoca"], "2026-01-01T00:00:00Z")
+        self.assertEqual(grade["canais"][0]["fontes"][0]["channelId"], "UCa")
+        self.assertNotIn("search", api.chamadas)
+        self.assertEqual(rel["cota"], len(api.chamadas))  # todas custam 1
+
+    def test_kids_prioriza_made_for_kids(self):
+        api = ApiFalsa([item("exA", canal="UCa"), item("n1", canal="UCa", kids=False),
+                        item("k1", canal="UCa", kids=True)],
+                       {"UCa": ["n1", "k1"]})
+        f = self.fontes(kids=True, fontes=[{"nome": "A", "videoExemplo": "exA"}])
+        grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        self.assertEqual([e["videoId"] for e in grade["canais"][0]["episodios"]], ["k1", "n1"])
+
+    def test_para_ao_atingir_alvo(self):
+        ids = [f"v{i:02d}" for i in range(120)]
+        api = ApiFalsa([item("exA", canal="UCa")] + [item(v, canal="UCa", dur="PT1H") for v in ids],
+                       {"UCa": ids})
+        f = self.fontes(fontes=[{"nome": "A", "videoExemplo": "exA"}])
+        grade, rel = mg.montar(f, "k", http_get=api, hoje="2026-12-05", alvo_horas=24)
+        self.assertEqual(len(grade["canais"][0]["episodios"]), 24)
+        self.assertEqual(api.chamadas.count("playlistItems"), 1)
+
+    def test_resolve_por_busca_e_remove_canal_vazio(self):
+        api = ApiFalsa([], {"UCz": []}, busca={"Z": "UCz"})
+        f = self.fontes(fontes=[{"nome": "Z", "videoExemplo": "sumiu"}])
+        grade, rel = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        self.assertEqual(grade["canais"], [])
+        self.assertIn("search", api.chamadas)
+        self.assertEqual(rel["canaisRemovidos"][0]["id"], "dev")
+        self.assertGreaterEqual(rel["cota"], 100)
+
+    def test_channel_id_conhecido_nao_consulta_exemplo(self):
+        api = ApiFalsa([item("v1", canal="UCa")], {"UCa": ["v1"]})
+        f = self.fontes(fontes=[{"nome": "A", "videoExemplo": "exA", "channelId": "UCa"}])
+        grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        self.assertEqual(len(grade["canais"][0]["episodios"]), 1)
+        self.assertEqual(api.chamadas.count("videos"), 1)
 
     def test_validar_grade(self):
         ok = {"versao": 1, "epoca": "2026-01-01T00:00:00Z", "categorias": [],
@@ -86,8 +168,9 @@ class TestMontagem(unittest.TestCase):
             fontes = os.path.join(d, "f.json")
             saida = os.path.join(d, "g.json")
             with open(fontes, "w") as f:
-                json.dump(self.fontes, f)
-            with mock.patch.object(mg, "_http_get", lambda url: resposta_api([item("ok1")])):
+                json.dump(self.fontes(fontes=[{"nome": "A", "videoExemplo": "ok1"}]), f)
+            api = ApiFalsa([item("ok1", canal="UCa")], {"UCa": ["ok1"]})
+            with mock.patch.object(mg, "_http_get", api):
                 cod = mg.main(["--fontes", fontes, "--saida", saida], env={"YOUTUBE_API_KEY": "k"})
             self.assertEqual(cod, 0)
             with open(saida) as f:

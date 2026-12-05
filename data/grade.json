@@ -1,6 +1,7 @@
 {
  "versao": 1,
  "epoca": "2026-01-01T00:00:00Z",
+ "validadoEm": "2026-12-05",
  "categorias": [
   {
    "id": "kids"
@@ -23,54 +24,287 @@
    "categoria": "kids",
    "idioma": "pt",
    "kids": true,
+   "fontes": [
+    {
+     "nome": "Turma da Mônica",
+     "channelId": "UCV4XcEqBswMCryorV_gNENw"
+    },
+    {
+     "nome": "Mundo Bita",
+     "channelId": "UC0cGVh96osM7yqMu0ENSKKQ"
+    },
+    {
+     "nome": "Palavra Cantada",
+     "channelId": "UCGs6qb1ohFhDzeHbYeJlsAA"
+    },
+    {
+     "nome": "ZiS",
+     "channelId": "UCOTrtO54roYEm9C8Tgxnjdg"
+    },
+    {
+     "nome": "Peppa Pig (PT)",
+     "channelId": "UCvD9GB-E4q_TuMpwUtFBhLA"
+    },
+    {
+     "nome": "Bia&Nino",
+     "channelId": "UCerEuo5beXIb--qBaiDhSQA"
+    },
+    {
+     "nome": "O Show da Luna!",
+     "channelId": "UC-adUJnjdrRnRlOJGoDtTqw"
+    },
+    {
+     "nome": "Gugu DadaTV",
+     "channelId": "UCtK643oS4BsoYJPoyxFLC_w"
+    },
+    {
+     "nome": "Pocoyo Brasil",
+     "channelId": "UCEnXFTwKRy4zSafAGPkooNA"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "ky53h68zgCA",
-     "titulo": "Maratona Quase-Banho no Cascão",
+     "videoId": "2dRguZ-XeWs",
+     "titulo": "Maratona Natal Brilhante - Estrelinha Mágica #NatalBrilhanteMSP",
      "canal": "Turma da Mônica",
-     "duracao": 1233,
+     "channelId": "UCV4XcEqBswMCryorV_gNENw",
+     "duracao": 4543,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
     },
     {
-     "videoId": "96QRhdSpBWU",
-     "titulo": "Onde Tudo Começou",
+     "videoId": "QDrUEHQJcuw",
+     "titulo": "Mundo Bita e Xuxa - Arco-Íris [clipe infantil]",
      "canal": "Mundo Bita",
-     "duracao": 3219,
+     "channelId": "UC0cGVh96osM7yqMu0ENSKKQ",
+     "duracao": 209,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
     },
     {
-     "videoId": "1IVHsvPqEkA",
-     "titulo": "Coletânea 30 Minutos para Brincar",
-     "canal": "Palavra Cantada",
-     "duracao": 1812,
+     "videoId": "V7KMj74Ejho",
+     "titulo": "Dia de Toda Criança (música Dia das Crianças) | Palavra Cantada",
+     "canal": "Palavra Cantada Oficial",
+     "channelId": "UCGs6qb1ohFhDzeHbYeJlsAA",
+     "duracao": 240,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
     },
     {
-     "videoId": "uB6SiBInwK0",
-     "titulo": "A Noite no Castelo",
-     "canal": "ZiS",
-     "duracao": 188,
+     "videoId": "jfoUEHwKgVw",
+     "titulo": "O Trenzinho do Caipira - ZiS",
+     "canal": "ZiS é o Canal (Músicas para Crianças)",
+     "channelId": "UCOTrtO54roYEm9C8Tgxnjdg",
+     "duracao": 214,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
     },
     {
-     "videoId": "D3LZ-ZeZeoo",
-     "titulo": "Noites Mágicas (Especial)",
-     "canal": "O Show da Luna!",
-     "duracao": 3404,
+     "videoId": "ADGO7cRObz0",
+     "titulo": "Peppa Pig Visita a Fábrica de BRINQUEDOS do Papai Noel! 🎅 | Contos da Peppa Pig Episódios Completos",
+     "canal": "Peppa Pig em Português Brasil - Canal Oficial",
+     "channelId": "UCvD9GB-E4q_TuMpwUtFBhLA",
+     "duracao": 7204,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
     },
     {
-     "videoId": "qRjEa67vzV0",
-     "titulo": "É Festa na Escola!",
+     "videoId": "RJglzV56W2I",
+     "titulo": "O Sole Mio | Bia&Nino",
      "canal": "Bia&Nino",
-     "duracao": 1171,
+     "channelId": "UCerEuo5beXIb--qBaiDhSQA",
+     "duracao": 60,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
+    },
+    {
+     "videoId": "jjAB4uPOa2k",
+     "titulo": "BICHO-PREGUIÇA - Episódio Completo l O Show da Luna!",
+     "canal": "O Show da Luna!",
+     "channelId": "UC-adUJnjdrRnRlOJGoDtTqw",
+     "duracao": 667,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QRj2sYOmwnE",
+     "titulo": "GUGUDADA - A Música do Alfabeto Fonético | (Português) Letras Maiúsculas e Minúsculas",
+     "canal": "Gugu DadaTV",
+     "channelId": "UCtK643oS4BsoYJPoyxFLC_w",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CAe0RwB3rkM",
+     "titulo": "🔴 AO VIVO: 🍕 Hora de COMER com o Pocoyo! Piqueniques, Lanches e Receitas | Pocoyo Português Brasil",
+     "canal": "Pocoyo 🇧🇷 Português Brasil - Canal Oficial",
+     "channelId": "UCEnXFTwKRy4zSafAGPkooNA",
+     "duracao": 13382,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "A-zt0H7SqTI",
+     "titulo": "O Natal vai brilhar ainda mais com a MSP | Manifesto",
+     "canal": "Turma da Mônica",
+     "channelId": "UCV4XcEqBswMCryorV_gNENw",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "h0MRmV99IMQ",
+     "titulo": "Mundo Bita e Xuxa - Ilariê [clipe infantil]",
+     "canal": "Mundo Bita",
+     "channelId": "UC0cGVh96osM7yqMu0ENSKKQ",
+     "duracao": 196,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "vD9KH5d6pY4",
+     "titulo": "Como foi a gravação da música Dia de Toda Criança? | Palavra Cantada",
+     "canal": "Palavra Cantada Oficial",
+     "channelId": "UCGs6qb1ohFhDzeHbYeJlsAA",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZJJ6PkbfMhg",
+     "titulo": "Piquenique no Quintal - ZiS",
+     "canal": "ZiS é o Canal (Músicas para Crianças)",
+     "channelId": "UCOTrtO54roYEm9C8Tgxnjdg",
+     "duracao": 193,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NEAHFlC_7BE",
+     "titulo": "🔴 AO VIVO: Peppa Pig no HALLOWEEN! 👻 Aventuras com Baby Evie 🎃 | Episódios Completos | 4K",
+     "canal": "Peppa Pig em Português Brasil - Canal Oficial",
+     "channelId": "UCvD9GB-E4q_TuMpwUtFBhLA",
+     "duracao": 29095,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Bg7sVgTvUCA",
+     "titulo": "Trem Maluco",
+     "canal": "Bia&Nino",
+     "channelId": "UCerEuo5beXIb--qBaiDhSQA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4JngN0Xkl7Q",
+     "titulo": "GUARANÁ - Clipe Faz de Conta l O Show da Luna!",
+     "canal": "O Show da Luna!",
+     "channelId": "UC-adUJnjdrRnRlOJGoDtTqw",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "bB83qDxAS8c",
+     "titulo": "GUGUDADA - O Alfabeto Fonético | A Música da Letra L (animação infantil)",
+     "canal": "Gugu DadaTV",
+     "channelId": "UCtK643oS4BsoYJPoyxFLC_w",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "lh80kqsY6tM",
+     "titulo": "[AO VIVO] As Aventuras da ELLY! 🐘 Episódios Completos | Pocoyo Português Brasil | DESENHOS ANIMADOS",
+     "canal": "Pocoyo 🇧🇷 Português Brasil - Canal Oficial",
+     "channelId": "UCEnXFTwKRy4zSafAGPkooNA",
+     "duracao": 11338,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1qQWuxuhJN0",
+     "titulo": "O Bairro precisa deles! Vai, Liga dos Pets! 🦸#biduzidos #pets #episódio #shorts",
+     "canal": "Turma da Mônica",
+     "channelId": "UCV4XcEqBswMCryorV_gNENw",
+     "duracao": 104,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CDLr6yrv6YU",
+     "titulo": "Mundo Bita em Inglês - The Little Farm",
+     "canal": "Mundo Bita",
+     "channelId": "UC0cGVh96osM7yqMu0ENSKKQ",
+     "duracao": 159,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fGvfR8wN_Sc",
+     "titulo": "Barata | Karaokê Palavra Cantada",
+     "canal": "Palavra Cantada Oficial",
+     "channelId": "UCGs6qb1ohFhDzeHbYeJlsAA",
+     "duracao": 111,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "H8GakFfFwOs",
+     "titulo": "Calango - ZiS",
+     "canal": "ZiS é o Canal (Músicas para Crianças)",
+     "channelId": "UCOTrtO54roYEm9C8Tgxnjdg",
+     "duracao": 156,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "g3y6noPZUN0",
+     "titulo": "🔴 Peppa Pig AO VIVO! 🐽 As Risadinhas da Baby Evie ✨ Episódios Completos | Peppa Pig Português",
+     "canal": "Peppa Pig em Português Brasil - Canal Oficial",
+     "channelId": "UCvD9GB-E4q_TuMpwUtFBhLA",
+     "duracao": 14872,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wXzEK_mmJTU",
+     "titulo": "Romerito | Bia&Nino",
+     "canal": "Bia&Nino",
+     "channelId": "UCerEuo5beXIb--qBaiDhSQA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ordK4gULMKA",
+     "titulo": "AÇAÍ - Episódio Completo l O Show da Luna!",
+     "canal": "O Show da Luna!",
+     "channelId": "UC-adUJnjdrRnRlOJGoDtTqw",
+     "duracao": 667,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ylP5vEZ43hQ",
+     "titulo": "GUGUDADA - A Festa do Alfabeto | Letras Maiúsculas e Minúsculas (animação infantil)",
+     "canal": "Gugu DadaTV",
+     "channelId": "UCtK643oS4BsoYJPoyxFLC_w",
+     "duracao": 207,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QDrnOpTVCEo",
+     "titulo": "🔴 [AO VIVO] 🛁 Hora do BANHO com o Pocoyo e os Amigos! 🫧 | Pocoyo Português Brasil",
+     "canal": "Pocoyo 🇧🇷 Português Brasil - Canal Oficial",
+     "channelId": "UCEnXFTwKRy4zSafAGPkooNA",
+     "duracao": 18418,
+     "embeddable": true,
+     "madeForKids": true
     }
    ]
   },
@@ -81,38 +315,1819 @@
    "categoria": "kids",
    "idioma": "pt",
    "kids": true,
+   "fontes": [
+    {
+     "nome": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ"
+    },
+    {
+     "nome": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw"
+    },
+    {
+     "nome": "Toobys Português",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw"
+    },
+    {
+     "nome": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg"
+    },
+    {
+     "nome": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "y53uJbnzvjs",
-     "titulo": "Comemos um Ovo de 100 Anos!",
-     "canal": "Manual do Mundo",
-     "duracao": 1481,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "2mADWTE2hLg",
-     "titulo": "É REAL ou é CHOCOLATE?!",
+     "videoId": "FBQA1yCLvX8",
+     "titulo": "Um SAPO Pulou na Minha Boca ! Gato Galactico",
      "canal": "Gato Galactico",
-     "duracao": 1298,
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 5188,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
     },
     {
-     "videoId": "BnJPBv14G_k",
-     "titulo": "Mix Músicas e Canções para Crianças",
-     "canal": "Toobys Português",
-     "duracao": 1796,
+     "videoId": "14--mmRnloI",
+     "titulo": "O sapo não lava o pé | Músicas e Canções para Crianças | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 139,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
+    },
+    {
+     "videoId": "DTofkuwUidk",
+     "titulo": "Bento e Totó - Anda pra Frente, Anda pra Trás (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "46l1f_UsBf8",
+     "titulo": "O OVO ESTÁ SE MEXENDO! 😱🐣",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 129,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DPuRCldr6Lc",
+     "titulo": "NUNCA Faça Uma Festa do Pijama Assim! | Gato Galactico",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 5648,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "aQIo3pejJMY",
+     "titulo": "Canção para dormir | Músicas e Canções para Crianças | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 171,
+     "embeddable": true,
+     "madeForKids": true
     },
     {
      "videoId": "VpH7f6BumA0",
-     "titulo": "Aprendendo as Cores com Trenzinhos",
+     "titulo": "NOVO! Aprendendo as cores com Trenzinhos Coloridos, Bento e Totó (Vídeos Educativos)",
      "canal": "Bento e Totó",
-     "duracao": 442,
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 443,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": true
+    },
+    {
+     "videoId": "83O99Y-Z0ow",
+     "titulo": "Que grandão!!! 😱",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "mYjonmeHFSc",
+     "titulo": "O Chão é Lava na Vila Láctea",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1270,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "BnJPBv14G_k",
+     "titulo": "Novo Mix Músicas e Canções para Crianças | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 1797,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "u8WJM6zp-rw",
+     "titulo": "Bento e Totó - Dança a Minha Dança (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 148,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "osdew3aYay0",
+     "titulo": "É daí que sai o leite? 😲",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AXySPPE-dj8",
+     "titulo": "Novo Mix Músicas e Canções para Crianças | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 577,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "36FTV5vvfsI",
+     "titulo": "Bento e Totó - Minha Família (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KaMcanF7Pyc",
+     "titulo": "O Diário de Mika |  HORA DE ACALMAR | Histórias Calminhas da Mika 🌙💜 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1526,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "b_eZzjJ5QWw",
+     "titulo": "O jogo de imitar | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 167,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tyerFps5ma8",
+     "titulo": "Bento e Totó - Bola Bolinha (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 163,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2kb_kQxe5iY",
+     "titulo": "O Diário de Mika | BRIGA, BIRRA E CONFUSÃO! 💥😤 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1522,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JYB9d5enWOc",
+     "titulo": "Mix Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 581,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WpGNVTTTlts",
+     "titulo": "COLETÂNEA: 9 Clipes de Bento e Totó com Bichinhos - Funk do Patinho Colorido e +8 (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 1315,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wi1_ldmeuWU",
+     "titulo": "Mika?! 😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 68,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2ro6bHsgLSU",
+     "titulo": "Dança Maluca | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 157,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HapYk1mbpHA",
+     "titulo": "Bento e Totó - Aprendendo o Alfabeto (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 152,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tdAc4cJpk3k",
+     "titulo": "Isso não se faz, Mika 😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 68,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PPcsYvRWzlY",
+     "titulo": "Pintinho amarelinho | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 147,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sO0HTmrNV9k",
+     "titulo": "Bento e Totó -  Funk do Patinho (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 123,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oOXKEyW-Ic8",
+     "titulo": "O Diário de Mika | O Pneu Careca #Episódio",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 443,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "VECgCk6sHJI",
+     "titulo": "Durma Pequenino | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "YjP0Ez5dRHM",
+     "titulo": "Bento e Totó - Misturando os Bichos (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 186,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "djmUazBPOSE",
+     "titulo": "a Mika até ficou com soluço 🤭",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "EMBg3B4Wgx0",
+     "titulo": "Vou Remando | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 117,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZbUEimvvkUM",
+     "titulo": "COLETÂNEA: 7 Clipes de Bento e Totó com temas educativos - Patinho Colorido e +6 (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 1055,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "U4dZ3lykt1Y",
+     "titulo": "Não acredito que a Mika viu ISSO 😱🥰",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HK1i6KopNRA",
+     "titulo": "Eu gosto de viajar  | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 169,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "u2GyEgl43KU",
+     "titulo": "Bento e Totó - Mascotes Amigos (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CnLMzaCbj48",
+     "titulo": "Pode isso, Mika? 😱",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "UXmwn-0k-WQ",
+     "titulo": "Cançao do sol | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "UUaLm1Xorlk",
+     "titulo": "Bento e Totó - Instrumentos Musicais (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 203,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fa6oKNS59E0",
+     "titulo": "O Diário de Mika | Quem Inventou o Pneu? #Episódio",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 439,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "uIQuYch_od4",
+     "titulo": "Onde está? | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "p-_9yyQZvLo",
+     "titulo": "COLETÂNEA: Os 10 Clipes mais Assistidos de Bento e Totó - Patinho Colorido e +9 (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 1404,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "YwGtzb19NK4",
+     "titulo": "\"Isso é brinquedo de menino!\" 🤭",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "S4nJrQ5b_iI",
+     "titulo": "Hickory Dickory Dock | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "o2AHJk8uhg8",
+     "titulo": "Bento e Totó - Troca a Letra (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 198,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AUXdw8UAiPQ",
+     "titulo": "Não pode, Mika! 😅",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GWjyzq4USR8",
+     "titulo": "Barulinhos | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WJTfxF-vDVw",
+     "titulo": "Bento e Totó - Parabéns do Bento (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 163,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "skAOMVPIsnc",
+     "titulo": "A Mika se vestiu sozinha?! 😲",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "coGValyw6ZA",
+     "titulo": "Qui qui cantava a rã | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 129,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tByeQY7l_BY",
+     "titulo": "NOVO! Vamos colorir com o Patinho Colorido, Bento e Totó (Vídeos Educativos)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 432,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "It2oUyoGTd4",
+     "titulo": "😱 A Mika viu um monstro de verdade?!",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zgONtut465I",
+     "titulo": "A Barata | Músicas e Canções para Crianças  | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 149,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "cHxCgdu2EKQ",
+     "titulo": "Bento e Totó - Cadê as Vogais? (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 179,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PkSvFHnhlfg",
+     "titulo": "O Diário de Mika | Mika e Seus Amigos Animais 🐾💛 (Coletânea Infantil)",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1502,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gAgoMTcKNTk",
+     "titulo": "Músicas e Canções para Crianças | Tomar Consciência | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "FQsVNBH13FA",
+     "titulo": "NOVO! Aprendendo as cores com Bolas de Futebol, Bento e Totó (Vídeos Educativos)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 634,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "3QYfEHo9X2s",
+     "titulo": "A Mika ficou com medo de dormir fora de casa 😱🌙",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HMgVxTN-_ew",
+     "titulo": "A meu burro | Músicas Infantis | Karaoke | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "lgz6wAzgeQA",
+     "titulo": "Bento e Totó - Arraiá do Bento (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1hnXO0r3iEs",
+     "titulo": "O cachorro era ENORME… e a Mika travou 😱🦮",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 74,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2yDNpY_tetc",
+     "titulo": "Melhores canções de Natal em vários idiomas! - É natal - Merry Christmas - Feliz Navidad",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 447,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "BqixvsX5EEA",
+     "titulo": "Bento e Totó - Trenzinho (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 198,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KyMStgsolcg",
+     "titulo": "O Diário de Mika | A Escola da Mika 😄🎒 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1523,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "N0D89ys1Vc4",
+     "titulo": "Cançao de aprender | Canções de ninar | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "J3QwZNMVNVI",
+     "titulo": "Bento e Totó - Carnaval (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 125,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "SCMv2jQZo2I",
+     "titulo": "Olha o que aconteceu com a Lilá! 😱",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Kfz6O3yRGl0",
+     "titulo": "A roda do onibus | Video Musical Infantil | Karaoke | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 136,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "iJ7UinSD0XA",
+     "titulo": "Bento e Totó - Viva a Vida Verde (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 193,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2a1cG39OqC4",
+     "titulo": "Ops! A Mika fez besteira 🙈",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "t-1M3bO7CX4",
+     "titulo": "Cançao de compartir | Compartilhar | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 156,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fye_37hsLd8",
+     "titulo": "Bento e Totó - Chegou o Natal (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 112,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "idQITSRwmJw",
+     "titulo": "O Diário de Mika | Aprendizados Fundamentais com a Mika 🤓🥰 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1524,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Hb1ECTEcACk",
+     "titulo": "Meus amigos | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "6upE2O4QINY",
+     "titulo": "Bento e Totó - Água (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 118,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "n3NLjrQ5mLM",
+     "titulo": "Que bolhinhas são essas? 😍🫧",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7cAXP9-dKUY",
+     "titulo": "Abaixo de um botão | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ddKmgEEKGDE",
+     "titulo": "Bento e Totó - Estações do Ano (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "SxLFEf-ZxJ8",
+     "titulo": "a Mika estava de férias e viu uma coisa diferente na praia 😲",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "8JGAW-PT7HM",
+     "titulo": "Cançao dos climas | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9rKxo-x_-2U",
+     "titulo": "Bento e Totó - Números na Ilha (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 189,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "49_fHaTGVs0",
+     "titulo": "O Diário de Mika | Tudo Bem Sentir! Episódios sobre Emoções",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1525,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "EnIPzh-elr4",
+     "titulo": "Cançao para saudar | Canções de ninar | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CKy3HMxagkE",
+     "titulo": "Bento e Totó - Brincando com as Cores (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Lh44P0oRRg4",
+     "titulo": "Isso é coisa de gente grande, Mika! 🤭",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 87,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hmlpTMD7oec",
+     "titulo": "Os opostos | Canções Educacionais | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 160,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "xTCnT4FV5yE",
+     "titulo": "Bento e Totó - O Circo (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 128,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-ZAioP69y1I",
+     "titulo": "O Diário de Mika | Descobertas sobre o Mundo 🌍 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1526,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5xcFgZ-wR_A",
+     "titulo": "Meus avós | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 124,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "y3dwnyCdDII",
+     "titulo": "Bento e Totó - Festa na Floresta (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 124,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "y8DFYIz4oFU",
+     "titulo": "A Mika fez um chocalho 😍🎶",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "R2_nuV2ei-8",
+     "titulo": "Canção da cara | Canção de ninar | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 110,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "udA4ftJsk70",
+     "titulo": "Bento e Totó - Fundo do Mar (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "N5zk4Z0CvWY",
+     "titulo": "O Diário de Mika | Amizade e Convivência 👫 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1530,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "rEGUsr3RbHM",
+     "titulo": "BINGO | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZL9pTiY1RPg",
+     "titulo": "Bento e Totó - O Patinho Colorido (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "p-FSEk9cVCw",
+     "titulo": "A Mika se perdeu da mamãe 🥺",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 81,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gXW7YMIBPiI",
+     "titulo": "As Vogais | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 186,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Bw3iCP189vc",
+     "titulo": "Bento e Totó - Deu a Louca na Fazenda (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 149,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "R_8HMrf792M",
+     "titulo": "O Diário de Mika | Roinc, Roinc 🎵 #Música #infantil",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 116,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tw60r8SySOE",
+     "titulo": "Caranguejo não é peixe | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 109,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "z4M1380R_hw",
+     "titulo": "Bento e Totó - Joga Bola (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NZueX7XTWDk",
+     "titulo": "O que é isso que você tem na mão, Mika? 🤭",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "v7kmLdHNYRQ",
+     "titulo": "Músicas e Canções para Crianças | Canção das férias | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 138,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fMM1jcxeDS4",
+     "titulo": "Bento e Totó - Voa, Abelhinha (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 141,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sSvFK0G0Tc4",
+     "titulo": "A Mika sente falta do papai 😢❤️",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "plJNplYNCBA",
+     "titulo": "A Vaca Leiteira | Músicas e Canções para Crianças | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 116,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "B18Bt_rZwh0",
+     "titulo": "Bento e Totó - Bate-Papo (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 170,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "svbqr3N5zP8",
+     "titulo": "O Diário de Mika | 🌈 Aprendizados do Dia a Dia com a Mika #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1450,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "OcWuNYyNxrE",
+     "titulo": "Contar até 20 | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MRbDqDzt-C0",
+     "titulo": "Bento e Totó - Sai Mosquito! (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 127,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2zULo9ewjUs",
+     "titulo": "O que é isso no chão, Mika? 😱",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IRfCy4u-VcA",
+     "titulo": "Se você está feliz bata palmas | Músicas e Canções para Crianças | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7AuJ6hY9vNA",
+     "titulo": "Bento e Totó - Suco de Frutas (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 116,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7ieNeDomfjs",
+     "titulo": "Você não precisa disso, Mika! 😅",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-QoOKNedqtc",
+     "titulo": "Cançoes Infantis, Família dos dedos, Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WvsAqYz2jO4",
+     "titulo": "Bento e Totó - Zebra Preta e Zebra Branca (Desenho Infantil)",
+     "canal": "Bento e Totó",
+     "channelId": "UCeVpY5P9nvQavvVMaGadIyg",
+     "duracao": 151,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZChxUfR5FP4",
+     "titulo": "O que você fez, Mika? 😱😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "satSaQPMLws",
+     "titulo": "Canções infantis | Em família | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4THdt6QC9BY",
+     "titulo": "Onde está o eco? 🤔",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9amuUt4w0zg",
+     "titulo": "Enquanto seu lobo não vem | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 115,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TopWkTkzYUE",
+     "titulo": "O Diário de Mika | Se Acalmando com a Mika Parte 02 😌❤",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1884,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "swR_pq26bns",
+     "titulo": "Músicas e Canções para Crianças | A nave espacial | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "FG3ra9zvg-I",
+     "titulo": "Esqueceram da Mika! 😱",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 64,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0OvEBUFI52Y",
+     "titulo": "Músicas e Canções para Crianças | Eu tenho uma boneca | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kJcV5pfVcfk",
+     "titulo": "A Mika ficou com ciúmes 😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WbSDX6ZTQRU",
+     "titulo": "Músicas e Canções para Crianças | O meu planeta | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZJPZrM_oddU",
+     "titulo": "O mundo dos jogos 😱🤩",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2XXvc1nttt8",
+     "titulo": "Pintinho amarelinho + Outras 12 Músicas Infantis | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 3562,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "vjfV69kVfzE",
+     "titulo": "O Diário de Mika | Se Acalmando com a Mika 😌❤",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1884,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RfwI6um5uIY",
+     "titulo": "Músicas e Canções para Crianças | Dez na cama | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zPi6pmB99Zw",
+     "titulo": "A Mika não sabe perder 😅",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AzPfHsFoHh8",
+     "titulo": "Músicas e Canções para Crianças | Arroz con leite | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 140,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0Qv1i57iWHg",
+     "titulo": "A Mika aprontou de novo 🤭",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kDfPTyIJHKU",
+     "titulo": "Músicas e Canções para Crianças | Compilado 30 min | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 1735,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0QyBh0J3aAU",
+     "titulo": "O Diário de Mika | VERÃO! 😎🌞🌊",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1884,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Qf_P2rG3B-g",
+     "titulo": "Músicas e Canções para Crianças | Meu burro | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "808hkZX7pZ8",
+     "titulo": "O Diário de Mika | Férias de 2025 com a Mika 😎🌞🌊",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1524,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IA9o6hbM670",
+     "titulo": "Músicas e Canções para Crianças | A banda | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_vq1q2PkqWM",
+     "titulo": "Tem alguém atrás da Mika 😱",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9E-79xPaNOQ",
+     "titulo": "Músicas e Canções para Crianças | Dias da semana | Video Musical Infantil | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 157,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "nAKWxcC-S9Y",
+     "titulo": "Que Palavras são essas?! 😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HeIF3AugY6g",
+     "titulo": "Músicas e Canções para Crianças | Um dia de festa | Video Musical Infantil | Toobys HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 140,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "XQGtIMKHqmQ",
+     "titulo": "A Mika viu um rabisco no céu! 😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ySab-y_xm6M",
+     "titulo": "Músicas e Canções para Crianças | Boas noites | Video Musical Infantil | Toobys | HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 155,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Jm9ZS2TZFnc",
+     "titulo": "Que suco é esse, Mika? 😲🥵",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "nlHV9vpoQzo",
+     "titulo": "Músicas e Canções para Crianças  | Debaixo d'água | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "r9oAw8oZp3o",
+     "titulo": "Você já viu isso? 😲😍",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Kbq_zwZMLwY",
+     "titulo": "É natal - Músicas e Canções para Crianças - Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 110,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MVxKQpefzqo",
+     "titulo": "O Diário de Mika | Os Mais Vistos da Mika! (2024)",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1526,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Ij39Xi9liW4",
+     "titulo": "Eu quero dançar | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_JK5a2OyErA",
+     "titulo": "O leite não vem da caixinha!! 😲",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5NjG7gIgf_0",
+     "titulo": "Músicas e Canções para Crianças | Canção das formas | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "OLTZCEZ9Wsk",
+     "titulo": "Borboletinha - O Diário de Mika | Video Infantil Musical",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "adXoRKFymwY",
+     "titulo": "Músicas e Canções para Crianças | Vamos brincar | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sHJvm3mphlo",
+     "titulo": "A Formiguinha - O Diário de Mika | Video Infantil Musical",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 141,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-uDoFoZeth0",
+     "titulo": "5 Macaquinhos + Outras 12 Músicas Infantis | Toobys HD",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 1821,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RGYFLmpgZ3Q",
+     "titulo": "A Dona Aranha - O Diário de Mika | Video Infantil Musical",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 114,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wmgezZHEdd0",
+     "titulo": "Barquinho pequenino | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "G8DotimmqTg",
+     "titulo": "Pop Pop da Mika! - O Diário de Mika | Video Infantil Musical",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 198,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "cASHAk98_k4",
+     "titulo": "Músicas e Canções para Crianças | Que chova | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "96JO0BkyS5g",
+     "titulo": "Teatro lotado pra assistir a Mika! 🥰",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "57iaA0SZxhE",
+     "titulo": "Looby Loo | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "l-2TpUepgd4",
+     "titulo": "O Diário de Mika | Aprendendo com a Mika 👨‍🎓💡👩‍🦰 parte 2 #Coletânea",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 1525,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "k5PTkkw_YOc",
+     "titulo": "A fazenda mais divertida | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fcNpxPOH2ws",
+     "titulo": "Cadê a chupeta? 😳",
+     "canal": "O Diário de Mika",
+     "channelId": "UCjhEPI7VpQ6WN0xq9XXrn6g",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "D7pkcS7HT2w",
+     "titulo": "Canção dos animais | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 173,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MIbo5k8z_jU",
+     "titulo": "Cabeça, ombro, joelho e pé | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "cNgpG-7NEP8",
+     "titulo": "Um elefante se balançava | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 147,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JWzmaB-QOMY",
+     "titulo": "Macaco louco Salomão | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 147,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hHUW-cIclck",
+     "titulo": "Os animais cantam | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 137,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gm2OV-znMYQ",
+     "titulo": "Galhina cocineira | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 170,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DMzTB5eaMMc",
+     "titulo": "Sítio do Seu Lobato e outras canções de ninar | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 972,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "jKM_V400-j0",
+     "titulo": "Sítio do Seu Lobato | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 148,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ikkcQgC0OvU",
+     "titulo": "Estrelinha | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "V8BQFFhuoDI",
+     "titulo": "A roda do ônibus e outras canções de ninar | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 1231,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "xc_NBvviLDM",
+     "titulo": "Cançao das letras | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 155,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DZCrP1Icq7c",
+     "titulo": "Cançao dos números | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 167,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1yrYN3n0yvg",
+     "titulo": "5 macaquinhos | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 166,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AuRZ3oQ4rEM",
+     "titulo": "Canção das cores | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "BeLkq3c5KL8",
+     "titulo": "Dona Aranha | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "u9g8Qm9vPoc",
+     "titulo": "A roda do ônibus | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 137,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zvVJTmuwqFg",
+     "titulo": "Pintinho amarelinho | Video Musical Infantil | Toobys",
+     "canal": "Toobys Portugues",
+     "channelId": "UCjT9KdfbeG0hK01XkCTaNTw",
+     "duracao": 148,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "XxQ484rCT0U",
+     "titulo": "Essa BACTÉRIA pode causar várias DOENÇAS!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zJFNgELCh28",
+     "titulo": "ESCONDEMOS um TESOURO na AVENIDA PAULISTA!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 209,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tRMHQTTDiSU",
+     "titulo": "ESCONDEMOS um TESOURO na PAULISTA!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tNKShSG6ewE",
+     "titulo": "O que uma BORBOLETA tem a ver com um TORNADO?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 151,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SNXHT9Q4zhs",
+     "titulo": "A Melhor Arte na Melancia ganha R$1000,00!",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1149,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y53uJbnzvjs",
+     "titulo": "COMEMOS um OVO de 100 ANOS!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 1482,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2mADWTE2hLg",
+     "titulo": "É REAL ou é CHOCOLATE ?!",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1298,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lCZ1zWWwiss",
+     "titulo": "PQ SOVIÉTICOS DESISTIRAM do BURACO mais FUNDO do PLANETA?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 1274,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-vJaYRlMM_Y",
+     "titulo": "Destrua a Melancia com Estrelas Ninja e Ganhe R$ 1.000!",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1001,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rgXLT8AHubo",
+     "titulo": "NÃO é SÓ TAMANHO! QUAL a DIFERENÇA entre o CAMINHÃO e o CARRO?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YHmtTF11pyo",
+     "titulo": "QUEBROU O GELO, GANHOU O PRÊMIO!",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1078,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8ytBXCP1iwA",
+     "titulo": "Você NUNCA leu JÚLIO VERNE desse jeito!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 410,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-nk_qlDk8dk",
+     "titulo": "FUI PROCURAR A GALINHA PINTADINHA NO BETO CARRERO ",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1241,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xM9KR8pkHKs",
+     "titulo": "Por que a cola ARALDITE vem em DOIS TUBOS?",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gaB2EkPL8Zo",
+     "titulo": "A melhor ARTE COM SPRAY ganha $1,000 !",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1025,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5I0WU8YVxjM",
+     "titulo": "Abrimos o MOTOR da MOTO no MACHADO!",
+     "canal": "Manual do Mundo",
+     "channelId": "UCKHhA5hN2UohhFDfNXB_cvQ",
+     "duracao": 1074,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LNS5jF6zS6w",
+     "titulo": "A MELHOR ARTE COM BOLO GANHA R$ 1.000!",
+     "canal": "Gato Galactico",
+     "channelId": "UCbt4SegZBQLeXMTMvnrfZtw",
+     "duracao": 1516,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   },
@@ -123,46 +2138,264 @@
    "categoria": "tech",
    "idioma": "pt",
    "kids": false,
+   "fontes": [
+    {
+     "nome": "Fabio Akita",
+     "channelId": "UCib793mnUOhWymCh2VJKplQ"
+    },
+    {
+     "nome": "Código Fonte TV",
+     "channelId": "UCFuIUoyHB12qpYa8Jpxoxow"
+    },
+    {
+     "nome": "Renato Augusto",
+     "channelId": "UC9iusg9ZUmiSqXmppE9J1IQ"
+    },
+    {
+     "nome": "Curso em Vídeo / Gustavo Guanabara",
+     "channelId": "UCrWvhVmt0Qac3HgsjQK62FQ"
+    },
+    {
+     "nome": "Fernanda Kipper",
+     "channelId": "UCpKvMmsF6QrkVr_zWaLGK-A"
+    },
+    {
+     "nome": "Attekita Dev",
+     "channelId": "UCetRsdZxDQDcgVDJd6erz6g"
+    },
+    {
+     "nome": "Rafaella Ballerini",
+     "channelId": "UC_-uuuZbY0AAt9CViNzvc-Q"
+    },
+    {
+     "nome": "Filipe Deschamps",
+     "channelId": "UCU5JicSrEM5A63jkJ2QvGYw"
+    },
+    {
+     "nome": "Diolinux",
+     "channelId": "UCEf5U1dB5a2e2S-XUlnhxSA"
+    },
+    {
+     "nome": "Lucas Montano",
+     "channelId": "UCyHOBY6IDZF9zOKJPou2Rgg"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "HEaIsKm-pao",
-     "titulo": "A Dor de Aprender (Cursos & Livros)",
+     "videoId": "UDrDg6uUOVs",
+     "titulo": "Entendendo o Básico de IA e Redes Neurais - IAs vão te substituir??",
      "canal": "Fabio Akita",
-     "duracao": 3840,
+     "channelId": "UCib793mnUOhWymCh2VJKplQ",
+     "duracao": 8086,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "vGuqKIRWosk",
-     "titulo": "API // Dicionário do Programador",
+     "videoId": "fn9Ys2fDRJs",
+     "titulo": "🚨 VAMOS PRECISAR USAR CRIPTOGRAFIA PÓS-QUÂNTICA! ",
      "canal": "Código Fonte TV",
-     "duracao": 740,
+     "channelId": "UCFuIUoyHB12qpYa8Jpxoxow",
+     "duracao": 891,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "S9uPNppGsGo",
-     "titulo": "Seja um Programador! (Python #01)",
+     "videoId": "wfcEM5GNOaE",
+     "titulo": "ORQUESTRAÇÃO E COREOGRAFIA DE MICROSSERVIÇOS DO JEITO CERTO! (GUIA COMPLETO)",
+     "canal": "Renato Augusto",
+     "channelId": "UC9iusg9ZUmiSqXmppE9J1IQ",
+     "duracao": 1791,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "51Ywx_rT9Tc",
+     "titulo": "Por que o Vibe Coding comum FALHA (e como fazer do jeito certo)",
      "canal": "Curso em Vídeo",
-     "duracao": 1500,
+     "channelId": "UCrWvhVmt0Qac3HgsjQK62FQ",
+     "duracao": 1677,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "QZ2nyxzZXPY",
-     "titulo": "30 Comandos do Terminal Linux",
-     "canal": "Diolinux",
-     "duracao": 2026,
+     "videoId": "TTrKf0tbBqc",
+     "titulo": "Bora Tomar Café? CloudFare migração, Layoff Zup, Anthropic encontra algoritmo quebra criptografia",
+     "canal": "Fernanda Kipper",
+     "channelId": "UCpKvMmsF6QrkVr_zWaLGK-A",
+     "duracao": 4974,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "DqTITcMq68k",
-     "titulo": "O que é Git e GitHub?",
+     "videoId": "81L4Ht1IBnY",
+     "titulo": "Prometeram que programar com IA seria mais fácil. Por que estamos tão cansados?",
+     "canal": "Attekita Dev",
+     "channelId": "UCetRsdZxDQDcgVDJd6erz6g",
+     "duracao": 1182,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "91c7mijQW-s",
+     "titulo": "Coloquei pagamento no meu site com UMA requisição",
      "canal": "Rafaella Ballerini",
-     "duracao": 736,
+     "channelId": "UC_-uuuZbY0AAt9CViNzvc-Q",
+     "duracao": 865,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "gzXykEumCC8",
+     "titulo": "1 CTO vs 100 PROGRAMADORES | ft. FILIPE DESCHAMPS",
+     "canal": "Filipe Deschamps",
+     "channelId": "UCU5JicSrEM5A63jkJ2QvGYw",
+     "duracao": 27322,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "i2O_38KFQNc",
+     "titulo": "O programa mais difícil do mundo Linux foi vencido 🥲",
+     "canal": "Diolinux",
+     "channelId": "UCEf5U1dB5a2e2S-XUlnhxSA",
+     "duracao": 1353,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KIX9IL1jP8Y",
+     "titulo": "como vibe codar corretamente",
+     "canal": "Lucas Montano",
+     "channelId": "UCyHOBY6IDZF9zOKJPou2Rgg",
+     "duracao": 1251,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-yGHG3pnHLg",
+     "titulo": "Configurando Docker Compose, Postgres, com Testes de Carga - Parte Final da Rinha de Backend",
+     "canal": "Fabio Akita",
+     "channelId": "UCib793mnUOhWymCh2VJKplQ",
+     "duracao": 5744,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FFIU4HPF_eU",
+     "titulo": "VS Code está ultrapassado",
+     "canal": "Código Fonte TV",
+     "channelId": "UCFuIUoyHB12qpYa8Jpxoxow",
+     "duracao": 1146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1HdiNu28djk",
+     "titulo": "COMO SE DESTACAR EM UM MERCADO SATURADO DE PROGRAMADORES!",
+     "canal": "Renato Augusto",
+     "channelId": "UC9iusg9ZUmiSqXmppE9J1IQ",
+     "duracao": 1619,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rCQbpLyaiVE",
+     "titulo": "Bati RECORDE no Universo TOTVS 2026! Tour Completo pela Arena Dev",
+     "canal": "Curso em Vídeo",
+     "channelId": "UCrWvhVmt0Qac3HgsjQK62FQ",
+     "duracao": 287,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Kxz-K1hFrkc",
+     "titulo": "Bora Tomar Café? | Jensen volta a NVIDIA, Anthropic prova hipótese de Reimann, Reverse engineer GTA6",
+     "canal": "Fernanda Kipper",
+     "channelId": "UCpKvMmsF6QrkVr_zWaLGK-A",
+     "duracao": 2258,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JTF2YVnx2Zw",
+     "titulo": "No AI Slop: O Fim da Era do Código Sem Controle?",
+     "canal": "Attekita Dev",
+     "channelId": "UCetRsdZxDQDcgVDJd6erz6g",
+     "duracao": 1398,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U5d_OXqDuBc",
+     "titulo": "Descobri como aprender a programar DE GRAÇA em São Paulo! #shorts #tecnologia",
+     "canal": "Rafaella Ballerini",
+     "channelId": "UC_-uuuZbY0AAt9CViNzvc-Q",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hA3b7qRMryk",
+     "titulo": "VOCÊ DENTRO DA LIVE 😍",
+     "canal": "Filipe Deschamps",
+     "channelId": "UCU5JicSrEM5A63jkJ2QvGYw",
+     "duracao": 16663,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "egXyBqmTqu4",
+     "titulo": "A Sony não esperava por essa! - DR",
+     "canal": "Diolinux",
+     "channelId": "UCEf5U1dB5a2e2S-XUlnhxSA",
+     "duracao": 1370,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WYdILMLuFnE",
+     "titulo": "ta ficando INSANO",
+     "canal": "Lucas Montano",
+     "channelId": "UCyHOBY6IDZF9zOKJPou2Rgg",
+     "duracao": 984,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CZSGIeRmYn8",
+     "titulo": "O que IAs podem fazer? | Exemplos de Ferramentas",
+     "canal": "Fabio Akita",
+     "channelId": "UCib793mnUOhWymCh2VJKplQ",
+     "duracao": 896,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iWGrbJeIWr8",
+     "titulo": "O que faz um FDE (Forward Deployed Engineer)?",
+     "canal": "Código Fonte TV",
+     "channelId": "UCFuIUoyHB12qpYa8Jpxoxow",
+     "duracao": 1410,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jzMghF8n26E",
+     "titulo": "EVENT SOURCING: APRENDA A CONSTRUIR SISTEMAS QUE VÃO ALÉM DO CRUD",
+     "canal": "Renato Augusto",
+     "channelId": "UC9iusg9ZUmiSqXmppE9J1IQ",
+     "duracao": 2074,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zvDxpSFuYuM",
+     "titulo": "Como Alterar Dados de um Cadastro Usando Python - Curso Python POO: Aula 22",
+     "canal": "Curso em Vídeo",
+     "channelId": "UCrWvhVmt0Qac3HgsjQK62FQ",
+     "duracao": 1271,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   },
@@ -173,54 +2406,692 @@
    "categoria": "tech",
    "idioma": "en",
    "kids": false,
+   "fontes": [
+    {
+     "nome": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q"
+    },
+    {
+     "nome": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ"
+    },
+    {
+     "nome": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw"
+    },
+    {
+     "nome": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw"
+    },
+    {
+     "nome": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA"
+    },
+    {
+     "nome": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA"
+    },
+    {
+     "nome": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw"
+    },
+    {
+     "nome": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA"
+    },
+    {
+     "nome": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "aircAruvnKk",
-     "titulo": "But what is a neural network?",
-     "canal": "3Blue1Brown",
-     "duracao": 1120,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "dX9CGRZwD-w",
-     "titulo": "How are Microchips Made?",
-     "canal": "Branch Education",
-     "duracao": 1668,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "BTjxUS_PylA",
-     "titulo": "8 Most Important System Design Concepts",
-     "canal": "ByteByteGo",
-     "duracao": 364,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "ySN5Wnu88nE",
-     "titulo": "A* Search Algorithm",
-     "canal": "Computerphile",
-     "duracao": 844,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "kRlSFm519Bo",
-     "titulo": "Astable 555 timer — 8-bit computer clock",
-     "canal": "Ben Eater",
-     "duracao": 1670,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "ms8uu0zeU88",
-     "titulo": "Video projectors used to be ridiculously cool",
+     "videoId": "0r6DrlY6Yqw",
+     "titulo": "Dot matrix printers could print in full color. Sort of.",
      "canal": "Technology Connections",
-     "duracao": 2080,
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 1398,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZZTC_dXcC2o",
+     "titulo": "The 3-Nanometer Air Gap Inside Every Hard Drive",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 318,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Dddv7P_k60o",
+     "titulo": "Top 5 AI Building Blocks Every Engineer Should Know",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 315,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mUdAoSwJ8Uw",
+     "titulo": "CSS Is Killing JavaScript - 16 New CSS Features",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 2175,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Gk8_b3HgUJs",
+     "titulo": "Gravity, 1Password Hack, Riemann Hypothesis | The CS50 Show with David J. Malan | Season 1 Episode 4",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 1744,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2xupbb_ULxg",
+     "titulo": "Can We Trust an AI Proof of the Riemann Hypothesis? - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 686,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jDa0PE8k-5o",
+     "titulo": "The three fruits puzzle",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "F2gim4tZcs4",
+     "titulo": "Building the hours for my digital clock",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 1906,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BuRyQYf03xA",
+     "titulo": "My dog won't stay out of mud so I made this...",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1310,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FcbwVXk83U8",
+     "titulo": "It's a Fiber Optic Christmas (or... was)",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 2254,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "V8m9UTl9aqw",
+     "titulo": "Printing 92 GPU Chips in Just 18 Seconds! 🤯",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aVRjFZM23ak",
+     "titulo": "How to Test Your Code (Even When AI Writes It)",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 252,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ty277pJL9ec",
+     "titulo": "Google Just Fixed AI Slop - At Least For Web Devs",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 853,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hM7yr7IV1bs",
+     "titulo": "Building the Dream CS50 Studio with David J. Malan",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 171,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1rQEGKjcVEM",
+     "titulo": "Bank Encryption is Not Broken! - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 671,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zqzk43bSdDI",
+     "titulo": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 819,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Tyx6Hwu-OU0",
+     "titulo": "Why do decoupling capacitors make it worse?",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 684,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RpslsMqPFWA",
+     "titulo": "I made an apple peel itself",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1766,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qh44Mo3mRzg",
+     "titulo": "Why does a loose gas cap turn on the check engine light?",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 1381,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "N_6k_jd5pnA",
+     "titulo": "How Does Tap to Pay Work? The Hidden Circuit in Your Credit Card",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 1818,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E5Ef_Kne17U",
+     "titulo": "Ex-YouTube Engineer Rebuilds YouTube in 45 Mins",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 2630,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FbXPaIcpvww",
+     "titulo": "How To Design The Perfect Auth System In The Age of AI",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 1455,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lG5Hw5VWMA0",
+     "titulo": "A password vulnerability named \"SSH hole…\" Learn more in The CS50 Show at youtube.com/cs50.",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 155,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4nFA4zntF7I",
+     "titulo": "Java4Shell Exploit - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 1502,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qbsb9DpdZ6s",
+     "titulo": "This algorithm changed how I think about compression | Compression is Intelligence, part 3",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 2245,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ou2RFTK86eA",
+     "titulo": "Setting the time on my breadboard clock: Breadboard clock part 5",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 1222,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2OfjZ3ORJfc",
+     "titulo": "Robot golf vs holes that keep getting harder",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1486,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "I1rlK3BKmyA",
+     "titulo": "Alkaline batteries are obsolete — but not for the reason you'd think",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 1819,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9kM3mnxrMMM",
+     "titulo": "How do microSD Cards Store 2 TB in such a TINY space?",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 367,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bF28LFPjFsI",
+     "titulo": "How the JVM Actually Works",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 403,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J37YeB63LVI",
+     "titulo": "I Will Never Use Prettier or ESLint Again",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 1515,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DUlI1MGapLo",
+     "titulo": "Is a 2-gigabit internet plan worth paying for to download GTA VI? Learn more in The CS50 Show.",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 105,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BHOw09O3ZsI",
+     "titulo": "Atomic Operations - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 586,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0IZcjWtWmDA",
+     "titulo": "Encoding the encyclopedia on a rod",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZymtNiyGB_g",
+     "titulo": "Building the minutes and seconds for my clock: Breadboard clock part 4",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 1656,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JQB8aNKyeao",
+     "titulo": "Making an autocorrect mini golf club (part 1)",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1617,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0KoeY54M5VA",
+     "titulo": "Engines haven't been fully mechanical in decades - and that's good!",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 3037,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VieA92aRW6o",
+     "titulo": "The Forgotten Apple Product that Revolutionized Computing #apple #computer",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WvSVSbGo0wI",
+     "titulo": "HTTP vs HTTPS Explained",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 431,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jojMVmRZABw",
+     "titulo": "Why Your AI Generates Crap Code - And How to Fix It",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 1434,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KSZz4DPIj50",
+     "titulo": "GTA VI | The CS50 Show with David J. Malan | Season 1, Episode 3",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 1792,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BmBw827GgFA",
+     "titulo": "Mutex Explained - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 702,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LKrwhjOI8Nc",
+     "titulo": "There's never been a better time to go into math",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 2444,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gnmrKDpTM7o",
+     "titulo": "Dividing a signal by counting: Breadboard clock part 3",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 875,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vJ43DjwLPGA",
+     "titulo": "Why is this task so difficult for machines?",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1627,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "F_7B2shTPPU",
+     "titulo": "My water heater is cooler than yours",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 3525,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bUt19gIN7jM",
+     "titulo": "The Most Expensive Machine Ever Made",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5V8tP5jDZ8U",
+     "titulo": "How OpenAI Built Its Data Agent",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 368,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-Z11mZaJU0w",
+     "titulo": "Please… I Need Your Help",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dgq2ukSqVxo",
+     "titulo": "Cyberattacks on freezers? Learn more in The CS50 Show at youtube.com/cs50.",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NDgS__J1U-M",
+     "titulo": "The Private Key Mistake! (TLS Key set to \"4\") - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 1476,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bRQEWPA832A",
+     "titulo": "The last IMO problem AI could not solve",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RT0mp4f4QIs",
+     "titulo": "Making a square wave square: Breadboard clock part 2",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 1339,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dXIkUkwzTQU",
+     "titulo": "Baking brownies from the inside out",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1401,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_KWdCqpXB7A",
+     "titulo": "Ceiling fans: the simple idea we keep screwing up",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 4271,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TfhL5kBiQVI",
+     "titulo": "How does Computer Cache, Memory, and Storage Work? 🖥️💿🛠️",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 1647,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U8lGbSaCCYI",
+     "titulo": "How to Run LLMs Locally (Great For Learning and Privacy)",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 387,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QMG5F64b454",
+     "titulo": "10 Hidden Browser Features Your AI Doesn’t Know About",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 899,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4e2WLQRD5yU",
+     "titulo": "PHP-ocalypse: Bugs Discovered in PHP | Learn more in The CS50 Show on YouTube",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cI8IquVEyVY",
+     "titulo": "?PHP Problem? - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 1158,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Nbwv5wHQoj0",
+     "titulo": "The last IMO problem AI could not solve",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 3116,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3XDH-fZKnQk",
+     "titulo": "Let's build a digital clock!",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 1607,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BO_YGcSzJdA",
+     "titulo": "I really thought this would fly well",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1145,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KnUFH5GX_fI",
+     "titulo": "Nobody understands the point of hybrid cars",
+     "canal": "Technology Connections",
+     "channelId": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+     "duracao": 3351,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aa6YISbAJEA",
+     "titulo": "The Incredible Evolution of Computers",
+     "canal": "Branch Education",
+     "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+     "duracao": 2019,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MUWAbpg1xLo",
+     "titulo": "CPU vs GPU vs TPU",
+     "canal": "ByteByteGo",
+     "channelId": "UCZgt6AzoyjslHTC9dz0UoTw",
+     "duracao": 308,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BH9ZgUYjiic",
+     "titulo": "I Wish This Was Better",
+     "canal": "Web Dev Simplified",
+     "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+     "duracao": 624,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bRdh3SAp1Is",
+     "titulo": "Was my TV watching me last night? | Learn more in The CS50 Show on YouTube",
+     "canal": "CS50",
+     "channelId": "UCcabW7890RKJzL968QWEykA",
+     "duracao": 140,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "h6j_ixGnpiY",
+     "titulo": "How Image Watermarking Works - Computerphile",
+     "canal": "Computerphile",
+     "channelId": "UC9-y-6csu5WGm29I7JiwpnA",
+     "duracao": 1507,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GlYgs6v2YfU",
+     "titulo": "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2",
+     "canal": "3Blue1Brown",
+     "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+     "duracao": 2031,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nooPmXxO6K0",
+     "titulo": "Modern SID chip substitutes",
+     "canal": "Ben Eater",
+     "channelId": "UCS0N5baNlQWJCUrhCEo8WlA",
+     "duracao": 783,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aXfTgCCsRSg",
+     "titulo": "What if we made a camera that sees in reverse?",
+     "canal": "Stuff Made Here",
+     "channelId": "UCj1VqrHhDte54oLgPG4xpuQ",
+     "duracao": 1383,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   },
@@ -231,38 +3102,464 @@
    "categoria": "ciencia",
    "idioma": "pt",
    "kids": false,
+   "fontes": [
+    {
+     "nome": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g"
+    },
+    {
+     "nome": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A"
+    },
+    {
+     "nome": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q"
+    },
+    {
+     "nome": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww"
+    },
+    {
+     "nome": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg"
+    },
+    {
+     "nome": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "8UqNVzY0EVg",
-     "titulo": "Uma Breve História do Universo",
+     "videoId": "kv8DMhGeIm0",
+     "titulo": "As máquinas NÃO APRENDEM como você imagina",
      "canal": "Ciência Todo Dia",
-     "duracao": 895,
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 694,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "B_hS-zAbklk",
-     "titulo": "James Webb Detecta Par de Quasares",
+     "videoId": "K8btLHOn4fA",
+     "titulo": "ENCONTRADAS NO ASTEROIDE BENNU PISTAS DE COMO A VIDA PODE TER COMEÇADO!!!",
      "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 678,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "M6OHfMdyPgo",
+     "titulo": "Visitamos a Paris que a China construiu",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2390,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6t1fzEG8kVk",
+     "titulo": "Como conter a guerra híbrida da Rússia? - #shorts",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 167,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FzZBw5ht3Wc",
+     "titulo": "AVES DO PANTANAL: Uma fazenda, 7 dias e encontros incríveis!",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 1165,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "i3kdLq42u2k",
+     "titulo": "POLÍTICA INTERNACIONAL 2025 | Nerdologia 10 (Episódio Extra)",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 8132,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FcGvvQxFvcY",
+     "titulo": "Por que as Terras Raras não são tão raras assim?",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 835,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "e_RoR_iZ_ug",
+     "titulo": "LANÇAMENTO DO FALCON 9 DA FLÓRIDA COM POUSO EM TERRA !!! | MISSÃO CHORUS & OTHERS",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 5413,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "szHx_Zy-ssk",
+     "titulo": "Visitando as estranhas vilas de montanha da China",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2076,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aqAkzjK6OiI",
+     "titulo": "Tensões entre Alemanha e Rússia se acirram - #shorts",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 84,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_qIUqLu-nGc",
+     "titulo": "AVES DESAPARECIDAS DO BRASIL? ELAS AINDA EXISTEM? #OrnitólogoResponde",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 904,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lAH_CWV7l2A",
+     "titulo": "Neville Page (designer de Avatar e Star Trek) | Nerdologia 09",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 4263,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dtOoYW8g23w",
+     "titulo": "É isso que acontece no GTAVI quando você NÃO ESTÁ olhando...",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4Xv8-KzPU2M",
+     "titulo": "ENCONTRADAS PISTAS DE 4 NOVOS TÚNEIS MISTERIOSOS DE LAVA NA LUA!",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 708,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vMUS3mdofH0",
+     "titulo": "As casas coletivas gigantes da China | Tulou",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 3131,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7D8vqHrGgCA",
+     "titulo": "Como o Brasil inventou o Nordeste | Podcast",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 884,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EDS06AW-f_c",
+     "titulo": "QUANTAS VIAGENS um JOÃO-DE-BARRO faz para construir um ninho? #OrnitólogoResponde",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 924,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "S3cV8zc8kyU",
+     "titulo": "Nunca Vi 1 Cientista | Nerdologia 08",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 4716,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qeiYrLOg5xk",
+     "titulo": "GALÁXIAS são muito MAIORES do que pensávamos",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 573,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "et2vslyuTkI",
+     "titulo": "2,8 BILHÕES DE ESTRELAS, 23 BURACOS NEGROS E MUITO MAIS!!! |  NOVOS DADOS DA MISSÃO GAIA",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 7946,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nxmvsZSAe00",
+     "titulo": "A cidade mais futurista da China - Shenzhen",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2731,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mTUy0dFFd0Y",
+     "titulo": "\"A Rússia quer destruir nossa identidade\" - #shorts",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gAt71ETCdJc",
+     "titulo": "PICA-PAUS de TOPETE VERMELHO: Duelos e Comportamentos Incríveis!",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 1052,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FFu3YShExFo",
+     "titulo": "Desvendando a Mente com Altay de Souza | Nerdologia 07",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 2994,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eLxpLyQBOtg",
+     "titulo": "O material que CONSTRUIU 80% do MUNDO MODERNO",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 684,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3XOs7Q_sOzI",
+     "titulo": "A CHINA TESTOU UMA ARMA NO ESPAÇO! E AGORA?",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 782,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eA4cydmPSSA",
+     "titulo": "Provando comidas de Macau - do simples ao luxo",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2924,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "McC4TJFjzmA",
+     "titulo": "\"Licença para matar\" - #shorts",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2MXisfh7zBM",
+     "titulo": "JOÃO-DE-BARRO: Acompanhamos 11 dias de construção de um ninho!",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
      "duracao": 920,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "e7w9JpuSL4k",
-     "titulo": "A Guerra Naval na Guerra do Paraguai",
+     "videoId": "kfH8Wgtzpyk",
+     "titulo": "Zerando a Vida com Jovem Nerd e Azaghal | Nerdologia 06",
      "canal": "Nerdologia",
-     "duracao": 544,
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 4777,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "hfTx75Do99E",
-     "titulo": "Expedição Aves Raras na Amazônia",
-     "canal": "Planeta Aves",
-     "duracao": 1450,
+     "videoId": "s4XA4cjXAUE",
+     "titulo": "Você sabia que a Torre Eiffel fica MAIS ALTA no VERÃO?",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 71,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "B-HOFvXu6p8",
+     "titulo": "CENTENAS DE MILHÕES DE ANOS DA HISTÓRIA DA TERRA FORAM APAGADOS! AGORA SABEMOS O MOTIVO!",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 868,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3ml7hpXXS5Q",
+     "titulo": "A China que parece o Brasil | Macau",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2502,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JFRW2PpSI00",
+     "titulo": "Você usaria maquiagem feita de algas e bactérias? - #shorts",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vnfM3VyijMQ",
+     "titulo": "Como era o PLANETA DAS AVES em 1500?",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 1055,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6tkS1yVRH0E",
+     "titulo": "Jornalismo Científico e Tolkien com Reinaldo José Lopes | Nerdologia 05",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 3044,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Gv2ucxDeL_E",
+     "titulo": "por que é tão DIFÍCIL quebrar ESPAGUETE em DOIS?",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WunSWMWFlhE",
+     "titulo": "LANÇAMENTO SECRETO DO FALCON 9 | MISSÃO USSF-380",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 3210,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fWhJ8EOi-iw",
+     "titulo": "Conhecendo um bairro africano na China",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2595,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HMCXs-dWN2s",
+     "titulo": "A cracolândia de uma das cidades mais ricas da Europa",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 745,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vywI56Wh_bc",
+     "titulo": "Uma AVE URBANA que você provavelmente já OUVIU! #OrnitólogoResponde",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 970,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dneYGpsz97Q",
+     "titulo": "COMO COMBATER A DESINFORMAÇÃO? #nerdologia #podcast",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nZnDiSVAeW8",
+     "titulo": "A LUA vale 1 QUATRILHÃO de DÓLARES?",
+     "canal": "Ciência Todo Dia",
+     "channelId": "UCn9Erjy00mpnWeLnRqhsA1g",
+     "duracao": 876,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_qeRRkhdg0c",
+     "titulo": "INÉDITO!!! ASTRÔNOMOS FLAGRAM UMA ESTRELA GIGANTE ENGOLINDO SUA COMPANHEIRA MENOR E EXPLODINDO!!!",
+     "canal": "SpaceToday",
+     "channelId": "UC_Fk7hHbl7vv_7K8tYqJd5A",
+     "duracao": 791,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wZAyHcXdfkU",
+     "titulo": "Visitamos a \"fábrica do mundo\" na China - Feira do Cantão",
+     "canal": "Mundo Sem Fim",
+     "channelId": "UCOJNw9aHGRkYuIOqwU7yK-Q",
+     "duracao": 2512,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eacYxaQsHe8",
+     "titulo": "Macron alerta Trump: \"Não interfira nas eleições francesas\" - #shorts",
+     "canal": "DW Brasil",
+     "channelId": "UCkJ8uPxz6UvoI6ihgQJZnww",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cG3ww0CRmNQ",
+     "titulo": "OS REGISTROS MAIS MARCANTES que JÁ FIZEMOS!",
+     "canal": "Planeta Aves",
+     "channelId": "UCQwHYU3ZbSLG6LOVwtvuozg",
+     "duracao": 1105,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OSDLSwav3tM",
+     "titulo": "Medicina, Ciência e Esporte com Lu Haddad (FalaLu!) | Nerdologia #04",
+     "canal": "Nerdologia",
+     "channelId": "UClu474HMt895mVxZdlIHXEA",
+     "duracao": 3072,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   },
@@ -273,46 +3570,512 @@
    "categoria": "ciencia",
    "idioma": "en",
    "kids": false,
+   "fontes": [
+    {
+     "nome": "Kurzgesagt",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q"
+    },
+    {
+     "nome": "Astrum",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw"
+    },
+    {
+     "nome": "DW Documentary",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q"
+    },
+    {
+     "nome": "Free Documentary Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg"
+    },
+    {
+     "nome": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA"
+    },
+    {
+     "nome": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA"
+    },
+    {
+     "nome": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q"
+    },
+    {
+     "nome": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA"
+    },
+    {
+     "nome": "Numberphile",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "Cyl3X88KEgg",
-     "titulo": "Why Humanity Will Never Leave The Solar System",
-     "canal": "Kurzgesagt",
-     "duracao": 764,
+     "videoId": "_Jm620Z6wyo",
+     "titulo": "This AI Company Is Ripping Us Off",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 395,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "DxL2HoqLbyA",
-     "titulo": "The Most Misunderstood Concept in Physics",
-     "canal": "Veritasium",
-     "duracao": 1634,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "pZh5BWCNmmE",
-     "titulo": "Uranus: The Weirdest Planet",
+     "videoId": "WBFBGBg5Myk",
+     "titulo": "The Moon Is Shrinking",
      "canal": "Astrum",
-     "duracao": 2396,
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw",
+     "duracao": 94,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "dDl7g_2x74Q",
-     "titulo": "Infinity Paradoxes",
-     "canal": "Numberphile",
-     "duracao": 585,
-     "embeddable": true,
-     "revalidar": true
-    },
-    {
-     "videoId": "FIuItUNbmOA",
-     "titulo": "How Old-Growth Forests Protect Our Climate",
+     "videoId": "KH35GrWN9Gg",
+     "titulo": "Confessions of a money launderer | DW Documentary",
      "canal": "DW Documentary",
-     "duracao": 1706,
+     "channelId": "UCW39zufHfsuGgpLviKh297Q",
+     "duracao": 2592,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "S0Y2NCKGnpQ",
+     "titulo": "Moody Beasts | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3000,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cg6ROOBmBOk",
+     "titulo": "This Rock is Made of Asbestos…",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J5xUnREwFhw",
+     "titulo": "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 4374,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Sg0cEn2-EzQ",
+     "titulo": "Why Are There Government Shutdowns?: Crash Course US Government #9",
+     "canal": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+     "duracao": 784,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y5uNG-0_HpA",
+     "titulo": "The mystery behind one of the world’s deadliest diseases - Cella Wright",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 426,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "A2AIKTxvdU4",
+     "titulo": "Blind Ranking Numbers (James Maynard) - Numberphile",
+     "canal": "Numberphile",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "or7HNFrK3Lg",
+     "titulo": "Something Is Very Wrong Inside Neptune",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 840,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "O7_YUh7aiOk",
+     "titulo": "This Quantum Theory Sounded Impossible. We Just Proved It.",
+     "canal": "Astrum",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw",
+     "duracao": 1184,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p-OZbIDCFJA",
+     "titulo": "The Fichtelberg sell-off - Balancing tradition, money and power | DW Documentary",
+     "canal": "DW Documentary",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q",
+     "duracao": 2576,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aHuLeiTBR_U",
+     "titulo": "The Banda Sea: The Deepest Sea on Earth | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3021,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EAuscabJPAk",
+     "titulo": "Why do astronauts on the International Space Station float?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pXypQ6d_iDg",
+     "titulo": "INSIDE a Nuclear Reactor Core - Smarter Every Day 317",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2612,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TMTLNFv5MQE",
+     "titulo": "The Geology of Mars: Crash Course Geology #25",
+     "canal": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+     "duracao": 693,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "o5S5YWSfoK4",
+     "titulo": "What is borderline personality disorder? - Anees Bahji",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 346,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pPIfPh8VCcI",
+     "titulo": "What next for the Millennium Prizes? - Numberphile",
+     "canal": "Numberphile",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A",
+     "duracao": 1426,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3X0UcSRQOY4",
+     "titulo": "Something in Your Kitchen Could Save Millions of Lives!",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 70,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FareRA_7MRE",
+     "titulo": "The Universe's Biggest Mystery Just Got Closer to Home",
+     "canal": "Astrum",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw",
+     "duracao": 1465,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Vy1i8-kOCPg",
+     "titulo": "From overwhelm to hope - Families struggling for support with disabilities | DW Documentary",
+     "canal": "DW Documentary",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q",
+     "duracao": 3162,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ApunUhUyoMY",
+     "titulo": "King of the Beasts: The World's Deadliest Cats | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3002,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t81DrYDi3As",
+     "titulo": "Can a roll of tape really make X-rays?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vS6HEes8daw",
+     "titulo": "The PROBLEM with Capitalism - Smarter Every Day 316",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 3331,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DC5l7pXDQVo",
+     "titulo": "Why Does Congress Skew Older Than the Public?: Crash Course US Government #8",
+     "canal": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+     "duracao": 847,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1IVlILdETAw",
+     "titulo": "What happens if you accidentally eat moldy food? - Josephine Wee",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 337,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oslcU6TyxxU",
+     "titulo": "Blind Ranking Numbers (John Urschel)",
+     "canal": "Numberphile",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hCkyIuXEGGk",
+     "titulo": "What Happens If We Spin the Earth Twice as Fast?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 83,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oe7ot4_DI1I",
+     "titulo": "Scientists Just Announced There Could Be Life on Venus",
+     "canal": "Astrum",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw",
+     "duracao": 1731,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bmYc2hUcxaM",
+     "titulo": "Flashpoint North Atlantic: The Faroe Islands and the Arctic power struggle | DW Documentary",
+     "canal": "DW Documentary",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q",
+     "duracao": 1661,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5xdZNHf5T2k",
+     "titulo": "Indonesia’s Komodo: Land of Dragons | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3004,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WbM7GP7QoEM",
+     "titulo": "Scientists Said This Wave Was Impossible",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 1684,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5lCWqEFVzbY",
+     "titulo": "They Call it \"The Taco Turn\" and it's Genius - Smarter Every Day 315",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2367,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GJrG2AxmD3g",
+     "titulo": "How Humans Changed the Earth: Crash Course Geology #24",
+     "canal": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+     "duracao": 676,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fqL9dt6QHWg",
+     "titulo": "5 of the most dangerous scientific discoveries - Shannon Odell",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 376,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FMJrEzK1wz4",
+     "titulo": "\"No-one was close to solving The Riemann Hypothesis\" - Numberphile",
+     "canal": "Numberphile",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A",
+     "duracao": 1126,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "39Hc0MZtE4w",
+     "titulo": "How Many People Can You Feed with a Dollar?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 78,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "saIcAVS-DR0",
+     "titulo": "We Discovered What Happens After Stars Die",
+     "canal": "Astrum",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SN_JTajRpBo",
+     "titulo": "Young Roma - Between heritage and future | DW Documentary",
+     "canal": "DW Documentary",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q",
+     "duracao": 1702,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "47sPJSEgk8I",
+     "titulo": "Mexico Untamed: Life in Wilderness of Mexico | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2885,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HZjRoKgDnow",
+     "titulo": "Does adding helium reduce a balloon’s mass?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WtQ64nSbdY4",
+     "titulo": "What Everyone Sees... But I Don't (The Johari Window) - Smarter Every Day 314",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1750,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Fz8QARYt5Js",
+     "titulo": "Religion, Politics, and Sex Ed, Oh My! Crash Course’s Approach to Taboo Topics",
+     "canal": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+     "duracao": 3282,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dkocGur84i8",
+     "titulo": "The three words that power every device you own - Lane Gunderman",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 351,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ViT2FOEr6EI",
+     "titulo": "This Object Defies Common Sense - Numberphile",
+     "canal": "Numberphile",
+     "channelId": "UCoxcjq-8xIDTYp3uz647V5A",
+     "duracao": 701,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NKeZ_HRk_O8",
+     "titulo": "Cool Down Your Room... With a FRIDGE?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cldstYb9RaA",
+     "titulo": "We Finally Saw a Supernova Exploding... And It Solved a Huge Mystery",
+     "canal": "Astrum",
+     "channelId": "UC-9b7aDP6ZN0coj9-xFnrtw",
+     "duracao": 3105,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IJmCmU8XZQs",
+     "titulo": "Inside Gaza - Journalists in the danger zone | DW Documentary",
+     "canal": "DW Documentary",
+     "channelId": "UCW39zufHfsuGgpLviKh297Q",
+     "duracao": 3501,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MGWxPFAm8ig",
+     "titulo": "Raja Ampat: Life in the Coral Kingdom | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3011,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uXuQF_PPg5U",
+     "titulo": "Randomness is a lie. Let me explain",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 2328,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-0JKHuzJ67A",
+     "titulo": "Everything About Disc Golf Aerodynamics - Smarter Every Day 313",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 5530,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EQr_eJOFy4Q",
+     "titulo": "Crash Course World History Marathon • Full Series",
+     "canal": "CrashCourse",
+     "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+     "duracao": 28099,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   },
@@ -323,30 +4086,114 @@
    "categoria": "musica",
    "idioma": "en",
    "kids": false,
+   "fontes": [
+    {
+     "nome": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow"
+    },
+    {
+     "nome": "Cafe Music BGM",
+     "channelId": "UCJhjE7wbdYAae1G25m0tHAA"
+    },
+    {
+     "nome": "Soothing Relaxation",
+     "channelId": "UCjzHeG1KWoonmf9d5KBvSiw"
+    },
+    {
+     "nome": "Halidon Classical",
+     "channelId": "UCyOfqgtsQaM3S-VZnsYnHjQ"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "lTRiuFIWV54",
-     "titulo": "1 A.M Study Session",
+     "videoId": "suoo5_h3KWU",
+     "titulo": "christmas lofi 🎄 8 hours of cozy holiday music",
      "canal": "Lofi Girl",
-     "duracao": 3674,
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 28800,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "lCOF9LN_Zxs",
-     "titulo": "Beautiful Piano Music for Focus",
+     "videoId": "-wefdYwuezs",
+     "titulo": "Cafe Music BGM channel - Blue Christmas (Official Music Video)",
+     "canal": "Cafe Music BGM channel",
+     "channelId": "UCJhjE7wbdYAae1G25m0tHAA",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "k5A0SjxCIdg",
+     "titulo": "That Feeling When Snow Falls & Christmas Is Near ❄️🎄",
      "canal": "Soothing Relaxation",
-     "duracao": 3521,
+     "channelId": "UCjzHeG1KWoonmf9d5KBvSiw",
+     "duracao": 179,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "neV3EPgvZ3g",
-     "titulo": "Relaxing Jazz for Work & Study",
-     "canal": "Cafe Music BGM",
-     "duracao": 12788,
+     "videoId": "A4zMh0Z6rdo",
+     "titulo": "Vivaldi: L'Estro Armonico Op. 3",
+     "canal": "HALIDONMUSIC",
+     "channelId": "UCyOfqgtsQaM3S-VZnsYnHjQ",
+     "duracao": 6006,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "nx32Ue0AAA0",
+     "titulo": "a rainy night 🌧️ lofi rain for deep focus",
+     "canal": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 28800,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7NsajkSkE6E",
+     "titulo": "Cafe Music BGM channel - Jingle Bells (Official Music Video)",
+     "canal": "Cafe Music BGM channel",
+     "channelId": "UCJhjE7wbdYAae1G25m0tHAA",
+     "duracao": 133,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BFFIs_sJqCA",
+     "titulo": "Soft Piano Music for 1 Hour | Sleep, Relax & Focus #relaxingmusic",
+     "canal": "Soothing Relaxation",
+     "channelId": "UCjzHeG1KWoonmf9d5KBvSiw",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YfB-fB4xSbQ",
+     "titulo": "15 Greatest Cello Sonatas | Beethoven, Chopin, Vivaldi, Rachmaninoff, Saint-Saëns, Brahms, Debussy",
+     "canal": "HALIDONMUSIC",
+     "channelId": "UCyOfqgtsQaM3S-VZnsYnHjQ",
+     "duracao": 18580,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "d3QQHqRmvH4",
+     "titulo": "The Christmas gift that started it all (animated clip)",
+     "canal": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7pm8l8ClxwI",
+     "titulo": "November Cafe Music | Slow Piano & Guitar for Reading",
+     "canal": "Cafe Music BGM channel",
+     "channelId": "UCJhjE7wbdYAae1G25m0tHAA",
+     "duracao": 10971,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   },
@@ -357,38 +4204,1643 @@
    "categoria": "musica",
    "idioma": "pt",
    "kids": false,
+   "fontes": [
+    {
+     "nome": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ"
+    },
+    {
+     "nome": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A"
+    },
+    {
+     "nome": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw"
+    },
+    {
+     "nome": "Postmodern Jukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg"
+    },
+    {
+     "nome": "NPR Music (Tiny Desk)",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A"
+    },
+    {
+     "nome": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA"
+    }
+   ],
    "episodios": [
     {
-     "videoId": "Lxn4T-K8FMM",
-     "titulo": "Zé da Velha e Silvério Pontes",
+     "videoId": "78xbm5N0Z7Q",
+     "titulo": "Welington Moreira Pimpa e Batucada no #instrumentalsescbrasil",
      "canal": "Instrumental Sesc Brasil",
-     "duracao": 3118,
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 64,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "KXwZMMvs4C4",
-     "titulo": "Digo Policiano — Narradores de Trovões",
+     "videoId": "xinoU-FKPRc",
+     "titulo": "​ @elizaharrisonsmith covers \"Hey Jealousy\" by the @GinBlossomsAZ ​",
      "canal": "Sofar Sounds",
-     "duracao": 298,
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 61,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
     },
     {
-     "videoId": "ZmUENUZx2w0",
-     "titulo": "Love on Top (funk cover)",
+     "videoId": "5OIYld27PQ0",
+     "titulo": "\"Dancing\" ft. David Ryan Harris - Pockets",
      "canal": "Scary Pockets",
-     "duracao": 221,
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 247,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "Rhe3hasdbcI",
+     "titulo": "Have you heard our take on Mariah Carey's Christmas classic? 🎄",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5E-yIjq2U-8",
+     "titulo": "Interpol: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1178,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DxebdYpY298",
+     "titulo": "Nick Hakim performs \"I Can See\" & more Live on KEXP",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RY8sfTaNDMc",
+     "titulo": "O encerramento da temporada 2026 com Thamiris Cunha no #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 194,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Gvsgv7xQxO8",
+     "titulo": "@elizaharrisonsmith covers \"Hey Jealousy\" by the @GinBlossomsAZ",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 265,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-BE7pRknMVY",
+     "titulo": "\"Sweet Talker\" ft. Elise Trouw - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 209,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CiPzSMCpTxU",
+     "titulo": "Radioactive - Postmodern Jukebox Live at Royal Albert Hall ft. Rogelio Douglas, Jr.",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 345,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "a2SZXL1at0I",
+     "titulo": "Kim Gordon: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 833,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZlzHXgDY2mU",
+     "titulo": "Nick Hakim - Full Performance (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 1769,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "F1nUxHFQfX0",
+     "titulo": "O encerramento da temporada 2026 com Thamiris Cunha no #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "V7JMsrXwoV0",
+     "titulo": "Here’s The Sofar Lowdown on some of our most well-known artists and what they’re up to currently.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DyNEyCo8zcU",
+     "titulo": "\"Good Times Are Wasted On The Fool\" ft. klark sound - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 285,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "szVyC6b3ElY",
+     "titulo": "Your favorite songs, reimagined live this fall across 60 US cities 🎙️",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lN96f4SwJyk",
+     "titulo": "Patti Smith: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1634,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pFWY3SNIhaQ",
+     "titulo": "Nick Hakim - I Can See (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 321,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1c4iK3AZfrs",
+     "titulo": "Thamiris Cunha | Instrumental Sesc Brasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 5002,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FShgPoYb54I",
+     "titulo": "“Creative autonomy is now my goal, is now my version of making it.\" – Katie Gregson-McLeod",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 3478,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FfzvYyDGWV8",
+     "titulo": "30 Minutes of 6 Humans Playing Funk",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 1897,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oyi-lpMb7wQ",
+     "titulo": "Giving La Vie en Rose the Scott Bradlee treatment 🎵",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 70,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xZeIozsa6Z8",
+     "titulo": "Tiny fans of @graciescorner ask Graceyn their burning questions.⁠",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GOuxL2xLhzc",
+     "titulo": "Nick Hakim - The Reason (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 344,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "X0WYaPwtHVk",
+     "titulo": "Neris Rodrigues apresenta no palco do #instrumentalsescbrasil o projeto \"Trombonando\"",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ncnr-93xWec",
+     "titulo": "Introducing you to @ArdeBogotá the hottest alternative rock band hailing from Spain 🔥",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lAZ68Ba4T1s",
+     "titulo": "\"No Harm No Foul\" ft. Hohnen Ford - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 238,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4o9oXwg4Ksg",
+     "titulo": "So Easy (To Fall in Love) - 1940s Style Olivia Dean Cover feat. Tatum Langley",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 191,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_l1DbqVacBc",
+     "titulo": "Will Liverman: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1360,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KrMbLnCGEpY",
+     "titulo": "Nick Hakim - Barii (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 230,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MYND5sz_GfM",
+     "titulo": "Neris Rodrigues apresenta no palco do #instrumentalsescbrasil o projeto \"Trombonando\".",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 215,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ltp13u-xsME",
+     "titulo": "Scottish artist @katiegregson-macleod6245 shares about how important her debut album was to her.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "siiutNK-En8",
+     "titulo": "On The Benefits Of Dying ft. KENTON (LIVE) - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 340,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gIqSH5y2Uas",
+     "titulo": "PMJ founder Scott Bradlee's take on \"La Vie en rose\" 🌹",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ypbjl05eoo8",
+     "titulo": "Is opera becoming hip again?",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 114,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MtsKYpBKH1E",
+     "titulo": "Nick Hakim - Know My Name (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 296,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6y7_RjrckIQ",
+     "titulo": "Os Barbapapas celebraram a fusão do jazz com ritmos latino-americano #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HBzm_MweCIQ",
+     "titulo": "@jazjellykelly covers @ChristinaAguilera's \"Genie In a Bottle.\"",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 206,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Xiu1KKC27HE",
+     "titulo": "\"Give Up\" ft. Lila Forde - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 234,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UWxZin4dvb8",
+     "titulo": "Kinda chic to take modern music back in time. ✨",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t0lx8uzoefM",
+     "titulo": "David Eugene Edwards’ voice offers gravitas to the heavy metal genre.",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 103,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gTrTyiRreco",
+     "titulo": "Chanel Beads performs \"Song For the Messenger\" & more Live on KEXP",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BxMXDPzsBc4",
+     "titulo": "Neris Rodrigues | Instrumental Sesc Brasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 5507,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K518bu2vg3A",
+     "titulo": "⁨@jazjellykelly covers‪ ⁨@ChristinaAguilera's \"Genie In a Bottle.\"",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "M3FjCIR_Cks",
+     "titulo": "\"Backseat Driver\" ft. slimdan - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 225,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "47LkmFfX2Jo",
+     "titulo": "Cage the Elephant vintage version... part 2 🎵",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 68,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "r5W4W6aWw_M",
+     "titulo": "Mike D: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1412,
+     "embeddable": true,
+     "madeForKids": false
     },
     {
      "videoId": "J5vFMnMvW78",
-     "titulo": "Chanel Beads — Full Performance",
+     "titulo": "Chanel Beads - Full Performance (Live on KEXP)",
      "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
      "duracao": 1580,
      "embeddable": true,
-     "revalidar": true
+     "madeForKids": false
+    },
+    {
+     "videoId": "kqkpshugkgo",
+     "titulo": "O Luan Sodré Quarteto apresenta no palco do Instrumental Sesc Brasil o show \"Trama\".",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 215,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JXJmdeOpH_k",
+     "titulo": "@drewerwin covers Extreme's \"More Than Words.\"",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 279,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "s7OL0EPtrHY",
+     "titulo": "\"Why Why Why\" ft. Grace Enger - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 213,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aTgWH6C7IYA",
+     "titulo": "Turned the \"Wellerman\" into an early 1900s ragtime piano piece...",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wAhBFC9mDkg",
+     "titulo": "Tove Lo: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1004,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "69B5PdQnBSU",
+     "titulo": "Chanel Beads - Tyler Richard (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 191,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "B_Bjx0Q29yk",
+     "titulo": "O Luan Sodré Quarteto apresenta no palco do #instrumentalsescbrasil o show \"Trama\"",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1wZMA9yeWHc",
+     "titulo": "“I’m someone that likes to prove people wrong.” – @mayadelilahh",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XY0iP3tIxdc",
+     "titulo": "On The Benefits Of Dying ft. Tyler Ballgame - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 360,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "n82GhDyykeY",
+     "titulo": "The Weeknd meets #JamesBond007. An incredible performance by Tatum Langley on our last #pmjtour.",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uzg76uBakpI",
+     "titulo": "Women artists across genres dominate the major nomination categories of the Grammy Awards.",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HwuEnJiV59E",
+     "titulo": "Chanel Beads - Outside Your Life (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 286,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EsmEVoAffuM",
+     "titulo": "A POIN neste show que celebrou o Dia das Crianças no palco do  #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AY5BWVexmq0",
+     "titulo": "“It was the real like ‘I’ve Made It’ kind of feeling.” – Maya Delilah",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 2337,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HjW1_N2VQVY",
+     "titulo": "Runnin' ft. Judith Hill - Pockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 251,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "T6I7AozTxdE",
+     "titulo": "Red Right Hand (Nick Cave and the Bad Seeds Jazz Cover) feat. Katerina Lomis",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 205,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DZ4-X4T7qyw",
+     "titulo": "Gracie's Corner: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1036,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tn6ygtdJviQ",
+     "titulo": "Chanel Beads - Song For the Messenger (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 190,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IIZvW4A_xr8",
+     "titulo": "Luan Sodré Quarteto | Instrumental Sesc Brasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 4574,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IBGUqtALhAQ",
+     "titulo": "Subway Songs is now in Toronto (with more cities to come)!!! 👀",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WndboFurb50",
+     "titulo": "SCARY GOLDINGS // Mendocino",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 175,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y2XmSxt79RQ",
+     "titulo": "2001: Tap Odyssey\" - Sci-Fi Theme Music Tap Dance Medley ft. Demi Remick",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 392,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3E3QSmMqKaQ",
+     "titulo": "What sets these nominations for the Latin Grammys apart from previous years?",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KrfgOz2lDAE",
+     "titulo": "Chanel Beads - The Coward Forgets His Nightmare (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 221,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "L32ol50gbyI",
+     "titulo": "Welington Moreira Pimpa apresenta \"Batucada Instrumental\" no #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 250,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Mt6-b6UayEc",
+     "titulo": "For @mayadelilahh, she had an actual ‘Have I Made It’ moment.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xePur-gXtzQ",
+     "titulo": "SCARY GOLDINGS // Sluff",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 223,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SLu2ZEaPo8U",
+     "titulo": "Copacabana (Barry Manilow Cover) - Postmodern Jukebox feat. Tatum Langley",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "O_6MOksn9Pg",
+     "titulo": "Video essayists like Vic Mensa, Deanté Kyle and F.D Signifier are worth watching.⁠",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 87,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kHqrxX2aVy8",
+     "titulo": "Chanel Beads - Urn (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 335,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nO52faOL5HI",
+     "titulo": "Welington Moreira Pimpa apresenta \"Batucada Instrumental\" no  #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jUE4PXqEyR4",
+     "titulo": "@denitia covers Stone Temple Pilots' \"Interstate Love Song.\"",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 81,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QtATydzexO0",
+     "titulo": "SCARY GOLDINGS // Song Of The Open Road",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 194,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "e2Ov-PP4qj8",
+     "titulo": "Thank You For The Music (ABBA / Mamma Mia) - Postmodern Jukebox ft. Katerina Lomis",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 273,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U-F9eWafig4",
+     "titulo": "Alt.Latino’s Anamaria Sayre shares her predictions for the 2026 Latin Grammys.",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 122,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-19Q3t9PSrU",
+     "titulo": "dälek performs \"Better Than\" & more Live on KEXP",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WwH6-kBcQac",
+     "titulo": "O resultado da residência artística do Festival Arte Serrinha no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "b7jc67izCKU",
+     "titulo": "Denitia covers Stone Temple Pilots' \"Interstate Love Song.\"",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 252,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "znOLXWhwoBQ",
+     "titulo": "SCARY GOLDINGS // \"Mama, There Goes That Man\"",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 231,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QQy6bhQfjqc",
+     "titulo": "Hallelujah (Live at Royal Albert Hall) - Postmodern Jukebox ft. Effie Passero",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 467,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "R39hGT1iM7w",
+     "titulo": "Robyn: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 970,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xJ_bscYABVY",
+     "titulo": "dälek - Full Performance (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 1621,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zgeTvrMKo_U",
+     "titulo": "Raízes do Choro Nordestino, de Alexandre Rodrigues e Igor Nikolai no #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xq16A02jwio",
+     "titulo": "Can’t do it without our crews 🫶",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 107,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JznDfZn-A_s",
+     "titulo": "SCARY GOLDINGS // \"The Holy Enchilada\"",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 271,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2g1rxJrIS-Q",
+     "titulo": "Please Please Please - Sabrina Carpenter ('70s \"The Carpenters\" style cover) ft. Tori Holub",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 284,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LtUDeizHqKk",
+     "titulo": "Fat Joe: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1547,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DzbzJKVU4ak",
+     "titulo": "dälek - Ever Somber (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 311,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CAVkWksbpR0",
+     "titulo": "Fábio Peron e Lucas Rocha apresentam um recital no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZSDLeRI3eL0",
+     "titulo": "Sameer Gadhia, lead singer of @YoungtheGiant, describes what it was like meeting Morissey.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ILxeSmndjS8",
+     "titulo": "RYAN LERMAN // Emily (Live)",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 215,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "H6VnHVzuBs8",
+     "titulo": "Heroes (David Bowie Cover) - Postmodern Jukebox feat. Sara Niemietz",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 295,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "73wCQRQb7v0",
+     "titulo": "Jungle: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1093,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "I1pC1iQulrc",
+     "titulo": "dälek - Echoes Of... (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 235,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6h05Zrq0BKg",
+     "titulo": "Evandro Gracelli apresenta o espetáculo BrAzulcaJá no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9Tz5q7RsDtg",
+     "titulo": "Prateek Kuhad describes how even though he had doubts, he still believed he would be successful.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sIkWSUSVcbE",
+     "titulo": "SCARY GOLDINGS // \"Elegy For An Exit\"",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 276,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2Bl9Kx3uCrg",
+     "titulo": "All I Want For Christmas Is You (Mariah Carey) - Postmodern Jukebox 1940s Style Cover",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 178,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XoH44mH5laY",
+     "titulo": "Richard O'Brien's 'The Rocky Horror Show': Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 967,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "x0DqWSAg-J0",
+     "titulo": "dälek - Decimation (Dis Nation) (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 224,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gGG4kWg2N3U",
+     "titulo": "Claudia Castelo Branco Trio apresenta espetáculo autoral no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NpZ7CZPZO6k",
+     "titulo": "\"There's a danger in not expressing yourself.\" - Sawyer Hill",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GlU2HX1u0NE",
+     "titulo": "SCARY GOLDINGS // \"FüNF\"",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 187,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qVxkwUJW-3c",
+     "titulo": "Hotel California - Eagles (Vintage Havana Style Cover) ft. Rogelio Douglas, Jr.",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 294,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xPIMk4d4ulI",
+     "titulo": "CMAT: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1452,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7rQOAjrGVIw",
+     "titulo": "dälek - Better Than (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 266,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yfYThYgraAA",
+     "titulo": "Bruno Migotto e o Instituto lançam seu segundo álbum no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rV9gAUSWQS8",
+     "titulo": "Sameer Gadhia discusses the infamous \"27 Club\" and his decision to actively avoid it.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QNopx8AQn7k",
+     "titulo": "SCARY GOLDINGS // \"Serge & Jane\" ",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DsfFqYoD3FM",
+     "titulo": "Part-Time Lover (1930s Speakeasy Jazz Style Cover) ft. Amber Woodhouse",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 177,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_Mp_bpIZKlI",
+     "titulo": "Brìghde Chaimbeul: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1196,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7_0iN8skvJc",
+     "titulo": "Hermanos Gutiérrez - Full Performance (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 1683,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "N3-kvOWZ7xI",
+     "titulo": "Trio Solar apresenta o show de estreia de sua formação no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 167,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dqmNQJXd6bE",
+     "titulo": "Is it luck or probability that influences success? Or maybe a little bit of both?",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iRW4IbfhvK4",
+     "titulo": "RYAN LERMAN // Missing Girl (Live)",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 234,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8kjxal7S87o",
+     "titulo": "Suddenly I See - KT Tunstall ('70s Simon & Garfunkel Style Cover) ft. Ashley Campbell & Peedy Chavis",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XTHhuhbbpcg",
+     "titulo": "Why your spooky season playlist could use a refresh",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lBLAHe4CmbE",
+     "titulo": "Hermanos Gutiérrez - Dios De La Paz (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "efLR0NHvgHU",
+     "titulo": "O coletivo Forró das Minas apresenta um espetáculo no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 163,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JTdi8ehUeyo",
+     "titulo": "✨ARTIST SPOTLIGHT✨ Meet Lucia Flores-Wiseman from Sofar Seattle.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 81,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mqj7QEQ0vKs",
+     "titulo": "STARBLASTER /// 4am Funk Dance Party (Live at The York)",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 1793,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E0gi5OcdfDg",
+     "titulo": "Take It on the Run (REO Speedwagon) - ‘60s Girl Group Style Cover ft. Olivia Jones",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 256,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HYA9e0XOUGk",
+     "titulo": "Cardi B: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1127,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kXxFrMOslNE",
+     "titulo": "Hermanos Gutiérrez - Alma Mia (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 204,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ex1yKsSydVo",
+     "titulo": "Fábio Leandro apresenta recital de piano solo no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 115,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LznR4pcAys8",
+     "titulo": "Sameer Gadhia says some friends were going down a dark path, and he wanted to avoid the same fate.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VK6OIWEqUd8",
+     "titulo": "OKAY Joe Bonamassa. Take me to the weekend 😮‍💨 😮‍💨 #madonna #coversong #scarypockets",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fNTrkYNVp9Y",
+     "titulo": "Barracuda - Heart (1970s James Bond Style Cover) ft. Kyndle Wylde",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 249,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZTcqu224vHw",
+     "titulo": "Los Tigres del Norte: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1302,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "L-vaq1xTPIM",
+     "titulo": "Hermanos Gutiérrez - Los Ojos Del Cóndor (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 369,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tJEv7FW_wVE",
+     "titulo": "Cumplicidade e experimentação no palco do ISB! #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-TtR7AlOLJ4",
+     "titulo": "Sameer Gadhia talks about how he had to work through his own issues to be a better parent.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rhmkTyCwlek",
+     "titulo": "Scary Pockets: The Next Chapter",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 91,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4SBqrQEmo7g",
+     "titulo": "I Started A Joke - Bee Gees (1960s Country Style Cover) ft. Ruby Leigh",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 207,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MYdu77oejOs",
+     "titulo": "Draco Rosa: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 848,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fJ7lbMkoqEY",
+     "titulo": "Hermanos Gutiérrez - Los Andes (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 232,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jCdMgi9JIeM",
+     "titulo": "A sonoridade e a ancestralidade do Batuque Negro ocuparam o palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 111,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lAqG-dXLgRw",
+     "titulo": "Sameer Gadhia shares more about why @YoungtheGiant released \"Victory Garden\" now.",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "50055hT9710",
+     "titulo": "I Believe in a Thing Called Love | funk cover ft. @justBrookeactually",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 191,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BoYsfGhRm6s",
+     "titulo": "House Of The Rising Sun - The Animals  ('60s / '70s Soul Version) ft. LaVance Colley",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 295,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cysj4CNoIk4",
+     "titulo": "Los Texmaniacs: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1077,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "C9ITPEU2CHo",
+     "titulo": "Hermanos Gutiérrez - Canto Andino (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "phaDTVwxp4E",
+     "titulo": "Ariane Rodrigues apresenta \"Transversa\" no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gVFQB2baqrY",
+     "titulo": "Sameer Gadhia, lead singer of @YoungtheGiant, talks about being a young artist in the industry",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 64,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KiJZwahL4_Y",
+     "titulo": "80s Remix: \"The Middle\" - Maren Morris, Zedd & Grey",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 214,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7tEozd1MRmQ",
+     "titulo": "I Swear - All-4-One (Western Swing Style Cover) ft. Eva Mikhailovna & Demi Remick",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 207,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ey7ZHhcv1dE",
+     "titulo": "Tim Bernardes: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1000,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "28SFxr6z3_o",
+     "titulo": "Chat Pile performs \"Pen I S Mall\" & more Live on KEXP",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qYEqyuyiI0k",
+     "titulo": "A linguagem musical única de Peu Abrantes no palco do #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 149,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yEcgLVUQftM",
+     "titulo": "Sameer Gadhia of @YoungtheGiant describes realizing that the \"rockstar\" life was not for him",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Zb-gzKDQnq8",
+     "titulo": "Can't Take My Eyes Off of You | funk cover ft. Lucy Schwartz",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "O90bmNIm_Q8",
+     "titulo": "The Ghost Of You - My Chemical Romance (Vintage 1944 Style Cover) ft. Effie Passero",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 256,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AvSxPx25oLc",
+     "titulo": "Panteón Rococó: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1288,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tMJbTmNbeMc",
+     "titulo": "Chat Pile - Full Performance (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 1857,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eNvPkKP9U0U",
+     "titulo": "Isso é Jazz?! 🎷✨ #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Nd49iZtMJm0",
+     "titulo": "Eric from @Theparadoxband describes taking off work so that his band could open for @GreenDay",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8jm1Zl2Fjd4",
+     "titulo": "Big Yellow Taxi | @JoniMitchell | funk cover ft. @TalWilkenfeld",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 252,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mJSkbeQhuE4",
+     "titulo": "Die With A Smile - Lady Gaga & Bruno Mars (1940s Cover) Effie Passero, Sara Niemietz, Tatum Langley",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 250,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3EWLwZh4HjU",
+     "titulo": "Melissa Aldana with Gonzalo Rubalcaba: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1286,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NdBUsMpuuO0",
+     "titulo": "Chat Pile - Family Funeral (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 315,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Eqzrg9PjZiE",
+     "titulo": "\"Arcos Brasileiros\" com Ricardo Herz e Vanille Goovaerts no #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 225,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ke7pZo0HdMQ",
+     "titulo": "\"You have to be delusional\" — Sameer Gadhia",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 82,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JIpC23ZgYmM",
+     "titulo": "Easy on the Eyes - David Ryan Harris (funk version)",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 275,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SnWniHScWtY",
+     "titulo": "Pure Imagination - Willy Wonka & The Chocolate Factory (Jazz Ballad Style Cover) ft. Tawanda",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IN5lC_T7yOA",
+     "titulo": "Tori Kelly explains how she takes on different personas while recording in the studio,",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 89,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dqVI3REzKLE",
+     "titulo": "Chat Pile - Dallas Beltway (Live on KEXP)",
+     "canal": "KEXP",
+     "channelId": "UC3I2GFN_F8WudD_2jUZbojA",
+     "duracao": 271,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ju5XrLDEbFU",
+     "titulo": "A união das harmonias de Moacir Santos e o sopro de John Coltrane. #instrumentalsescbrasil",
+     "canal": "Instrumental Sesc Brasil",
+     "channelId": "UCAvVsLvggnn7KnDRJ9Iv6mQ",
+     "duracao": 184,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FGwS1GzfM20",
+     "titulo": "“If I don’t do this now, I’m gonna regret it for the rest of my life.”– Sameer Gadhia",
+     "canal": "Sofar Sounds",
+     "channelId": "UCRLZb8PpI9N7COmYqHiDH7A",
+     "duracao": 3908,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dPO-EbPSVFA",
+     "titulo": "80s Remix: \"Wonderwall\" - Oasis",
+     "canal": "Scary Pockets",
+     "channelId": "UC-2JUs_G21BrJ0efehwGkUw",
+     "duracao": 322,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "X_I5KEC0Zak",
+     "titulo": "Gimme! Gimme! Gimme! (A Man After Midnight) - ABBA (Peggy Lee Style Cover) ft. Lauren De Marco",
+     "canal": "PostmodernJukebox",
+     "channelId": "UCORIeT1hk6tYBuntEXsguLg",
+     "duracao": 272,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zw3iotteJz0",
+     "titulo": "Alex Ferreira: Tiny Desk Concert",
+     "canal": "NPR Music",
+     "channelId": "UC4eYXhJI4-7wSWc8UNRwD4A",
+     "duracao": 1060,
+     "embeddable": true,
+     "madeForKids": false
     }
    ]
   }
