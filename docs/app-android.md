@@ -39,11 +39,14 @@ iframe do YouTube e escreve `[sintoniza-app] yt-estado N` no console → logcat
 
 ## CI
 
-- Job `apk` (PR, push na main, semanal, manual): `npm test` do app, cópia, `cap sync`, ícone/splash
-  provisórios via `@capacitor/assets` a partir de `img/icone-512.png`, `assembleDebug`.
-- Job `emulador` (mesmos gatilhos; ~10 min): API 34 x86_64 google_apis, instala o APK, abre o app
-  e espera `yt-estado 1` (PLAYING) por até 180 s; publica `smoke-emulador-*` com `tela.png` e
-  logcat. Se ficar lento demais em PR, restringir a `push` na main + `schedule`.
+- Job `apk` (PR, push na main, semanal, manual) para as variantes `local` e `remota`: `npm test` do
+  app, cópia, `cap sync`, ícone/splash provisórios via `@capacitor/assets` a partir de
+  `img/icone-512.png`, `assembleDebug`. Artefatos `sintoniza-play-debug-local` e
+  `sintoniza-play-debug-remota`.
+- Jobs `emulador` e `controle` **não bloqueantes**: só rodam em `workflow_dispatch` e no agendamento
+  semanal, com `continue-on-error`, e nunca deixam um PR vermelho. O emulador (API 34 x86_64) instala o
+  APK, abre o app e espera `yt-estado 1` (PLAYING) por até 300 s. Ele publica `smoke-emulador-*` com
+  `tela.png` e logcat. O `controle` abre o site real em Chromium no runner.
 
 ## Rodar localmente (máquina com Android SDK — não na VPS)
 
@@ -60,7 +63,10 @@ cd app && npm ci && npm run android:debug   # APK em android/app/build/outputs/a
 
 ## Resultado do spike (2026-12-05) — bloqueado pelo ambiente do CI
 
-Run: https://github.com/carlosrofarina-ui/sintoniza/actions/runs/47582757899
+Run com os logs (artefatos `smoke-emulador-*` e `controle-chromium`):
+https://github.com/carlosrofarina-ui/sintoniza/actions/runs/47582757899
+(e o run anterior, com a variante "hostname do site":
+https://github.com/carlosrofarina-ui/sintoniza/actions/runs/47581693536)
 
 | Variante | Origin | Resultado no emulador (GitHub Actions) |
 |---|---|---|
@@ -74,5 +80,19 @@ Run: https://github.com/carlosrofarina-ui/sintoniza/actions/runs/47582757899
 Conclusão: o erro 150 vem da rede do GitHub Actions (IPs de datacenter recusados pelo YouTube),
 não do WebView nem do origin: o mesmo site falha em Chromium puro no runner e toca da VPS. O WebView
 carrega a IFrame API, cria o player e recebe eventos em todas as variantes. **Ainda não está provado
-que o vídeo toca no WebView.** Próximo passo possível: APK num aparelho real, ou o emulador do CI com saída pela VPS (exige
-um proxy na VPS: decisão do dono).
+que o vídeo toca no WebView.** Não vamos montar proxy na VPS (decisão do coordenador).
+
+## Plano de validação em aparelho real
+
+1. Baixar os APKs `sintoniza-play-debug-local` e `sintoniza-play-debug-remota` (artefatos do job
+   `apk` ou do link com senha do coordenador) e instalar no celular com "fontes desconhecidas".
+2. Testar no Wi-Fi e depois no 4G. Abrir o app: o primeiro canal deve tocar sem som em até ~10 s.
+   Trocar 3 canais (CH±), ligar o som, abrir o guia e o modo kids.
+3. Em modo avião, reabrir o app: na variante `local`, a casca abre e mostra a grade do cache; a
+   `remota` não abre.
+4. Opcional: celular via USB e `adb logcat -s Capacitor/Console | grep sintoniza-app`. Precisa aparecer
+   `yt-estado 1`. Também dá para ver o WebView em `chrome://inspect`, porque o build debug tem a
+   depuração ligada.
+5. Se `local` tocar, ela fica como abordagem oficial e o smoke do emulador continua informativo. Se
+   só `remota` tocar, mudar `server.url` e rever esta página. Se nenhuma tocar com erro 150/152/153,
+   testar o origin `app.sintonizaplay` (variante `pacote` no workflow).

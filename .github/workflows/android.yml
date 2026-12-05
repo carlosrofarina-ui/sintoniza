@@ -22,10 +22,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Spike: local = assets em https://localhost; pacote = origin https://app.sintonizaplay
-        # (identidade do app, recomendação do YouTube p/ WebView); ua = pacote + UA sem "wv";
-        # remota = server.url (sem diagnóstico, só screenshot).
-        variante: [local, pacote, ua, remota]
+        # local = assets no APK em https://localhost (escolhida); remota = server.url (comparação).
+        # pacote/ua ficam no case abaixo para rodar o spike manualmente, se preciso.
+        variante: [local, remota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,17 +58,18 @@ jobs:
           if-no-files-found: error
 
   emulador:
-    # Spike + smoke: o vídeo precisa chegar a PLAYING no WebView (API 34, x86_64).
-    # Leva ~10 min; roda em PR, push na main e semanal. A variante remota é só comparação.
+    # Spike/smoke (API 34, x86_64). NÃO bloqueante: o YouTube recusa os IPs do GitHub Actions
+    # (erro 150, ver docs/app-android.md), então só roda manual/semanal e nunca marca o PR vermelho.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     name: Emulador API 34 (${{ matrix.variante }})
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    continue-on-error: ${{ matrix.variante != 'local' }}
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
-        variante: [local, pacote, ua, remota]
+        variante: [local, remota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -95,6 +95,7 @@ jobs:
     # Controle do spike: o mesmo site real em Chromium (Playwright) no mesmo tipo de runner.
     # Se aqui também der erro 150, a causa é o ambiente (IP do runner), não o WebView.
     name: Controle (Chromium, site real)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
