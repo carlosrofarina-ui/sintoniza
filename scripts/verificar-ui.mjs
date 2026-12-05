@@ -16,6 +16,9 @@ const casos = [
   { nome: 'canal-ambient-live', url: base + '?canal=ambient', vp: { width: 1440, height: 900 }, scheme: 'light' },
   { nome: 'canal-24h-ao-vivo', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark' },
   { nome: 'saude', url: base + 'saude.html', vp: { width: 1280, height: 900 }, scheme: 'dark' },
+  { nome: 'privacidade', url: base + 'privacidade.html', vp: { width: 1280, height: 900 }, scheme: 'dark' },
+  { nome: 'termos-claro-celular', url: base + 'termos.html', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true },
+  { nome: 'criadores', url: base + 'criadores.html', vp: { width: 1280, height: 900 }, scheme: 'light' },
   { nome: 'saude-claro-celular', url: base + 'saude.html', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true },
   // vídeos inexistentes no ar: o IFrame dá erro e o player pula para o próximo item com aviso
   { nome: 'player-erro-pula', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', aguardar: '.aviso-player:not([hidden])', grade: (g) => quebrar(g, 'dev', 3) },
@@ -31,6 +34,7 @@ async function rotear(p, c) {
   if (!c.grade) return;
   await p.route('**/data/grade.json*', async (r) => { const res = await r.fetch(); const g = c.grade(await res.json()); await r.fulfill({ response: res, json: g }); });
 }
+fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch();
 let falhas = 0;
 for (const c of casos) {

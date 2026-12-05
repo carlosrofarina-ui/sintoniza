@@ -1,5 +1,7 @@
 # Sintoniza Play
 
+[![Testes](https://github.com/carlosrofarina-ui/sintoniza/actions/workflows/testes.yml/badge.svg)](https://github.com/carlosrofarina-ui/sintoniza/actions/workflows/testes.yml)
+
 TV ao vivo com canais do YouTube, em PT-BR (ES em breve). Site estático: HTML, CSS e JS puros (ES modules), sem build.
 
 ## Rodar localmente
@@ -13,6 +15,7 @@ npm test          # JS (node --test, sem dependências)
 npm run test:py   # Python (unittest)
 SHOTS=/tmp/shots node scripts/verificar-ui.mjs   # axe + CSP + screenshots (playwright, servidor em :8080)
 SHOTS=/tmp/shots node tests/sw-atualizacao.mjs   # SW: publica A e B com publicar.sh em pasta temporária e confere a atualização
+SHOTS=/tmp/shots node tests/ui-anuncios.mjs      # anúncios: nunca em canal kids, fora do player (BASE=... opcional)
 python3 scripts/montar_grade.py --validar data/grade.json
 ```
 

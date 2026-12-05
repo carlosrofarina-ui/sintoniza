@@ -1,0 +1,33 @@
+name: Testes
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: http://127.0.0.1:8080/
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:py
+      - name: Navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Servidor estático
+        run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+      - name: Anúncios (Playwright, rede externa bloqueada)
+        run: node tests/ui-anuncios.mjs
+      - name: verificar-ui (axe + CSP)
+        run: node scripts/verificar-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: shots, if-no-files-found: ignore }

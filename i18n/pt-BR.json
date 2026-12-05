@@ -161,7 +161,11 @@
   },
   "rodape": {
     "aviso": "Os vídeos são públicos e exibidos pelo player oficial do YouTube. Todos os direitos pertencem aos seus criadores.",
-    "saude": "Status dos canais"
+    "saude": "Status dos canais",
+    "privacidade": "Privacidade",
+    "termos": "Termos de uso",
+    "criadores": "Para criadores",
+    "links": "Links do site"
   },
   "hero": {
     "titulo": "Canais do YouTube, ao vivo, como na TV.",
@@ -184,5 +188,13 @@
     "disponivel": "Nova versão disponível",
     "atualizar": "Atualizar",
     "depois": "Dispensar aviso"
+  },
+  "legal": {
+    "voltar": "Voltar à TV",
+    "rascunho": "Rascunho — revisar com advogado antes de publicar.",
+    "atualizado": "Última atualização",
+    "privacidade": "Política de privacidade",
+    "termos": "Termos de uso",
+    "criadores": "Para criadores"
   }
 }
