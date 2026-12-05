@@ -435,7 +435,7 @@ select { border-radius: 12px; background: var(--solido); }
   background: repeating-linear-gradient(0deg, rgb(255 255 255 / .03) 0 2px, transparent 2px 4px), #050B1F; color: #E6F3FF; }
 .sem-sinal-osd h3 { margin: 0; font-family: var(--condensada); font-size: clamp(1.6rem, 5vw, 2.6rem); letter-spacing: .04em; color: #FF8FA3; }
 .sem-sinal-osd p { margin: 0; color: #C9D3E6; }
-.sem-sinal-osd .botao { color: #E6F3FF; border-color: rgb(120 170 230 / .4); }
+.sem-sinal-osd .botao { color: #E6F3FF; background: #13213F; border-color: rgb(120 170 230 / .4); } /* painel sempre escuro, também no tema claro */
 @media (prefers-reduced-motion: reduce) { .aviso-player { animation: none; } }
 :root.conforto .aviso-player { animation: none; }
 :root.conforto .sem-sinal-osd { background: #13213F; }
