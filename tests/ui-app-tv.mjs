@@ -1,0 +1,131 @@
+// recurso:app-tv — D-pad em ?tv=1 (foco EPG → player → CH±; Enter sintoniza), Voltar, axe, CSP, player-limpo,
+// e screenshots TV 1920x1080 + celular 390 em pé/deitado. Requer playwright + axe-core e servidor estático.
+// Uso: BASE=http://127.0.0.1:8080/ SHOTS=/caminho node tests/ui-app-tv.mjs
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import { sobreposicoes } from '../scripts/player-limpo.mjs';
+const axeSrc = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
+const BASE = process.env.BASE ?? 'http://localhost:8080/';
+const OUT = process.env.SHOTS ?? 'shots';
+fs.mkdirSync(OUT, { recursive: true });
+const b = await chromium.launch();
+let falhas = 0;
+const relatar = (nome, msg, ok) => { console.log(`${ok ? 'ok  ' : 'FALHA'} ${nome}: ${msg}`); if (!ok) falhas++; };
+const ativo = (p) => p.evaluate(() => { const e = document.activeElement; return e.id || e.className || e.tagName; });
+
+async function abrir(vp, url, extra = {}, bypassCSP = false) {
+  const ctx = await b.newContext({ viewport: vp, locale: 'pt-BR', colorScheme: 'dark', bypassCSP, ...extra });
+  const p = await ctx.newPage(); const erros = [];
+  p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+  p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
+  await p.goto(BASE + url, { waitUntil: 'networkidle' }).catch(() => {});
+  await p.waitForTimeout(2000);
+  return { ctx, p, erros };
+}
+async function conferir(nome, p, erros) {
+  const csp = erros.filter((e) => /Content Security Policy|CSP/i.test(e));
+  relatar(`${nome} CSP`, `${csp.length} violação(ões)${csp.length ? ': ' + csp.join(' / ') : ''}`, !csp.length);
+  const outros = erros.filter((e) => !/youtube|ERR_|net::|Failed to load resource|Permissions policy violation/i.test(e));
+  relatar(`${nome} console`, outros.join(' / ') || 'sem erros', !outros.length);
+}
+async function axeEPlayer(nome, vp, url, extra, passos = async () => {}) {
+  const { ctx, p } = await abrir(vp, url, extra, true);
+  await passos(p);
+  const sob = await sobreposicoes(p);
+  relatar(`${nome} player-limpo`, sob.length ? sob.join(', ') : 'nada sobre o iframe', !sob.length);
+  await p.addScriptTag({ content: axeSrc });
+  const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }))
+    .violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`));
+  relatar(`${nome} axe`, v.length ? v.join(' | ') : '0 violações', !v.length);
+  await ctx.close();
+}
+
+// ---------- TV 1920x1080, D-pad ----------
+const TV = { width: 1920, height: 1080 };
+{
+  const { ctx, p, erros } = await abrir(TV, '?tv=1&canal=lofi');
+  relatar('classe modo-tv', 'html.modo-tv', await p.evaluate(() => document.documentElement.classList.contains('modo-tv')));
+  relatar('começa no player', await ativo(p), await p.evaluate(() => document.activeElement?.classList.contains('moldura')));
+  const fonte = await p.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  relatar('fontes maiores', `${fonte}px`, fonte >= 18);
+  const pad = await p.evaluate(() => getComputedStyle(document.body).paddingLeft);
+  relatar('overscan 5%', pad, Math.abs(parseFloat(pad) - 96) < 1);
+  await p.screenshot({ path: `${OUT}/app-tv-1920.png` });
+
+  // EPG: entra no guia e sintoniza com Enter
+  await p.focus('.grade [tabindex="0"]');
+  await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown');
+  const linha = await p.evaluate(() => document.activeElement.closest('[data-linha]')?.dataset.linha);
+  const urlAntes = p.url();
+  // ← até a coluna de canais (sempre sintoniza com Enter)
+  for (let i = 0; i < 8 && !(await p.evaluate(() => document.activeElement.classList.contains('canal'))); i++) await p.keyboard.press('ArrowLeft');
+  await p.screenshot({ path: `${OUT}/app-tv-foco-epg.png` });
+  await p.keyboard.press('Enter'); await p.waitForTimeout(800);
+  relatar('Enter no EPG sintoniza', `linha ${linha}: ${urlAntes} → ${p.url()}`, p.url() !== urlAntes);
+
+  // EPG → player: ↑ até sair do guia e chegar à moldura
+  await p.focus('.grade [tabindex="0"]');
+  const caminho = [];
+  for (let i = 0; i < 25 && !(await p.evaluate(() => document.activeElement.classList.contains('moldura'))); i++) { await p.keyboard.press('ArrowUp'); caminho.push(await ativo(p)); }
+  relatar('EPG → player por ↑', caminho.join(' → '), await p.evaluate(() => document.activeElement.classList.contains('moldura')));
+  await p.screenshot({ path: `${OUT}/app-tv-foco-player.png` });
+
+  // player: ↑ = CH+
+  const nome0 = await p.textContent('#canal-nome');
+  await p.keyboard.press('ArrowUp'); await p.waitForTimeout(700);
+  const nome1 = await p.textContent('#canal-nome');
+  relatar('↑ no player = CH+', `${nome0} → ${nome1}`, nome0 !== nome1);
+  relatar('foco segue no player', await ativo(p), await p.evaluate(() => document.activeElement.classList.contains('moldura')));
+
+  // player → CH+ (→) e Enter troca de canal
+  await p.keyboard.press('ArrowRight');
+  relatar('→ no player foca CH+', await ativo(p), await p.evaluate(() => document.activeElement.id === 'ch-mais'));
+  await p.screenshot({ path: `${OUT}/app-tv-foco-ch.png` });
+  await p.keyboard.press('Enter'); await p.waitForTimeout(700);
+  const nome2 = await p.textContent('#canal-nome');
+  relatar('Enter no CH+ sintoniza', `${nome1} → ${nome2}`, nome2 !== nome1);
+  await p.keyboard.press('ArrowLeft'); // dentro da faixa, para o lado
+  const lado = await ativo(p);
+  relatar('← no CH+ anda pela faixa', lado, await p.evaluate(() => document.activeElement.id !== 'ch-mais' && !!document.activeElement.closest('.faixa-tv')));
+
+  // Voltar (Esc) → player
+  await p.keyboard.press('Escape');
+  relatar('Voltar = volta ao player', await ativo(p), await p.evaluate(() => document.activeElement.classList.contains('moldura')));
+  // ↓ a partir do CH− leva à barra de controles
+  await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowDown');
+  relatar('↓ do CH− desce para os controles', await ativo(p), await p.evaluate(() => !!document.activeElement.closest('.barra-ctrl, .controles, .faixa-acoes')));
+  await conferir('tv', p, erros);
+  await ctx.close();
+}
+await axeEPlayer('tv', TV, '?tv=1&canal=lofi', {}, async (p) => { await p.keyboard.press('ArrowRight'); });
+await axeEPlayer('tv-kids', TV, '?tv=1&modo=kids', {});
+
+// ---------- Celular 390: em pé e deitado ----------
+const cel = { isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+for (const [nome, vp] of [['celular-em-pe', { width: 390, height: 844 }], ['celular-deitado', { width: 844, height: 390 }]]) {
+  const { ctx, p, erros } = await abrir(vp, '?canal=lofi', cel);
+  await p.screenshot({ path: `${OUT}/app-${nome}.png` });
+  relatar(`${nome} sem modo-tv`, 'ok', !(await p.evaluate(() => document.documentElement.classList.contains('modo-tv'))));
+  const r = await p.evaluate(() => { const e = document.querySelector('.tela-video').getBoundingClientRect(); return { w: e.width, h: e.height }; });
+  if (nome === 'celular-deitado') relatar('deitado: player ocupa a tela', JSON.stringify(r), r.w >= 840 && r.h >= 388);
+  else {
+    const pequenos = await p.evaluate(() => [...document.querySelectorAll('.botao, select')].filter((e) => e.checkVisibility() && !e.closest('[hidden], .sr')).map((e) => [e.id || e.className, e.getBoundingClientRect().height]).filter(([, h]) => h > 0 && h < 47.5));
+    relatar('toques ≥ 48px', pequenos.length ? JSON.stringify(pequenos.slice(0, 5)) : 'todos', !pequenos.length);
+  }
+  await conferir(nome, p, erros);
+  await ctx.close();
+  await axeEPlayer(nome, vp, '?canal=lofi', cel);
+}
+
+// ---------- theme-color acompanha o tema ----------
+{
+  const { ctx, p } = await abrir({ width: 1280, height: 800 }, '');
+  await p.click('#tema'); await p.waitForTimeout(100);
+  const cor = await p.getAttribute('meta[name="theme-color"]', 'content');
+  const tema = await p.evaluate(() => document.documentElement.dataset.tema);
+  relatar('theme-color segue o tema', `${tema}: ${cor}`, cor === (tema === 'claro' ? '#EEF3FA' : '#050B1F'));
+  await ctx.close();
+}
+await b.close();
+console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo ok');
+process.exit(falhas ? 1 : 0);

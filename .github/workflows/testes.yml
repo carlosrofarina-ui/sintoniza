@@ -28,6 +28,8 @@ jobs:
         run: node tests/ui-anuncios.mjs
       - name: Recursos foco/ambiente/lembretes (Playwright + axe)
         run: timeout 300 node tests/ui-recursos.mjs
+      - name: App/TV (D-pad, celular deitado, axe, CSP, player-limpo)
+        run: node tests/ui-app-tv.mjs
       - name: verificar-ui (axe + CSP)
         run: node scripts/verificar-ui.mjs
       - uses: actions/upload-artifact@v4
