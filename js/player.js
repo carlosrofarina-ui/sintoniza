@@ -27,7 +27,7 @@ export class Player {
     await new Promise((resolve) => {
       this.yt = new YT.Player(this.el, {
         host: 'https://www.youtube-nocookie.com', videoId,
-        playerVars: { autoplay: 1, ...(startSeconds == null ? {} : { start: Math.floor(startSeconds) }), playsinline: 1, rel: 0, modestbranding: 1, mute: 1 },
+        playerVars: { autoplay: 1, ...(startSeconds == null ? {} : { start: Math.floor(startSeconds) }), playsinline: 1, rel: 0, mute: 1 },
         events: {
           onReady: () => { this.#aplicarSom(); this.yt.playVideo(); resolve(); },
           onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) this.aoTerminar?.(); },

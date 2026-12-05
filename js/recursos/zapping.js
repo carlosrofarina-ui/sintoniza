@@ -67,7 +67,7 @@ export function montarZapping({ obterCanais, obterFiltrados, obterAtual, sintoni
   const nome = el('p', 'zap-nome'), prog = el('p', 'zap-prog'), trilho = el('div', 'zap-trilho'), barra = el('div', 'zap-barra');
   const seguir = el('p', 'zap-seguir'), aud = el('p', 'zap-aud');
   trilho.append(barra); corpo.append(nome, prog, trilho, seguir, aud); osd.append(num, corpo);
-  moldura.append(osd);
+  (moldura.querySelector('.faixa-tv') ?? moldura).append(osd); // faixa abaixo do vídeo: nada sobre o iframe
   const status = el('p', 'sr'); status.id = 'zap-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
   moldura.after(status);
 

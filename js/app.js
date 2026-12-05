@@ -47,7 +47,7 @@ function canalPorId(id) { return estado.canais.find((c) => c.id === id) ?? estad
 
 function sintonizar(id) {
   const c = canalPorId(id);
-  if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.moldura'));
+  if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
   estado.atual = c;
   anuncios?.aplicar(c);
   const agora = Date.now();
@@ -75,19 +75,20 @@ function sintonizar(id) {
 }
 
 let avisoTimer;
-/** Aviso discreto sobre o vídeo (some sozinho); o texto também vai para a região de status. */
+/** Aviso discreto na faixa abaixo do vídeo (nunca sobre o iframe); some sozinho e vai também para a região de status. */
 function avisoPlayer(msg) {
-  const m = document.querySelector('.moldura');
+  const m = document.querySelector('.faixa-tv');
   let a = m.querySelector('.aviso-player');
   if (!a) { a = Object.assign(document.createElement('p'), { className: 'aviso-player' }); a.setAttribute('aria-hidden', 'true'); m.append(a); }
   a.textContent = msg; a.hidden = false; aviso(msg);
   clearTimeout(avisoTimer); avisoTimer = setTimeout(() => { a.hidden = true; }, 6000);
 }
 
-/** OSD "sem sinal" quando nenhum item do canal funciona; sugere outro canal. `null` esconde. */
+/** Painel "sem sinal" que SUBSTITUI o iframe (ocultado) quando nada do canal funciona; sugere outro canal. `null` restaura. */
 function semSinal(c) {
-  const m = document.querySelector('.moldura');
+  const m = document.querySelector('.tela-video');
   let o = m.querySelector('.sem-sinal-osd');
+  m.classList.toggle('sem-sinal-on', !!c);
   if (!c) { if (o) o.hidden = true; return; }
   player.parar();
   const ok = (x) => x.id !== c.id && x.episodios.some((e) => !falhas.has(e.videoId));

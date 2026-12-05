@@ -1,15 +1,18 @@
 /* recurso:zapping — OSD estilo TV, "Surpreenda-me" e audiência. Usa os tokens de css/app.css. */
 
-/* OSD: faixa inferior sobre o vídeo (sempre escura, como o selo "Ao vivo"). */
-.zap-osd { position: absolute; left: .75rem; right: .75rem; bottom: .75rem; z-index: 3; display: flex; align-items: stretch; gap: 1rem;
+/* OSD: ocupa a faixa .faixa-tv ABAIXO do vídeo (nunca sobre o iframe do YouTube). */
+.zap-osd { position: absolute; inset: 0; z-index: 2; display: flex; align-items: stretch; gap: 1rem;
   padding: .7rem 1rem; background: rgb(5 11 31 / .86); -webkit-backdrop-filter: var(--vidro, none); backdrop-filter: var(--vidro, none); color: #E6F3FF;
-  border: 1px solid var(--borda-forte, var(--borda)); border-left: 4px solid var(--sinal); border-radius: var(--r-1);
+  border-left: 4px solid var(--sinal); background: #071430;
   pointer-events: none; font-family: var(--corpo); animation: zap-entra .18s ease-out; }
 .zap-osd[hidden] { display: none; }
 @keyframes zap-entra { from { opacity: 0; transform: translateY(6px); } }
-.zap-num { margin: 0; align-self: center; font-family: var(--condensada); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: .9;
+.zap-num { margin: 0; align-self: center; font-family: var(--condensada); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); line-height: .9;
   color: var(--ciano-forte, var(--sinal)); text-shadow: 0 0 18px var(--brilho, transparent); font-variant-numeric: tabular-nums; letter-spacing: .02em; min-width: 3ch; }
-.zap-corpo { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .2rem; justify-content: center; }
+.zap-corpo { min-width: 0; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; row-gap: .15rem; align-content: center; }
+.zap-corpo .zap-trilho { grid-column: 1; }
+.zap-seguir, .zap-aud { grid-column: 2; text-align: end; }
+.zap-seguir { grid-row: 1; } .zap-aud { grid-row: 2; }
 .zap-corpo p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zap-nome { font-family: var(--condensada); font-size: 1.15rem; font-weight: 700; }
 .zap-prog { font-size: .95rem; }
@@ -22,8 +25,8 @@
 .zap-osd.sem-sinal { border-left-color: var(--vivo); }
 .zap-osd.sem-sinal .zap-num { color: #fff; opacity: .7; }
 @media (max-width: 699px) {
-  .zap-osd { left: .5rem; right: .5rem; bottom: .5rem; padding: .45rem .7rem; gap: .7rem; }
-  .zap-seguir { display: none; }
+  .zap-osd { padding: .45rem .7rem; gap: .7rem; }
+  .zap-seguir, .zap-aud { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { .zap-osd { animation: none; } }

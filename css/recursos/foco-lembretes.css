@@ -3,19 +3,19 @@
 .rec-botoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-inline-start: auto; }
 .rec-botao svg, .rec-lembrar svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-/* ---------- Modo foco: painel sobre o player ---------- */
+/* ---------- Modo foco: painel ABAIXO do player, dentro do gabinete — nunca sobre o iframe ---------- */
 .rec-foco {
-  position: absolute; inset: 0 0 0 auto; width: min(24rem, 100%); z-index: 2; overflow-y: auto;
+  grid-area: foco; position: relative; min-width: 0; overflow-y: auto;
   display: grid; align-content: start; gap: .75rem; padding: .9rem 1.25rem 1rem;
-  background: color-mix(in srgb, var(--solido, var(--superficie)) 90%, transparent); color: var(--texto);
-  -webkit-backdrop-filter: var(--vidro, none); backdrop-filter: var(--vidro, none);
-  border-inline-start: 1px solid var(--borda);
+  background: var(--solido, var(--superficie)); color: var(--texto);
+  border-top: 1px solid var(--borda);
 }
-/* Celular: o vídeo é baixo demais para sobrepor — o painel desce para baixo do player, dentro da moldura. */
-@media (max-width: 699px) {
-  .moldura.rec-com-foco { aspect-ratio: auto; display: flex; flex-direction: column; }
-  .moldura.rec-com-foco .player { position: relative; aspect-ratio: 16 / 9; height: auto; flex: none; }
-  .moldura.rec-com-foco .rec-foco { position: relative; width: 100%; border: 0; overflow: visible; }
+.moldura.rec-com-foco { grid-template-areas: "tela" "faixa" "foco" "amb"; }
+/* Desktop: o painel continua abaixo do vídeo (o vídeo mantém o tamanho), em duas colunas: pomodoro | tarefas. */
+@media (min-width: 700px) {
+  .rec-foco { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.5rem; padding-inline-end: 3.5rem; }
+  .rec-foco > :not(.rec-lista) { grid-column: 1; }
+  .rec-foco > .rec-lista { grid-column: 2; grid-row: 1 / span 4; }
 }
 .rec-fechar { position: absolute; top: .4rem; right: .4rem; }
 .rec-foco h3 { margin: 0 0 .35rem; font-size: 1rem; }
@@ -50,18 +50,21 @@
 .rec-nova input { flex: 1; min-width: 0; min-height: 44px; padding: .3rem .6rem; border: 1px solid var(--borda); border-radius: var(--r-1); background: var(--fundo); }
 
 /* ---------- Modo ambiente ---------- */
-.moldura.rec-ambiente:not(:fullscreen) { position: fixed; inset: 0; z-index: 50; border-radius: 0; aspect-ratio: auto; }
+/* Ambiente: gabinete em tela cheia; relógio e "a seguir" numa faixa inferior própria, fora do vídeo. */
+.moldura.rec-ambiente:not(:fullscreen) { position: fixed; inset: 0; z-index: 50; border-radius: 0; }
+.moldura.rec-ambiente { grid-template-rows: minmax(0, 1fr) auto auto; }
+.moldura.rec-ambiente .tela-video { aspect-ratio: auto; }
 :root.rec-ambiente-on { overflow: hidden; }
-.rec-amb { position: absolute; inset: 0; z-index: 3; pointer-events: none; color: #ECEBF6;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: clamp(1rem, 4vw, 3rem);
-  background: linear-gradient(to top, rgb(0 0 0 / .65), transparent 40%); transition: opacity .6s ease; }
+.rec-amb { grid-area: amb; position: relative; color: #ECEBF6;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(.75rem, 2vw, 1.5rem) clamp(1rem, 4vw, 3rem);
+  background: #050B1F; border-top: 1px solid rgb(120 170 230 / .22); transition: opacity .6s ease; }
+.rec-amb[hidden] { display: none; }
 .rec-amb-info p { margin: 0; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
-.rec-amb-relogio { font-family: var(--condensada); font-stretch: condensed; font-weight: 700; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.rec-amb-relogio { font-family: var(--condensada); font-stretch: condensed; font-weight: 700; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .rec-amb-seguir { font-size: clamp(1rem, 1.6vw, 1.35rem); opacity: .9; }
 .rec-amb-sair { pointer-events: auto; }
 .moldura.rec-ocioso { cursor: none; }
 .moldura.rec-ocioso .rec-amb-sair { opacity: 0; }
-.moldura.rec-ocioso .rec-amb { background: none; }
 .moldura.rec-ambiente .rec-foco { display: none; }
 
 /* ---------- Lembretes ---------- */
