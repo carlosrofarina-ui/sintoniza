@@ -12,6 +12,14 @@ export function resumoSaude(status) {
 }
 
 const ROTULO = { ok: 'No ar', degradado: 'Degradado', fora: 'Fora do ar' };
+export const MOTIVOS_FILTRO = { bloqueado: 'bloqueado pelo dono', palavra: 'palavra proibida', kidsNaoInfantil: 'não é infantil', kidsDuracao: 'longo demais p/ kids' };
+
+/** Filtrados pela moderação de um canal, maiores primeiro: [{motivo, rotulo, n}]. */
+export function filtradosCanal(l) {
+  return Object.entries(l?.filtrados ?? {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])
+    .map(([motivo, n]) => ({ motivo, rotulo: MOTIVOS_FILTRO[motivo] ?? motivo, n }));
+}
+
 const LIVE = { no_ar: '24h ao vivo no ar', fora: 'Live fora do ar', 'n/a': '—' };
 const quando = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
 
@@ -29,13 +37,18 @@ export function renderizar(status, doc = document) {
   for (const l of linhasSaude(status)) {
     const tr = el('tr', `estado-${l.estado}`);
     const th = el('th'); th.scope = 'row';
-    const cab = el('span', 'col-canal'); cab.append(el('span', 'numero', String(l.numero)), el('span', 'saude-nome', l.nome)); th.append(cab);
+    const cab = el('span', 'col-canal'); cab.append(el('span', 'numero', String(l.numero)), el('span', 'saude-nome', l.nome));
+    if (l.classificacao === '14') { const s = el('span', 'selo-14', '+14'); s.title = 'Não recomendado para menores de 14 anos'; cab.append(s); }
+    th.append(cab);
     const est = el('td'); const pill = el('span', `pilula pilula-${l.estado}`, ROTULO[l.estado] ?? l.estado); est.append(pill);
     if (l.motivo) est.append(el('span', 'motivo', l.motivo));
     const horas = el('td', 'num', `${Number(l.horasDisponiveis ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 1 })} h`);
     const vids = el('td', 'num', `${l.videos ?? '—'}${l.videosRemovidos ? ` (−${l.videosRemovidos})` : ''}`);
     const live = el('td', l.live === 'no_ar' ? 'live-on' : '', LIVE[l.live] ?? l.live);
-    tr.append(th, est, horas, vids, live, el('td', 'quando', quando(l.ultimaChecagem)));
+    const filt = el('td'); const fs = filtradosCanal(l);
+    if (fs.length) { const ul = el('ul', 'filtrados'); for (const f of fs) { const li = el('li', 'filtrado'); li.append(el('strong', null, String(f.n)), ` ${f.rotulo}`); ul.append(li); } filt.append(ul); }
+    else filt.textContent = '0';
+    tr.append(th, est, horas, vids, filt, live, el('td', 'quando', quando(l.ultimaChecagem)));
     corpo.append(tr);
   }
 }

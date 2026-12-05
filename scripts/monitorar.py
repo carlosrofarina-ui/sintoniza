@@ -25,6 +25,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import montar_grade as mg  # noqa: E402
+import moderacao  # noqa: E402
 
 HORAS_MIN = 12           # abaixo disso o canal está "degradado"
 LIVE_ITENS = 10          # itens lidos da playlist de lives (1 unidade)
@@ -135,7 +136,7 @@ def checar_live(cfg, api, agora):
 
 # ---------- atualização diária (incremental) ----------
 
-def atualizar(grade, fontes, api, hoje, alvo=24 * 3600):
+def atualizar(grade, fontes, api, hoje, alvo=24 * 3600, mod=None):
     """Puxa uploads novos gastando pouca cota.
 
     Canal que já tem ~alvo de programação e os mesmos criadores: lê só a 1ª página de
@@ -151,7 +152,7 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600):
         velho = antigos.get(c["id"])
         mesmas = velho and [f["channelId"] for f in velho.get("fontes", [])] == [f["channelId"] for f in fs]
         if not mesmas or sum(e["duracao"] for e in velho["episodios"]) < alvo * 0.9:
-            canal, _, _ = mg.montar_canal(c, uploads, alvo, api)
+            canal, _, _ = mg.montar_canal(c, uploads, alvo, api, mod)
             if not canal and velho:
                 canal = velho  # não piora o que já existe
         else:
@@ -167,7 +168,11 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600):
                         break
                     ids.append(v)
                 info = mg.consultar_videos(ids, None, api=api) if ids else {}
-                listas.append([e for e in (mg.episodio_valido(info[v]) for v in ids if v in info) if e])
+                eps_f = [e for e in (mg.episodio_valido(info[v]) for v in ids if v in info) if e]
+                if mod:
+                    desc = {v: info[v].get("snippet", {}).get("description", "") for v in ids if v in info}
+                    eps_f = mod.filtrar(eps_f, c, desc)
+                listas.append(eps_f)
             novos = mg.ordenar_kids(listas, c.get("kids"))
             todos = novos + velho["episodios"]
             if c.get("kids"):
@@ -224,8 +229,12 @@ def _post_json(url, dados):
 
 # ---------- execução ----------
 
-def monitorar(grade, api, agora, anterior=None, checar_eps=True, fontes=None):
-    """Retorna (grade nova, status). Lança exceção se a API falhar (nada é gravado)."""
+def monitorar(grade, api, agora, anterior=None, checar_eps=True, fontes=None, mod=None):
+    """Retorna (grade nova, status). Lança exceção se a API falhar (nada é gravado).
+
+    Com mod (moderacao.Moderador), episódios bloqueados saem da grade (o "agora" é
+    reancorado) e o status registra os filtrados por motivo, acumulados por canal."""
+    mod = mod or moderacao.Moderador()
     epoca = epoca_s(grade)
     canais = grade["canais"]
     lives_cfg = {c["id"]: c["live"] for c in (fontes or grade)["canais"] if c.get("live")}
@@ -236,9 +245,10 @@ def monitorar(grade, api, agora, anterior=None, checar_eps=True, fontes=None):
     ant = (anterior or {}).get("canais", {})
     novos, status = [], {}
     for c in canais:
-        eps = [e for e in c["episodios"] if e["videoId"] not in mortos]
-        rem = len(c["episodios"]) - len(eps)
-        c2 = dict(c, episodios=eps)
+        vivos_eps = [e for e in c["episodios"] if e["videoId"] not in mortos]
+        rem = len(c["episodios"]) - len(vivos_eps)
+        eps = mod.filtrar(vivos_eps, c)
+        c2 = dict(c, episodios=eps, classificacao=mod.classificacao_canal(c))
         c2["deslocamento"] = ancorar(c["episodios"], c.get("deslocamento", 0), eps, epoca, agora) if eps else 0
         live = None
         if c["id"] in lives_cfg:
@@ -258,13 +268,25 @@ def monitorar(grade, api, agora, anterior=None, checar_eps=True, fontes=None):
             "removidosNestaChecagem": rem,
             "live": "n/a" if live is None else ("no_ar" if no_ar else "fora"),
             "ultimaChecagem": agora_iso(agora), "motivo": motivo,
+            "classificacao": c2["classificacao"],
+            "filtrados": _somar(ant.get(c["id"], {}).get("filtrados"), mod.contagem.get(c["id"])),
         }
         if eps or no_ar:
             novos.append(c2)
     grade2 = dict(grade, canais=novos, checadoEm=agora_iso(agora))
     st = {"geradoEm": agora_iso(agora), "modo": "completo" if not checar_eps else "checagem",
-          "cota": {"execucao": api.cota}, "canais": status}
+          "cota": {"execucao": api.cota}, "canais": status,
+          "moderacao": {"filtradosNestaExecucao": mod.resumo()["porMotivo"],
+                        "filtradosTotal": _somar(*(s["filtrados"] for s in status.values()))}}
     return grade2, st
+
+
+def _somar(*contagens):
+    out = {}
+    for c in contagens:
+        for k, v in (c or {}).items():
+            out[k] = out.get(k, 0) + v
+    return out
 
 
 def estimar_cota_dia(cota_checagem, cota_completa):
@@ -295,6 +317,7 @@ def main(argv=None, env=None, http_get=None, post=None, agora=None):
     p.add_argument("--fontes", default="data/fontes.json")
     p.add_argument("--completo", action="store_true", help="atualização diária: puxa uploads novos")
     p.add_argument("--reconstruir", action="store_true", help="com --completo: remonta tudo do zero")
+    p.add_argument("--moderacao", default=moderacao.PADRAO)
     a = p.parse_args(argv)
     agora = agora or time.time()
     try:
@@ -309,14 +332,15 @@ def main(argv=None, env=None, http_get=None, post=None, agora=None):
     anterior = ler_json(a.status, {})
     fontes = ler_json(a.fontes)
     api = mg.Api(chave, http_get)
+    mod = moderacao.Moderador(moderacao.carregar(a.moderacao))
     try:
         if a.completo:
             hoje = datetime.date.fromtimestamp(agora).isoformat()
             if a.reconstruir:
-                nova, rel = mg.montar(fontes, chave, http_get=http_get or mg._http_get, hoje=hoje)
+                nova, rel = mg.montar(fontes, chave, http_get=http_get or mg._http_get, hoje=hoje, mod=mod)
                 api.cota += rel["cota"]
             else:
-                nova = atualizar(grade, fontes, api, hoje)
+                nova = atualizar(grade, fontes, api, hoje, mod=mod)
             if not nova["canais"]:
                 raise RuntimeError("montagem devolveu grade vazia")
             antigos = {c["id"]: c for c in grade["canais"]}
@@ -327,7 +351,7 @@ def main(argv=None, env=None, http_get=None, post=None, agora=None):
                     c["deslocamento"] = ancorar(velho["episodios"], velho.get("deslocamento", 0),
                                                 c["episodios"], epoca, agora)
             grade = nova
-        grade2, st = monitorar(grade, api, agora, anterior, checar_eps=not a.completo, fontes=fontes)
+        grade2, st = monitorar(grade, api, agora, anterior, checar_eps=not a.completo, fontes=fontes, mod=mod)
     except Exception as e:  # mantém a última grade boa
         print(f"ERRO: checagem abortada, grade mantida: {type(e).__name__}: {e}".replace(chave, "***"),
               file=sys.stderr)

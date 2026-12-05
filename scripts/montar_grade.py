@@ -17,6 +17,8 @@ import sys
 import urllib.parse
 import urllib.request
 
+import moderacao
+
 BASE = "https://www.googleapis.com/youtube/v3"
 API = BASE + "/videos"
 LOTE = 50
@@ -120,7 +122,8 @@ def playlists_de_uploads(ids, api):
     return out
 
 
-def videos_do_criador(playlist, meta_seg, api, max_paginas=MAX_PAGINAS):
+def videos_do_criador(playlist, meta_seg, api, max_paginas=MAX_PAGINAS, mod=None, canal=None):
+    """Episódios válidos e permitidos pela moderação (mod) para o canal."""
     eps, token = [], None
     for _ in range(max_paginas):
         params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
@@ -129,7 +132,11 @@ def videos_do_criador(playlist, meta_seg, api, max_paginas=MAX_PAGINAS):
         r = api.get("playlistItems", **params)
         ids = [x["contentDetails"]["videoId"] for x in r.get("items", [])]
         info = consultar_videos(ids, None, api=api)
-        eps += [e for e in (episodio_valido(info[v]) for v in ids if v in info) if e]
+        novos = [e for e in (episodio_valido(info[v]) for v in ids if v in info) if e]
+        if mod:
+            desc = {v: info[v].get("snippet", {}).get("description", "") for v in ids if v in info}
+            novos = mod.filtrar(novos, canal or {}, desc)
+        eps += novos
         token = r.get("nextPageToken")
         if not token or sum(e["duracao"] for e in eps) >= meta_seg:
             break
@@ -164,11 +171,12 @@ def cortar(todos, alvo):
     return eps
 
 
-def montar_canal(c, uploads, alvo, api):
+def montar_canal(c, uploads, alvo, api, mod=None):
     """(canal da grade | None, criadores sem vídeos, motivo)."""
     fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
     paginas = c.get("paginas", MAX_PAGINAS)
-    listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api, paginas) for f in fs]
+    listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api, paginas, mod, c)
+             for f in fs]
     sem = [f["nome"] for f, l in zip(fs, listas) if not l]
     eps = cortar(ordenar_kids(listas, c.get("kids")), alvo)
     if not eps:
@@ -176,10 +184,12 @@ def montar_canal(c, uploads, alvo, api):
     canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
     canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
     canal["episodios"] = eps
+    if mod:
+        canal["classificacao"] = mod.classificacao_canal(c)
     return canal, sem, ""
 
 
-def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
+def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24, mod=None):
     api = Api(chave, http_get)
     hoje = hoje or datetime.date.today().isoformat()
     alvo = alvo_horas * 3600
@@ -189,7 +199,7 @@ def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
     uploads = playlists_de_uploads(cids, api)
     canais, removidos, sem_videos = [], [], []
     for c in fontes["canais"]:
-        canal, sem, motivo = montar_canal(c, uploads, alvo, api)
+        canal, sem, motivo = montar_canal(c, uploads, alvo, api, mod)
         sem_videos += sem
         if canal:
             canais.append(canal)
@@ -200,6 +210,8 @@ def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24):
     rel = {"resolvidos": resolvidos, "naoResolvidos": falhas, "canaisRemovidos": removidos,
            "criadoresSemVideos": sem_videos,
            "cota": api.cota}
+    if mod:
+        rel["moderacao"] = mod.resumo()
     return grade, rel
 
 
@@ -225,6 +237,7 @@ def main(argv=None, env=None):
     p.add_argument("--fontes", default="data/fontes.json")
     p.add_argument("--saida", default="data/grade.json")
     p.add_argument("--validar", metavar="GRADE")
+    p.add_argument("--moderacao", default=moderacao.PADRAO)
     a = p.parse_args(argv)
     if a.validar:
         with open(a.validar, encoding="utf-8") as f:
@@ -240,7 +253,8 @@ def main(argv=None, env=None):
         return 2
     with open(a.fontes, encoding="utf-8") as f:
         fontes = json.load(f)
-    grade, rel = montar(fontes, chave, http_get=lambda u: _http_get(u))
+    mod = moderacao.Moderador(moderacao.carregar(a.moderacao))
+    grade, rel = montar(fontes, chave, http_get=lambda u: _http_get(u), mod=mod)
     with open(a.saida, "w", encoding="utf-8") as f:
         json.dump(grade, f, ensure_ascii=False, indent=1)
         f.write("\n")

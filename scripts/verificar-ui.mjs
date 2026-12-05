@@ -29,6 +29,7 @@ const casos = [
   { nome: 'modo-foco', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-foco-celular', url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true, passos: async (p) => { await p.keyboard.press('Alt+Shift+F'); await p.waitForTimeout(500); } },
   { nome: 'modo-ambiente', url: base + '?canal=lofi', vp: { width: 1440, height: 900 }, scheme: 'dark', passos: async (p) => { await p.keyboard.press('Alt+Shift+A'); await p.waitForTimeout(800); } },
+  { nome: 'selo-14', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', grade: (g) => { g.canais.find((x) => x.id === 'dev').classificacao = '14'; return g; } },
   { nome: 'player-sem-sinal', url: base + '?canal=dev', vp: { width: 1440, height: 900 }, scheme: 'dark', grade: (g) => quebrar(g, 'dev', Infinity) },
 ];
 function quebrar(g, id, n) { // troca os n primeiros itens a partir do que está no ar por IDs inexistentes
