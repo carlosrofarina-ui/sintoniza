@@ -99,7 +99,11 @@
     "ciencia": "Ciência",
     "musica": "Música",
     "culinaria": "Culinária",
-    "ambiente": "Ambiente"
+    "ambiente": "Ambiente",
+    "games": "Games",
+    "esportes": "Esportes",
+    "viagem": "Viagem",
+    "bemestar": "Bem-estar"
   },
   "kids": {
     "titulo": "Sintoniza Play Kids",
@@ -161,7 +165,7 @@
   },
   "hero": {
     "titulo": "Canais do YouTube, ao vivo, como na TV.",
-    "sub": "Escolha um canal e entre no que está passando agora. Programação contínua de tecnologia, ciência, música e infantil.",
+    "sub": "Escolha um canal e entre no que está passando agora. Programação contínua de tecnologia, ciência, música, games, esportes, viagem e infantil.",
     "cta": "Assistir agora",
     "guia": "Ver a programação"
   },

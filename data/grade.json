@@ -20,6 +20,18 @@
   },
   {
    "id": "ambiente"
+  },
+  {
+   "id": "games"
+  },
+  {
+   "id": "esportes"
+  },
+  {
+   "id": "viagem"
+  },
+  {
+   "id": "bemestar"
   }
  ],
  "canais": [
@@ -2158,6 +2170,18 @@
     {
      "nome": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw"
+    },
+    {
+     "nome": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg"
+    },
+    {
+     "nome": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ"
+    },
+    {
+     "nome": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg"
     }
    ],
    "episodios": [
@@ -2171,11 +2195,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "PeMEWtORBlM",
+     "titulo": "A DIRETORA VIROU FANTASMA E DEIXOU A ESCOLA INTEIRA APAVORADA!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 765,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "duleWoZsfDA",
      "titulo": "Sabores | Hora do Zoom",
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "uDkoq3uVWLs",
+     "titulo": "Firme Nas Promessas - 3 Palavrinhas (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 213,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2189,11 +2231,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "7H1GNOd4oBE",
+     "titulo": "Esconde-esconde com Finny a Tubarão e muito mais | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 4233,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "agSvWFCXZdY",
      "titulo": "Careca do Vovô - Galinha Pintadinha 5 - OFICIAL",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 117,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kN8GIISGK-U",
+     "titulo": "1 HORA DOS MELHORES MOMENTOS DO LUKE COM OS AVENTUREIROS!!! ⚡ | LUCCAS TOON",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 10646,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2207,11 +2267,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "Hc2fPLrjhFg",
+     "titulo": "Alegria do Natal - 3 Palavrinhas | Álbum Completo! | Especial de Natal 2026 (OFICIAL) 💖🎄⭐",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 1891,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "Kk5oBySDvjs",
      "titulo": "Isso sim que é um algoritimo de respeito 🤩🤌🏻 #shorts",
      "canal": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
      "duracao": 66,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ILPZMYnY71o",
+     "titulo": "Tudeli Dudeli Du | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 220,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2225,11 +2303,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "4dz2I7Qyb6I",
+     "titulo": "CAMILA IMPEDIU DANIEL DE ENTRAR EM UMA BRIGA NA ESCOLA!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 565,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "4gFLuDHiwQg",
      "titulo": "Perdi o Show | Hora do Zoom - Bob Zoom",
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KkC4Vtm7S4M",
+     "titulo": "Cantai Que O Salvador Chegou - 3 Palavrinhas (OFICIAL) Especial de Natal 🎄",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 175,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2243,11 +2339,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "wWkEfuPjaYg",
+     "titulo": "Qual O Seu Nome? | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 96,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "UugwMVWJvKk",
      "titulo": "Sítio do Picapau Amarelo | Galinha Pintadinha, Gilberto Gil, Flor Gil",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 187,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "k0jGZk7hZVg",
+     "titulo": "O PODER SECRETO DO LUKE FOI REVELADO! O APRENDIZ VIROU AVENTUREIRO!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 817,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2261,11 +2375,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "hhWpqiEk3X8",
+     "titulo": "Estátua de Sal (Ao Vivo) - 3 Palavrinhas | Show 3P é 10  (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 225,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "sLWGI7SgKEk",
      "titulo": "Em qual idioma vocês acham que ficou melhor? 🥐🍕🍣 O final ta demais kkkkkkkkk 🤣",
      "canal": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
      "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Sc85wvY-nhc",
+     "titulo": "Caminhando Na Floresta | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 252,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2279,11 +2411,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "zc0WVPqbpl0",
+     "titulo": "CAMILA ATRAVESSOU UM PORTAL MÁGICO NA ESCOLA DO LUCCAS NETO!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 908,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "dH1r4lM1h78",
      "titulo": "A Letra H | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 106,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WNu4jhcpVmg",
+     "titulo": "Jesus É Rei - 3 Palavrinhas (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 208,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2297,11 +2447,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "dVmAvNwcZ6M",
+     "titulo": "Esconde-esconde | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 180,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "pH8Oo6ZoTpI",
      "titulo": "Tudo é Grande no Elefante - Galinha Pintadinha 5 - OFICIAL",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oYNY54XXBQo",
+     "titulo": "O QUE REALMENTE IMPORTA NA ESCOLA É O APRENDIZADO!!! ✏️ | LUCCAS TOON",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 1333,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2315,11 +2483,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "TP9vqbKvG2U",
+     "titulo": "Parabéns (Ao Vivo) - 3 Palavrinhas | Show 3P é 10  (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "SCeRnYbJS2s",
      "titulo": "Pov: Você viveu a melhor infância ❤️‍🩹",
      "canal": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
      "duracao": 75,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1SzSKGu7vu4",
+     "titulo": "Estrela Tão Brilhante e muito mais ⭐️ | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 4128,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2333,11 +2519,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "Pk5NVj2EJmo",
+     "titulo": "RAFAEL VIROU POLYTUBER PARA ENGANAR RAISSA NA ESCOLA!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 640,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "7_a9GKLO8cI",
      "titulo": "Trenzinho da Amizade | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 101,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "suUAe9UOH_s",
+     "titulo": "Oh Senhor, Lembra de Mim - 3 Palavrinhas (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 183,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2351,11 +2555,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "1-Wg8cEAaek",
+     "titulo": "Estrela Tão Brilhante | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 208,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "yb1iOIpcAY8",
      "titulo": "Circo das Galinhas - Galinha Pintadinha 5 - OFICIAL",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 105,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "bgJCclxgpiA",
+     "titulo": "A NOVA MAMÃE DOS AVENTUREIROS É A GIOVANNA!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 843,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2369,11 +2591,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "jMTbDF-JaJU",
+     "titulo": "Contando Até 10 (Ao Vivo) - 3 Palavrinhas | Show 3P é 10  (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 293,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "-FzjK3TcxEs",
      "titulo": "Não podíamos deixar de experimentar o famoso morango do amor! Quem aí já comeu? 🍓👇",
      "canal": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
      "duracao": 70,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CPDjHfNm80g",
+     "titulo": "Achou Halloween | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 94,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2387,11 +2627,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "H_QwQ-gAyAA",
+     "titulo": "LUKE NÃO QUER MAIS SER UM AVENTUREIRO! A EQUIPE ESTÁ EM CHOQUE!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 797,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "cA4COiRiCBU",
      "titulo": "Brincando na Praia | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 334,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NeKUo79AiFM",
+     "titulo": "O Mundo Que Queremos - 3 Palavrinhas (Especial Dia Das Crianças) | Vídeo Com Nossos Fãs! 💖",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 145,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2405,11 +2663,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "VdgJ_N2bEHk",
+     "titulo": "Seis Fantasminhas | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "5e0t1SlaMUc",
      "titulo": "Papagaio Louro - Galinha Pintadinha 5 - OFICIAL",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 91,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kn9WlJ1GIdM",
+     "titulo": "NASCEU UM NOVO SUPER-HERÓI! O FILHO DO AVENTUREIRO AZUL!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 543,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2423,11 +2699,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "lDG4qCuzltc",
+     "titulo": "Dia Feliz - 3 Palavrinhas (OFICIAL) | Especial Dia Das Crianças ✨",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 213,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "9hP-1YzlMek",
      "titulo": "Entregamos muito no passinho! 🤩🕺",
      "canal": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
      "duracao": 93,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oagzOJBg4P8",
+     "titulo": "Se eu Fosse um Fantasma 👻 🎃 | Canções Infantis de Halloween | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 3529,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2441,11 +2735,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "5jZ9JkOI-DI",
+     "titulo": "APRENDA, BRINQUE E SE DIVIRTA COM OS MELHORES VÍDEOS DE ESCOLA!!! (+1H)",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 6739,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "IR7znZ8QR4s",
      "titulo": "Brincando de Faz de Conta | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 593,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "n0yx_FaJivs",
+     "titulo": "Eu Preciso de Você + Fé Mais Fé, Amor mais Amor (Ao Vivo) - 3 Palavrinhas | Show 3P é 10  (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 312,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2459,11 +2771,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "x_-jNhM7tg0",
+     "titulo": "Se Eu Fosse Um Fantasma | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 152,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "mblfH_gIMb4",
      "titulo": "Pátio Lá de Casa - Galinha Pintadinha - OFICIAL",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Xe-n7QaLqp8",
+     "titulo": "O AVENTUREIRO AZUL EVOLUIU E VIROU O SUPER FOCASSAURO!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 1016,
      "embeddable": true,
      "madeForKids": true
     },
@@ -2477,6 +2807,15 @@
      "madeForKids": true
     },
     {
+     "videoId": "jod6ybNPxbI",
+     "titulo": "Soldado de Cristo Eu Sou - 3 Palavrinhas (OFICIAL)",
+     "canal": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "B16k6UVcDWQ",
      "titulo": "Patati resolveu aprender palavras difíceis…",
      "canal": "Patati Patatá",
@@ -2486,11 +2825,29 @@
      "madeForKids": true
     },
     {
+     "videoId": "L0zkEQEt8ns",
+     "titulo": "Tem Um Monstro Na Minha Pança | Canções Infantis | Super Simple Português",
+     "canal": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg",
+     "duracao": 156,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
      "videoId": "5P8GcCpmGYQ",
      "titulo": "Galinha Pintadinha 1 Álbum Completo",
      "canal": "Galinha Pintadinha",
      "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
      "duracao": 1776,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gs6M4z4hSgw",
+     "titulo": "COMPRAMOS UM BONECO DO LUCCAS NETO E DESCOBRIMOS ALGO INCRÍVEL!!!",
+     "canal": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg",
+     "duracao": 794,
      "embeddable": true,
      "madeForKids": true
     },
@@ -3796,429 +4153,6 @@
      "canal": "Bob Zoom",
      "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
      "duracao": 2816,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "vxsRscFLBjc",
-     "titulo": "Uma hora de Patati Patatá - Férias Divertidas",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 3713,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "orxxp-3gBiE",
-     "titulo": "Mariana - Galinha Pintadinha 1 - OFICIAL",
-     "canal": "Galinha Pintadinha",
-     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
-     "duracao": 192,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "2VIjDWx9NOg",
-     "titulo": "Halloween | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "06HThJVcms8",
-     "titulo": "Patati Patatá - Divirta-se de Montão!! (+15 min)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 888,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "0JkSpPZJDkE",
-     "titulo": "O Sapo não lava o pé - Galinha Pintadinha 1 - OFICIAL",
-     "canal": "Galinha Pintadinha",
-     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
-     "duracao": 129,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "vSyvb5GyF0Q",
-     "titulo": "Engenho Novo | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 88,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "j3gld5YnIdg",
-     "titulo": "PATATI PATATÁ CONTANDO HISTÓRIAS | Ep. Patinho Feio",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 221,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "_uPcwRFj1eo",
-     "titulo": "Galinha Pintadinha - Vários Clipes",
-     "canal": "Galinha Pintadinha",
-     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
-     "duracao": 98,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "nwtJithUuJc",
-     "titulo": "A Bandinha | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "Lm9XKdm2j8M",
-     "titulo": "Patati Patatá - Pipoquinha",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 135,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "59GM_xjPhco",
-     "titulo": "Pintinho Amarelinho - Galinha Pintadinha 1 - OFICIAL",
-     "canal": "Galinha Pintadinha",
-     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
-     "duracao": 114,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "ANIS5_rVFkg",
-     "titulo": "Bate na Palma da Mão | Bob Zoom feat. Zeca Pagodinho  Vídeo Oficial @BobZoom  @ZecaPagodinhoOficial",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 172,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "nCyTrUa0c5E",
-     "titulo": "PATATI PATATÁ CONTANDO HISTÓRIAS | Ep. Os Três Porquinhos",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 420,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "l7VsurR48Ew",
-     "titulo": "A Baratinha - Galinha Pintadinha 1 - OFICIAL",
-     "canal": "Galinha Pintadinha",
-     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
-     "duracao": 198,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "4yF0bC0UFq0",
-     "titulo": "Aventuras na Fazenda | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 1045,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "ywZpbQQROhU",
-     "titulo": "Patati Patatá - Compilado PATATOONS",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 870,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "1i7p0vTGcBk",
-     "titulo": "Galinha Pintadinha ORIGINAL - videoclip infantil animado",
-     "canal": "Galinha Pintadinha",
-     "channelId": "UCBAb_DK4GYZqZR9MFA7y2Xg",
-     "duracao": 116,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "pmn12TLTTFk",
-     "titulo": "Pop Pop | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "fL60EgcoEGg",
-     "titulo": "Patati Patatá - Live de Perguntas e Respostas",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 1916,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "DStDuPTCUpw",
-     "titulo": "Piuí Piuí | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "nTLQwb5HAfc",
-     "titulo": "Super Live com Patati Patatá - 01/06",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 2790,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "X0BHc7-W8dc",
-     "titulo": "Sapo Cururu | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 101,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "QyCmhh_wZS4",
-     "titulo": "Patati Patatá | Patatoons - VIDA DE CÃO (Ep.11)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 91,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "nlPf5Y1ohCE",
-     "titulo": "Eu Tenho Um Peixinho | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "vrcIfWF5i4E",
-     "titulo": "Patati Patatá | Patatoons - GALINHA DANÇANTE (Ep. 10)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 103,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "iXsJQA_SywE",
-     "titulo": "Diversão com Bob Zoom | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 644,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "c4EOw1bSr5M",
-     "titulo": "Patati Patatá - A Roda do Ônibus (DVD O Melhor da Pré-escola Vol.3)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 129,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "wTUeK65VA7M",
-     "titulo": "Indiozinhos | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "nXQTT_4J-8c",
-     "titulo": "Feliz Natal da Família Patati Patatá",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 109,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "ZcSiil1XKsY",
-     "titulo": "Onde Estão os Dedinhos | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 100,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "zFR_9qm7Sbs",
-     "titulo": "Patati Patatá | Patatoons - PESADELO NATALINO (Ep.09)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 127,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "e2ah_vTkDSM",
-     "titulo": "A Janelinha | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "ccCqJTopLRk",
-     "titulo": "BRINCANDO E APRENDENDO COM O LIVRÃO DE ATIVIDADES - Patati Patatá",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 777,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "zc1_rHVorx0",
-     "titulo": "Se Essa Rua Fosse Minha | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "ldNMY06XGnU",
-     "titulo": "Patati Patatá | Patatoons - AZEDO MELHOR AMIGO (Ep.08)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 84,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "PO4kgFORsYw",
-     "titulo": "Bob Zoom Coletânea Temporada 12 Completa l Bob Zoom l Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 1351,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "W6xwXQm4a6g",
-     "titulo": "Patati Patatá - PEDIDO DE CASAMENTO! (Igor e Marcella)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 550,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "IOfn0B6PKEo",
-     "titulo": "Boneca de Lata | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "Nu-c9czDpkI",
-     "titulo": "Live Patati Patatá - Drive in Ao Vivo no Allianz Parque",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 5076,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "dCfGuV-jOdg",
-     "titulo": "Pombinha Voou Voou | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 97,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "bdfEnGVNWJM",
-     "titulo": "Patati Patatá - Se Você Está Contente (DVD O Melhor da Pré-escola Vol.3)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 143,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "GPHNQaVm1Ps",
-     "titulo": "Amigo Cachorrinho | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "AyH-NsHLiW4",
-     "titulo": "Live Patati Patatá - Seus Melhores Amigos | #FiqueEmCasa e Cante #Comigo",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 8560,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "Dj59pdJv3Dc",
-     "titulo": "Brincando de Fantoches | Bob Zoom | Vídeo Infantil Musical Oficial @BobZoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 310,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "8BDo1q34q00",
-     "titulo": "Patati Patatá | Patatoons - CHAPÉU MÁGICO (Ep.07)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 89,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "UtnP5dLr7qw",
-     "titulo": "Os Priminhos | Bob Zoom",
-     "canal": "Bob Zoom",
-     "channelId": "UCZcsG6kUpOLQZZpTMSAernw",
-     "duracao": 60,
-     "embeddable": true,
-     "madeForKids": true
-    },
-    {
-     "videoId": "uYK-hg2Tx_g",
-     "titulo": "Patati Patatá - DVD O Melhor da Pré-escola Vol.1 + DVD A Vida É Bela (+60 min)",
-     "canal": "Patati Patatá",
-     "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw",
-     "duracao": 3881,
      "embeddable": true,
      "madeForKids": true
     }
@@ -6376,6 +6310,10 @@
     {
      "nome": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw"
+    },
+    {
+     "nome": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA"
     }
    ],
    "episodios": [
@@ -6389,11 +6327,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "LsE3_riQux4",
+     "titulo": "VOCÊ NÃO CONTROLA AS SITUAÇÕES, SÓ SUAS REAÇÕES A ELAS?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 719,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "Xo1-aYyiVGs",
      "titulo": "VAI COMER MOSCA - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1687,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U5OXEQD4qzw",
+     "titulo": "PSICÓLOGOS DEVERIAM APOIAR O LULA?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 680,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6407,11 +6363,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "yBYWlrOUhlE",
+     "titulo": "PSICÓLOGO DE DIREITA É CONTRADITÓRIO?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 566,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "dM_jlcqreII",
      "titulo": "ENXURRADA DE MEMES COM NOSSA SENHORA, FLÁVIO E LULA",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 483,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kUV_tq0y4pk",
+     "titulo": "QUANDO UMA CONVERSA SOBRE POLÍTICA AINDA VALE A PENA?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 64,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6425,11 +6399,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "4TRXO9T-Kx0",
+     "titulo": "NÃO COMECE COM \"VOCÊ ESTÁ ERRADO\"!",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "Mew_agoKesU",
      "titulo": "FCK NZS - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1804,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sryn1hfYLTU",
+     "titulo": "O QUE FARIA VOCÊ MUDAR DE IDEIA?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 61,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6443,11 +6435,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "L-vWL0kXCrU",
+     "titulo": "Por que é tão difícil mudar a opinião de alguém?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "sS66OvhS5PY",
      "titulo": "EXCLUSIVO: FLÁVIO BOLSONARO PODE D3STRUIR A ANCINE E O CINEMA, DIZ ESPECIALISTA",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 3764,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LtuYAub_X38",
+     "titulo": "4 FORMAS DE DEIXAR ALGUÉM AINDA MAIS CONVENCIDO DA PRÓPRIA VISÃO POLÍTICA",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 68,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6461,11 +6471,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "o8ocigg6E10",
+     "titulo": "6 SINAIS DE SAÚDE MENTAL DE ACORDO COM CARL ROGERS",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "ir9JZ7h4mBc",
      "titulo": "GTA 6 SÓPRA IDIOTHAS - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1754,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "B-FHz4cj4YM",
+     "titulo": "VOCÊ TEM LIVRE-ARBÍTRIO OU NÃO?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 691,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6479,11 +6507,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "Z8muFwpQggw",
+     "titulo": "O AQUECIMENTO GLOBAL ESTÁ MUDANDO SUA MENTE?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 626,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "tQcMZ4kSktE",
      "titulo": "GLOBONEWS PREPARA DEMISSÕES E MUDANÇAS EDITORIAIS. SAIBA QUAIS | FORA DE ÓRBITA",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 704,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jMjPAkT6SG0",
+     "titulo": "O QUE COLOCA CRIANÇAS EM RISCO (E O QUE PROTEGE)",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 714,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6497,11 +6543,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "D_CVDT1qbvQ",
+     "titulo": "O CHATGPT É UM BOM TERAPEUTA?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 783,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "gqPVDqNp6JQ",
      "titulo": "O MASSACRE DO CONTESTADO - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1151,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-8Ny_kSiQ6g",
+     "titulo": "6 SINAIS DE UM SEM NOÇÃO",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 678,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6515,11 +6579,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "OuUN7bVbwN0",
+     "titulo": "COMO O CAPITALISMO AFETA SUA MENTE (E A PSICOLOGIA)",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 736,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "b4RJfLVBL2Y",
      "titulo": "DINO DEFENDEU A LIBERDADE DE EXPRESSÃO",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 537,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CZ9kP5bXLcI",
+     "titulo": "5 SINAIS DE RIGIDEZ COGNITVA",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 705,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6533,11 +6615,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "qfB4YxWrCnk",
+     "titulo": "DESABAFAR FAZ BEM MESMO?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 631,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "yH2pCRz7Bfg",
      "titulo": "O NAZISMO VIROU A PÁGINA? - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 2092,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zYqcpwYgPow",
+     "titulo": "SER HOMEM NÃO É FÁCIL",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 673,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6551,11 +6651,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "JyH3CAen_H8",
+     "titulo": "LANCEI MAIS UM LIVRO, O \"PARA SEUS DIAS MAIS DIFÍCEIS\"!",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 1023,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "t4x3u9nV9a4",
      "titulo": "DENGUE ESTÁ SENDO EXPORTADA PARA OS GRINGOS | ABDUÇÃO",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 745,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0r2LPpe5uG0",
+     "titulo": "POR QUE HOMENS MAT4M TANTAS MULHERES NO BRASIL?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 536,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6569,11 +6687,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "Fw4-bRcv8xA",
+     "titulo": "VOCÊ NÃO É TÃO IMPORTANTE ASSIM (E ISSO É ÓTIMO)",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 1096,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "5RTXT6g2_qw",
      "titulo": "O AGRO SÓ NOS PHODE - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1831,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wQ-dnrxmvQs",
+     "titulo": "A LEITURA MENTAL PODE ARRUINAR SUAS RELAÇÕES",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 1209,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6587,11 +6723,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "lkhBGZnJ9kA",
+     "titulo": "3 FATOS SOBRE VÍCI0 EM DR0GAS",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 158,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "hzo0ou_A54o",
      "titulo": "HOMEM VIAJA 2 MIL KM PARA ENCONTRAR PRETENDENTE VIRTUAL E DESCOBRE QUE ELA ERA IA",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 161,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hK1r8HCsRQ8",
+     "titulo": "O TAL DO \"SEGREDO\" DO SUCESSO",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 448,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6605,11 +6759,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "eEWC1iaJrRk",
+     "titulo": "DINHEIRO COMPRA FELICIDADE SIM!",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 836,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "7mEL3aiYSnc",
      "titulo": "VAI CAIR NO ENEM - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1637,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WuAzvBRhA_I",
+     "titulo": "O QUE É ALEXITIMIA?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 1097,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6623,11 +6795,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "CHY3R7cX1jk",
+     "titulo": "EU CANSEI DAS REDES SOCIAIS",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 1516,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "hNym-sI62CI",
      "titulo": "PÚBLICO REAGE ÀS 4RM4S PARA VIRAR VOTO: GOSTOSO DA PAULISTA E EXPOSED DE “HÉTEROS” | FORA DE ÓRBITA",
      "canal": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
      "duracao": 701,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HPkya74S4I4",
+     "titulo": "COMO AJUDAR PESSOAS QUE ESTÃO DEPRESSIVAS?",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 568,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6641,11 +6831,29 @@
      "madeForKids": false
     },
     {
+     "videoId": "D0VhzJC2DEs",
+     "titulo": "COMO VOCÊ ATRAI AQUILO QUE MAIS TEMIA SEM PERCEBER",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 613,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
      "videoId": "fBhFplKYnos",
      "titulo": "PARAGUAY PARAMATAR - Eduardo Bueno",
      "canal": "Buenas Ideias",
      "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
      "duracao": 1946,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oO6iSA5ko5E",
+     "titulo": "O GRANDE ESTIGMA DO BORDERLINE",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 1149,
      "embeddable": true,
      "madeForKids": false
     },
@@ -6659,38 +6867,1142 @@
      "madeForKids": false
     },
     {
-     "videoId": "0wTtdo63nTQ",
-     "titulo": "LULA FEZ JAZZ NO FLOW",
-     "canal": "Meteoro Brasil",
-     "channelId": "UCk5BcU1rOy6hepflk7_q_Pw",
-     "duracao": 482,
+     "videoId": "16raDCVx3cM",
+     "titulo": "ÚLTIMA LIVE DE 2023 - LIVES PSÍQUICAS #25",
+     "canal": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA",
+     "duracao": 4465,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
+  },
+  {
+   "id": "historia",
+   "numero": 303,
+   "nome": "História do Mundo",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A"
+    },
+    {
+     "nome": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw"
+    },
+    {
+     "nome": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "1BVJzaXv3rk",
+     "titulo": "The Second Punic War  - OverSimplified (Part 3)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 2946,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "H9k3AeYir5s",
-     "titulo": "31 LUGARES MISTÉRIOSOS que a CIÊNCIA NÃO CONSEGUE EXPLICAR",
-     "canal": "Você Sabia?",
-     "channelId": "UCj0O6W8yDuLg3iraAXKgCrQ",
-     "duracao": 2054,
+     "videoId": "gvCZPp5-jek",
+     "titulo": "Ego, Arrogance, and Ruin: Battle of Muret (1213)",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 2606,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "qNOmjFqKFPw",
-     "titulo": "FORA, IANQUES! - Eduardo Bueno",
-     "canal": "Buenas Ideias",
-     "channelId": "UCQRPDZMSwXFEDS67uc7kIdg",
-     "duracao": 1726,
+     "videoId": "V5Lz5jcbTbs",
+     "titulo": "How Vaccines Defeated Whooping Cough | Best Days in History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 69,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "bdC2bnvH7iE",
-     "titulo": "TUDO SOBRE PALEOARTE - @the_mingau (MUNDO DOS MORTOS)",
-     "canal": "Canal do Pirulla",
-     "channelId": "UCdGpd0gNn38UKwoncZd9rmA",
-     "duracao": 14783,
+     "videoId": "Q-nWA0WeF98",
+     "titulo": "The Second Punic War - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 2257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2kNm8Vza9cE",
+     "titulo": "The Edge of Ruin: Battle of Denain, 1712",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 2641,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ow48wSZNP04",
+     "titulo": "17th Century MythBuster | Thomas Browne | European History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 924,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lsbcN9-jU1Y",
+     "titulo": "The Second Punic War - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1695,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mi5rzCpHgP8",
+     "titulo": "The Road to Vienna: Battle of St. Gotthard 1664",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 2777,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "07Qj9nj_ynk",
+     "titulo": "The Ancient MMA Olympics | Wildest Games in History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "805SIqgDZIE",
+     "titulo": "RECAP: First Punic War",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 128,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CBIGgKGmQdk",
+     "titulo": "They Brought Mistresses. He Brought an Army - Turin 1706",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 2128,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5eIzVwS8z4o",
+     "titulo": "Frederick the Great | Extra History Complete | European History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 2893,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hRSGxw2AQnk",
+     "titulo": "The First Punic War - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1325,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2iY1DrjsdEk",
+     "titulo": "How One Rifle Destroyed the Austrian Empire: Battle of Königgrätz, 1866",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1958,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "R4qejHAvpxI",
+     "titulo": "Why Electronics Went Haywire in 1859 | Weird Days in History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 74,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yRmOWcWdQAo",
+     "titulo": "The First Punic War - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1654,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IC3R0Refk5U",
+     "titulo": "Led by a Madman - Battle of Villaviciosa, 1710",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1866,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7dfTW0sOs-4",
+     "titulo": "Nathanael Greene 3: Savior of the South | U.S. Revolutionary War History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 1085,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QLq6GEiHqR8",
+     "titulo": "The Pig War - OverSimplified",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 2323,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MN_zfGJrDH0",
+     "titulo": "Battle of Ascalon 1099: The First Crusade's Final Clash",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1765,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8195u7zcVfM",
+     "titulo": "Meat Pie Madness! | Weird Days in History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mY3SEMTROas",
+     "titulo": "The Napoleonic Wars - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1873,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LiCXmItneF0",
+     "titulo": "Don't Look Down! The Battle of Old Byland, 1322",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1835,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AmsNq5wU8lU",
+     "titulo": "How The Thirty Years' War Ended | Best Days in History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zqllxbPWKNI",
+     "titulo": "The Napoleonic Wars  - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1782,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eFWmkSlmm0k",
+     "titulo": "Battle That Sparked the Golden Age of Georgia: Shamkor 1195 AD",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1247,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rBnn4LGtx6A",
+     "titulo": "Nathanael Greene 2: Logistics of War | U.S. Revolutionary War History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 991,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AAGIi62-sAU",
+     "titulo": "Prohibition - OverSimplified",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 2023,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tjWhCMvE3ck",
+     "titulo": "How Cyrus the Great Built the Persian Empire - Battle of Thymbra 547 BC",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1770,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NIgTRTpdSfE",
+     "titulo": "Data Centers Decimate your Air and Water | Recently Repeated History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 82,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "b1reY72ktEc",
+     "titulo": "The Russian Revolution - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1462,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UKxEBtGMSeI",
+     "titulo": "Forget Waterloo: The Original Low Countries Meat Grinder - Landen, 1693",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1551,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2CRV8i4WYLE",
+     "titulo": "Eleanor of Aquitaine | Extra History Complete | European History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 2119,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cqbleas1mmo",
+     "titulo": "The Russian Revolution - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1264,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VONQ5mC__Eo",
+     "titulo": "Rome's Strategic Masterstroke: The Divided Retreat That Fooled Hannibal, 212 BC (Part 23)",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1449,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WHvaVLnpTp0",
+     "titulo": "Dracula in WWI, For REAL! | U.S. History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ewLpXw6uN28",
+     "titulo": "Henry VIII - OverSimplified",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1607,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Odwggqr67QA",
+     "titulo": "Bloodiest Battle You’ve Never Heard Of: Kars 1745 - Master of Iran",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1369,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AG5jzaocy4I",
+     "titulo": "Nathanael Greene: The Fighting Quaker | U.S. Revolutionary War History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 900,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sV6uuMAnJUE",
+     "titulo": "The American Civil War  - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1363,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HISafQRj01o",
+     "titulo": "Wittstock 1636 - Battle that is Still Studied in Military Academies",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1535,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "v_c45nOwbUo",
+     "titulo": "Why Food USED to be Safer | Recently Repeated History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tsxmyL7TUJg",
+     "titulo": "The American Civil War - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1793,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bsh46NUhz08",
+     "titulo": "Hannibal 212 BC - The Illusion of Victory: First Battle of Capua (Part 22)",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1330,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rSAwLIw9P2Y",
+     "titulo": "Ptolemy Butchered His Boy | Worst Dads in History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cln0J87vulU",
+     "titulo": "The War of the Bucket - OverSimplified",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1120,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "i4fg9guwEvo",
+     "titulo": "Forget Vienna: The Battle That ACTUALLY Broke the Ottomans - Párkány, 1683",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1455,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LAIJclA8nD0",
+     "titulo": "Kent State Shootings | Extra Context | U.S. History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 2232,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EQmjXM4VK2U",
+     "titulo": "The French Revolution - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1332,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4gGdHlLe93c",
+     "titulo": "Teutonic Knights vs. The Last Pagans: The Bloodbath at Streva, 1348",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 938,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WCPEypa2CjA",
+     "titulo": "The President's House | North American History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 1063,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8qRZcXIODNU",
+     "titulo": "The French Revolution - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1074,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3l0Qgp7VctE",
+     "titulo": "How the Leper King Outmaneuvered Saladin: Battle of Belvoir Castle, 1182 AD",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1639,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fTW1jnTXI7A",
+     "titulo": "Hoover Haunts Trump's Tariffs | Recently Repeated History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "26EivpCPHnQ",
+     "titulo": "Three Kingdoms - OverSimplified",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1043,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qmKlnQlmuSw",
+     "titulo": "Marlborough’s Meat Grinder: The Apocalyptic Battle of Malplaquet, 1709",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1814,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J0xO8NNNELE",
+     "titulo": "Dividing the Middle East | Extra History Complete | Middle Eastern History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 2822,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OIYy32RuHao",
+     "titulo": "The Cold War - OverSimplified (Part 2)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 1025,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fx2LScCAlnQ",
+     "titulo": "Tactical Brilliance in Pure Chaos: Battle of Oudenaarde 1708 - Marlborough’s 1708 Masterstroke",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 2098,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fP2TFRFLUJo",
+     "titulo": "Stonewall Remembrance Removed | Recently Deleted History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "I79TpDe3t2g",
+     "titulo": "The Cold War - OverSimplified (Part 1)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 964,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_TzIoIZAK50",
+     "titulo": "Masterclass That Still Shocks Military Academies - Battle of Fraustadt 1706 AD",
+     "canal": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw",
+     "duracao": 1597,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ue4tGASgjEM",
+     "titulo": "The Hard Hat Riot | Kent State Shootings 3 | U.S. History",
+     "canal": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg",
+     "duracao": 1095,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BXpu6tbFCsI",
+     "titulo": "Emu War - OverSimplified (Mini-Wars #4)",
+     "canal": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A",
+     "duracao": 608,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
+  },
+  {
+   "id": "planeta",
+   "numero": 304,
+   "nome": "Planeta Terra",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "c9XpGXEA-bI",
+     "titulo": "The Most Incredible Fights In The Animal Kingdom | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2382,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jAt4skjC6ks",
+     "titulo": "Rare Sea Creature Leads Filmmakers to an Extraordinary Secret | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 204,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Gnh-NsSaCXE",
+     "titulo": "Hitching a ride! 🌊💨 #BluePlanet3",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "d2gCv6PNffk",
+     "titulo": "A Journey Beneath The Waves | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2630,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MKG75j5lbog",
+     "titulo": "Dugongs 🤝 After dinner naps | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 180,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MrnPP9Fr6Hk",
+     "titulo": "The Ocean’s Most Dedicated Shark Nannies | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 188,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RC9RCV7FVqM",
+     "titulo": "The latest trend in underwater fashion 🦪 🐚 | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 177,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LiHI1h-FEU8",
+     "titulo": "Nature’s Most Unbelievable Hunting Tricks Revealed in 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2403,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5EJjyqLm6IA",
+     "titulo": "The Ocean's Most Unusual Hitchhiker | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 195,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "o8q03Y7jc1Y",
+     "titulo": "For these tiny turtles, the journey to the ocean is anything but easy | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 180,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XxBWSv1rTbg",
+     "titulo": "Extraordinary Ocean Moments In 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2766,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rWXTARdR6C4",
+     "titulo": "Dinner, a spa treatment, and a sunbed session... not a bad day for a Mola mola 🪼☀️ | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 173,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "r3nAJTJevek",
+     "titulo": "The Mysterious Case of Sea Urchins Wearing Hats | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 195,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fTQBX172_n0",
+     "titulo": "Amazing Underwater Wildlife | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2622,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lwXglE0ZDKo",
+     "titulo": "Sea Lion's Hunt for King Penguin Takes an Unexpected Turn | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 222,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kLbnahmm4NY",
+     "titulo": "A Planet of Wildlife Wonders Narrated By David Attenborough | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 10859,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vZnMcN1fz_4",
+     "titulo": "Nature's Most Ingenious Hunting Tactics in 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2403,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RX8RSH1xGQc",
+     "titulo": "200 Million Crabs Reveal Extraordinary Behaviour Never Filmed Before | Blue Planet III | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 209,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7ch2Wg28R-w",
+     "titulo": "Turning the tide 🌊  #BBCEarth #Nature #FixingThePlanet #Shorts",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 98,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_9bmrDZRsmo",
+     "titulo": "The Giant Fish That Rises From The Deep | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 192,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TYWla3oaNaw",
+     "titulo": "The Incredible World Of Desert Wildlife | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1809,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UrYX6JCd-SM",
+     "titulo": "Baby Turtles Face A New Danger In Perilous Race To The Ocean | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5kjAhcr6-ro",
+     "titulo": "Desperation Meets Determination In The Wild | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2099,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "H636ZgZeA8U",
+     "titulo": "🦈 Tiger sharks 🤝 scientists 🔬 #FixingThePlanet #BBCEarth #Ocean #Biodiversity #Bahamas #Shorts",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 112,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "f828q6MHOkY",
+     "titulo": "Sir David Attenborough Narrates Unforgettable Moments From Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2847,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xRQrTUGiLI4",
+     "titulo": "The Gross Reason These Fish Follow Dugongs | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q0QFv4iMz3I",
+     "titulo": "Incredible Dolphin Sets A Trap | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 209,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6w8n0Af1xWw",
+     "titulo": "Into The World Of Creepy Crawlies﻿﻿﻿ | ﻿BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2835,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OTjbryVGAcA",
+     "titulo": "Nature’s Secret Weapon In The Fight Against Climate Change | Fixing the Planet | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 360,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SvLNzdrn3-o",
+     "titulo": "Asia's Natural Wonders | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2491,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ESfx8R5eOWs",
+     "titulo": "Singapore Engineers A Future For Nature | 20 Years of Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J7y7uhvha10",
+     "titulo": "An Incredible Journey Through Africa’s Wilderness | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 3907,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jk4S1R8zp1M",
+     "titulo": "The Octopus that Walks on Land | Blue Planet III | 4K | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 210,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Vn5xZSZc_Uw",
+     "titulo": "The Greatest Fights In The Animal Kingdom Part 8 | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 6482,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_luIFyVeko8",
+     "titulo": "Protecting the pollinators 🐝 #BBCEarth #FixingThePlanet #Nature #Biodiversity #Shorts",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rl3SoRV9m2w",
+     "titulo": "Blue Planet III Official Trailer",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "j1YmhOEyb4Y",
+     "titulo": "Can This Baby Caribou Outrun An Arctic Wolf? | 20 Years of Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 262,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QYThPEf6V08",
+     "titulo": "Nature's Tiny Terrors | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2593,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_epzliBP2sM",
+     "titulo": "The surprising power of native plants 🪻 #BBCEarth #FixingThePlanet #Nature #Shorts",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ydZfcgxe59s",
+     "titulo": "Extraordinary Big Cat Moments | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1893,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "db3x7ys7a6o",
+     "titulo": "Deadly Animal Showdowns | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1624,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Yq4mbwknPVY",
+     "titulo": "How Does A Bobcat Hunt In Winter? | 20 Years of Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 268,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mlLnZhz71_g",
+     "titulo": "The Unexpected Benefits of Rewilding Your Garden | Fixing the Planet | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 472,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OuYXPIt-6Bs",
+     "titulo": "2 Hours With Our Planet's Spectacular Wildlife | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 7298,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8wjAxZq7T-g",
+     "titulo": "Blue Planet III: FIRST LOOK 🌊 👀 #BluePlanet3 #SirDavidAttenborough #JADE #HansZimmer #Shorts",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 159,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LvjlkoWkaWA",
+     "titulo": "FIRST LOOK: Blue Planet III Trailer | Featuring JADE & Hans Zimmer | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 288,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OEUJbuCbS9U",
+     "titulo": "Mysterious Underwater Creatures Of The Deep | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1469,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "efdIAw-i380",
+     "titulo": "Mustang Stallions Duel Across The Nevada Desert | 20 Years of Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 252,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZvdMof3-aXI",
+     "titulo": "Incredible Scenes of Wild Animals Battling to Survive | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 3369,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U3rqOUbs_7w",
+     "titulo": "Extraordinary Wildlife Of The Arctic | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1943,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K8t-Em3soAU",
+     "titulo": "The Fascinating World of Spiders | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1338,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p8b6A2etzig",
+     "titulo": "The Extraordinary Lives Of Birds | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2149,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "n_IdOrjniSg",
+     "titulo": "The Blind Hunter Beneath The Namib Desert | 20 Years of Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 244,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "abERPwdZiL8",
+     "titulo": "Earth's Greatest Animal Migrations | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 2265,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SuPG2fvyKAU",
+     "titulo": "Unseen Wildlife Encounters | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 3945,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SUSs2Dg8noc",
+     "titulo": "Yellow Crazy Ants VS Red Crabs | 20 Years of Planet Earth II | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 236,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WsNdve-0mT8",
+     "titulo": "Mysterious Creatures Of The North Atlantic Ocean | 4K UHD | BBC Earth",
+     "canal": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg",
+     "duracao": 1676,
      "embeddable": true,
      "madeForKids": false
     }
@@ -6712,7 +8024,7 @@
     "videoId": "rFZHOHl-L8A",
     "titulo": "lofi hip hop radio 📚 beats to relax/study to",
     "canal": "Lofi Girl",
-    "verificadoEm": "2026-12-05T15:35:38Z"
+    "verificadoEm": "2026-12-05T16:26:37Z"
    },
    "fontes": [
     {
@@ -8708,7 +10020,7 @@
     "videoId": "5yx6BWlEVcY",
     "titulo": "Chillhop Radio - jazzy & lofi hip hop beats 🐾",
     "canal": "Chillhop Music",
-    "verificadoEm": "2026-12-05T15:35:38Z"
+    "verificadoEm": "2026-12-05T16:26:37Z"
    },
    "fontes": [
     {
@@ -9001,6 +10313,109 @@
      "canal": "Chillhop Music",
      "channelId": "UCOxqgCwgOqC2lMqC5PYz_Dg",
      "duracao": 3208,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
+  },
+  {
+   "id": "ambient",
+   "numero": 403,
+   "nome": "Ambient & Chill",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "live": {
+    "nome": "Chill Music Lab",
+    "channelId": "UCwVQIkAtyZzQSA-OY1rsGig",
+    "preferir": "",
+    "noAr": true,
+    "videoId": "Jhn5H2tIDi4",
+    "titulo": "24/7 Coding Music — Stay Focused, Code Without Distractions | No AI Music",
+    "canal": "Chill Music Lab",
+    "verificadoEm": "2026-12-05T16:26:37Z"
+   },
+   "fontes": [
+    {
+     "nome": "Chill Music Lab",
+     "channelId": "UCwVQIkAtyZzQSA-OY1rsGig"
+    },
+    {
+     "nome": "Ambient Worlds",
+     "channelId": "UCfR8HhkbpDAwvYxrecNg4Mg"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "BSKq-1Trkos",
+     "titulo": "music that will get you to flowstate.",
+     "canal": "Chill Music Lab",
+     "channelId": "UCwVQIkAtyZzQSA-OY1rsGig",
+     "duracao": 10440,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "29QIXyqf6pw",
+     "titulo": "Lord of the Rings | 🍂Home in Rohan - Peaceful Fantasy Music Album, Human-made",
+     "canal": "Ambient Worlds",
+     "channelId": "UCfR8HhkbpDAwvYxrecNg4Mg",
+     "duracao": 1039,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iFmQxeSgSTc",
+     "titulo": "hyper-focus. | music for coding",
+     "canal": "Chill Music Lab",
+     "channelId": "UCwVQIkAtyZzQSA-OY1rsGig",
+     "duracao": 7924,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KLciz16CaV8",
+     "titulo": "How to Train Your Dragon | 🌙 Calm Night in Berk, Film Music & Ambience, Human-Made, No Mid-roll Ads",
+     "canal": "Ambient Worlds",
+     "channelId": "UCfR8HhkbpDAwvYxrecNg4Mg",
+     "duracao": 10801,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "89tsZP_Q9jk",
+     "titulo": "Vice City Vibes — Chillwave & Synthwave Mix to Relax & Unwind — No AI Music",
+     "canal": "Chill Music Lab",
+     "channelId": "UCwVQIkAtyZzQSA-OY1rsGig",
+     "duracao": 7180,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xNYt2J9gA5g",
+     "titulo": "Lord of the Rings | ⛈️ The Shire, Peaceful Music & Calming Ambience 8-hrs, Human-Made w/@EPIXASMR",
+     "canal": "Ambient Worlds",
+     "channelId": "UCfR8HhkbpDAwvYxrecNg4Mg",
+     "duracao": 28801,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oW_c_tY5aMA",
+     "titulo": "Pomodoro 50/10 Timer — Music for Coding & Hacking | No AI Music",
+     "canal": "Chill Music Lab",
+     "channelId": "UCwVQIkAtyZzQSA-OY1rsGig",
+     "duracao": 10780,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1J1w3aznJVU",
+     "titulo": "Finding Nemo | Peaceful Ocean Music & Underwater Aquarium 6-Hours, Human-made, No Mid-roll Ads, TV",
+     "canal": "Ambient Worlds",
+     "channelId": "UCfR8HhkbpDAwvYxrecNg4Mg",
+     "duracao": 21601,
      "embeddable": true,
      "madeForKids": false
     }
@@ -10607,7 +12022,2331 @@
     }
    ],
    "deslocamento": 0
+  },
+  {
+   "id": "games",
+   "numero": 700,
+   "nome": "Games",
+   "categoria": "games",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ"
+    },
+    {
+     "nome": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "PWSGv9koQpI",
+     "titulo": "DOMINANDO A TORRE! - ARKHERON COM BRKSEDU E FUNKY!",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 8406,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "C0yjN6JBIws",
+     "titulo": "Game Theory: Can Lacey Be Saved? (Lacey's Flash Games)",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 1472,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aD-6ADpTwMQ",
+     "titulo": "ROUBANDO MUITO! - GRAND THEFT AUTO 6 - Parte 31",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 5546,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0bOfGsx65wo",
+     "titulo": "Game Theory: Too Much LORE Is RUINING Horror Games",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 1335,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FY4NFnuB5iY",
+     "titulo": "ELES ESTÃO ENTRE NÓS! - GRAND THEFT AUTO 6 - Parte 30",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 11146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nKh6UJv2IAs",
+     "titulo": "You CAN’T Survive Resident Evil | Game Theory",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XVFOqJ8yzUM",
+     "titulo": "UM TRABALHO QUE DEU ERRADO! - GRAND THEFT AUTO 6 - Parte 29",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 12967,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RfL0TnEDC74",
+     "titulo": "Game Theory: The DARK Truth About Giggleland’s Cult",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 1131,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3BYzIXiARvU",
+     "titulo": "SUBINDO NA VIDA! - GRAND THEFT AUTO 6 - Parte 28",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 9004,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gCb_WTdGVwc",
+     "titulo": "Game Theory: Don't Listen to the Voice! (Poppy Playtime)",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 1082,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "peFzxEy5DpA",
+     "titulo": "O GRANDE ROUBO DO BANCO! - GRAND THEFT AUTO 6 - Parte 27",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 8384,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5GdYkTDYNzw",
+     "titulo": "Game Theory: The BURIED Lore of Terrible Lizards",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 1318,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HOFLn5v9e68",
+     "titulo": "FURACÃO E UM SERIAL KILLER! - GRAND THEFT AUTO 6 - Parte 26",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 7680,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mexHHJVbD2Y",
+     "titulo": "Game Theory: Poppy Playtime's Factory Makes NO SENSE!",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 1260,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iyAfnkSF0YY",
+     "titulo": "GRAVANDO UM CLIPE ABSURDO! - GRAND THEFT AUTO 6 - Parte 25",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 7588,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "f14qR9Tz3LU",
+     "titulo": "Game Theory: Minecraft's NEW Dimension Changes EVERYTHING!",
+     "canal": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w",
+     "duracao": 914,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vQ0VQ74ZEZ0",
+     "titulo": "ENCONTREI OS FURRIES! - GRAND THEFT AUTO 6 - Parte 24",
+     "canal": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ",
+     "duracao": 7344,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
+  },
+  {
+   "id": "esportes",
+   "numero": 800,
+   "nome": "Esportes",
+   "categoria": "esportes",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA"
+    },
+    {
+     "nome": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA"
+    },
+    {
+     "nome": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "ixK3cYp7whA",
+     "titulo": "FIM DO BRASILEIRÃO: INTERNACIONAL E BOTAFOGO REBAIXADOS EM RODADA DRAMÁTICA! | PURO SUCO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 1676,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "apiBW59AQZo",
+     "titulo": "A eliminação do Brasil na Copa 2022 foi culpa do FutParódias…",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "T8JonIgDqsk",
+     "titulo": "When Klay Thompson Dropped 60 PTS In 3 Quarters… On Just 11 Dribbles 🤯",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1301,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zYA6nYJfUDc",
+     "titulo": "PALMEIRAS É TETRA DA LIBERTADORES, CORINTHIANS SE SALVA E LUTA CONTRA O Z4! | FALA QUE EU DISCUTO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 4895,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4IIlNaQ2CnE",
+     "titulo": "♫ INTERNACIONAL REBAIXADO PRA SÉRIE B! 👻 (Vai descer, vai descer!) | Paródia Descer pra BC",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3yzuH9mJBuw",
+     "titulo": "EXTENDED: SPURS at MAVERICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 2884,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jifq0tPfD5k",
+     "titulo": "PALMEIRAS É TETRA: VIAJAMOS DE CARRO PARA MONTEVIDÉU PARA VER A FINAL DA CONMEBOL LIBERTADORES!",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 846,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kRIlSwGY_Eo",
+     "titulo": "♫ BOTAFOGO REBAIXADO PRA SÉRIE B! 👻 (Ouvi dizer que o clube acabaria…) | Paródia Uni Duni Tê",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 136,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Uw5_fRgg_wo",
+     "titulo": "NBA's Top 10 Plays of the Night | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cg_7_nbKuBc",
+     "titulo": "PRA QUEM ADRIANO GABIRU VAI TORCER NA FINAL DA LIBERTADORES?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 174,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "62ghKHWKUMw",
+     "titulo": "♫ NEYMAR JR - 500 GOLS! | Paródia Flower In A Hurricane - Justice ft Tame Impala, SZA",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 119,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3D3W9K5H_YY",
+     "titulo": "NBA's Nightly Recap | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1330,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WPFCHDC1ztY",
+     "titulo": "PALMEIRAS DE 1999 OU SÃO PAULO DE 2005? JÚNIOR RESPONDE!",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "596OCw6cJJc",
+     "titulo": "Palmeiras TETRA-CAMPEÃO da Libertadores 🟢⚪️",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YnqHfi-apZ4",
+     "titulo": "Victor Wembanyama DOMINATED with 40 PTS in NBA Cup Quarterfinal vs Mavericks | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 193,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MMKHGC9lqJ8",
+     "titulo": "RETA FINAL DO BRASILEIRÃO: QUEM SERÁ REBAIXADO? PALMEIRAS EM BUSCA DO TETRA E MAIS | PURO SUCO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 1117,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mfrKLxiWQsE",
+     "titulo": "♫ PALMEIRAS É TETRA-CAMPEÃO DA LIBERTADORES! | Paródia Mr. Brightside - The Killers",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vXl6Jr6WmIo",
+     "titulo": "Cooper Flagg Makes HISTORY! 2nd-Youngest EVER to Reach 2,000 Career Points | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 242,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KbUYG75TOZs",
+     "titulo": "FÁBIO SANTOS REVELA A DIFERENÇA ENTRE SEUS DOIS TÍTULOS DE LIBERTADORES",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BAGp2eB-dMA",
+     "titulo": "♫ BATE DE CANELA (Bate de Trivela invertida) | Paródia Baile de Favela - MC João",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZETZA0JPqFg",
+     "titulo": "EXTENDED: 76ERS at HAWKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 2137,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2tx2A9stJxk",
+     "titulo": "QUAL A PRINCIPAL LEMBRANÇA DO LUGANO NA LIBERTADORES?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GH-VFxl3kYc",
+     "titulo": "♫ PALMEIRAS x ESTUDIANTES: QUEM VAI LEVAR A LIBERTADORES? | Paródia Tá Pedindo Toma",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rfpn30Gjlas",
+     "titulo": "SPURS at MAVERICKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1133,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sLI1XVUu7gY",
+     "titulo": "FLAMENGO CAMPEÃO BRASILEIRO, GALO VICE MAIS UMA VEZ E A LUTA CONTRA O Z4 | FALA QUE EU DISCUTO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 4280,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_PzE1MdB_KE",
+     "titulo": "♫ TÔ APAIXONADO NESSA MINA pt. 2 (só Domínio Absurdo) | Paródia de Futebol - MC Kevinho",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 125,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UDmBtmrq9do",
+     "titulo": "Wemby is dominating the 2nd QTR",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "j_15CajltsM",
+     "titulo": "QUAL A MAIOR AVENTURA QUE A TORCIDA PALMEIRENSE JÁ FEZ PELO TIME?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "z4yG13-f9Ww",
+     "titulo": "♫ ABERTURA DE ANIME DO PALMEIRAS: AVANTI PALESTRA! | FutParódias",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QOVUSKh1ajg",
+     "titulo": "Nickeil Alexander-Walker Joins the Association Crew After Hawks NBA Cup Win | The Association",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p57LFpO0N8o",
+     "titulo": "CORINTHIANS ESCAPOU DA SÉRIE B? SEEDORF FOI INOCENTADO? | PURO SUCO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 1335,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zl-me__7dhs",
+     "titulo": "♫ ATLÉTICO MG É VICE DE NOVO! 🤣 BOCA CAMPEÃO! | Paródia Pretty Little Baby",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 120,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5uLQZjNOxnw",
+     "titulo": "76ERS at HAWKS | EMIRATES NBA CUP 🏆 | FULL GAME HIGHLIGHTS | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1025,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4USxrQ8GfNo",
+     "titulo": "ACABOU A PACIÊNCIA COM O ANCELOTTI? MAIS UMA VERGONHA DA SELEÇÃO BRASILEIRA! | FALA QUE EU DISCUTO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 4660,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_ZABVI2ph0Y",
+     "titulo": "♫ FLAMENGO CAMPEÃO DO BRASILEIRÃO 2026 | Paródia Tubarão Te Amo, Falcão Te Amo - LK da Escócia",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "k5tvDKwaJzI",
+     "titulo": "Chacho Womack, Petersburg vs. Martin Sibal, Columbus | Adidas 305 Classic",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 6176,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fbeGwgRSbhc",
+     "titulo": "CAMPEÕES DA LIBERTADORES POR 2 CLUBES DIFERENTES E OS JOGADORES MAIS SEGUIDOS DO MUNDO | GABARITO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 736,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vVdY9zNZ-5M",
+     "titulo": "Hino do Galo só com nomes de jogadores do Galo! #sulamericana #atletico",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 78,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E3_OdPTCNls",
+     "titulo": "LeBron James was ON FIRE with 19 Points in the First Half 🏆 | December 4, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Y_kpyYU7WoE",
+     "titulo": "ÚLTIMOS JOGOS DA SELEÇÃO BRASILEIRA DO ANO: 2026 PRA ESQUECER? | PURO SUCO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 1478,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "L0oxfMmm9Ik",
+     "titulo": "AS MAIORES ZICAS DO FUTPARÓDIAS",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 1852,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4OAu7F29wX0",
+     "titulo": "Munir Greig, Coronado vs. Monsignor Pace | Adidas 305 Classic",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 4770,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xmZdcet0OOo",
+     "titulo": "SÃO PAULO? FLAMENGO? SANTOS? QUAL O MAIOR CLUBE DO BRASIL? | 1:1",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 534,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jrJzKXr_tuE",
+     "titulo": "Antes do FutParódias, o Leon tava fazendo uma paródia de Pokémon GO KKKK",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 97,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3Dt779OsigE",
+     "titulo": "The rationale behind some of the guesses were… questionable 🤨😂",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vuwZS2Luw5A",
+     "titulo": "GRÊMIO E PALMEIRAS NA FINAL DA COPA DO BRASIL E AMISTOSOS FINAIS DA SELEÇÃO | FALA QUE EU DISCUTO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 4721,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bpZdfks3kHI",
+     "titulo": "♫ COMO ERA O MUNDO DO FUTEBOL NO ÚLTIMO GTA? | Paródia Borderline  - Tame Impala",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 186,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "v64iw_ys4CA",
+     "titulo": "Inside the Game with Coach Bickerstaff, Finch & Iisalo | Coaches Corner powered by AWS",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 663,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_XMUdB8BoWQ",
+     "titulo": "NO AUGE: CR7 ou Messi?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YMSrFETvtjA",
+     "titulo": "“Suite 14” era uma paródia do BARCELONA! 🤯",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7f2QOm6lYEY",
+     "titulo": "The FIRST Emirates NBA Cup Quarterfinals Gave Us THIS Ending 🤯",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1638,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "doZBNJ6yZhg",
+     "titulo": "PALMEIRAS, CORINTHIANS, SANTOS OU SÃO PAULO: QUAL A PIOR TORCIDA DOS GRANDES PAULISTAS? | 1:1",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 595,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "W1lioVHldy0",
+     "titulo": "♫ 7x0 - BRASIL ATROPELA A PODEROSA SINGAPURA | Paródia Toxic - Britney Spears",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9N5FLtbhOmw",
+     "titulo": "NBA's Nightly Recap | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1310,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Vob3CsCb3y4",
+     "titulo": "QUAL A PIOR TORCIDA DOS 4 GRANDES DE SP?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sKi4r3JCFXE",
+     "titulo": "Vai entortando 😎 #footballedit #dribles",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cp3kPqgpXag",
+     "titulo": "NBA's Top 10 Plays of the Night | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vLjArt0JaYA",
+     "titulo": "KAIO JORGE É O MELHOR PERSONAGEM DO FUTEBOL BRASILEIRO?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "o45iDvLwK9w",
+     "titulo": "♫ BRASIL PERDEU PRO JAPÃO DE NOVO! (Versão Naruto) | Paródia Blue Bird - Ikimonogakari",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9IcE1hjTQhA",
+     "titulo": "EXTENDED: WIZARDS at HEAT | FULL GAME HIGHLIGHTS | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 2051,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NOQ1rrfGjUI",
+     "titulo": "O GRÊMIO SERÁ FINALISTA DA COPA DO BRASIL?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 119,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bYLG5LbgAnk",
+     "titulo": "♫ GIGANTES vs BAIXINHOS pt. 2 | Paródia Pega a Receita - MC Dede e Kevinho",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KDT-_WL_TK8",
+     "titulo": "JAZZ at TRAIL BLAZERS | FULL GAME HIGHLIGHTS | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 988,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WNjELz2wP-k",
+     "titulo": "PALMEIRAS SAI NA FRENTE COM POLÊMICA E GRÊMIO ABRE VANTAGEM NA COPA DO BRASIL! | FALA QUE EU DISCUTO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 5426,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RBgAlmbfKkQ",
+     "titulo": "Fizemos paródia para os tweets antigos do Neymar KKKK",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ECtNhVyXfZc",
+     "titulo": "Klay Thompson Talks his HISTORIC Night! The Association Crew Reacts | The Association",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 384,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wEfY9TRybts",
+     "titulo": "PALMEIRAS MERECEU?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 123,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Lgug2O0ipzE",
+     "titulo": "Corinthians vai descer pra Série B? 👀🅱️ #futebolbrasileiro",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "buvwyeLqkQw",
+     "titulo": "CAVALIERS at BULLS | FULL GAME HIGHLIGHTS | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 912,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-4WYYnX7-Ts",
+     "titulo": "Puskás ou Romário? Quem fez mais gols?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "P291cWge39o",
+     "titulo": "♫ VASCO E GALO ELIMINADOS DA COPA DO BRASIL! VERDÃO E GRÊMIO NA FINAL! | Paródia Barões da Pisadinha",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 137,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ttOuhDTw6ro",
+     "titulo": "Klay Thompson Climbs to No. 3 ALL-TIME in Made Threes! 🎯 | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 230,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Qm-v7-_rQBY",
+     "titulo": "ROGÉRIO CENI OU MARCOS? QUAL O GOLEIRO BRASILEIRO MAIS VAZADO NA LIBERTADORES? | GABARITO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 740,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KVDe8nL2V8o",
+     "titulo": "Os passes mais lendários do futebol! 💫 #editfootball",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cRisdLtVM0k",
+     "titulo": "WIZARDS at HEAT | FULL GAME HIGHLIGHTS | December 3, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1143,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VOOtNr45uCI",
+     "titulo": "QUAL GOLEIRO BRASILEIRO MAIS VAZADO NA LIBERTADORES?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ITikU4hk2sI",
+     "titulo": "♫ ABERTURA DE ANIME DO FLAMENGO: MENGÃO MALVADÃO! | FutParódias",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bnF0L8JnK0s",
+     "titulo": "Inside 8 Teams’ Quest for the Emirates NBA Cup Knockout Rounds 🏆",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1605,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PhxYg3jvjLg",
+     "titulo": "SEEDORF? LUXA? CRAQUE NETO? OU BOLÍVIA?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J3El6m22Yf4",
+     "titulo": "♫ CRISTIANO RONALDO SE APOSENTA DA SELEÇÃO DE PORTUGAL | Paródia Training Season - Dua Lipa",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 147,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LJR9a5fhh5E",
+     "titulo": "This Is What A Lakers Practice Is Really Like 👀",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 408,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "heGiDABn7GA",
+     "titulo": "Ele errou mais um pênalti…",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "APtMREYjP5E",
+     "titulo": "REAGIMOS AOS NOSSOS CANAIS ANTIGOS!",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 1792,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "b2yjTfGD2Mo",
+     "titulo": "NBA's Nightly Recap | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1700,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WsymuMmxukM",
+     "titulo": "MBAPPÉ DEVERIA TER GANHO A BOLA DE OURO 2026?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yFI3yVLEaiI",
+     "titulo": "♫ OLHA A EXPLOSÃO pt. 3 (de Dibres) | Paródia de Futebol - MC Kevinho",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 148,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xhpSNlwXVMc",
+     "titulo": "NBA's Top 10 Plays of the Night | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 168,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RFJHBZ4zKb8",
+     "titulo": "CORINTHIANS, GRÊMIO OU INTER: QUEM CAI PARA A SÉRIE B? HARRY KANE MELHOR DO MUNDO E MAIS | PURO SUCO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 1502,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fSq-xeAsst4",
+     "titulo": "♫ OS MLK É LIXO (Só de Ruindade) | Paródia MC Rodolfinho",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 189,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yRzrSLswvHw",
+     "titulo": "Bones Hyland Drops 32 PTS & 8 THREES in INSANE 24-Point Comeback | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 276,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wslkbZ_LjJg",
+     "titulo": "QUAL É O MAIOR CLÁSSICO DO FUTEBOL BRASILEIRO?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9bTJFilbo98",
+     "titulo": "Que tristeza a atual convocação da Seleção Brasileira… 💔🇧🇷",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bgcqfIkKTyA",
+     "titulo": "Final 2:29 CLUTCH TIME CHAOS Timberwolves at Clippers | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 369,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U0Gx1nEvVhc",
+     "titulo": "NOVO FORMATO: EX-JOGADORES RESPONDEM POLÊMICAS DO FUTEBOL BRASILEIRO | 1:1",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 584,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zWYy3Wkekag",
+     "titulo": "Só dibre HUMILHANTE 🔥 (Vai Embrazando) #editfootball",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3C1q0M6AMNs",
+     "titulo": "TIMBERWOLVES at CLIPPERS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1037,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "s36-VTlTTDA",
+     "titulo": "O TORCEDOR CORINTHIANO PODE TER ESPERANÇAS?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AHWnmk9mj5k",
+     "titulo": "♫ O IMPOSSÍVEL NÃO HÁ (Versão 2002)🍷 #futparodias #oimpossivelnaoha #classico #meme",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 74,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "49q_S8kO7js",
+     "titulo": "EXTENDED: MAGIC at MAVERICKS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1579,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kJ2Y5TLACVU",
+     "titulo": "O PALMEIRAS VAI SER CAMPEÃO DE TUDO EM 2026?",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 99,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sr5n6Ge5wHQ",
+     "titulo": "♫ KANE É BOLA DE OURO: O NOME DELE É HARRY KANE pt. 3 | Paródia O Nome Dela É Jennifer",
+     "canal": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA",
+     "duracao": 157,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HQgApg5qld8",
+     "titulo": "EXTENDED: RAPTORS at SPURS | FULL GAME HIGHLIGHTS | December 2, 2026",
+     "canal": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ",
+     "duracao": 1899,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LkhZVSuD-yw",
+     "titulo": "CORINTHIANS NO Z4, NEYMAR DÁ SHOW EM EXPULSÃO E SEMANA PERFEITA DO PALMEIRAS | FALA QUE EU DISCUTO",
+     "canal": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA",
+     "duracao": 5815,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
+  },
+  {
+   "id": "viagem",
+   "numero": 900,
+   "nome": "Viagem",
+   "categoria": "viagem",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A"
+    },
+    {
+     "nome": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw"
+    },
+    {
+     "nome": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "eRDFAQHkUMI",
+     "titulo": "Inside the World's Largest Family Home (1,000 Relatives)",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 1524,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "S7UTU-INa-U",
+     "titulo": "I Attempted the Taco Bell Ultra Marathon Challenge",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 1819,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LHqil3MUXhk",
+     "titulo": "Probando la comida callejera más ENORME del mundo 🇸🇻🫓",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1963,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JAEmb8TB7ps",
+     "titulo": "Entering Nuuk | The World's Most Depressing City",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 3997,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1-lMqXJGbEs",
+     "titulo": "THIS IS HOW IT ENDED (Mongol Rally Finale)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2962,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7qGh-XHnuwI",
+     "titulo": "Sobreviví a las estafas de MARRUECOS | Vlog 🇲🇦",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 2205,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hW2hu9tUmlg",
+     "titulo": "I Met the Terrifying Animal Gangs of Nigeria",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 1143,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "v_HfR_MS-gQ",
+     "titulo": "Can our bus make it through Tajikistan? (Mongol Rally Ep.11)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2341,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hbIJYnBAx1I",
+     "titulo": "Dicen que ésta es la playa más hermosa del mundo | VLOG 🏝️",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 3697,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "T6KlTLn1lJ8",
+     "titulo": "I Drove 100 Miles Along The Iran Border",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 2419,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Z-gYpM5S0pk",
+     "titulo": "Is Uzbekistan the World's Friendliest Country? (Mongol Rally Ep. 10)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2148,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8xIgBmPlwwk",
+     "titulo": "Dicen que este ramen es malísimo… | VLOG",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1360,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XYYrKZEUDag",
+     "titulo": "People Pay $700 a Month to Live Like This in Paris",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 2295,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ew2js_-v94Q",
+     "titulo": "96 Hours in Asia’s Least Visited Country (Mongol Rally Ep.9)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2644,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TtjDltoXhqI",
+     "titulo": "Probando la pizza con más queso del mundo | CHICAGO VLOG  🍕🇺🇸",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1771,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zm1rBWtRUvo",
+     "titulo": "He's Been Living Alone In Isolation For 17 Years",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 2362,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "il2-GI1w7I0",
+     "titulo": "78 Hour Ferry Disaster on the Caspian Sea (Mongol Rally Ep. 8)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 3762,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ArTj5p3lTkc",
+     "titulo": "No sabía que esto pasa en España | VLOG 🇪🇸",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 2393,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jeuTcG6Wu2E",
+     "titulo": "I Tried 3 Most Extreme Treatments In The World",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mTEUdYBcdb0",
+     "titulo": "Stuck Between Russia & Iran (Mongol Rally Ep. 7)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2067,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "I1CXqUxhBj4",
+     "titulo": "Así es la cantina más antigua de todo México (+150 años) | ¡Sobrevivió a todo!",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1984,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FmykXVUsPdw",
+     "titulo": "Entering The World's Narrowest Island (Philippines)",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 1495,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mOzTG34W6gk",
+     "titulo": "72 Hours in Turkey! (Mongol Rally Ep. 6)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 1789,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4_gdo4yT_bg",
+     "titulo": "Compré un hotel de 2 estrellas | ¿Qué tan malo es?",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1453,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WMue7nn9VK0",
+     "titulo": "24 Hours in Mexico's Most Feared Neighborhood",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 1697,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hmhIZkGXK0c",
+     "titulo": "We Drove a School Bus to Asia (Mongol Rally Ep. 5)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 1894,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SipLo0atXTw",
+     "titulo": "¿Vale la pena formarse HORAS por esta Coca-Cola “secreta”? | NUEVA YORK",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1274,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ufpZt8HrFhQ",
+     "titulo": "I Investigated America's 3 Strictest Religious Groups",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MIcdfxqhObQ",
+     "titulo": "24 Hours in a Country that \"Technically\" Doesn't Exist (Mongol Rally Ep. 4)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2613,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ErYcoE5frXc",
+     "titulo": "Probando el UBER de helicópteros para millonarios | ¿Vale la pena? 🚁",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1027,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "V0ZRVUdIf7s",
+     "titulo": "This American Town Is 36 Miles From Russia",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 3587,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5dsRGAJQGU8",
+     "titulo": "48 Hours in Europe's Least Visited Country (Ep. 3)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 1648,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4DBy1-BdcsE",
+     "titulo": "Así es CABO VERDE: el país más aislado de África | ¡Hermoso! 🇨🇻",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 2759,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yzYmxzmDIpc",
+     "titulo": "I Met The World's 3 Most Extreme Religious Men",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 105,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bf8WxJw1uWk",
+     "titulo": "Denied Entry at The Moldova Border (Mongol Rally Ep. 2)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2375,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "L7eshVo3kpc",
+     "titulo": "Probando comida callejera en CABO VERDE | ¡Valió la pena el viaje! 🇨🇻",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1441,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VIuEdpRWUl4",
+     "titulo": "This Is The America You Never See (Rural Virginia)",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 3344,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dKS-CESxL5A",
+     "titulo": "First 72 Hours of the Mongol Rally! (Ep. 1)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2276,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "95sZykZh0Wg",
+     "titulo": "Entrar a este país es MUY difícil y costoso | CABO VERDE 🇨🇻",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1476,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kxThEYgADZg",
+     "titulo": "3 Places I Felt The Most Unsafe As A Traveler",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "86dSixZOtFo",
+     "titulo": "we are pregnant",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 1272,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fWuMR5262Uo",
+     "titulo": "Este hotel cuesta $3,800 dólares por noche (y es una basura)",
+     "canal": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "duracao": 1237,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QN9IaiOoxY8",
+     "titulo": "Entering Libya | Africa's Most Dangerous Country",
+     "canal": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A",
+     "duracao": 2334,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wzsSbq3Z1G4",
+     "titulo": "We Bought a Bus (to drive around the world)",
+     "canal": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw",
+     "duracao": 2647,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
+  },
+  {
+   "id": "bemestar",
+   "numero": 950,
+   "nome": "Bem-estar",
+   "categoria": "bemestar",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA"
+    },
+    {
+     "nome": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "LOmgwJhVDEg",
+     "titulo": "Standing Yoga Stretch | 10-Minute Full Body Reset",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 620,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "j2xY50x-zr4",
+     "titulo": "20 Min Full Body Workout with Dumbbell - At Home Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1220,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2dn-mcgyC8s",
+     "titulo": "7 Minute Morning Meditation | Stillness to Start Your Day.",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 433,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p-_Dfw5XbmI",
+     "titulo": "15 Min Dumbbell Upper Body Workout (Back, Arms & Shoulders)",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 928,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E9AwOaDbclg",
+     "titulo": "Halloween Yoga | A Red Riding Hood Adventure",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 805,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pbCNzNhTOuI",
+     "titulo": "10 Min Abs with Dumbbell - Feel the BURN (At Home Workout)",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 621,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aA9EI3NKUS4",
+     "titulo": "Find Your Flexibility | Full Body Yoga",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1524,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q0TeIERTaSo",
+     "titulo": "15 Min Full Body Dumbbell Workout At Home - Beginner to Intermediate",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 935,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oqqcuzv0wJ4",
+     "titulo": "Yoga for Healthy Feet | Strengthen, Stretch & Restore",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 414,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2_VXktb_2ag",
+     "titulo": "20 Min Killer Full Body HIIT Workout - 2 Week Glow Up | Home Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1266,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eQeNhnAHXP4",
+     "titulo": "Yoga for Better Posture | Chest, Shoulders & Upper Back",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1513,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q-uyTml2ghU",
+     "titulo": "12 min Core & Upper Body - 2 Week Glow Up!",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 766,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cl3-Ebtefss",
+     "titulo": "Yoga For Anxiety and Overthinking | 20 Minute Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1156,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "l2fcpYhEQqg",
+     "titulo": "Get a Snatched Waist | 10 Min Abs Workout- NO PLANK | 2 Week Glow Up",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 640,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7ZQr_Um3Wlk",
+     "titulo": "Yoga For Tight Hamstrings & Lower Back | Yoga With Adriene",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 634,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_O-v4IsOoHU",
+     "titulo": "15 Min Full Body HIIT - 2 Week Glow Up | Home Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 944,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q8N8jkmJP6o",
+     "titulo": "Legs Up The Wall for Better Sleep",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 456,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lwcE6qcMt90",
+     "titulo": "30 Min Full Body Workout - At Home Pilates - Warm Up & Stretch Included",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1814,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eHhPe_eiCiA",
+     "titulo": "Start the Day Grounded | Morning Yoga",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 722,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "D4Lob1d4ztM",
+     "titulo": "20 Min Pilates HIIT - Full Body Beginner Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1506,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BIx5X9c9B_g",
+     "titulo": "30 Day yoga flow series EMPOWER starts today... and it's not too late to join in the hot sweaty fun.",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jb2hJzfghkE",
+     "titulo": "20 Min Abs & Booty Workout - At Home Pilates (No Equipment)",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1518,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3OsBElyha7Y",
+     "titulo": "Sleep Better Tonight | 10-Minute Bedtime Flow",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 658,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xBwidmJZ_q8",
+     "titulo": "15 Min Pilates Core and Abs Workout - Deep Core (At Home Moderate Pilates)",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1031,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dvcCXKU-qaY",
+     "titulo": "New movement apparel brand? Yes.",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 123,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QBV7yvSkg18",
+     "titulo": "15 Min Full Body Pilates Workout - Beginner Pilates (No Equipment)",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1184,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "R0__e0QTtQw",
+     "titulo": "Nervous System Reset | 10 minute yoga practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 575,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mY7YTRGeoT0",
+     "titulo": "5 Min Full Body Warm Up Exercises",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 322,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "g6DdOHaAmSQ",
+     "titulo": "Wake Up  | Gentle 10 Minute Morning Yoga",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 634,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yNlNOWUUPuo",
+     "titulo": "25 Min Full Body Workout - Fun & Intense Burn At Home | No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1499,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nrqH_qyBMLk",
+     "titulo": "Gentle Yoga For Tight Hips",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 739,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5NKzYOqxknU",
+     "titulo": "15 Min Core, Arms and Back Workout - No Equipment, At Home Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 762,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rPcBPTrPsgU",
+     "titulo": "Yoga For When You Are Overstimulated",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1020,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eIWYYc0EHYM",
+     "titulo": "10 Min Abs Workout that Burns - Intense & Fun",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 624,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "a-sZbOfau6c",
+     "titulo": "Yoga for People Who Sit All Day",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 536,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KaOF5INOxts",
+     "titulo": "15 Min Full Body HIIT Workout - Summer Shred Challenge",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 939,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2akHh5GgzvM",
+     "titulo": "Yoga for Heavy Hearts",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1136,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JOXK_oim1W8",
+     "titulo": "8 Min Cooldown & Stretch for Upper Body",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 509,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "n1E8aTKJmVg",
+     "titulo": "Yoga for Neck Hump | Upper Spine Posture",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1667,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LOL0GjpIIuY",
+     "titulo": "15 Min Full Body Workout with or without Dumbbells",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 919,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "arydjHTU0iE",
+     "titulo": "Mountain Flow - Hands Free Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 612,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9DkfPSIe-Bs",
+     "titulo": "20 Min Upper Body Workout - Back, Shoulders, Arms",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1240,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fNLPZnUE1rg",
+     "titulo": "Heart ❤️ Meditation",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 373,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MQyfxJCoXmk",
+     "titulo": "10 Min Abs Workout WITHOUT Planks - At Home, No Repeat",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 633,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9hQIxUfYw98",
+     "titulo": "Return Live Practice - Gather",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 4167,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J5VIfgcr5wQ",
+     "titulo": "20 Min Full Body Dumbbell Workout (No Equipment Alternatives)",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1242,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pvpD2MfzlZ0",
+     "titulo": "Return - 4 - Center",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1177,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9MYGEt_JSdE",
+     "titulo": "20 Min Daily Yoga Flow | Morning Workout Routine & Flexibility",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1190,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ViLAjVstszQ",
+     "titulo": "Return - 3 - Listen",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1543,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-sq5i4-nVm0",
+     "titulo": "25 Min Full Body Workout with Dumbbells - No Equipment Alternatives Included!",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1533,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "g35aFP5Zeyc",
+     "titulo": "Return - 2 - Ground",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1864,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wRR8HUMdh00",
+     "titulo": "20 Min Arms & Upper Body Workout - At Home with Dumbbells or Bodyweight",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1244,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0V_zxvWCBlY",
+     "titulo": "Return - 1 - Sense",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1898,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BEkIuVYRbZ0",
+     "titulo": "15 Min Abs & Core Workout - At Home, Bodyweight or with Dumbbells",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 942,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AyWhA68BUms",
+     "titulo": "Return - A 4 Part Journey - 2026!",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JD9XO0jt9LI",
+     "titulo": "20 Min Full Body HIIT (No Repeats) – At Home, No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rm6KDapJbZE",
+     "titulo": "Are You Stressed Out?  Reduce Cortisol Naturally With This Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1634,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J_LjQYjwHJY",
+     "titulo": "Core & Abs Workout. Can You Last 10 Minutes?",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 659,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wtaHYCBKpTQ",
+     "titulo": "RETURN  |  A January Series with Adriene",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 226,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aO7455CeNmA",
+     "titulo": "5 Min Warm Up Before Any Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 352,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3X-_qx9Txto",
+     "titulo": "Find Your Center | Grounding Body Scan Meditation",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 833,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "G26hKnhJBCQ",
+     "titulo": "This 30 Min HIIT Will Test You - Full Body Workout - No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1812,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yqRqRURB9IE",
+     "titulo": "Disciplined Core - 15 Minute Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 887,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MV856hyc1kU",
+     "titulo": "20 Min Booty & Toned Legs Workout - No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1263,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mMSsHji8LDA",
+     "titulo": "Early Morning Yoga and Meditation - 20 Minute Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1220,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "T02SY6MT2gk",
+     "titulo": "15 min DEEP CORE Workout - Snatched Waist - No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 933,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "x18YTw4xaKk",
+     "titulo": "Stress Buster | 10-Minute Yoga for Instant Stress Relief",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 637,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Gjr3CpBve4M",
+     "titulo": "This 10 Min Ab Workout Hits Different - No Equipment Abs Workout",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 633,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zeWO_635loM",
+     "titulo": "Lower Back Mobility",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 695,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RVTvOh1jD00",
+     "titulo": "Full Body HIIT - Sweat Guaranteed - 20 Min No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1264,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mgpjd4JMSZg",
+     "titulo": "Upper Back and Neck Mobility | 13-Minute Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 794,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "B4Xlf8vOvn8",
+     "titulo": "30 Min Booty Workout with Dumbbells | Glute Exercises - Hourglass Challenge",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1789,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1G5q66RExDU",
+     "titulo": "Yoga Release | 25-Minute Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1553,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KjSZKKfL7Qo",
+     "titulo": "20 Min Full Body Workout with Dumbbells | Hourglass Challenge",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1258,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pWNv6oE-5RI",
+     "titulo": "Shoulder and Wrist Mobility",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 641,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tGKeldMTHmE",
+     "titulo": "20 Min Sexy Back & Arms Workout with Dumbbells | Hourglass Challenge",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1275,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RtiPa7UBzek",
+     "titulo": "Post Travel Stretch",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 929,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OLGcjMT-YW8",
+     "titulo": "20 Min Hourglass Booty Challenge - Glute Workout with Dumbbells",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1275,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GffXQl3zvUI",
+     "titulo": "Hip Mobility - Open Your Hips  - 13 Min Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 808,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oQpUN1bjXaU",
+     "titulo": "Everyday Stretch & Mobility Routine - 15 Min",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 950,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5qudWyJNlMA",
+     "titulo": "Trust The Process",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1306,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gYnUofo4ZOo",
+     "titulo": "30 Min Core & Cardio Pilates Workout - Full Body Tone - No Equipment",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 2194,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "s7ryIG-GQr8",
+     "titulo": "Anytime Unwind | Full Yoga Practice",
+     "canal": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA",
+     "duracao": 1382,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "usPQUk45Y2Q",
+     "titulo": "20 Min Pilates Booty Workout | Sculpting Pilates - No Equipment No Repeat",
+     "canal": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ",
+     "duracao": 1261,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "deslocamento": 0
   }
  ],
- "checadoEm": "2026-12-05T15:35:38Z"
+ "checadoEm": "2026-12-05T16:26:37Z"
 }

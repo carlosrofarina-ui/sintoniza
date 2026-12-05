@@ -18,6 +18,18 @@
   },
   {
    "id": "ambiente"
+  },
+  {
+   "id": "games"
+  },
+  {
+   "id": "esportes"
+  },
+  {
+   "id": "viagem"
+  },
+  {
+   "id": "bemestar"
   }
  ],
  "canais": [
@@ -130,6 +142,18 @@
     {
      "nome": "Patati Patatá",
      "channelId": "UCe-BBpsnL89BMr6WbvBQ9dw"
+    },
+    {
+     "nome": "LUCCAS TOON",
+     "channelId": "UCD3Y8PJM8Dt9TlJBHj6GqTg"
+    },
+    {
+     "nome": "3Palavrinhas",
+     "channelId": "UCb08zJgXapidkizIaEN5EfQ"
+    },
+    {
+     "nome": "Super Simple Português",
+     "channelId": "UCesnqHyrxAAubK4n_HJkgdg"
     }
    ],
    "paginas": 10
@@ -390,8 +414,49 @@
     {
      "nome": "Meteoro Brasil",
      "channelId": "UCk5BcU1rOy6hepflk7_q_Pw"
+    },
+    {
+     "nome": "Minutos Psíquicos",
+     "channelId": "UCFiEI1kDHlO9UQtxx0wj-XA"
     }
    ]
+  },
+  {
+   "id": "historia",
+   "numero": 303,
+   "nome": "História do Mundo",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "OverSimplified",
+     "channelId": "UCNIuvl7V8zACPpTmmNIqP2A"
+    },
+    {
+     "nome": "HistoryMarche",
+     "channelId": "UC8MX9ECowgDMTOnFTE8EUJw"
+    },
+    {
+     "nome": "Extra History",
+     "channelId": "UCCODtTcd5M1JavPCOr_Uydg"
+    }
+   ]
+  },
+  {
+   "id": "planeta",
+   "numero": 304,
+   "nome": "Planeta Terra",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "BBC Earth",
+     "channelId": "UCwmZiChSryoWQCZMIQezgTg"
+    }
+   ],
+   "paginas": 10
   },
   {
    "id": "lofi",
@@ -499,6 +564,29 @@
    }
   },
   {
+   "id": "ambient",
+   "numero": 403,
+   "nome": "Ambient & Chill",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Chill Music Lab",
+     "channelId": "UCwVQIkAtyZzQSA-OY1rsGig"
+    },
+    {
+     "nome": "Ambient Worlds",
+     "channelId": "UCfR8HhkbpDAwvYxrecNg4Mg"
+    }
+   ],
+   "live": {
+    "nome": "Chill Music Lab",
+    "channelId": "UCwVQIkAtyZzQSA-OY1rsGig",
+    "preferir": ""
+   }
+  },
+  {
    "id": "cozinha",
    "numero": 500,
    "nome": "Na Cozinha",
@@ -533,6 +621,87 @@
     {
      "nome": "4K Urban Life",
      "channelId": "UCQ-JKqNo_T0yoeDZff1y7Kw"
+    }
+   ]
+  },
+  {
+   "id": "games",
+   "numero": 700,
+   "nome": "Games",
+   "categoria": "games",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "alanzoka",
+     "channelId": "UCIwspRtKNszHhIhl36gREjQ"
+    },
+    {
+     "nome": "The Game Theorists",
+     "channelId": "UCo_IB5145EVNcf8hw1Kku7w"
+    }
+   ]
+  },
+  {
+   "id": "esportes",
+   "numero": 800,
+   "nome": "Esportes",
+   "categoria": "esportes",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Desimpedidos",
+     "channelId": "UCFjrDmEnxrG5TRGVO0TPHLA"
+    },
+    {
+     "nome": "FutParódias",
+     "channelId": "UCGFNp4Pialo9wjT9Bo8wECA"
+    },
+    {
+     "nome": "NBA",
+     "channelId": "UCWJ2lWNubArHWmf3FIHbfcQ"
+    }
+   ]
+  },
+  {
+   "id": "viagem",
+   "numero": 900,
+   "nome": "Viagem",
+   "categoria": "viagem",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Drew Binsky",
+     "channelId": "UC0Ize0RLIbGdH5x4wI45G-A"
+    },
+    {
+     "nome": "Kara and Nate",
+     "channelId": "UC4ijq8Cg-8zQKx8OH12dUSw"
+    },
+    {
+     "nome": "Luisito Comunica",
+     "channelId": "UCECJDeK0MNapZbpaOzxrUPA",
+     "idioma": "es"
+    }
+   ]
+  },
+  {
+   "id": "bemestar",
+   "numero": 950,
+   "nome": "Bem-estar",
+   "categoria": "bemestar",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Yoga With Adriene",
+     "channelId": "UCFKE7WVJfvaHW5q283SxchA"
+    },
+    {
+     "nome": "Chloe Ting",
+     "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ"
     }
    ]
   }
