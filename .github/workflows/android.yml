@@ -1,0 +1,84 @@
+name: Android
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: app
+jobs:
+  apk:
+    name: APK debug (${{ matrix.variante }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # local = casca nos assets do APK (escolhida); remota = server.url (comparação do spike)
+        variante: [local, remota]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm test
+      - run: npm run copiar
+      - name: Variante remota (server.url)
+        if: matrix.variante == 'remota'
+        run: |
+          jq '.server.url = "https://sintoniza.38.49.216.109.sslip.io"' capacitor.config.json > c.json && mv c.json capacitor.config.json
+      - run: npx cap sync android
+      - name: Ícone e splash provisórios (img/icone-512.png)
+        run: |
+          mkdir -p assets && cp ../img/icone-512.png assets/logo.png
+          npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#0b0b12' --splashBackgroundColor '#0b0b12' --splashBackgroundColorDark '#0b0b12'
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: app/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sintoniza-play-debug-${{ matrix.variante }}
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  emulador:
+    # Spike + smoke: o vídeo precisa chegar a PLAYING no WebView (API 34, x86_64).
+    # Leva ~10 min; roda em PR, push na main e semanal. A variante remota é só comparação.
+    name: Emulador API 34 (${{ matrix.variante }})
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: ${{ matrix.variante == 'remota' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [local, remota]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'sintoniza-play-debug-${{ matrix.variante }}', path: apk }
+      - name: KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash app/scripts/smoke-emulador.sh apk/app-debug.apk smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'smoke-emulador-${{ matrix.variante }}', path: smoke, if-no-files-found: ignore }
