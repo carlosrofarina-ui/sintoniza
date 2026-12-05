@@ -1,0 +1,36 @@
+// Verificação visual + axe + CSP. Requer: npm i -D playwright axe-core; servidor em :8080.
+// Uso: SHOTS=/caminho node scripts/verificar-ui.mjs
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const axe = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
+const OUT = process.env.SHOTS ?? 'shots';
+const base = 'http://localhost:8080/';
+const casos = [
+  { nome: 'desktop-claro', url: base, vp: { width: 1440, height: 900 }, scheme: 'light' },
+  { nome: 'desktop-escuro', url: base, vp: { width: 1440, height: 900 }, scheme: 'dark' },
+  { nome: 'celular', url: base + '?canal=lofi', vp: { width: 390, height: 844 }, scheme: 'light', mobile: true },
+  { nome: 'kids', url: base + '?modo=kids', vp: { width: 1280, height: 900 }, scheme: 'light' },
+  { nome: 'kids-celular-escuro', url: base + '?modo=kids', vp: { width: 390, height: 844 }, scheme: 'dark', mobile: true },
+];
+const b = await chromium.launch();
+let falhas = 0;
+for (const c of casos) {
+  const ctx = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, deviceScaleFactor: 1, locale: 'pt-BR' });
+  const p = await ctx.newPage();
+  const erros = [];
+  p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+  p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
+  await p.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {});
+  await p.waitForTimeout(4000);
+  await p.screenshot({ path: `${OUT}/${c.nome}.png`, fullPage: true });
+  const ctxA = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, bypassCSP: true, locale: 'pt-BR' });
+  const pa = await ctxA.newPage(); await pa.goto(c.url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);
+  await pa.addScriptTag({ content: axe });
+  const r = await pa.evaluate(async () => { const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }); return r.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.length} — ${v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(', ')}`); }).catch(e => ['axe erro: ' + e.message]);
+  const csp = erros.filter(e => /Content Security Policy|CSP/i.test(e));
+  console.log(`\n## ${c.nome}\naxe: ${r.length ? r.join('\n  ') : 'sem violações'}\nconsole errors: ${erros.length ? erros.join('\n  ') : 'nenhum'}\nCSP: ${csp.length}`);
+  falhas += r.length + csp.length;
+  await ctx.close(); await ctxA.close();
+}
+await b.close();
+process.exit(falhas ? 1 : 0);
