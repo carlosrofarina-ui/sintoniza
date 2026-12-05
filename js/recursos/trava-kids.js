@@ -10,6 +10,9 @@ export const SEGURAR_MS = 3000;
 export const RETOMAR_MS = 1000;
 export const ESTADO = { TERMINADO: 0, TOCANDO: 1, PAUSADO: 2 }; // YT.PlayerState
 
+/** Com a trava ativa, só estas teclas passam: trocam de canal (lista kids, em ciclo). Números seguem bloqueados. */
+export const teclaCanalTrava = (key) => ({ ArrowUp: 1, PageUp: 1, ArrowDown: -1, PageDown: -1 })[key] ?? 0;
+
 export const progressoSegurar = (inicio, agora, dur = SEGURAR_MS) => Math.min(1, Math.max(0, (agora - inicio) / dur));
 
 /** Retoma o vídeo pausado enquanto a trava está ativa. Fim do vídeo/sair do ar: a programação segue. */
@@ -50,10 +53,13 @@ function inertizarEmVolta(manter) {
 }
 
 /**
- * @param {object} o { t, player (com .retomar()), acoes (.faixa-acoes, onde fica o cadeado), barra (.barra-ctrl, onde abrem os diálogos), tela (.tela-video), aviso(msg) }
+
+ * CH−/CH+ (`chs`) continuam ativos com a trava: a criança troca de canal (só kids: estado.canais já é filtrado).
+ * @param {object} o { t, player, chs ([#ch-menos, #ch-mais]), trocar(delta) → canal sintonizado, (com .retomar()), acoes (.faixa-acoes, onde fica o cadeado), barra (.barra-ctrl, onde abrem os diálogos), tela (.tela-video), aviso(msg) }
  * @returns {{ aoEstado(estado:number):void, travado():boolean }}
  */
-export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, aviso = () => {} }) {
+export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, aviso = () => {}, chs = [], trocar = null, atual = () => null }) {
+  chs = chs.filter(Boolean);
   let ativo = false, engolirClique = false, desfazer = null, raf = 0, inicio = 0, desafio = null;
   const raiz = document.documentElement;
   const retomador = new Retomador({ retomar: () => player.retomar(), travado: () => ativo });
@@ -98,16 +104,19 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
   const anel = (p) => botao.style.setProperty('--trava-p', String(p));
   const parar = () => { cancelAnimationFrame(raf); raf = 0; anel(0); botao.classList.remove('segurando'); };
   const anunciar = (m) => { status.textContent = ''; requestAnimationFrame(() => { status.textContent = m; }); };
+  const anunciarCanal = (c) => { if (c) anunciar(t('trava.canal', { numero: c.numero, nome: c.nome })); };
   const bloquearTeclas = (e) => {
     if (!ativo || e.key === 'Tab' || dlgConta.open) return;
-    if ((e.key === ' ' || e.key === 'Enter') && grupo.contains(e.target)) return;
+    if ((e.key === ' ' || e.key === 'Enter') && (grupo.contains(e.target) || chs.some((c) => c.contains(e.target)))) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    const d = teclaCanalTrava(e.key);
+    if (d && trocar && !e.repeat) anunciarCanal(trocar(d));
   };
 
   function travar() {
     ativo = true; raiz.classList.add('trava-ativa');
     tela.scrollIntoView({ block: 'start', behavior: 'auto' });
-    desfazer = inertizarEmVolta([tela, grupo, dlgConta]); dlg.close();
+    desfazer = inertizarEmVolta([tela, grupo, dlgConta, ...chs]); dlg.close();
     botao.setAttribute('aria-pressed', 'true'); botao.setAttribute('aria-label', t('trava.segurar')); conta.hidden = false;
     window.addEventListener('keydown', bloquearTeclas, true);
     aviso(t('trava.ativada')); anunciar(t('trava.ativada'));
@@ -131,6 +140,7 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
   botao.addEventListener('contextmenu', (e) => { if (ativo) e.preventDefault(); });
   botao.addEventListener('keydown', (e) => { if (ativo && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) comecar(); } });
   botao.addEventListener('keyup', (e) => { if (ativo && (e.key === ' ' || e.key === 'Enter')) parar(); });
+  for (const c of chs) c.addEventListener('click', () => { if (ativo) anunciarCanal(atual()); });
   cancelar.addEventListener('click', () => dlg.close());
   dlg.addEventListener('close', () => { if (dlg.returnValue === 'travar') travar(); dlg.returnValue = ''; });
   conta.addEventListener('click', () => {

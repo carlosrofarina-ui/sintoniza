@@ -214,7 +214,7 @@
     "usarConta": "Desbloquear con cuenta",
     "destravar": "Desbloquear",
     "titulo": "¿Bloquear los toques?",
-    "explica": "Los botones, el desplazamiento y el cambio de canal quedan bloqueados y, si el video se pausa, vuelve a reproducirse solo. Para desbloquear, un adulto mantiene pulsado el candado 3 segundos o responde una cuenta.",
+    "explica": "Los botones y el desplazamiento quedan bloqueados (solo CH− y CH+ siguen cambiando entre los canales infantiles) y, si el video se pausa, vuelve a reproducirse solo. Para desbloquear, un adulto mantiene pulsado el candado 3 segundos o responde una cuenta.",
     "dicaTitulo": "Bloquear también el toque en el video",
     "dicaIntro": "El reproductor de YouTube no puede cubrirse. Para bloquear el toque en él, usa la función del dispositivo:",
     "android": "Fijar app",
@@ -223,6 +223,7 @@
     "passosIphone": "Ajustes › Accesibilidad › Acceso Guiado: actívalo y crea un código | En Sintoniza, pulsa 3 veces el botón lateral › Iniciar | Para salir: pulsa 3 veces e introduce el código",
     "confirmar": "Bloquear",
     "ativada": "Bloqueo infantil activado",
-    "desativada": "Bloqueo infantil desactivado"
+    "desativada": "Bloqueo infantil desactivado",
+    "canal": "Canal {numero} — {nome}"
   }
 }

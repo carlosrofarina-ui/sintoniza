@@ -17,7 +17,16 @@
 
 /* Trava ativa: sem rolagem, e o que está em volta do player fica apagado (é inert, não uma camada) */
 .trava-ativa, .trava-ativa body { overflow: hidden; overscroll-behavior: none; }
-.trava-ativa .faixa-tv .ch-faixa { display: none; } /* inertes; com o cadeado + "Destravar com conta" não caberiam no celular */
+.trava-ativa .faixa-tv .ch-faixa-nome, .trava-ativa .faixa-tv .ch-faixa-rot { display: none; } /* CH± ativos: só seta + número */
+.trava-ativa .faixa-tv .botao.ch-faixa { min-width: 64px; min-height: 56px; padding-inline: .5rem; }
+.trava-ativa #cinema { display: none; } /* modo cinema indisponível com a trava */
+@media (max-width: 519px) {
+  .trava-ativa .faixa-tv.com-ch { gap: .3rem; padding-inline: .35rem; }
+  .trava-ativa .faixa-meio { display: none; }
+  .trava-ativa .faixa-tv.com-ch { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .trava-ativa .faixa-acoes { justify-content: center; }
+  .trava-ativa .trava-conta { font-size: .78rem; padding-inline: .5rem; white-space: normal; line-height: 1.1; }
+}
 .trava-ativa .trava-fora { opacity: .3; filter: grayscale(1); transition: opacity .25s ease; }
 
 .barra-ctrl.trava-aberta, .trava-ativa .barra-ctrl { flex-wrap: wrap; }

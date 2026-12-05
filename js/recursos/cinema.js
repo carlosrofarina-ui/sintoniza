@@ -44,6 +44,8 @@ export function montarCinema({ t, barra = document.querySelector('.faixa-acoes')
     if (a === 'sair' && document.fullscreenElement) return; // Esc da tela cheia é do navegador
     e.preventDefault(); a === 'sair' ? (aplicar(false), btn.focus()) : alternar();
   });
+  // Trava infantil: modo cinema sai antes de a trava abrir/ativar (senão o inert dos dois se cruzaria).
+  document.addEventListener('click', (e) => { if (ativo && e.target.closest?.('#trava-kids')) aplicar(false); }, true);
   aplicar(false);
   return { alternar, ativo: () => ativo };
 }
