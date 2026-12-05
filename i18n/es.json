@@ -143,12 +143,19 @@
       ]
     },
     "atalhoConforto": "",
-    "atalhoComunicar": ""
+    "atalhoComunicar": "",
+    "marca": ""
   },
   "anuncio": {
     "rotulo": ""
   },
   "rodape": {
     "aviso": ""
+  },
+  "hero": {
+    "titulo": "",
+    "sub": "",
+    "cta": "",
+    "guia": ""
   }
 }

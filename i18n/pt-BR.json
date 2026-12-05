@@ -1,6 +1,6 @@
 {
   "meta": {
-    "titulo": "Sintoniza — TV ao vivo com canais do YouTube",
+    "titulo": "Sintoniza Play — TV ao vivo com canais do YouTube",
     "descricao": "Canais temáticos com programação contínua. Escolha um canal e assista ao que está passando agora."
   },
   "nav": {
@@ -95,7 +95,7 @@
     "musica": "Música"
   },
   "kids": {
-    "titulo": "Sintoniza Kids",
+    "titulo": "Sintoniza Play Kids",
     "conforto": "Conforto sensorial",
     "confortoDica": "Cores suaves, sem animação e volume mais baixo",
     "prancha": "Prancha de comunicação",
@@ -142,12 +142,19 @@
       ]
     },
     "atalhoConforto": "Conforto/TEA",
-    "atalhoComunicar": "Comunicar"
+    "atalhoComunicar": "Comunicar",
+    "marca": "SINTONIZA"
   },
   "anuncio": {
     "rotulo": "Publicidade"
   },
   "rodape": {
     "aviso": "Os vídeos são públicos e exibidos pelo player oficial do YouTube. Todos os direitos pertencem aos seus criadores."
+  },
+  "hero": {
+    "titulo": "Canais do YouTube, ao vivo, como na TV.",
+    "sub": "Escolha um canal e entre no que está passando agora. Programação contínua de tecnologia, ciência, música e infantil.",
+    "cta": "Assistir agora",
+    "guia": "Ver a programação"
   }
 }
