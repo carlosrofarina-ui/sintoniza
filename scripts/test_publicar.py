@@ -1,0 +1,47 @@
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SCRIPT = os.path.join(RAIZ, "deploy", "publicar.sh")
+
+
+@unittest.skipUnless(shutil.which("rsync") and shutil.which("flock"), "requer rsync e flock")
+class Publicar(unittest.TestCase):
+    """publicar.sh monitor com pastas temporárias (sem chave: o monitor falha e publica a grade do ESTADO)."""
+
+    def rodar(self, d):
+        env = dict(os.environ, SINTONIZA_REPO=RAIZ, SINTONIZA_DESTINO=os.path.join(d, "www"),
+                   SINTONIZA_ESTADO=os.path.join(d, "estado"), SINTONIZA_ENV=os.path.join(d, "nada"),
+                   SINTONIZA_DONO=f"{os.getuid()}:{os.getgid()}", YOUTUBE_API_KEY="")
+        subprocess.run(["bash", SCRIPT, "monitor"], env=env, capture_output=True, text=True)
+        return json.load(open(os.path.join(d, "www", "data", "grade.json"), encoding="utf-8"))
+
+    def test_adota_grade_do_repo_quando_entradas_mudam_e_depois_mantem_a_do_estado(self):
+        repo = json.load(open(os.path.join(RAIZ, "data", "grade.json"), encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "estado"))
+            velha = dict(repo, canais=repo["canais"][:1], validadoEm="2000-01-01")
+            caminho = os.path.join(d, "estado", "grade.json")
+            with open(caminho, "w", encoding="utf-8") as f:
+                json.dump(velha, f)
+            self.assertEqual(len(self.rodar(d)["canais"]), len(repo["canais"]))  # sem hash: adota
+            # mesmas entradas e ESTADO mais novo: mantém a do ESTADO
+            with open(caminho, "w", encoding="utf-8") as f:
+                json.dump(dict(velha, validadoEm="2999-01-01"), f)
+            self.assertEqual(len(self.rodar(d)["canais"]), 1)
+            # hash diferente (ex.: merge mudou fontes/moderação): adota de novo
+            with open(os.path.join(d, "estado", ".entradas.sha256"), "w") as f:
+                f.write("outro\n")
+            self.assertEqual(len(self.rodar(d)["canais"]), len(repo["canais"]))
+            # grade do repo mais nova que a do ESTADO: adota
+            with open(caminho, "w", encoding="utf-8") as f:
+                json.dump(velha, f)
+            self.assertEqual(len(self.rodar(d)["canais"]), len(repo["canais"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

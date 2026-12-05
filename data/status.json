@@ -21,7 +21,11 @@
    "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": "",
    "classificacao": "livre",
-   "filtrados": {}
+   "filtrados": {
+    "kidsDuracao": 43,
+    "palavra": 2,
+    "kidsNaoInfantil": 2
+   }
   },
   "curiosos": {
    "nome": "Pequenos Curiosos",
@@ -36,7 +40,11 @@
    "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": "",
    "classificacao": "livre",
-   "filtrados": {}
+   "filtrados": {
+    "kidsNaoInfantil": 166,
+    "palavra": 15,
+    "kidsDuracao": 1
+   }
   },
   "cantigas": {
    "nome": "Cantigas",
@@ -51,7 +59,11 @@
    "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": "",
    "classificacao": "livre",
-   "filtrados": {}
+   "filtrados": {
+    "kidsNaoInfantil": 19,
+    "kidsDuracao": 22,
+    "palavra": 3
+   }
   },
   "dev": {
    "nome": "Dev & Código",
@@ -260,7 +272,7 @@
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": "",
-   "classificacao": "livre",
+   "classificacao": "14",
    "filtrados": {}
   },
   "esportes": {
@@ -275,7 +287,7 @@
    "live": "n/a",
    "ultimaChecagem": "2026-12-05T16:26:37Z",
    "motivo": "",
-   "classificacao": "livre",
+   "classificacao": "14",
    "filtrados": {}
   },
   "viagem": {
@@ -311,6 +323,10 @@
  },
  "moderacao": {
   "filtradosNestaExecucao": {},
-  "filtradosTotal": {}
+  "filtradosTotal": {
+   "kidsDuracao": 66,
+   "palavra": 20,
+   "kidsNaoInfantil": 187
+  }
  }
 }
