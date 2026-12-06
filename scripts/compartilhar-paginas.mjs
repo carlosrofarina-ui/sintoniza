@@ -28,7 +28,7 @@ export function metasHome(base) {
   return { 'og:url': `${b}/`, 'og:image': `${b}/img/og/home.jpg`, 'twitter:image': `${b}/img/og/home.jpg` };
 }
 
-export function paginaCanal({ canal, base, categoria, programa, hora, live = false, idioma = 'pt-BR' }) {
+export function paginaCanal({ canal, base, categoria, programa, hora, live = false, idioma = 'pt-BR', css = 'css/legal.css' }) {
   const b = limpar(base), x = tx(idioma);
   const id = encodeURIComponent(canal.id);
   const destino = destinoDe(idioma, id);
@@ -61,7 +61,7 @@ ${m('twitter:card', 'summary_large_image', 'name')}
 ${m('twitter:title', titulo, 'name')}
 ${m('twitter:description', desc, 'name')}
 ${m('twitter:image', img, 'name')}
-<link rel="stylesheet" href="/css/legal.css">
+<link rel="stylesheet" href="/${css}">
 </head>
 <body>
 <main>
@@ -75,7 +75,7 @@ ${m('twitter:image', img, 'name')}
 }
 
 /** Prévia da home num idioma (/es/index.html): metas no idioma e redirecionamento para /?lang=es. */
-export function paginaHome({ base, idioma = 'es' }) {
+export function paginaHome({ base, idioma = 'es', css = 'css/legal.css' }) {
   const b = limpar(base), x = tx(idioma), destino = destinoDe(idioma);
   const m = (k, v, attr = 'property') => `<meta ${attr}="${k}" content="${escHtml(v)}">`;
   return `<!DOCTYPE html>
@@ -102,7 +102,7 @@ ${m('twitter:card', 'summary_large_image', 'name')}
 ${m('twitter:title', x.home, 'name')}
 ${m('twitter:description', x.homeDesc, 'name')}
 ${m('twitter:image', `${b}/img/og/${idioma === 'es' ? 'home-es' : 'home'}.jpg`, 'name')}
-<link rel="stylesheet" href="/css/legal.css">
+<link rel="stylesheet" href="/${css}">
 </head>
 <body>
 <main>

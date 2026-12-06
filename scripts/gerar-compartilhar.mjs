@@ -33,17 +33,21 @@ const epocaMs = Date.parse(grade.epoca);
 // Escrita atômica (tmp + rename): o Caddy nunca serve página pela metade.
 const gravar = (arq, txt) => { fs.mkdirSync(path.dirname(arq), { recursive: true }); fs.writeFileSync(`${arq}.tmp`, txt); fs.renameSync(`${arq}.tmp`, arq); };
 
+// Build de produção (scripts/build.mjs): o CSS tem hash no nome; o mapa fica em <destino>/build.json.
+let css = 'css/legal.css';
+try { css = JSON.parse(fs.readFileSync(path.join(destino, 'build.json'), 'utf8')).arquivos['css/legal.css'] ?? css; } catch { /* sem build: nome original */ }
+
 let n = 0;
 for (const canal of grade.canais) {
   let programa = '', inicio = agora, live = false;
   try { const p = pontoAtual(canal, epocaMs, agora); programa = p?.episodio?.titulo ?? ''; inicio = p?.inicioMs ?? agora; live = !!p?.live; } catch { /* canal sem episódios válidos */ }
   gravar(path.join(destino, pastaC, canal.id, 'index.html'),
-    paginaCanal({ canal, base, categoria: cats[canal.categoria] ?? canal.categoria, programa, hora: hora.format(inicio), live, idioma }));
+    paginaCanal({ canal, base, categoria: cats[canal.categoria] ?? canal.categoria, programa, hora: hora.format(inicio), live, idioma, css }));
   n++;
 }
 
 // Home ES: prévia própria em /es/ (redireciona para /?lang=es). Home PT: metas absolutas (idempotente).
-if (idioma === 'es') gravar(path.join(destino, 'es', 'index.html'), paginaHome({ base, idioma }));
+if (idioma === 'es') gravar(path.join(destino, 'es', 'index.html'), paginaHome({ base, idioma, css }));
 const home = path.join(destino, 'index.html');
 if (idioma === 'pt-BR' && fs.existsSync(home)) {
   let h = fs.readFileSync(home, 'utf8');

@@ -1,5 +1,6 @@
-# Única lista do que NÃO é site: deploy/publicar.sh passa este arquivo ao rsync (--exclude-from).
-# Padrões com "/" no início valem só na raiz do repositório.
+# Única lista do que NÃO vai para o destino: deploy/publicar.sh passa este arquivo ao rsync (--exclude-from).
+# A origem agora é o build de produção ($REPO/dist, scripts/build.mjs), que já traz só o site; as linhas
+# de código-fonte abaixo ficam como rede de segurança. Padrões com "/" no início valem na raiz do dist/.
 .git
 .github
 .gitignore
@@ -18,6 +19,8 @@ __pycache__
 /README.md
 /_headers
 /shots
+/dist
+*.map
 # sw.js é carimbado por scripts/carimbar_sw.py; grade/status vêm do ESTADO
 /sw.js
 /data/grade.json

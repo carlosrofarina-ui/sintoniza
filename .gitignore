@@ -8,3 +8,6 @@ __pycache__/
 
 # páginas de compartilhar geradas no deploy (scripts/gerar-compartilhar.mjs)
 /c/
+
+# build de produção (scripts/build.mjs)
+/dist/

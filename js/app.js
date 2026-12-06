@@ -3,6 +3,10 @@ import { pontoAtual, pularFalhas, ERROS_PULAR } from './agenda.js';
 import { criarResiliencia, ERRO_TRAVOU } from './resiliencia.js';
 import { carregarGrade } from './cache.js';
 import { resumoWidget } from './nativo/widget.js';
+
+// Identificador do build (canary de cópia; scripts/detectar-copia.md). Em desenvolvimento (sem build) é 'dev'.
+/* global __SINTONIZA_MARCA__ */
+document.documentElement.dataset.sv = typeof __SINTONIZA_MARCA__ === 'string' ? __SINTONIZA_MARCA__ : 'dev';
 import { CONFIG_PADRAO } from './config.js';
 import { gradeDoIdioma, chaveCacheGrade, CHAVE_IDIOMA } from './grade-idioma.js'; // item 37: grade por idioma
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';

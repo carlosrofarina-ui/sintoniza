@@ -32,6 +32,8 @@ test('diagnóstico entra antes de app.js, uma vez só', () => {
   const h = '<script type="module" src="js/app.js"></script>';
   const r = injetarDiagnostico(injetarDiagnostico(h));
   assert.equal(r.match(/diagnostico/g).length, 1);
+  const b = injetarDiagnostico('<script type="module" src="js/app-6C4NZGAT.js"></script>');
+  assert.match(b, /diagnostico\.js"><\/script>\n<script type="module" src="js\/app-6C4NZGAT\.js">/, 'também com o nome com hash do build');
 });
 
 test('cópia real: sem docs/tests/scripts/deploy, de data só a grade, com index e diagnóstico', async () => {
@@ -41,7 +43,10 @@ test('cópia real: sem docs/tests/scripts/deploy, de data só a grade, com index
   for (const n of ['docs', 'tests', 'scripts', 'deploy', 'app', 'node_modules']) assert.ok(!nomes.includes(n), n);
   assert.deepEqual((await readdir(join(dest, 'data'))).sort(), ['grade-es.json', 'grade.json'], 'de data/ só as grades reserva (PT e ES)');
   for (const n of ['index.html', 'js', 'css', 'img', 'nativo', 'config.json', 'sw.js']) assert.ok(nomes.includes(n), n);
-  const saude = await readFile(join(dest, 'js/saude.js'), 'utf8');
+  const mapa = JSON.parse(await readFile(join(dest, 'build.json'), 'utf8')).arquivos;
+  const saude = await readFile(join(dest, mapa['js/saude.js']), 'utf8');
   assert.match(saude, /exemplo\.test\/data\/status\.json/); assert.match(saude, /exemplo\.test\/data\/status-es\.json/);
+  assert.match(await readFile(join(dest, mapa['js/app.js']), 'utf8'), /^\/\*! Sintoniza Play — © .*CGRFARINA/, 'bundle de produção, com licença');
+  assert.ok(!nomes.some((n) => n.endsWith('.map')), 'sem source maps');
   assert.match(await readFile(join(dest, 'index.html'), 'utf8'), /nativo\/diagnostico\.js/);
 });

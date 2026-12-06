@@ -31,6 +31,9 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Dependências do build de produção (esbuild, na raiz; o copiar-site e os testes do app usam)
+        working-directory: .
+        run: npm ci
       - run: npm ci
       - run: npm test
       - run: npm run copiar
