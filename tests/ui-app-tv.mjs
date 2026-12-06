@@ -4,6 +4,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { sobreposicoes } from '../scripts/player-limpo.mjs';
+import { esperarTransicoes } from '../scripts/axe-estavel.mjs';
 const axeSrc = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const BASE = process.env.BASE ?? 'http://localhost:8080/';
 const OUT = process.env.SHOTS ?? 'shots';
@@ -34,6 +35,7 @@ async function axeEPlayer(nome, vp, url, extra, passos = async () => {}) {
   const sob = await sobreposicoes(p);
   relatar(`${nome} player-limpo`, sob.length ? sob.join(', ') : 'nada sobre o iframe', !sob.length);
   await p.addScriptTag({ content: axeSrc });
+  await esperarTransicoes(p); // axe no estado final (scripts/axe-estavel.mjs)
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }))
     .violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`));
   relatar(`${nome} axe`, v.length ? v.join(' | ') : '0 violações', !v.length);
@@ -111,6 +113,7 @@ const TV = { width: 1920, height: 1080 };
   relatar('EPG opacidade efetiva ≥ 0.95', JSON.stringify(op), op.n > 10 && op.min >= 0.95);
   await p.screenshot({ path: `${OUT}/app-tv-foco-epg.png` });
   await p.addScriptTag({ content: axeSrc });
+  await esperarTransicoes(p); // axe no estado final (scripts/axe-estavel.mjs)
   const cc = await p.evaluate(async () => (await axe.run({ include: [['#guia']] }, { runOnly: ['color-contrast'] }))
     .violations.flatMap((x) => x.nodes.slice(0, 5).map((n) => n.target.join(' '))));
   relatar('EPG contraste AA (axe color-contrast)', cc.length ? cc.join(', ') : '0 violações', !cc.length);

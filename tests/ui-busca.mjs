@@ -4,6 +4,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { sobreposicoes } from '../scripts/player-limpo.mjs';
+import { esperarTransicoes } from '../scripts/axe-estavel.mjs';
 const axeSrc = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const BASE = process.env.BASE ?? 'http://localhost:8080/';
 const OUT = process.env.SHOTS ?? 'shots';
@@ -39,6 +40,7 @@ async function axeEPlayer(nome, ctxOpts, url, passos) {
     const sob = await sobreposicoes(p);
     relatar(`${nome} ${scheme} player-limpo`, sob.join(', ') || 'nada sobre o iframe', !sob.length);
     await p.addScriptTag({ content: axeSrc });
+    await esperarTransicoes(p); // axe no estado final (scripts/axe-estavel.mjs)
     const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }))
       .violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`));
     relatar(`${nome} ${scheme} axe`, v.join(' | ') || '0 violações', !v.length);

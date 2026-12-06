@@ -61,7 +61,8 @@ jobs:
       - name: Navegadores do Playwright
         run: npx playwright install --with-deps chromium
       - name: Servidor estático (dist/)
-        run: python3 -m http.server 8090 --bind 127.0.0.1 -d dist >/dev/null 2>&1 &
+        # /api/* e data/status*.json como em produção (backend); arquivo faltando no dist/ segue dando 404
+        run: python3 scripts/servidor-teste.py dist 8090 >/dev/null 2>&1 &
       - name: Anúncios
         run: node tests/ui-anuncios.mjs
       - name: verificar-ui (axe + CSP + player-limpo)

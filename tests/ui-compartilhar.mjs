@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { sobreposicoes } from '../scripts/player-limpo.mjs';
+import { esperarTransicoes } from '../scripts/axe-estavel.mjs';
 const axeSrc = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const BASE = process.env.BASE ?? 'http://localhost:8080/';
 const OUT = process.env.SHOTS ?? 'shots';
@@ -64,6 +65,7 @@ for (const scheme of ['dark', 'light']) {
   const sob = await sobreposicoes(p);
   relatar(`player-limpo com painel aberto (${scheme})`, sob.join(', ') || 'nada sobre o iframe', !sob.length);
   await p.addScriptTag({ content: axeSrc });
+  await esperarTransicoes(p); // axe no estado final (scripts/axe-estavel.mjs)
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }))
     .violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`));
   relatar(`axe painel ${scheme}`, v.join(' | ') || '0 violações', !v.length);
