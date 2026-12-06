@@ -33,6 +33,9 @@
   },
   {
    "id": "natureza"
+  },
+  {
+   "id": "radicais"
   }
  ],
  "canais": [
@@ -877,6 +880,67 @@
      "nome": "Nature Relaxation Films · Signature Films with Nature Sounds",
      "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
      "playlistId": "PLdhB2hC90YEtzqvf0Tg1yX9WqsRQpUzd4"
+    }
+   ]
+  },
+  {
+   "id": "radicais",
+   "numero": 850,
+   "nome": "Esportes Radicais",
+   "categoria": "radicais",
+   "idioma": "en",
+   "kids": false,
+   "duracaoMaxMin": 60,
+   "fontes": [
+    {
+     "nome": "Red Bull · Who is JOB",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLHI9LXsJ03H7FO1uE3IcPZ6"
+    },
+    {
+     "nome": "GoPro · Surf",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PL4C15F4C7AD0F3CEC"
+    },
+    {
+     "nome": "Red Bull · Climbing",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLHCqEeJgQEcXa_UKg4MRiuX"
+    },
+    {
+     "nome": "GoPro · Snow",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PLSSPBo7OVSZuqhsMpyV2oPZaBIBzgqcTX"
+    },
+    {
+     "nome": "Red Bull · Miles Above",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLEp_2gb3jtTm_D4nle3jrnz"
+    },
+    {
+     "nome": "GoPro · Skate Road Trip New Zealand",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PLSSPBo7OVSZtkwZxJ512VcBGxQi5o9XOa"
+    },
+    {
+     "nome": "Red Bull · Kayaking",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLEvVzipI-7b0p9NztGaMxmp"
+    },
+    {
+     "nome": "GoPro · The Fourth Phase (Travis Rice)",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PLSSPBo7OVSZsLIfVG5cSVmUWNqG3YLrJU"
+    },
+    {
+     "nome": "Red Bull · Wakeboarding",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLFOK4bHFGzwqrYrJz4nyOkV"
+    },
+    {
+     "nome": "Red Bull · Backyards",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLHwf4jUr5peixk-tFx8kW80"
     }
    ]
   }

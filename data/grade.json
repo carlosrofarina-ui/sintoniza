@@ -24817,6 +24817,1959 @@
     }
    ],
    "classificacao": "livre"
+  },
+  {
+   "id": "radicais",
+   "numero": 850,
+   "nome": "Esportes Radicais",
+   "categoria": "radicais",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Red Bull · Who is JOB",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLHI9LXsJ03H7FO1uE3IcPZ6"
+    },
+    {
+     "nome": "GoPro · Surf",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PL4C15F4C7AD0F3CEC"
+    },
+    {
+     "nome": "Red Bull · Climbing",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLHCqEeJgQEcXa_UKg4MRiuX"
+    },
+    {
+     "nome": "GoPro · Snow",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PLSSPBo7OVSZuqhsMpyV2oPZaBIBzgqcTX"
+    },
+    {
+     "nome": "Red Bull · Miles Above",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLEp_2gb3jtTm_D4nle3jrnz"
+    },
+    {
+     "nome": "GoPro · Skate Road Trip New Zealand",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PLSSPBo7OVSZtkwZxJ512VcBGxQi5o9XOa"
+    },
+    {
+     "nome": "Red Bull · Kayaking",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLEvVzipI-7b0p9NztGaMxmp"
+    },
+    {
+     "nome": "GoPro · The Fourth Phase (Travis Rice)",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "playlistId": "PLSSPBo7OVSZsLIfVG5cSVmUWNqG3YLrJU"
+    },
+    {
+     "nome": "Red Bull · Wakeboarding",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLFOK4bHFGzwqrYrJz4nyOkV"
+    },
+    {
+     "nome": "Red Bull · Backyards",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "playlistId": "PLnuf8iyXggLHwf4jUr5peixk-tFx8kW80"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "htVvxQv_AsY",
+     "titulo": "The Final Episode of Who is JOB?",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 702,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eRUMITEmMgw",
+     "titulo": "The Most Unique Event in Surfing? | Swatch Nines Surf",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jYmcw4mBMAk",
+     "titulo": "World's Best Climbers Race Up GIANT Dam Wall",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 335,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-EB9Ve3dbQ4",
+     "titulo": "GoPro: Snow Season Recap | '19 - '20",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 103,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kJ4_SYyL29c",
+     "titulo": "BASE Jumping Italian Alps, Part 2 | Miles Above 3.0",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 608,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BEnEBliW0cE",
+     "titulo": "GoPro Skate: \"Road Trip New Zealand\" - Series Trailer",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "A_5Nd3vAG9k",
+     "titulo": "Kayaking down the ICE WALL (extreme Arctic waterfall)",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 1124,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7a0hbT0QtSw",
+     "titulo": "GoPro Snow: The Fourth Phase with Travis Rice - Ep. 1 ALASKA: Seek & Destroy",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 672,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EwIyX3uxT0Q",
+     "titulo": "Wakeboarding a CLOSED Wake Park w/ Felix Georgii",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 308,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yDyGud7M9RA",
+     "titulo": "When Your House Has Its Own Airfield",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 324,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "P3IdDIN6y0Y",
+     "titulo": "Waterfall Rafting and A Last Raglan Swell | Who is JOB 9.0 S8E8",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 623,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ivfwLdv4L2s",
+     "titulo": "GoPro: Nathan Florence Raw POVs | Barrels Around the World",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 400,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZTwEydiDIxQ",
+     "titulo": "The Toughest Climbing Event You've Never Heard Of",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 463,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_OMar04NRZw",
+     "titulo": "GoPro: Behind Dark Matter with Travis Rice + Elias Elhardt in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 711,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rcKesNqgmaE",
+     "titulo": "Red Bull Air Force BASE Jumps Italy, Part 1 | Miles Above 3.0",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 552,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "leaA-a-15to",
+     "titulo": "GoPro Skate: Road Trip New Zealand - “Renegade Camping\" - Ep. 1",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 761,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tWVaEbyXXFE",
+     "titulo": "Bear Spray & Blizzards: When Kayaking In The Wilderness Goes Wrong",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 386,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "m8aM2XVffaE",
+     "titulo": "GoPro Snow: The Fourth Phase with Travis Rice - Ep. 2 WYOMING: Life on Mars",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 672,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "097WDlk1OoE",
+     "titulo": "Epic Wakeboarding In Salzburg w/ Dom Hernler | Red Bull Wakeboarding",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 395,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q-r6V_PgtcY",
+     "titulo": "Huge Mountain Sends On Snowmobiles & Skis",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 377,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VoI3kqzB0ZE",
+     "titulo": "Giant Inflatable Balls and a Raglan Session | Who is JOB 9.0 S8E7",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 654,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AUXa_3Vbi-k",
+     "titulo": "Bucket List Surf Trip to Sayulita",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1DTEs7Sta0M",
+     "titulo": "How A World Champion Climber Trains In Her Basement",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 344,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SWjH8Nlfswg",
+     "titulo": "GoPro: Audi Nines Snow Highlights 2019",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5G9b9LwTy9M",
+     "titulo": "Skydiving Lake Tahoe For A Barge Boogie | Miles Above 3.0",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 545,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WnJsql6rnus",
+     "titulo": "GoPro Skate: Road Trip New Zealand - “Over Ice\" - Ep. 2",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 633,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p8NrGr3AbuY",
+     "titulo": "Kayaking At 100km/h On Snow",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 268,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PuNv-oVm2T8",
+     "titulo": "GoPro: The Fourth Phase with Travis Rice - Ep. 3 JAPAN: Peaks, Pillows & Pow",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 613,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AHJPcr1O2MA",
+     "titulo": "Building a Wakeboard Park with a Crane | How Was It Made?",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 770,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UFgFqyq5a54",
+     "titulo": "A FULL Snow Park In Your Backyard (with keys to the ski lift!)",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 357,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nF_OhNOhMsM",
+     "titulo": "An Eyebrow Challenge and Giant Sand Dunes | Who is JOB 9.0 S8E6",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 683,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AUXa_3Vbi-k",
+     "titulo": "Bucket List Surf Trip to Sayulita",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bpDymGNQy_I",
+     "titulo": "Climbing The Highest Chimney In Europe | w/ Janja Garnbret and Domen Škofic",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 1274,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IAWR7Xt4y24",
+     "titulo": "GoPro: Kings and Queens of Corbet's 2020 Highlight | Jackson Hole",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 118,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QuNrEzaxd9c",
+     "titulo": "Alaska Speed Riding with Red Bull Air Force | Miles Above 3.0",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 705,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fjSw0PBrtMU",
+     "titulo": "GoPro Skate: Road Trip New Zealand - \"Racecars on Rivers\" Ep. 3",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 446,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zbDQ5rTkVN4",
+     "titulo": "Latin America's Wildest Adventures | Red Bull Top 5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 332,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U2quQUSKaik",
+     "titulo": "GoPro Snow: The Fourth Phase in 4K featuring Travis Rice, Ep. 4 – Alaska: The Reciprocal Loop",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 721,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vSVZrZGm6Mo",
+     "titulo": "Surreal Wakeboarding In The Most Unexpected Locations | Best Of Red Bull",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 793,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OH9Mc5NGhm8",
+     "titulo": "Two Brothers, Two Insane Bike Parks: The Godzieks",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 567,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "saCdnRFlmTQ",
+     "titulo": "New Zealand, Bungee Jumping and a Roll of Duct Tape | Who Is JOB 9.0 S8E5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 497,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Vk4JOQ0MUT0",
+     "titulo": "GoPro: POV Surfing Perfect Indonesian Barrels with Anthony Walsh",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HGgnKZI_XPM",
+     "titulo": "Breaking The Fastest Rope Climbing World Record | w/ Thomas Van Tonder",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 609,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zEqQ5gWlCp8",
+     "titulo": "GoPro: Léo Slemett's Winning Run | FWT Andorra 2020 in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 97,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nRxSUkZYeOE",
+     "titulo": "Wingsuit Flying Formation in \"The Crack\"  | Miles Above 3.0",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 627,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rhZuCFwP0js",
+     "titulo": "GoPro Skate: Road Trip New Zealand - \"Bungee Boys\" - Ep. 4",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 680,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3t33zXTP0ak",
+     "titulo": "4 Of The Best Kayaking Rivers In The World",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 527,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mcwP16h2rF4",
+     "titulo": "GoPro VR: The Fourth Phase in 360 – Snowboard with Travis Rice",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RQBe1faviN8",
+     "titulo": "Wakeboarding Through Bangkok’s Floating Markets with Dominik Gührs",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 296,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "46anW3r5c7o",
+     "titulo": "Turning The Front Lawn Into An FMX Track | Robbie Maddison",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 429,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aLqpPYjdYQk",
+     "titulo": "One Hippo and Two Goat Boats | Who is JOB 9.0 S8E4",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 570,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Vk4JOQ0MUT0",
+     "titulo": "GoPro: POV Surfing Perfect Indonesian Barrels with Anthony Walsh",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "otqW0PNjXyQ",
+     "titulo": "Climbing 2 Alpine Peaks In 1 Day?! | w/ Ultra Runner Fernanda Maciel",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 1063,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Y6ver4kxEFw",
+     "titulo": "GoPro: Mammoth Park Takeover with the GoPro Snow Team",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 117,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yN_exEINf2o",
+     "titulo": "BASE Jumping with Red Bull Air Force | Miles Above 3.0",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 859,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WBfF0NrhGN8",
+     "titulo": "GoPro Skate: Road Trip New Zealand - \"Worst Trip Ever\" - Ep. 5",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 650,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-57WlDdJGv8",
+     "titulo": "Kayaking Patagonia's 3 Toughest Rivers For The First Time EVER | with Nouria Newman",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 847,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mICxeFmzrnA",
+     "titulo": "GoPro: Travis Rice Scales Knife Edge Ridge in Alaska",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ssAPcyIlBV0",
+     "titulo": "The Coldest Place To Go Wakeboarding | Red Bull Wakeboarding",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 250,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "94cFLbSZx9Q",
+     "titulo": "Mad Mike Opens Up The Motorsport Madhouse",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 498,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Fo2qntYjJ4w",
+     "titulo": "Secret Spots and Speed Skiing | Who is JOB 9.0 S8E3",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 514,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wA10sYAqd44",
+     "titulo": "GoPro Awards: Giving Broken Surfboards a New Life | RePsychled",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Vcl9pQijM_k",
+     "titulo": "Why Kilimanjaro's Glaciers Are Melting",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 397,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fvdASW4BUsw",
+     "titulo": "GoPro: Kristofer Turdell's Winning Run | FWT Canada 2020 in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5QsaQogxsc8",
+     "titulo": "Pushing the Limits of Human Flight  | Miles Above 3.0 Trailer",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 81,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "izgIr-0R5kU",
+     "titulo": "GoPro Skate: Road Trip New Zealand - \"Life Hammers\" - Ep. 6",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 541,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "W__fgd7nVms",
+     "titulo": "100 Seconds Of Extreme Kayaking | Raw 100 with Nouria Newman",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 110,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vmEQyWJ5dw0",
+     "titulo": "GoPro: Travis Rice Preps for Spine Line in Alaska",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "m23gIOyV738",
+     "titulo": "Out to Sea Portugal: Corry Teunissen’s wakeboarding session",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 204,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8v8AqnK6_W8",
+     "titulo": "The Caribbean Island That’s Kiteboarding Heaven",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 341,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LYAHnJPbT-c",
+     "titulo": "Mullet Madness | Who is JOB 9.0 S8E2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 506,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jfGuUD-inBM",
+     "titulo": "GoPro: Waco Surf Trip with Casey Neistat + the GoPro Surf Team",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 252,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cQofshJ8Q0Y",
+     "titulo": "Ultrarunning 3 Peaks in 24 Hours w/ Runner Alex Roudayna “Chikorita” | Red Bull",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 623,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VJ4d6Qkv2FI",
+     "titulo": "GoPro: Dew Tour in 4K | Snow Course Preview 2020",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dNxdMl-C_tY",
+     "titulo": "Skyaking Stunts | Miles Above: S2E8",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 818,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Z_O2_M1E7e4",
+     "titulo": "A Kayakers Solo Adventure In India | with Nouria Newman",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 835,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vTr7MdZXrus",
+     "titulo": "A Wakeboarding Road Trip Across the Carolinas, USA. | Carolina Crossing",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 428,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1DTEs7Sta0M",
+     "titulo": "How A World Champion Climber Trains In Her Basement",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 344,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3lRsfPZpIg0",
+     "titulo": "Poopies’ Powder Mountain Revenge | Who is JOB 9.0: S8E1",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 563,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sb-v0Xb5bzs",
+     "titulo": "GoPro: Backyard Surfing with Mason Ho | North Shore, Oahu",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZK5OkMGBKHo",
+     "titulo": "Becoming a Climbing World Champion w/ Shauna Coxsey | Red Bull Climbing",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 419,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K5bJzHksuhM",
+     "titulo": "GoPro: Alpine Ski with World Champ and Olympic Gold Medalist Ted Ligety",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7Oic8lC4upA",
+     "titulo": "Canadian Speedriding | Miles Above: S2E7",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 667,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kroQzRqbu6o",
+     "titulo": "Kayaking Lava Dunes and Icy Hot Backwash | Who is JOB 8.0 S7E6",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 659,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hPuVmHxZXD8",
+     "titulo": "Wake Superior: Mike Dowdy's trip to the Great Lakes",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 198,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kkTnbEjW12o",
+     "titulo": "Building A Tropical Backyard BMX Park in Costa Rica",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 457,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "57pp71Zdcag",
+     "titulo": "Who is JOB 9.0 Trailer",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_QRC4v902mY",
+     "titulo": "GoPro: A Mexico Surf Trip with Jamie O'Brien",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 128,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BoTDf0W911E",
+     "titulo": "Can Drones Revolutionize Climbing the World's Deadliest Mountains? | K2 with Andrzej Bargiel",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 675,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "39d6dWSdpLY",
+     "titulo": "GoPro: MAX Park Session | Mammoth Mountain in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "63bZqEORzko",
+     "titulo": "Learning To BASE Jump | Miles Above: S2E6",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 732,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-LLixi9MxV0",
+     "titulo": "Kayaks, Barrels, and Powder Mountain | Who is JOB 8.0 S7E1",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 547,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jhVx9qeOsMY",
+     "titulo": "Wakeboarding With a Massive Harbor Crane as a Tow Cable",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xt8zcTbfoeo",
+     "titulo": "What It's Like Living In Ski Paradise with Arianna Tricomi",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 383,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t4xENydpAyQ",
+     "titulo": "Waterskiing, Eyebrows & Barrels | Who is JOB 8.0 S7E8",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 654,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zmxSNaL3Jsk",
+     "titulo": "GoPro: The Life of a Pro Surfer in Tahiti | Tereva David",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 175,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sg1y6Mr0EQw",
+     "titulo": "Meet Britain's Most Successful Competitive Climber: Shauna Coxsey",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 759,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5kUu97Vkwj4",
+     "titulo": "GoPro: Getting the Shot | B.C. Backcountry in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 573,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NySahnpCyfk",
+     "titulo": "Skydiving with Snowboard At Edge of Storm | Miles Above: S2E5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 741,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "I6vYXLSP0W0",
+     "titulo": "The Ugandan Star of Whitewater Kayaking",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 1057,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Um4HTJgSrF4",
+     "titulo": "Wakeboarding on a Half-Sunk Cargo Ship | Red Bull Wake Of Steel",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 98,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0z_mL6K4Lf4",
+     "titulo": "Kate Courtney's Backyard Is The Birthplace Of Modern Mountain Biking",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 371,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kroQzRqbu6o",
+     "titulo": "Kayaking Lava Dunes and Icy Hot Backwash | Who is JOB 8.0 S7E6",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 659,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zmxSNaL3Jsk",
+     "titulo": "GoPro: The Life of a Pro Surfer in Tahiti | Tereva David",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 175,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ANtUc51OPa4",
+     "titulo": "5 Of The Craziest Climbing Spots In The World",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 949,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5eYLtDNbOFY",
+     "titulo": "GoPro Snow: Jesper Tjäder's Forest 2 - Return to Åre!",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 203,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eGn6RcA5A-E",
+     "titulo": "Twin Falls Huckfest | Miles Above: S2E4",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 703,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "064eJLjLVqo",
+     "titulo": "Kayaking waterfalls in 360 video with Rafa Ortiz.",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 124,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HiaVBkxg-ww",
+     "titulo": "Is This the Future of Wakeboarding? - Beyond Perception w/ Raph Derome",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 522,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vIr4jL4_ZZE",
+     "titulo": "Travis Pastrana's Guided Tour of Pastranaland",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 578,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ibyai_RqlBQ",
+     "titulo": "Finless Surfing and a 50-foot Waterfall | Who is JOB 8.0 S7E5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 628,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hvQ2J7wIQn8",
+     "titulo": "GoPro: Nathan Florence Surfs Teahupo'o",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 96,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_xjHxA32Hmw",
+     "titulo": "Conquering Ireland's Unclimbed Coast | Donegal Sea Stacks w/ Will Gadd",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 637,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Zs4BZASGoDw",
+     "titulo": "GoPro Snow: Audi Nines 2018 Highlights",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 200,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y6lqfZjJtuw",
+     "titulo": "A World Record Attempt | Miles Above S2E3",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 640,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wymy8tfjyVI",
+     "titulo": "We shrunk two kayakers and this happened.",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-PRSC3P84KY",
+     "titulo": "Wakeboarding in Slow Motion - Red Bull Harbour Reach 2014",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "59u9Iq-mYDg",
+     "titulo": "Leticia Bufoni's Backyard Skatepark Is A Dream 😍",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 347,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_FtrGnKWhjg",
+     "titulo": "Cable Park Womping and Barefoot Disasters | Who is JOB 8.0 S7E4",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 735,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hvQ2J7wIQn8",
+     "titulo": "GoPro: Nathan Florence Surfs Teahupo'o",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 96,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qNYHXslSpDU",
+     "titulo": "What Happens To Your Body When You Climb | w/ Shauna Coxsey",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 352,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "w5VC813q8ug",
+     "titulo": "GoPro Snow: Audi Nines Course Preview 2018",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 183,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MerqFEcQgDg",
+     "titulo": "The Birthplace of Extreme | Miles Above: S2E2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 704,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Zayy6eoSzXk",
+     "titulo": "Straight down the fast lane on a kayak. | Straight from the Athletes E2: Aniol Serasolses",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 182,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kgyItCSJq1M",
+     "titulo": "Urban Ocean Wakeboarding in Belgium - Red Bull Streamline 2014",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "R1hVnZYb0nA",
+     "titulo": "The Backyard Parkour Setup You Didn't Know You Needed w/ Hazal Nehir",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 350,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "w_M_uzNd6KI",
+     "titulo": "Waco Waves and Giant Waterslides | Who is JOB 8.0 S7E3",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 675,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fDFkP2xt6r8",
+     "titulo": "GoPro: Surfing Crystal Clear Waves of Teahupo'o with Tereva David",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K6lkg-NzoVU",
+     "titulo": "Climbing One Of The Most Challenging Routes In Europe: El Bon Combat",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 908,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GzVVwl93PCw",
+     "titulo": "GoPro Fusion: Skiing at Mammoth Mountain with Overcapture",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Qjk2d6F2_tE",
+     "titulo": "Las Vegas Night Jump | Miles Above: S2E1 (Season Premiere)",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 687,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tGTWpanOI6c",
+     "titulo": "A Flash 800k Times More Powerful than an iPhone Flash | Chasing the Shot - Michael Clark, Rafa Ortiz",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 314,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1hlvRJkz0P8",
+     "titulo": "A Look at UK Wakeboarding - Red Bull Harbour Reach 2014",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 261,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "l0sKPxcXFTs",
+     "titulo": "Breaking Pole Vault World Records In His Backyard",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 244,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5wcIE7D2gcY",
+     "titulo": "Rising Swell and Womp Life | Who is JOB 8.0 S7E2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 648,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y3qBJQ1UW3s",
+     "titulo": "GoPro: The Electric Acid Surfboard Test with Mason and Coco Ho",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZPRM9RvucB0",
+     "titulo": "Speed Climber Races Against an Elevator And...",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 475,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vnNqoIgcYS8",
+     "titulo": "GoPro: Dry Slopes to Snowboard Star - The Story of Katie Ormerod",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 253,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ugtqLwmz_dg",
+     "titulo": "BASE Jumping the Titan  | Miles Above: S1E10",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 1042,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hTtVWTwyz-w",
+     "titulo": "Kayaking in Freezing Temperatures | Explorers S5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 118,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6ZIZY3r2MLo",
+     "titulo": "Behind the Scenes of Big-Air Wakeboarding - Red Bull Rising High 2014",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 721,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ANgdOu0U5G4",
+     "titulo": "Matt Jones Insane Backyard MTB Dirt Track",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 371,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-LLixi9MxV0",
+     "titulo": "Kayaks, Barrels, and Powder Mountain | Who is JOB 8.0 S7E1",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 547,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "klkBFe5T2xc",
+     "titulo": "GoPro: Backlit Barrels with Joel Scott",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LbFmO64bSQ4",
+     "titulo": "Facing A Nearly Impossible Climb: Blood On The Crack | w/ Kevin Jorgeson",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 577,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4UYCWgxGnvo",
+     "titulo": "GoPro: Jamie Anderson Heli Boarding",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 109,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FIYrL9weHUY",
+     "titulo": "Speedriding: The New Frontier | Miles Above: S1E9",
+     "canal": "Red Bull Snow",
+     "channelId": "UCTtEhdlWz5erVK734-Gn0VQ",
+     "duracao": 480,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "w_JpD9khW8w",
+     "titulo": "Kayaker Dane Jackson Paddles to Keep Local Rivers Clean  | Spring Cleaning",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "D84o2Bhlr1o",
+     "titulo": "Next level BIG air wakeboarding - Red Bull Rising High",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 157,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-LLixi9MxV0",
+     "titulo": "Kayaks, Barrels, and Powder Mountain | Who is JOB 8.0 S7E1",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 547,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UagA3NO3NIg",
+     "titulo": "GoPro: Winter Season Surf Highlights | '20 - '21",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lvOe_Ez9nXA",
+     "titulo": "Photography Expedition Beneath the Ice of Greenland",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 239,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SCuY6osbOTs",
+     "titulo": "GoPro Snow:  Epic BC Backcountry Snowboarding with Travis Rice",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 129,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0O76u9oqFlc",
+     "titulo": "To Modify on the Fly | Miles Above: S1E8",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 520,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vuPQgde-ogg",
+     "titulo": "Kayaking Deep Underground Through Mexican Caves | Chasing Niagara Bonus Scene",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "g24Sbg9jyNY",
+     "titulo": "Wakeboarding in the Jeita Grotto",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WOT9TlYKidk",
+     "titulo": "Mountain Skiing | Who is JOB 7.0 S6E7",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 590,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UagA3NO3NIg",
+     "titulo": "GoPro: Winter Season Surf Highlights | '20 - '21",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K1VFb4ddi3w",
+     "titulo": "Descending Into Greenland's Ice Sheets | Beneath the Ice w/ Will Gadd",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 389,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pfSSmeFd-yc",
+     "titulo": "GoPro Snow: Backcountry Madness with the Shred Bots in Canada",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 213,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qBlzcziG8z0",
+     "titulo": "The Red Bull Air Force's Feminine Side | Miles Above: S1E7",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 483,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tzHNFceIuMI",
+     "titulo": "World Record Kayaking Run at Rio Santo Domingo | Chasing Niagara",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "v3SNUbpRsdA",
+     "titulo": "Iceberg wakeboarding in Patagonia",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p4e6oZmEnJs",
+     "titulo": "Bikini Bottoms and SUP Surfing Big Waves | Who is JOB 7.0 S6E6",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 573,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RC-24Nfr7fc",
+     "titulo": "GoPro: Big Wave Surfing with Kai Lenny at Jaws",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yk9-HLJPm6w",
+     "titulo": "Behind The Scenes Of The Dawn Wall Film",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 556,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qIsrL4u-GPQ",
+     "titulo": "GoPro: HERO6 - Getting the Shot with Torstein Horgmo",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 434,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yGDH8WVH9r8",
+     "titulo": "Red Bull Air Force \"Origins” | Miles Above: S1E6",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 568,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4LboBy93rIQ",
+     "titulo": "Tandem Kayaks & Massive Pipeline | Who is JOB 6.0: S5E2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 536,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iTd_1sZyGB0",
+     "titulo": "Wakeboarding the perfect eco-park - Red Bull Highland Wake 2013",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Lwyi05Nsr3U",
+     "titulo": "The Hawaiian Swamp Womp. | Who is JOB 7.0 S6E5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 651,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RC-24Nfr7fc",
+     "titulo": "GoPro: Big Wave Surfing with Kai Lenny at Jaws",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-iDBPhSc2mU",
+     "titulo": "Pro Rock Climber Sasha DiGiulian Goes Ice Climbing",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 469,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vmg8pzZF9TU",
+     "titulo": "GoPro Snow: Sage Kotsenburg Superpark 21 at Mammoth Mountain",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 122,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Se7Wr4IIVm4",
+     "titulo": "A Family Affair | Miles Above: S1E5",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 673,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jyPHLv7yU60",
+     "titulo": "Who is JOB 6.0 Extra: The Kayak Trifecta",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 103,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1D5rPFSxFBE",
+     "titulo": "Big Air Wakeboarding in Japan",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "12MPvUyiqsQ",
+     "titulo": "Couch Surfing Session | Who is JOB 7.0 S6E4",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 450,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "z1IOQtY08Bg",
+     "titulo": "GoPro: Surviving Giant Nazaré with Kai Lenny",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "18BoY7Mjpr4",
+     "titulo": "The Sound of an Ice Axe | Superior Ice Climbing: Episode 2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 294,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "g9ArG6H_z0Q",
+     "titulo": "GoPro Awards: Backflips for Breakfast",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "paMD7r6-GvU",
+     "titulo": "MtXRW: Going Down Slow | Miles Above: S1E4",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 592,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jPJh8U8zKHk",
+     "titulo": "Kayaking the Sand Dunes of Namibia",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5WPrMFLoAf0",
+     "titulo": "Creating the ultimate wakeboarding park - Red Bull Highland Wake",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 295,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "94Dy47k_xTM",
+     "titulo": "Tandem Board Transfers | Who is JOB 7.0 S6E3",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 871,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "is2e29ejnng",
+     "titulo": "GoPro Cause: City Surf Project | Kindhumans",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 574,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Bif7cMk2Cys",
+     "titulo": "How Climbers Sleep While Climbing Big Walls | with Sasha DiGiulian & Felipe Camargo",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 170,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PNs68O5JSKg",
+     "titulo": "GoPro: Chasing AdVANture with Chris Benchetler in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 1821,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kA8EjUTBWtk",
+     "titulo": "Home is Where You Huck Yourself | Miles Above: S1E3",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 602,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xmq1JjxkThM",
+     "titulo": "Tracking Weather Patterns for Kayaking | \"Locked In: First Descent of Beriman Gorge\"",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 229,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "c5qxVTx5A4Q",
+     "titulo": "Cable Wakeboarding through Copenhagen - Red Bull Cope'n'Waken",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 190,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "X4IWnT7SNmI",
+     "titulo": "Long Barrels And a Beachfront Barbershop | Who is JOB 7.0 S6E2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 686,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "knGvdOv07J8",
+     "titulo": "GoPro: Indo Night Surf in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 169,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RkS6-8_QUd4",
+     "titulo": "First Female Ascent of Mora Mora in Madagascar w/ Sasha DiGiulian.",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mfWPv519jcU",
+     "titulo": "GoPro Fusion: Speed Riding Donner Summit with JT Holmes in VR",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AJWtoLKNzXg",
+     "titulo": "Buzzing the Big Apple | Miles Above: S1E2",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 569,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_9YAoWwm5Dk",
+     "titulo": "On The Water with Extreme Kayaker Nouria Newman",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 178,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-MYdQCvy9pQ",
+     "titulo": "A New Era of Wakeboarding - Red Bull Rising High 2013",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 285,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "m_Gw8uSzxOQ",
+     "titulo": "This is JOB | Who is JOB 7.0: S6E1",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 1742,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "knGvdOv07J8",
+     "titulo": "GoPro: Indo Night Surf in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 169,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iI9I35CYJvI",
+     "titulo": "David Lama's Life Of Climbing | Cerro Torre: A Snowball's Chance In Hell",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 555,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "x9nSS5raJBM",
+     "titulo": "GoPro Ski: You Call The Tricks with Bobby Brown",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 189,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uHaz71AYMN0",
+     "titulo": "Meet the Air Force | Miles Above: S1E1",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 503,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-PZlpuAUz7Y",
+     "titulo": "Kayaking the Uncharted Beriman River in Papua New Guinea",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 118,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rSU1Ljpljy0",
+     "titulo": "Wakeboarding Cable Contest in Hamburg - Red Bull Rising High 2013",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 172,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aI778g5UTqM",
+     "titulo": "The Best Moments of Who is JOB 6.0 | Who is JOB 6.0: S5E10",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 557,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ViFJkwEQEjU",
+     "titulo": "GoPro: Anthony Walsh Indo Surf",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bx8ENTCWpRk",
+     "titulo": "Alpinist David Lama Attempts the Unclimbed SE-Ridge of Annapurna III | Red Bull Climbing",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yhUhoLoX7oc",
+     "titulo": "GoPro Snow: Travis Rice's Dream Line with Karma Grip in 4K",
+     "canal": "GoPro",
+     "channelId": "UCqhnX4jA0A5paNd1v-zEysw",
+     "duracao": 111,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Q6pguaWDQxc",
+     "titulo": "The Infamous Aldeyjarfoss | Kayaking Iceland Part 3",
+     "canal": "Red Bull",
+     "channelId": "UCblfuW_4rakIf2h6aqANefA",
+     "duracao": 276,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre"
   }
  ],
  "checadoEm": "2026-12-06T03:11:36Z"

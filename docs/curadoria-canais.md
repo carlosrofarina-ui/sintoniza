@@ -41,6 +41,19 @@ liberadas).
 - Descartados: Relaxing White Noise (ruído branco/ventilador, não imagens da natureza); playlists do mesmo criador com
   música ("Signature Films with Music", "Lounge & Upbeat").
 
+## Esportes Radicais (850, categoria nova `radicais`)
+- Categoria nova: pt-BR "Esportes Radicais", es "Deportes extremos"; cor escura `#FDE047`, clara `#A16207` (AA no fundo
+  claro); sem ícone, como as demais; fora do modo kids.
+- Fontes só por `playlistId`, de séries **produzidas pelas próprias marcas** (sem transmissão de liga/evento com direitos de TV):
+  Red Bull (UCblfuW_4rakIf2h6aqANefA, 30,8 mi) com *Who is JOB*, *Miles Above*, *Climbing*, *Kayaking*, *Wakeboarding*,
+  *Backyards*; GoPro (UCqhnX4jA0A5paNd1v-zEysw, 11,3 mi) com *Surf*, *Snow*, *Skate Road Trip New Zealand*, *The Fourth
+  Phase* (Travis Rice). Embed: 33/34–50/50 por playlist na amostra.
+- `duracaoMaxMin: 60`. Bloqueado `3ELckYo2PN0` (coletânea de quedas de *Who is JOB*).
+- Descartadas: *Red Bull Signature Series* (highlights de eventos de terceiros, ex.: Burton US Open, Volcom Pipe Pro),
+  *Rampage* e *Crashed Ice* (quedas em destaque), *Flugtag*, F1 e esportes de motor, *GoPro Awards* (vídeos de usuários).
+- Resultado: 210 vídeos, 24,0 h. Cota: `channels.forHandle` + `playlists.list` + `playlistItems` + `videos` (sem `search`)
+  e 2 montagens `--so-canais radicais`: **~75 unidades**.
+
 ## Descartados
 
 - **Vila Sésamo** (@vila_sesamo, oficial, embed 25/25): nenhum vídeo passou no filtro kids na montagem (acervo recente de

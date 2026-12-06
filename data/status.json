@@ -424,6 +424,21 @@
    "motivo": "",
    "classificacao": "livre",
    "filtrados": {}
+  },
+  "radicais": {
+   "nome": "Esportes Radicais",
+   "numero": 850,
+   "categoria": "radicais",
+   "estado": "ok",
+   "horasDisponiveis": 24.0,
+   "videos": 210,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-06T03:11:36Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   }
  },
  "moderacao": {

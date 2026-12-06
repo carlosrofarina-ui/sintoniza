@@ -13,18 +13,18 @@
   --r-1: 10px; --r-2: 20px;
   --estado-ok: #34D399; --estado-ok-texto: #6EE7B7; --estado-alerta: #FBBF24; --estado-alerta-texto: #FCD34D; --estado-fora-texto: #FF8FA3;
   --cat-kids: #FBBF24; --cat-tech: #22D3EE; --cat-ciencia: #A78BFA; --cat-musica: #F472B6; --cat-culinaria: #FB923C; --cat-ambiente: #4ADE80;
-  --cat-games: #818CF8; --cat-esportes: #A3E635; --cat-viagem: #2DD4BF; --cat-bemestar: #FDA4AF; --cat-natureza: #7DD3FC;
+  --cat-games: #818CF8; --cat-esportes: #A3E635; --cat-viagem: #2DD4BF; --cat-bemestar: #FDA4AF; --cat-natureza: #7DD3FC; --cat-radicais: #FDE047;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-tema="escuro"]) {
     --fundo: #EEF3FA; --superficie: rgb(255 255 255 / .78); --superficie-2: #E1EAF6; --solido: #FFFFFF; --texto: #071330; --texto-2: #3A4A6B;
-    --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); --estado-ok: #059669; --estado-ok-texto: #04694A; --estado-alerta: #D97706; --estado-alerta-texto: #8A4B00; --estado-fora-texto: #A11A33; --cat-kids: #B7791F; --cat-tech: #0B6A82; --cat-ciencia: #6D4FC2; --cat-musica: #B83280; --cat-culinaria: #C05621; --cat-ambiente: #2F855A; --cat-games: #4F46E5; --cat-esportes: #4D7C0F; --cat-viagem: #0F766E; --cat-bemestar: #BE185D; --cat-natureza: #0369A1; color-scheme: light;
+    --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); --estado-ok: #059669; --estado-ok-texto: #04694A; --estado-alerta: #D97706; --estado-alerta-texto: #8A4B00; --estado-fora-texto: #A11A33; --cat-kids: #B7791F; --cat-tech: #0B6A82; --cat-ciencia: #6D4FC2; --cat-musica: #B83280; --cat-culinaria: #C05621; --cat-ambiente: #2F855A; --cat-games: #4F46E5; --cat-esportes: #4D7C0F; --cat-viagem: #0F766E; --cat-bemestar: #BE185D; --cat-natureza: #0369A1; --cat-radicais: #A16207; color-scheme: light;
   }
 }
 :root[data-tema="claro"] {
   --fundo: #EEF3FA; --superficie: rgb(255 255 255 / .78); --superficie-2: #E1EAF6; --solido: #FFFFFF; --texto: #071330; --texto-2: #3A4A6B;
-  --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); --estado-ok: #059669; --estado-ok-texto: #04694A; --estado-alerta: #D97706; --estado-alerta-texto: #8A4B00; --estado-fora-texto: #A11A33; --cat-kids: #B7791F; --cat-tech: #0B6A82; --cat-ciencia: #6D4FC2; --cat-musica: #B83280; --cat-culinaria: #C05621; --cat-ambiente: #2F855A; --cat-games: #4F46E5; --cat-esportes: #4D7C0F; --cat-viagem: #0F766E; --cat-bemestar: #BE185D; --cat-natureza: #0369A1; color-scheme: light;
+  --sinal: #22D3EE; --sinal-texto: #0B6A82; --vivo: #C4233F; --borda: rgb(20 50 100 / .16); --borda-forte: rgb(11 106 130 / .45); --foco: #0B6A82; --brilho: rgb(34 170 210 / .22); --estado-ok: #059669; --estado-ok-texto: #04694A; --estado-alerta: #D97706; --estado-alerta-texto: #8A4B00; --estado-fora-texto: #A11A33; --cat-kids: #B7791F; --cat-tech: #0B6A82; --cat-ciencia: #6D4FC2; --cat-musica: #B83280; --cat-culinaria: #C05621; --cat-ambiente: #2F855A; --cat-games: #4F46E5; --cat-esportes: #4D7C0F; --cat-viagem: #0F766E; --cat-bemestar: #BE185D; --cat-natureza: #0369A1; --cat-radicais: #A16207; color-scheme: light;
 }
 /* Conforto sensorial (kids): sem neon, menos contraste de brilho */
 :root.conforto { --sinal: #8FC9D6; --sinal-texto: #A9D8E2; --vivo: #D9A5B0; --brilho: transparent; --superficie: #13213F; --fundo: #0D1830; }
@@ -419,7 +419,7 @@ select { border-radius: 12px; background: var(--solido); }
 [data-cat] { --cat: var(--texto-2); }
 [data-cat="kids"] { --cat: var(--cat-kids); } [data-cat="tech"] { --cat: var(--cat-tech); } [data-cat="ciencia"] { --cat: var(--cat-ciencia); }
 [data-cat="musica"] { --cat: var(--cat-musica); } [data-cat="culinaria"] { --cat: var(--cat-culinaria); } [data-cat="ambiente"] { --cat: var(--cat-ambiente); }
-[data-cat="games"] { --cat: var(--cat-games); } [data-cat="esportes"] { --cat: var(--cat-esportes); } [data-cat="viagem"] { --cat: var(--cat-viagem); } [data-cat="bemestar"] { --cat: var(--cat-bemestar); } [data-cat="natureza"] { --cat: var(--cat-natureza); }
+[data-cat="games"] { --cat: var(--cat-games); } [data-cat="esportes"] { --cat: var(--cat-esportes); } [data-cat="viagem"] { --cat: var(--cat-viagem); } [data-cat="bemestar"] { --cat: var(--cat-bemestar); } [data-cat="natureza"] { --cat: var(--cat-natureza); } [data-cat="radicais"] { --cat: var(--cat-radicais); }
 .canal-cat[data-cat]::before, .filtros .botao[data-cat]::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; border-radius: 2px; background: var(--cat); transform: rotate(45deg); vertical-align: .08em; }
 
 /* 24h ao vivo */
