@@ -161,3 +161,21 @@ class PlayerResiliente(unittest.TestCase):
             colunas = {r[1] for r in sqlite3.connect(os.path.join(d, "a.db")).execute("pragma table_info(erros_video)")}
             self.assertEqual(colunas, {"dia", "canal", "video", "codigo", "n"})  # nada de IP/UA/cliente
             b.fechar()
+
+
+class CanaisDuasGrades(unittest.TestCase):
+    def test_videos_das_grades_pt_e_es(self):
+        from painel.servico import Canais
+        with tempfile.TemporaryDirectory() as d:
+            pt, es = os.path.join(d, "pt.json"), os.path.join(d, "es.json")
+            with open(pt, "w") as f:
+                json.dump({"canais": [{"id": "musica", "episodios": [{"videoId": "abcdefghijk"}],
+                                       "live": {"videoId": "LIVE_000001"}}]}, f)
+            with open(es, "w") as f:
+                json.dump({"canais": [{"id": "es-musica", "episodios": [{"videoId": "zzzzzzzzzzz"}]}]}, f)
+            c = Canais(f"{pt}:{es}")
+            self.assertEqual(c.ids(), {"musica", "es-musica"})
+            self.assertEqual(c.videos(), {"musica": {"abcdefghijk", "LIVE_000001"}, "es-musica": {"zzzzzzzzzzz"}})
+            ev = validar(json.dumps({"tipo": "erro_player", "canal": "es-musica", "plataforma": "site", "idioma": "es",
+                                     "codigo": 150, "video": "zzzzzzzzzzz"}).encode(), c.ids(), c.videos())
+            self.assertEqual(ev["video"], "zzzzzzzzzzz")
