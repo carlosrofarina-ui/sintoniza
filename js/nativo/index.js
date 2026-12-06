@@ -8,6 +8,7 @@ import { ligarLinks } from './links.js';
 import { criarTravaTela } from './trava-tela.js';
 import { criarAdmob } from './admob.js';
 import { criarAvisosFavoritos } from './favoritos-nativos.js';
+import { criarWidget } from './widget.js';
 
 import { ehNativo, plugin } from './cap.js';
 
@@ -32,6 +33,8 @@ export function montarNativo({ t, sintonizar, canais, cap = globalThis.Capacitor
     /** Fábrica para js/recursos/lembretes.js (que tem o seu próprio t, dos dicionários de recursos). */
     lembretes: (tRec) => criarLembretesNativos(plugin('LocalNotifications', cap), { t: tRec, sintonizar }),
     travaTela,
+    /** Widget da tela inicial (Android): grava o resumo do canal sintonizado. */
+    widget: criarWidget(plugin('Widget', cap)),
     favoritos: criarAvisosFavoritos(plugin('LocalNotifications', cap), { t, sintonizar, canais }),
   };
 }

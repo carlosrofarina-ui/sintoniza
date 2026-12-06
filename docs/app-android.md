@@ -192,3 +192,18 @@ debug do CI.
   sem duplicar. Toque abre o canal pelo mesmo caminho dos deep links (`links.js`). No navegador a chave não aparece.
 - Testes: `tests/continuar.test.mjs` (regras), `tests/ui-continuar.mjs` (Playwright, app simulado),
   smoke do emulador passo f (pendentes do tipo `favorito` + `dumpsys alarm`).
+
+## Widget "Agora no Sintoniza" (tela inicial)
+
+- Tamanhos 4x1 (canal + programa no ar + barra do programa) e 4x2 (soma o próximo). Claro/escuro seguem o
+  sistema (`values-night`). Não existe na Android TV (`values-television/widget.xml` desliga o provider).
+- Dados: ao sintonizar (e ao voltar para o app) o WebView grava um resumo pequeno do canal com os programas
+  das próximas 12 h (`js/nativo/widget.js`) no plugin próprio `Widget` (`WidgetPlugin.java`, SharedPreferences).
+  O widget (`widget/AgoraWidget.java`) **não usa rede**: escolhe o programa pelo horário e agenda a próxima troca
+  com `AlarmManager.set(RTC)` (inexato, não acorda o aparelho; sem permissão de alarme exato). Sem resumo ou
+  com o resumo vencido: "Abra o app para sintonizar".
+- Toque: abre o app no canal pelo deep link `sintoniza://canal/<n>` (o mesmo de `js/nativo/links.js`).
+  CH−/CH+ ficaram de fora: em 4x1 poluíam a faixa e trocariam de canal sem o app (o resumo só tem um canal).
+- Teste: `ResumoTest.java` (`./gradlew testDebugUnitTest`), `tests/widget.test.mjs` e o passo g) de
+  `app/scripts/smoke-nativo.sh` (põe o widget na tela inicial pelo `requestPinAppWidget`, confere o alarme,
+  tira as fotos claro/escuro e toca no widget para conferir o canal aberto).

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4x1 (só o agora) ou 4x2 (agora + depois). Atualização: o app grava o resumo e um alarme inexato troca
+     de programa; updatePeriodMillis=0 (sem acordar o aparelho de tempos em tempos). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:maxResizeHeight="160dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_agora"
+    android:previewLayout="@layout/widget_agora_preview"
+    android:previewImage="@mipmap/ic_launcher"
+    android:description="@string/widget_descricao_seletor"
+    android:widgetCategory="home_screen" />

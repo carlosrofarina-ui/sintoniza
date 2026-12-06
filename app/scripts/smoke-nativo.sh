@@ -7,6 +7,9 @@
 #  d) LocalNotifications.schedule em 10 s → notificação no dumpsys (POST_NOTIFICATIONS via pm grant)
 #  e) KeepAwake.keepAwake() → isKeptAwake() true (e FLAG_KEEP_SCREEN_ON na janela); allowSleep() → false
 #  f) aviso de favoritos ligado (localStorage) → notificações tipo 'favorito' pendentes + alarme no dumpsys alarm
+#  g) widget "Agora no Sintoniza": resumo gravado ao sintonizar; requestPinAppWidget → widget na tela inicial
+#     (confirma o diálogo do launcher); troca de programa agendada (alarme); screenshot claro/escuro; toque no
+#     widget → deep link abre o canal do widget
 # Uso: smoke-nativo.sh <apk> <pasta-saida>. Exit 0 = tudo ok. Tenta 2x (emulador do CI é instável).
 set -u
 APK="$1"; OUT="$2"; PKG=app.sintonizaplay; PORTA=9222
@@ -114,6 +117,46 @@ tentativa() {
   nalarm=$(grep -c "$PKG" "$OUT/alarm.txt" | tr -d '\r')
   if [ "${nfav:-0}" -gt 0 ] 2>/dev/null && [ "${nalarm:-0}" -gt 0 ]; then log "f) ok: $nfav aviso(s) de favorito pendentes; $nalarm linha(s) de alarme do app no dumpsys alarm"
   else falha "f) avisos de favorito pendentes: $nfav; alarmes do app no dumpsys: $nalarm"; ok=1; fi
+
+  # g) widget da tela inicial
+  wok=0
+  numg=$(cdp 'Capacitor.Plugins.Widget.estado().then((r) => r.numero)' 2>&1)
+  [ "$numg" = 102 ] && log "g) ok: resumo gravado ao sintonizar (canal $numg)" || { falha "g) resumo do widget: $numg"; wok=1; }
+  cdp 'Capacitor.Plugins.Widget.fixar().then((r) => r.pedido)' > "$OUT/widget-pedido.txt" 2>&1
+  nw=0
+  for _ in $(seq 1 30); do
+    nw=$(cdp 'Capacitor.Plugins.Widget.estado().then((r) => r.widgets)' 2>/dev/null || echo 0)
+    [ "${nw:-0}" -ge 1 ] 2>/dev/null && break
+    adb shell uiautomator dump --compressed /sdcard/ui.xml >/dev/null 2>&1
+    alvo=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oiE 'text="(Add to home screen|Add automatically|Add|Adicionar)"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+    if [ -n "$alvo" ]; then set -- $(echo "$alvo" | grep -oE '[0-9]+' | tail -4); adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); fi
+    sleep 1
+  done
+  adb shell cat /sdcard/ui.xml > "$OUT/widget-dialogo.xml" 2>/dev/null
+  if [ "${nw:-0}" -ge 1 ] 2>/dev/null; then log "g) ok: widget na tela inicial ($nw)"; else falha "g) widget não foi colocado (pedido: $(cat "$OUT/widget-pedido.txt"))"; wok=1; fi
+  # resumo de outro canal (o 2º do dial), para provar que o toque abre o canal DO WIDGET
+  alvo_id=$(cdp '[...document.querySelectorAll(".dial-botao")].map((b) => b.dataset.id).find((id) => id !== "cantigas")' | tr -d '"')
+  cdp "Capacitor.Plugins.Widget.salvar({ resumo: JSON.stringify({ v: 1, canal: { id: '$alvo_id', numero: 999, nome: 'Canal do widget' }, link: 'sintoniza://canal/$alvo_id', programas: [{ titulo: 'Programa de teste do widget', inicio: Date.now() - 600000, fim: Date.now() + 1200000 }, { titulo: 'Próximo de teste', inicio: Date.now() + 1200000, fim: Date.now() + 3000000 }] }) }).then(() => true)" > /dev/null
+  adb shell am broadcast -n $PKG/.widget.AgoraWidget -a app.sintonizaplay.widget.TROCA > /dev/null
+  adb shell dumpsys alarm > "$OUT/alarm-widget.txt" 2>&1
+  grep -q 'app.sintonizaplay.widget.TROCA' "$OUT/alarm-widget.txt" && log "g) ok: troca de programa agendada (alarme inexato RTC)" || { falha "g) alarme de troca não agendado"; wok=1; }
+  adb shell input keyevent KEYCODE_HOME; sleep 3
+  adb shell cmd uimode night no >/dev/null; sleep 3
+  adb exec-out screencap -p > "$OUT/widget-claro.png"
+  adb shell cmd uimode night yes >/dev/null; sleep 4
+  adb exec-out screencap -p > "$OUT/widget-escuro.png"
+  adb shell cmd uimode night no >/dev/null; sleep 3
+  adb shell uiautomator dump --compressed /sdcard/ui.xml >/dev/null 2>&1
+  adb shell cat /sdcard/ui.xml > "$OUT/widget-home.xml" 2>/dev/null
+  wb=$(grep -oE 'text="Programa de teste do widget"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' "$OUT/widget-home.xml" | head -1)
+  if [ -n "$wb" ]; then
+    log "g) ok: widget mostra o programa do resumo"
+    set -- $(echo "$wb" | grep -oE '[0-9]+' | tail -4); adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+    if espera 30 bash -c "node '$DIR/cdp-webview.mjs' $PORTA 'new URL(location.href).searchParams.get(\"canal\")' | grep -q '\"$alvo_id\"'"; then
+      log "g) ok: toque no widget → app no canal $alvo_id"
+    else falha "g) toque no widget → canal $(cdp 'location.search' 2>&1) (esperado $alvo_id)"; wok=1; fi
+  else falha "g) texto do widget não encontrado na tela inicial"; wok=1; fi
+  [ $wok = 0 ] || ok=1
 
   # a) de novo, no fim: nenhum crash durante todo o teste
   adb logcat -d > "$OUT/logcat.txt"

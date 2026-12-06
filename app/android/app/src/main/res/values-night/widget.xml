@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_fundo">#0B1A3A</color>
+    <color name="widget_borda">#3322D3EE</color>
+    <color name="widget_texto">#E6F3FF</color>
+    <color name="widget_texto_2">#9DB2D3</color>
+    <color name="widget_sinal">#22D3EE</color>
+    <color name="widget_numero_fundo">#050B1F</color>
+    <color name="widget_trilho">#16305F</color>
+</resources>
