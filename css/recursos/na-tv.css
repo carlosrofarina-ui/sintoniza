@@ -1,0 +1,17 @@
+/* recurso:na-tv — painel em linha na barra (reusa .cmp-painel do compartilhar); nada sobre o iframe. */
+#na-tv svg, .natv-yt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#na-tv[aria-expanded="true"] { background: var(--sinal); color: var(--sobre-sinal); border-color: var(--sinal); }
+.natv-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; }
+.natv-opcao { padding: .8rem .9rem; border: 1px solid var(--borda); border-radius: var(--r-1); background: var(--superficie); display: grid; gap: .5rem; align-content: start; }
+.natv-opcao h3 { margin: 0; font-family: var(--condensada); font-size: 1.05rem; }
+.natv-opcao p { margin: 0; color: var(--texto-2); line-height: 1.45; }
+.natv-qr-linha { display: flex; gap: .8rem; align-items: center; }
+.natv-qr-caixa { flex: none; width: 128px; padding: 0; border-radius: 8px; overflow: hidden; background: #fff; } /* QR sempre escuro sobre branco (leitura) */
+.natv-qr { display: block; width: 100%; height: auto; }
+.natv-nota { font-size: .85rem; }
+.natv-link { overflow-wrap: anywhere; color: var(--sinal-texto); }
+.natv-yt { justify-self: start; min-height: 48px; gap: .5rem; padding-inline: 1rem; }
+.natv-yt[hidden], .natv-nota[hidden] { display: none; }
+/* kids (criança não sai para o YouTube) e modo TV (já está na TV): o recurso não existe */
+:root.kids #na-tv, :root.kids #natv-painel, :root.modo-tv #na-tv, :root.modo-tv #natv-painel { display: none; }
+@media (max-width: 699px) { .natv-qr-caixa { width: 112px; } .natv-yt { justify-self: stretch; } }
