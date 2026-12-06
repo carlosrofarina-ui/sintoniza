@@ -154,6 +154,36 @@
    "paginas": 10
   },
   {
+   "id": "desenhos",
+   "numero": 103,
+   "nome": "Desenhos & Canções",
+   "categoria": "kids",
+   "idioma": "pt",
+   "kids": true,
+   "fontes": [
+    {
+     "nome": "CoComelon em Português",
+     "channelId": "UC7G8k15G_FOFQ0hlyj_R7_w"
+    },
+    {
+     "nome": "Blippi em Português",
+     "channelId": "UCiciNcI9sVSqn3YsGmG3PQQ"
+    },
+    {
+     "nome": "Little Baby Bum em Português",
+     "channelId": "UCbcL7DLAdd6beWdh2GAnqmA"
+    },
+    {
+     "nome": "Discovery Kids Brasil",
+     "channelId": "UCb7mSDa6UVj6ZEbvpd8_iyg"
+    },
+    {
+     "nome": "Bluey Português Brasil",
+     "channelId": "UCxTmdyNdj-s9t79UjVdLT_g"
+    }
+   ]
+  },
+  {
    "id": "dev",
    "numero": 200,
    "nome": "Dev & Código",
@@ -440,6 +470,10 @@
     {
      "nome": "Extra History",
      "channelId": "UCCODtTcd5M1JavPCOr_Uydg"
+    },
+    {
+     "nome": "Free Documentary - History",
+     "channelId": "UCsgPO6cNV0wBG-Og3bUZoFA"
     }
    ]
   },
@@ -457,6 +491,28 @@
     }
    ],
    "paginas": 10
+  },
+  {
+   "id": "documentarios",
+   "numero": 305,
+   "nome": "Documentários",
+   "categoria": "ciencia",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "National Geographic Brasil",
+     "channelId": "UCFupUY6CNLg5Z7U7u4oEb5w"
+    },
+    {
+     "nome": "Canal Futura",
+     "channelId": "UC2mmP8ysfyko40KSn90x6Og"
+    },
+    {
+     "nome": "Discovery Brasil",
+     "channelId": "UCt6iLNEJT6v9VHm9hQ04W6g"
+    }
+   ]
   },
   {
    "id": "lofi",
@@ -587,6 +643,67 @@
    }
   },
   {
+   "id": "cafejazz",
+   "numero": 404,
+   "nome": "Café Jazz 24h",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Cafe Music BGM channel",
+     "channelId": "UCJhjE7wbdYAae1G25m0tHAA"
+    }
+   ],
+   "live": {
+    "nome": "Cafe Music BGM channel",
+    "channelId": "UCJhjE7wbdYAae1G25m0tHAA",
+    "preferir": "Relaxing Jazz Piano Radio"
+   }
+  },
+  {
+   "id": "musicalivre",
+   "numero": 405,
+   "nome": "Música Livre & Beats",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "NoCopyrightSounds",
+     "channelId": "UC_aEa8K-EOJ3D6gOs7HcyNg"
+    },
+    {
+     "nome": "StreamBeats by Harris Heller",
+     "channelId": "UCQ6hCusHlsIDXqoTbbTHSUQ"
+    },
+    {
+     "nome": "Chillhop Music",
+     "channelId": "UCOxqgCwgOqC2lMqC5PYz_Dg"
+    },
+    {
+     "nome": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow"
+    }
+   ],
+   "paginas": 16
+  },
+  {
+   "id": "brasilidades",
+   "numero": 406,
+   "nome": "Brasilidades (MPB)",
+   "categoria": "musica",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Biscoito Fino",
+     "channelId": "UC0MFq331Z7_CoSFimP84Mbw"
+    }
+   ],
+   "paginas": 12
+  },
+  {
    "id": "cozinha",
    "numero": 500,
    "nome": "Na Cozinha",
@@ -606,6 +723,29 @@
      "channelId": "UCh8qpZhEwzejZ55cajXimqQ"
     }
    ]
+  },
+  {
+   "id": "receitas",
+   "numero": 501,
+   "nome": "Receitas do Dia",
+   "categoria": "culinaria",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Tastemade Brasil",
+     "channelId": "UC-ddSPJhtaBX8Nf6DK2RFIg"
+    },
+    {
+     "nome": "TudoGostoso",
+     "channelId": "UCBuP6FLScLbgTEUWP0wmI3A"
+    },
+    {
+     "nome": "Mohamad Hindi",
+     "channelId": "UC92stP3p40WmY-6-8X14zbQ"
+    }
+   ],
+   "paginas": 8
   },
   {
    "id": "janela",

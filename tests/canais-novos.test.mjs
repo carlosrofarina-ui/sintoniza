@@ -47,3 +47,37 @@ test('grade e status cobrem todos os canais com ≥ 24 h (ou live) e modo kids s
   assert.ok(kids.length >= 3 && kids.every((c) => c.kids === true && c.categoria === 'kids'));
   assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar'].includes(c.categoria)));
 });
+
+// Item 36: mais canais 24/7 curados (ver docs/curadoria-canais.md).
+const NOVAS = {
+  103: ['kids', ['UC7G8k15G_FOFQ0hlyj_R7_w', 'UCiciNcI9sVSqn3YsGmG3PQQ', 'UCbcL7DLAdd6beWdh2GAnqmA', 'UCb7mSDa6UVj6ZEbvpd8_iyg', 'UCxTmdyNdj-s9t79UjVdLT_g']],
+  303: ['ciencia', ['UCsgPO6cNV0wBG-Og3bUZoFA']],
+  305: ['ciencia', ['UCFupUY6CNLg5Z7U7u4oEb5w', 'UC2mmP8ysfyko40KSn90x6Og', 'UCt6iLNEJT6v9VHm9hQ04W6g']],
+  404: ['musica', ['UCJhjE7wbdYAae1G25m0tHAA']],
+  405: ['musica', ['UC_aEa8K-EOJ3D6gOs7HcyNg', 'UCQ6hCusHlsIDXqoTbbTHSUQ']],
+  406: ['musica', ['UC0MFq331Z7_CoSFimP84Mbw']],
+  501: ['culinaria', ['UC-ddSPJhtaBX8Nf6DK2RFIg', 'UCBuP6FLScLbgTEUWP0wmI3A', 'UC92stP3p40WmY-6-8X14zbQ']],
+};
+test('item 36: canais novos com fontes oficiais, kids só no 1xx, live 24/7 no 404', () => {
+  const por = Object.fromEntries(fontes.canais.map((c) => [c.numero, c]));
+  for (const [n, [cat, ids]] of Object.entries(NOVAS)) {
+    assert.equal(por[n]?.categoria, cat, `canal ${n}`);
+    for (const id of ids) assert.ok(por[n].fontes.some((f) => f.channelId === id), `${n} tem ${id}`);
+    assert.equal(Boolean(por[n].kids), cat === 'kids', `kids só nos 1xx (${n})`);
+  }
+  assert.equal(por[404].live?.channelId, 'UCJhjE7wbdYAae1G25m0tHAA');
+  const novasFontes = new Set(Object.values(NOVAS).flatMap(([, ids]) => ids));
+  assert.ok(novasFontes.size >= 15, `${novasFontes.size} fontes novas`);
+  const doc = ler('docs/curadoria-canais.md');
+  for (const id of novasFontes) assert.ok(doc.includes(id), `curadoria documenta ${id}`);
+});
+
+test('item 36: canais novos estão na grade montada, sem buraco (≥ 6 h de programação ou live)', () => {
+  for (const n of Object.keys(NOVAS)) {
+    const c = grade.canais.find((x) => x.numero === Number(n));
+    assert.ok(c, `canal ${n} na grade`);
+    const seg = (c.episodios ?? []).reduce((s, e) => s + e.duracao, 0);
+    assert.ok(seg >= 6 * 3600 || c.live?.videoId, `canal ${n}: ${Math.round(seg / 3600)} h`);
+  }
+  assert.deepEqual(filtrarCanaisKids(grade.canais).map((c) => c.numero).filter((n) => n >= 200), [], 'modo kids só vê 1xx');
+});

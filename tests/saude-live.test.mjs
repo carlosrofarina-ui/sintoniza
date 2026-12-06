@@ -48,10 +48,11 @@ test('pularFalhas vai ao próximo item válido desde o início; null se o canal 
   assert.deepEqual([...ERROS_PULAR].sort((x, y) => x - y), [2, 5, 100, 101, 150]);
 });
 
-test('modo kids: só os canais 100, 101 e 102', () => {
+test('modo kids: só a faixa infantil 1xx (kids: true)', () => {
   const r = filtrarCanaisKids([{ id: 'a', kids: true, numero: 100 }, { id: 'b', kids: true, numero: 102 },
-    { id: 'c', kids: true, numero: 300 }, { id: 'd', kids: false, numero: 101 }]);
-  assert.deepEqual(r.map((c) => c.id), ['a', 'b']);
+    { id: 'c', kids: true, numero: 300 }, { id: 'd', kids: false, numero: 101 }, { id: 'e', kids: true, numero: 103 },
+    { id: 'f', kids: true, numero: 199 }, { id: 'g', kids: true, numero: 200 }, { id: 'h', kids: true, numero: 99 }]);
+  assert.deepEqual(r.map((c) => c.id), ['a', 'b', 'e', 'f']);
 });
 
 test('saúde: linhas ordenadas por número e resumo por estado', () => {

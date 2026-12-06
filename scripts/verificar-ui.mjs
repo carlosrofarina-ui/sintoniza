@@ -61,7 +61,7 @@ async function chNaTrava(p) {
   const num = () => p.evaluate(() => Number((document.getElementById('canal-numero').textContent.match(/\d+/) ?? [NaN])[0]));
   const antes = await num();
   for (let i = 0; i < 4; i++) { await p.click('#ch-mais', { timeout: 3000 }).catch((e) => prob.push('trava: clique em CH+ falhou: ' + e.message.split('\n')[0])); await p.waitForTimeout(300);
-    const n = await num(); if (!(n >= 100 && n <= 102)) prob.push(`trava: CH+ foi para canal não-kids ${n}`); }
+    const n = await num(); if (!(n >= 100 && n <= 199)) prob.push(`trava: CH+ foi para canal não-kids ${n}`); }
   if (await num() === antes && !prob.length) { /* 4 cliques em 3 canais: deve ter mudado */ prob.push('trava: CH+ não trocou de canal'); }
   const vivos = await p.evaluate(() => [...document.querySelectorAll('button')].filter((b) => b.checkVisibility() && !b.closest('[inert]') && !['ch-menos', 'ch-mais', 'trava-kids'].includes(b.id) && !b.classList.contains('trava-conta') && !b.closest('dialog')).map((b) => b.id || b.className));
   if (vivos.length) prob.push('trava: botões não inertes: ' + vivos.join(', '));
