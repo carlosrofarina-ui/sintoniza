@@ -1,0 +1,24 @@
+# Única lista do que NÃO é site: deploy/publicar.sh passa este arquivo ao rsync (--exclude-from).
+# Padrões com "/" no início valem só na raiz do repositório.
+.git
+.github
+.gitignore
+.env*
+node_modules
+__pycache__
+/docs
+/tests
+/scripts
+/deploy
+/app
+/app-assets
+/android-plugins
+/package.json
+/package-lock.json
+/README.md
+/_headers
+/shots
+# sw.js é carimbado por scripts/carimbar_sw.py; grade/status vêm do ESTADO
+/sw.js
+/data/grade.json
+/data/status.json

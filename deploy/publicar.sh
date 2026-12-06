@@ -51,8 +51,8 @@ python3 "$REPO/scripts/monitorar.py" "${ARGS[@]}" --grade "$ESTADO/grade.json" -
   --fontes "$REPO/data/fontes.json" || rc=$?
 [[ $rc -ne 0 ]] && echo "monitor terminou com código $rc; publicando a última grade boa" >&2
 
-rsync -a --delete --exclude .git --exclude '.env*' --exclude docs --exclude tests --exclude scripts --exclude deploy \
-  --exclude node_modules --exclude /sw.js --exclude data/grade.json --exclude data/status.json "$REPO/" "$DESTINO/"
+# O que não é site fica em deploy/rsync-excluir.txt (lista única, testada em scripts/test_publicar.py).
+rsync -a --delete --exclude-from "$REPO/deploy/rsync-excluir.txt" "$REPO/" "$DESTINO/"
 # sw.js com versão/casca carimbadas: muda só quando a casca (HTML/JS/CSS/fontes/imagens) muda.
 # O rsync acima não toca em sw.js (evita servir o modelo sem carimbo); escrevemos só no destino, nunca no repositório.
 python3 "$REPO/scripts/carimbar_sw.py" --destino "$DESTINO" --repo "$REPO"
