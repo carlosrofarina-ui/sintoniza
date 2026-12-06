@@ -165,9 +165,10 @@ debug do CI.
   fora da VPS. No GitHub ele chega como os secrets `ANDROID_KEYSTORE_BASE64`,
   `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
 - **Assinatura:** `app/android/app/build.gradle` só assina quando `ANDROID_KEYSTORE_FILE` existe
-  no ambiente. Localmente, sem essa variável, o release sai sem assinatura.
+  no ambiente. Localmente, sem essa variável, o release sai assinado com a chave de **debug** (só para instalar em teste).
 - **Workflow (push na main, ou manual sem publicar):** o job `apk` também gera o APK e o AAB release
-  assinados, só da variante `local`, com `versionCode` = número do run e
+  assinados (com R8; só o **APK** é guardado e publicado, porque o AAB embute o mapping do R8 —
+  ver `docs/protecao.md`), só da variante `local`, com `versionCode` = número do run e
   `versionName` = `AAAA.MM.DD-<sha7>`. Os artefatos ficam em `sintoniza-play-release-*`. O job
   `release` cria a pré-release `teste-<AAAA-MM-DD>-<run>`; o run entra no nome para não colidir
   com vários pushes no mesmo dia.

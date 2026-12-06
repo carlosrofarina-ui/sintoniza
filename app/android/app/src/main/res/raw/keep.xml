@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shrinkResources: recursos achados por nome em tempo de execução (getIdentifier) pelo Capacitor/plugins. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/splash,@drawable/splash*,@mipmap/ic_launcher*,@drawable/ic_stat_*,@drawable/tv_banner,@xml/config,@layout/widget_agora*" />

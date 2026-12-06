@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.webkit.WebView;
 import app.sintonizaplay.plugins.TravaTelaPlugin;
 import app.sintonizaplay.plugins.WidgetPlugin;
 import app.sintonizaplay.widget.AgoraWidget;
@@ -18,6 +19,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TravaTelaPlugin.class); // trava infantil: startLockTask/stopLockTask
         registerPlugin(WidgetPlugin.class); // widget da tela inicial: resumo do canal (SharedPreferences)
         super.onCreate(savedInstanceState);
+        // Depois do Capacitor (que aplica o capacitor.config.json): no release publicado, sem chrome://inspect.
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.WEBVIEW_DEPURAVEL);
         ajustarWidget();
     }
 
