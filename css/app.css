@@ -326,7 +326,10 @@ select { border-radius: 12px; background: var(--solido); }
 /* Palco com hero */
 .palco { grid-template-areas: "player" "barra" "aviso" "anuncio" "guia" "hero" "info" "ctrl" "dial" "kids"; }
 @media (min-width: 1000px) {
-  .palco { grid-template-areas: "hero hero" "player info" "barra ctrl" "aviso dial" "anuncio dial" "guia guia" "kids kids"; }
+  /* auditoria UX #6: ações logo após "A seguir" (antes ficavam na linha da barra, abaixo do vídeo, com um vão no meio).
+     O player ocupa info/ctrl/dial; a sobra da altura do vídeo vai para a linha flexível (1fr), abaixo do dial. */
+  .palco { grid-template-areas: "hero hero" "player info" "player ctrl" "player dial" "barra ." "aviso ." "anuncio ." "guia guia" "kids kids";
+    grid-template-rows: auto auto auto 1fr; grid-auto-rows: auto; }
 }
 
 /* Player: moldura com aro luminoso + transição "sintonia" */
