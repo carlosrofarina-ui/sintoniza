@@ -5,3 +5,6 @@ __pycache__/
 .env.local
 .env.*
 /node_modules
+
+# páginas de compartilhar geradas no deploy (scripts/gerar-compartilhar.mjs)
+/c/

@@ -157,6 +157,8 @@ export function montarAppTV({ passo, t, zappingAtivo = false, entrarNoGuia, doc 
         if (e.key === 'Escape' && painelFoco.contains(alvo)) return; // o painel trata o próprio Esc (bolha)
         painelFoco.querySelector('.rec-fechar')?.click(); return;
       }
+      const painel = doc.querySelector('[data-fechar-voltar]:not([hidden])'); // ex.: painel de compartilhar
+      if (painel) { painel.querySelector('[data-fechar]')?.click(); return; }
       const detalhe = doc.getElementById('guia-detalhe');
       if (detalhe?.childElementCount && (detalhe.contains(alvo) || alvo?.closest?.('.grade'))) {
         detalhe.replaceChildren();

@@ -77,3 +77,25 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-ui-recursos, path: shots, if-no-files-found: ignore }
+
+  # recurso:compartilhar — painel/Web Share/share nativo + páginas /c/<id>/ geradas (em paralelo)
+  compartilhar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: http://127.0.0.1:8080/
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Servidor estático
+        run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+      - name: Compartilhar (mensagem, WhatsApp, Web Share, nativo, OG das páginas, axe, CSP, player-limpo)
+        run: timeout 300 node tests/ui-compartilhar.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots-compartilhar, path: shots, if-no-files-found: ignore }

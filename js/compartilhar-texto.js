@@ -1,0 +1,24 @@
+// Compartilhar: texto e links (puro; usado no navegador e em scripts/compartilhar-paginas.mjs).
+
+/** Base pública dos links: config.urlPublica, ou a origem real do site. No app (https://localhost) não há base própria. */
+export function baseCompartilhar(config = {}, origem = '') {
+  const limpa = (u) => u.replace(/\/+$/, '');
+  if (config.urlPublica) return limpa(config.urlPublica);
+  try {
+    const u = new URL(origem);
+    if (/^https?:$/.test(u.protocol) && u.hostname !== 'localhost' && u.hostname !== '127.0.0.1') return limpa(u.origin);
+  } catch { /* origem inválida */ }
+  return null;
+}
+
+/** Página estática do canal (prévia do WhatsApp/Open Graph), que redireciona para /?canal=<id>. */
+export const linkCanal = (base, id) => `${base.replace(/\/+$/, '')}/c/${encodeURIComponent(id)}/`;
+
+/** Texto da mensagem; o programa vai em *negrito* do WhatsApp (asteriscos do título são removidos). */
+export function mensagemCompartilhar(t, { canal, programa, link }) {
+  const p = String(programa ?? '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+  const v = { programa: p, numero: canal.numero, nome: canal.nome, link };
+  return t(p ? 'compartilhar.mensagem' : 'compartilhar.mensagemSemPrograma', v);
+}
+
+export const urlWhatsApp = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;

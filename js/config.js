@@ -6,6 +6,7 @@ export const CONFIG_PADRAO = Object.freeze({
   consentimento: Object.freeze({ cmp: false }),
   contato: Object.freeze({ email: 'CONTATO_EMAIL' }),
   grade: 'data/grade.json',
+  urlPublica: '', // base dos links de compartilhar (/c/<id>/); vazio = origem do site
 });
 
 /** Canal infantil: categoria kids ou flag kids. */
