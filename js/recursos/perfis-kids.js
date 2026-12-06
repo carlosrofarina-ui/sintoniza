@@ -9,6 +9,18 @@ export const TOCANDO = 1; // YT.PlayerState.PLAYING
 export const MARCAR_MS = 15_000;
 export const SEGURAR_REDEFINIR_MS = 5000;
 
+/** Tempo esgotado / dormir / "Quem vai assistir?": TODO caminho que toca vídeo passa por player.tocar() ou
+ *  player.retomar() (CH±, guia, busca, deep link, favorito/lembrete, D-pad, Retomador da trava). Enquanto `parado()`,
+ *  nenhum dos dois chega ao YouTube; parar() segue livre. Idempotente. */
+export function guardarPlayer(player, parado) {
+  if (!player || player.__guardado) return player;
+  const tocar = player.tocar?.bind(player), retomar = player.retomar?.bind(player);
+  if (tocar) player.tocar = (...a) => (parado() ? Promise.resolve() : tocar(...a));
+  if (retomar) player.retomar = (...a) => (parado() ? undefined : retomar(...a));
+  player.__guardado = true;
+  return player;
+}
+
 const SVG = 'http://www.w3.org/2000/svg';
 const s = (tag, at = {}) => { const e = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); return e; };
 export const el = (tag, at = {}, ...filhos) => {
@@ -182,14 +194,16 @@ export function montarPerfisKids({ t, moldura, tela, painel, atalhos, player, av
   const adulto = criarAdulto({ t, loja, tentativas });
   const perfil = loja.ativo();
   let parado = false, avisado = false;
+  guardarPlayer(player, () => parado);
 
   const telaKids = el('section', { class: 'kids-tela', hidden: true, 'aria-live': 'polite', tabindex: '-1' });
   tela.after(telaKids);
   const mostrarTela = (...filhos) => {
     player.parar?.(); relogio.pausar(); parado = true;
     tela.hidden = true; telaKids.replaceChildren(...filhos); telaKids.hidden = false;
+    document.documentElement.classList.add('kids-parado'); // CSS esconde controles e guia: só a tela calma e "Área dos pais"
   };
-  const esconderTela = () => { telaKids.hidden = true; telaKids.replaceChildren(); tela.hidden = false; parado = false; travaTela?.aoMudar(false); };
+  const esconderTela = () => { telaKids.hidden = true; telaKids.replaceChildren(); tela.hidden = false; parado = false; document.documentElement.classList.remove('kids-parado'); travaTela?.aoMudar(false); };
 
   // ---------- "Quem vai assistir?" ----------
   function escolher() {
