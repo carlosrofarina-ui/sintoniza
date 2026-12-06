@@ -26,8 +26,8 @@ Legenda de prioridade:
 | 4 | P2 | Celular, kids | "Ao vivo" da faixa da TV quebra em "Ao / vivo" ao lado do número | **Corrigido:** `nowrap` |
 | 5 | P2 | Celular | Faixa da TV: o título no centro vira "VOCÊ…" (sobra pouco espaço entre CH−/CH+ e o botão cinema) | **Mitigado:** o título inteiro agora está logo abaixo (#1). Trocar o texto da pílula pelo nome do canal é mudança de JS/conteúdo, fica para outro PR |
 | 6 | P2 | Desktop 1280 | Coluna da direita (info) tem um vão vazio grande entre "A seguir" e as ações rápidas | Aberto: rever o grid do palco (mover ações para logo após "A seguir") |
-| 7 | P2 | Todos | Régua do guia começa cortada ("00" de 13:00) | Aberto: rolagem inicial do guia (JS) |
-| 8 | P2 | Celular | Guia: filtros, navegação ±30 min e abas de dia ocupam 3–4 linhas antes da grade | Aberto: juntar "±30 min/Agora" e os dias numa linha rolável |
+| 7 | P2 | Todos | Régua do guia começa cortada ("00" de 13:00) | **Corrigido (PR seguinte):** a borda esquerda cai numa marca de 30 min (`js/epg.js`, fora da TV) |
+| 8 | P2 | Celular | Guia: filtros, navegação ±30 min e abas de dia ocupam 3–4 linhas antes da grade | **Corrigido (PR seguinte):** categorias numa linha e ±30 min/Agora/dias em outra, com rolagem horizontal e snap |
 | 9 | P3 | Desktop | Filtros/abas do guia com 40 px de altura (abaixo de 44 px) | Aberto (desktop com mouse: aceitável; no celular e na TV já são 44/48 px) |
 | 10 | P3 | Kids | Checkbox "Conforto sensorial" com 21 px | **Falso positivo:** o alvo é o `<label class="chave">`, com 44 px |
 | 11 | P3 | Todos | "Pular para o conteúdo" e a marca com 43/42 px de altura | Aceitável: o link de pular só aparece no foco |
