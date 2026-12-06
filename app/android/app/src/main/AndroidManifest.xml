@@ -44,11 +44,13 @@
 
         </activity>
 
-        <!-- Widget "Agora no Sintoniza" (celular/tablet; desligado na TV por @bool/widget_ativo) -->
+        <!-- Widget "Agora no Sintoniza" (celular/tablet). Na TV o MainActivity desliga o receiver em runtime
+             (PackageManager.setComponentEnabledSetting): recurso que varia por configuração (values-television)
+             não pode ser usado no manifest — o lintVitalRelease recusa (ManifestResource). -->
         <receiver
             android:name=".widget.AgoraWidget"
             android:label="@string/widget_nome"
-            android:enabled="@bool/widget_ativo"
+            android:enabled="true"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
