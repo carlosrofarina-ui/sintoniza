@@ -53,6 +53,13 @@ export class GuiaGrade {
 
   definirCanais(canais) { this.canais = canais; this.foco.linha = Math.min(this.foco.linha, Math.max(0, canais.length - 1)); this.render(true); }
   definirAtual(id) { this.atualId = id; this.render(true); }
+  /** Foca a célula do canal `id` (coluna de canais), rolando até ela; devolve se achou. recurso:app-tv (D-pad entra no canal atual). */
+  focarCanal(id) {
+    const linha = this.canais.findIndex((c) => c.id === id);
+    if (linha < 0) return false;
+    this.#mover(linha, null);
+    return true;
+  }
 
   /** Vai para um dia (0 = hoje) e posiciona no instante `ms` (ou no início do dia). */
   irPara(dia, ms = null, suave = false) {

@@ -63,3 +63,8 @@
 /* Na TV nada fica apagado: a revelação por rolagem (opacity 0 até cruzar a tela) não dispara com o foco
    movido por D-pad + scrollIntoView em listas altas; o destaque é só do anel de foco. */
 :root.modo-tv [data-revelar] { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* Overscan também nos elementos fixos (modo cinema, avisos): nada a menos de 5% das bordas da TV. */
+:root.modo-tv body.em-cinema .moldura { top: 5vh; width: min(90vw, calc((90vh - 11rem) * 16 / 9)); }
+:root.modo-tv body.em-cinema .barra-ctrl { bottom: 5vh; width: min(90vw, 60rem); }
+:root.modo-tv .rec-toasts { inset: auto 5vw 5vh auto; max-width: min(28rem, 90vw); }
