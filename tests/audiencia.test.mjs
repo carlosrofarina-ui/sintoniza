@@ -95,3 +95,23 @@ test('teste/CI nunca mede: navegador automatizado (webdriver) e emulador Android
   a.sintonia('musica'); a.erro(150, 'abcdefghijk'); a.aoEstado(1);
   assert.equal(amb.enviados.length, 0);
 });
+
+test('modo infantil: nenhum evento (sintonia, tempo, erro, app_aberto, offline)', async () => {
+  const amb = ambiente();
+  const a = criarAudiencia({ endpoint: 'api/evento', idioma: 'pt-BR', plataforma: () => 'app', canalAtual: () => 'turminha', nativo: true, modoKids: true, ...amb });
+  a.sintonia('turminha'); a.erro(150, 'abcdefghijk'); a.erro(900); a.aoEstado(1);
+  assert.equal(amb.enviados.length, 0);
+});
+
+test('canal infantil no modo normal: nada é medido sobre ele; outros canais seguem', async () => {
+  const amb = ambiente();
+  let atual = 'turminha';
+  const a = criarAudiencia({ endpoint: 'api/evento', idioma: 'pt-BR', plataforma: () => 'site', canalAtual: () => atual,
+    canalInfantil: (id) => id === 'turminha', ...amb });
+  a.sintonia('turminha'); a.erro(150, 'abcdefghijk'); a.erro(900);
+  assert.equal(amb.enviados.length, 0);
+  atual = 'musica';
+  a.sintonia('musica'); a.erro(150);
+  const evs = await Promise.all(amb.enviados.map(corpo));
+  assert.deepEqual(evs.map((e) => [e.tipo, e.canal]), [['sintonia', 'musica'], ['erro_player', 'musica']]);
+});

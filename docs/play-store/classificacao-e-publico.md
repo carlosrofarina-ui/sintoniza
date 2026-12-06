@@ -34,8 +34,7 @@ Isso importa para a seção "Público-alvo e conteúdo":
 - É o que o app de fato é: público geral **e** um modo para crianças usarem com os pais.
 - Consequências (política de Famílias):
   - Política de privacidade cobrindo crianças (COPPA/LGPD art. 14); a nossa já não coleta dados pessoais e o
-    modo kids não envia nada além da contagem anônima; **recomendado**: não enviar audiência no modo kids
-    (mudança pequena no código, fora deste PR).
+    modo kids não envia nenhum evento (nem a contagem anônima).
   - **Anúncios**: para quem pode ser criança, só SDKs **autocertificados para Famílias**, sem anúncio
     personalizado. Hoje o app não tem anúncios (AdMob fora do APK) → nada a fazer agora. Se o AdMob for ligado:
     marcar as solicitações como **direcionadas a crianças** (`tagForChildDirectedTreatment`) / conteúdo G, só
@@ -50,7 +49,6 @@ Isso importa para a seção "Público-alvo e conteúdo":
 **Opção C — Só crianças / "Professor aprovou"** — não recomendada: o app é majoritariamente de público geral,
 e o programa exige revisão adicional e ausência de conteúdo adulto em todo o app.
 
-**Recomendação:** **Opção B**. Antes de enviar: (1) confirmar que o modo kids não manda audiência (ou aceitar a
-contagem anônima, já declarada); (2) ler a política atual de Famílias no Console (ela muda; o programa de
+**Recomendação:** **Opção B**. Antes de enviar: (1) o modo kids já não manda audiência; (2) ler a política atual de Famílias no Console (ela muda; o programa de
 autocertificação de SDKs estava fechado para novos cadastros na última consulta), em
 https://support.google.com/googleplay/android-developer/answer/9893335.

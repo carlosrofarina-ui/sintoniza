@@ -30,6 +30,10 @@ Regras conferidas em dez/2026; confirme no Console, porque o Google muda essas r
 - [ ] Título, descrição curta e completa: `ficha-pt-BR.md` (padrão) e `ficha-es-419.md` (tradução).
 - [ ] Ícone 512x512, feature graphic 1024x500, 6 screenshots de celular, 3 de TV e banner TV 1280x720:
       `assets/` (refazer com `node scripts/gerar-play-store.mjs`).
+- [ ] **Screenshots e conteúdo de terceiros:** prefira telas com o guia e a interface em destaque
+      (`celular-2-guia`, `celular-3-busca`, `tv-2-guia`) ou a variante calma em `assets/calmo/` (player em
+      "Sintonizando…", sem vídeo de terceiros). O Google pode recusar arte da ficha que mostre conteúdo de
+      terceiros (vídeos, personagens, logos de outros, como os desenhos do modo kids) sem autorização.
 - [ ] Categoria: **Entretenimento**. Tags: TV, vídeos, streaming.
 - [ ] **Contém anúncios: Não** (enquanto o AdMob estiver fora do APK).
 - [ ] Android TV: marcar o fator de forma TV em *Configuração avançada → Formatos* e enviar as telas de TV
