@@ -11,11 +11,31 @@
   },
   "capacitorPlugins": {
     "//": "Ponto de extensão W2: plugins Capacitor entram em dependencies e aqui (nome → para quê).",
-    "lista": []
+    "lista": [
+      {
+        "@capacitor/app": "botão Voltar e deep links (js/nativo/voltar.js, links.js)"
+      },
+      {
+        "@capacitor/local-notifications": "lembretes do EPG agendados (js/nativo/lembretes-nativos.js)"
+      },
+      {
+        "@capacitor-community/keep-awake": "tela acesa enquanto toca (js/nativo/tela-acesa.js)"
+      },
+      {
+        "@capacitor/status-bar": "barra de status (cor/visibilidade; uso futuro pela UI)"
+      },
+      {
+        "TravaTela (local, android/.../plugins/TravaTelaPlugin.java)": "trava infantil com fixação de tela (js/nativo/trava-tela.js)"
+      }
+    ]
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^7.1.0",
     "@capacitor/android": "^7.4.0",
-    "@capacitor/core": "^7.4.0"
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/local-notifications": "^7.0.7",
+    "@capacitor/status-bar": "^7.0.6"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",

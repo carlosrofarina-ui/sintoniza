@@ -96,3 +96,21 @@ que o vídeo toca no WebView.** Não vamos montar proxy na VPS (decisão do coor
 5. Se `local` tocar, ela fica como abordagem oficial e o smoke do emulador continua informativo. Se
    só `remota` tocar, mudar `server.url` e rever esta página. Se nenhuma tocar com erro 150/152/153,
    testar o origin `app.sintonizaplay` (variante `pacote` no workflow).
+
+## Recursos nativos (W2)
+
+Camada web em `js/nativo/` (no-op no navegador) + plugins em `app/package.json` (`capacitorPlugins.lista`).
+
+- **Tela acesa** (`@capacitor-community/keep-awake`): ligada enquanto o vídeo toca.
+- **Lembretes** (`@capacitor/local-notifications`): notificações locais agendadas 5 min antes; funcionam com o
+  app fechado. `POST_NOTIFICATIONS` (Android 13+) é pedida só ao tocar em "Lembrar-me" pela 1ª vez.
+- **Voltar / deep links** (`@capacitor/app`): `sintoniza://canal/102` e `https://sintoniza.38.49.216.109.sslip.io/?canal=<id>`.
+  O filtro https não tem `autoVerify` (falta `/.well-known/assetlinks.json` no servidor): o Android pergunta com qual app abrir.
+- **Android TV**: `LEANBACK_LAUNCHER`, `leanback`/`touchscreen` não obrigatórios, banner
+  `res/drawable-xhdpi/tv_banner.png` (320×180, copiado de `app-assets/tv-banner.png` do PR #20; regenere com
+  `scripts/gerar-tv-banner.mjs` e copie de novo se o banner mudar).
+- **Trava infantil real** (plugin local `TravaTela`, registrado na `MainActivity`): ao ativar a trava do modo kids
+  chama `Activity.startLockTask()` (fixação de tela). Sem permissões; como o app não é *device owner*, o Android
+  mostra o próprio aviso "App fixado" e bloqueia Início/Recentes/notificações. Destravar continua sendo o gesto de
+  3 s ou o portão parental → `stopLockTask()`. O usuário também pode soltar pelo gesto do sistema; recomende aos
+  pais ligar "Pedir PIN antes de liberar" nas configurações de fixação do Android.

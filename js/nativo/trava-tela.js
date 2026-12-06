@@ -1,5 +1,5 @@
 // nativo:trava-tela — fixação de tela (Activity.startLockTask/stopLockTask) pelo plugin próprio
-// TravaTela (android-plugins/trava-tela). Ligado à trava infantil (js/recursos/trava-kids.js).
+// TravaTela (app/android/app/src/main/java/app/sintonizaplay/plugins/TravaTelaPlugin.java). Ligado à trava infantil (js/recursos/trava-kids.js).
 // No navegador é no-op: a trava continua só com `inert` em volta do player.
 import { chamar } from './cap.js';
 

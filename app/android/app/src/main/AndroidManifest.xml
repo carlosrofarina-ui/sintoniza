@@ -7,6 +7,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:banner="@drawable/tv_banner"
         android:theme="@style/AppTheme">
 
         <activity
@@ -20,6 +21,25 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Android TV: aparece na tela inicial da TV (banner 320x180 em drawable-xhdpi) -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+
+            <!-- Deep link: sintoniza://canal/102 (js/nativo/links.js) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sintoniza" android:host="canal" />
+            </intent-filter>
+
+            <!-- Links do site: https://<servidor>/?canal=<id>. Sem autoVerify (falta assetlinks.json no
+                 servidor): o Android oferece "abrir com Sintoniza Play" em vez de abrir direto. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="sintoniza.38.49.216.109.sslip.io" />
             </intent-filter>
 
         </activity>
@@ -38,4 +58,10 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: pedida em tempo de execução só ao criar o 1º lembrete (js/recursos/lembretes.js) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Celular + Android TV: nada disso é obrigatório -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 </manifest>
