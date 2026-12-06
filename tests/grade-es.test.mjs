@@ -98,6 +98,13 @@ test('grade-es: todos os canais com ≥ 24 h ou live, sem colisão com a grade P
   assert.deepEqual([col?.numero, col?.categoria, col?.kids], [403, 'musica', false]);
   assert.ok(!col.episodios.some((e) => ['KbfiLnjNAaA', 'YMFkhoc4lI0'].includes(e.videoId)), 'vídeos bloqueados na moderação');
   assert.ok(col.episodios.every((e) => e.duracao <= 3 * 3600), 'nenhuma maratona domina o canal');
+  // canal 24h do México por playlists específicas de TV pública (fase 5): só cultura/documentários, nada de uploads
+  const mx = grade.canais.find((c) => c.id === 'mexico-es');
+  assert.deepEqual([mx?.numero, mx?.categoria, mx?.kids], [302, 'ciencia', false]);
+  assert.ok(mx.fontes.length >= 5 && mx.fontes.every((f) => /^PL[\w-]+$/.test(f.playlistId)), 'toda fonte do 302 é playlist');
+  const fontesMx = ler('data/fontes-es.json').canais.find((c) => c.id === 'mexico-es').fontes;
+  assert.ok(fontesMx.every((f) => ['UCwFaHK7ir817prgY5Y-qemw', 'UCrnbT_nd9Dvg87PXefx7pQA'].includes(f.channelId)), 'Canal 22 ou TV UNAM');
+  assert.ok(!mx.episodios.some((e) => /noticia|conferencia|mañanera|elecci|desfile/i.test(e.titulo)), 'sem noticiário/política');
   // faixa 7–12 coberta por canal feito para ela (não só pelo recuo para canais de menores)
   for (const idade of [7, 10, 12]) assert.ok(kids.some((c) => c.idades?.[0] <= idade && idade <= c.idades?.[1] && c.idades[0] >= 6), `ES sem canal para ${idade} anos`);
   const curiosos = grade.canais.find((c) => c.id === 'curiosos-es');

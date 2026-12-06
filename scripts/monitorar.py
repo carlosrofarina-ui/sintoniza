@@ -144,15 +144,13 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600, mod=None):
     Canal que já tem ~alvo de programação e os mesmos criadores: lê só a 1ª página de
     uploads de cada criador e consulta apenas os vídeos mais novos que o último já
     conhecido. Canal novo, com criadores trocados ou curto: remontado com montar_grade."""
-    cids = list(dict.fromkeys(f["channelId"] for c in fontes["canais"] for f in c["fontes"]
-                              if f.get("channelId")))
-    uploads = mg.playlists_de_uploads(cids, api)
+    uploads = mg.playlists_de_uploads(mg.canais_para_uploads(fontes), api)
     antigos = {c["id"]: c for c in grade["canais"]}
     canais = []
     for c in fontes["canais"]:
-        fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
+        fs = [f for f in c["fontes"] if mg.playlist_da_fonte(f, uploads)]
         velho = antigos.get(c["id"])
-        mesmas = velho and [f["channelId"] for f in velho.get("fontes", [])] == [f["channelId"] for f in fs]
+        mesmas = velho and [mg.fonte_publica(f) for f in velho.get("fontes", [])] == [mg.fonte_publica(f) for f in fs]
         if not mesmas or sum(e["duracao"] for e in velho["episodios"]) < alvo * 0.9:
             canal, _, _ = mg.montar_canal(c, uploads, alvo, api, mod)
             if not canal and velho:
@@ -161,7 +159,7 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600, mod=None):
             conhecidos = {e["videoId"] for e in velho["episodios"]}
             listas = []
             for f in fs:
-                r = api.get("playlistItems", part="contentDetails", playlistId=uploads[f["channelId"]],
+                r = api.get("playlistItems", part="contentDetails", playlistId=mg.playlist_da_fonte(f, uploads),
                             maxResults=mg.LOTE)
                 ids = []
                 for x in r.get("items", []):
@@ -181,7 +179,7 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600, mod=None):
                 todos.sort(key=lambda e: not e.get("madeForKids"))
             eps = mg.cortar(todos, alvo * 1.1) if novos else velho["episodios"]
             canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
-            canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
+            canal["fontes"] = [mg.fonte_publica(f) for f in fs]
             canal["episodios"] = eps
         if canal:
             canais.append(canal)

@@ -162,6 +162,51 @@
    ]
   },
   {
+   "id": "mexico-es",
+   "numero": 302,
+   "nome": "México Documental",
+   "categoria": "ciencia",
+   "idioma": "es",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Canal 22 · Tratos y retratos 1994",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "playlistId": "PLHXFQrHFFd_XTZiJHTdePgEnUH0I3Qk90"
+    },
+    {
+     "nome": "TV UNAM · Nuestro Golfo de México",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDtZ1NfpMlAMImDD0dbVY6Xq"
+    },
+    {
+     "nome": "Canal 22 · Ancestras",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "playlistId": "PLHXFQrHFFd_XvyRbSBPZ18I-P-e0xBJCg"
+    },
+    {
+     "nome": "TV UNAM · A la conquista del sabor",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDug6yN6M5b5OtV_nHf7Ntiu"
+    },
+    {
+     "nome": "Canal 22 · Tratos y retratos 1995",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "playlistId": "PLHXFQrHFFd_WEN8uOL7ilpJyWhCbF3BxX"
+    },
+    {
+     "nome": "TV UNAM · Tesoros y secretos del Barrio Universitario",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDuIBw5bQ-GF8TaX6eouIuJS"
+    },
+    {
+     "nome": "TV UNAM · Pensar los Museos",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDsXxTiK-7UB_vovWVj9iFdn"
+    }
+   ]
+  },
+  {
    "id": "lofi-es",
    "numero": 400,
    "nome": "Lo-fi 24h",

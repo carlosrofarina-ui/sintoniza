@@ -10,7 +10,7 @@ muestra de los últimos 25 uploads (`playlistItems` + `videos`): embeddable, `ma
 Grade armada con `scripts/montar_grade.py --fontes data/fontes-es.json --saida data/grade-es.json` (todos los canales
 con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la curaduría + armado: ~480 unidades.
 
-**27 fuentes, 13 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700; fase 3: + Paka Paka y CNTV Infantil en el 102 nuevo, 7–12 años; fase 4: + Codiscos en el 403 nuevo).
+**34 fuentes, 14 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700; fase 3: + Paka Paka y CNTV Infantil en el 102 nuevo, 7–12 años; fase 4: + Codiscos en el 403 nuevo; fase 5: + 7 playlists de Canal 22 y TV UNAM en el 302 nuevo).
 
 | Nombre | Channel ID | URL | Categoría | Número | Idioma / país | 24/7 | Embeddable (muestra) | Por qué es oficial |
 |---|---|---|---|---|---|---|---|---|
@@ -28,6 +28,8 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
 | Canal Encuentro | UC1zLDoKL-eKmd_K7qkUZ-ow | https://www.youtube.com/@Encuentro | ciencia | 300 | es · AR | acervo | 25/25 | canal educativo público argentino (961 mil, 6,9 mil videos) |
 | DW Documental | UCQ1GpKa15ulyoQuxz7H4rng | https://www.youtube.com/@DWDocumental | ciencia | 301 Documentales | es | acervo | 25/25 | Deutsche Welle, documentales en español (6,2 M) |
 | National Geographic Latinoamérica | UCnmlG_YzRYzWzJbW2oDn_ow | https://www.youtube.com/@natgeola | ciencia | 301 | es · LatAm | acervo | 25/25 | canal regional oficial de Nat Geo (1,5 M) |
+| Canal 22 · Tratos y retratos 1994 / 1995, Ancestras _(fase 5, playlists)_ | UCwFaHK7ir817prgY5Y-qemw | https://www.youtube.com/@canal22 | ciencia | 302 México Documental | es · MX | acervo (playlists) | 37/37, 7/7, 8/8 | televisora cultural pública de México (Secretaría de Cultura); entrevistas con escritores y artistas, serie documental sobre mujeres de la historia prehispánica |
+| TV UNAM · Nuestro Golfo de México, A la conquista del sabor, Tesoros y secretos del Barrio Universitario, Pensar los Museos _(fase 5, playlists)_ | UCrnbT_nd9Dvg87PXefx7pQA | https://www.youtube.com/@tvunam | ciencia | 302 | es · MX | acervo (playlists) | 13/13, 7/8, 8/8, 7/7 | canal de la Universidad Nacional Autónoma de México; producción propia de naturaleza, gastronomía, patrimonio y museos |
 | Lofi Girl _(reuso)_ | UCSJ4gkVC6NrvII8umztf0Ow | https://www.youtube.com/@LofiGirl | música | 400 Lo-fi 24h | instrumental | **sí** (radio en vivo) | ya aprobado (400 PT) | sello oficial; live 24/7 desde 2020 |
 | Discos Fuentes Edimusica | UCujftLy4DoKZH-E7jttVMAQ | https://www.youtube.com/@DiscosFuentesEdimusica | música | 401 Cumbia y Salsa | es · CO | acervo (10 mil) | 25/25 | sello colombiano histórico de cumbia y salsa (3,2 M) |
 | Paulina Cocina | UCpNbMDNc_GXApuxL4aHjSsA | https://www.youtube.com/@PaulinaCocina | culinaria | 500 Cocina Latina | es · AR | acervo | 25/25 | canal de la autora (4,75 M) |
@@ -56,11 +58,19 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
 - Lives 24/7 "latinas" anónimas: sin dueño identificable (mismo criterio del item 36).
 
 ## Observaciones
+- **Fase 5 (2026-12-06), 302 México Documental:** `scripts/montar_grade.py` y `monitorar.py` aceptan fuentes con
+  `playlistId` (además de `channelId`): leen solo esa playlist, no los uploads, y no gastan `channels.list`. Así entran
+  Canal 22 y TV UNAM sin noticias ni política. Elegidas: series propias de cultura, naturaleza, gastronomía y museos.
+  Descartadas: *Culturas Veintidós* (noticiero cultural, trae desfile militar y temas políticos), *Masiosare*,
+  *Con el pueblo, por el pueblo…*, *Memorial del 68* (política), *Historias recuperadas* (películas de Filmoteca, derechos
+  de terceros), cápsulas cortas (*Me gusta México*, *Original Baja California*). Verificación con `channels.forHandle` +
+  `playlists.list` + `playlistItems` + `videos` (sin `search`) + `montar_grade.py --so-canais mexico-es`:
+  **~48 unidades**. Resultado: 44 videos, 24,1 h.
 - **Fase 4 (2026-12-06), canal de CO/MX:** 403 Música Colombiana con **Codiscos** (CO). Probados antes y descartados:
   **Canal 22** (MX) y **TV UNAM** (MX), cultura y documentales pero mezclan noticias y política en los uploads
   (Canal 22 retransmite la conferencia presidencial); **Señal Colombia** y **RTVCPlay** (CO), mismo problema
-  (noticiero RTVC Ahora en los uploads); **Discos Peerless** (MX), solo 109 videos. El montaje usa la playlist de
-  uploads entera (sin filtrar por playlist), por eso las emisoras públicas no sirven. Bloqueados en
+  (noticiero RTVC Ahora en los uploads); **Discos Peerless** (MX), solo 109 videos. En la fase 4 el montaje usaba la
+  playlist de uploads entera; desde la fase 5 acepta `playlistId` (ver arriba). Bloqueados en
   `data/moderacao.json`: `KbfiLnjNAaA` (live de 7 h que dominaría el canal) y `YMFkhoc4lI0` (título grosero).
   Verificación con `channels.forHandle` + `playlistItems` + `videos` (sin `search`) + `montar_grade.py --so-canais
   colombiana-es` (3 veces): **~55 unidades**.
