@@ -8,6 +8,8 @@ Variáveis (padrões de produção):
   SINTONIZA_GRADE=/var/www/sintoniza/data/grade.json     canais válidos e nomes
   SINTONIZA_ADMIN=/var/lib/sintoniza/painel-admin.json   usuário + hash scrypt (600)
   SINTONIZA_ADMIN_SENHA=/root/.sintoniza-admin-senha     senha em texto, só para o dono (600)
+  SINTONIZA_ANUNCIOS=/var/lib/sintoniza/anuncios.json    config de anúncios (painel → GET /api/anuncios)
+  SINTONIZA_ANUNCIOS_LOG=/var/lib/sintoniza/anuncios-log.jsonl  quem mudou o quê
   COLETOR_ENDERECO=127.0.0.1:8791   PAINEL_ENDERECO=127.0.0.1:8792
 
 Para estender o painel (ex.: anúncios, item 34) use `registrar_pagina` (ver docs/painel.md).
@@ -28,6 +30,7 @@ from urllib.parse import parse_qs, urlsplit
 from .auth import Credenciais, Sessoes, TentativasLogin, gerar_credenciais
 from .coletor import Banco, EventoInvalido, LimiteTaxa, MAX_CORPO, validar
 from .graficos import barras, colunas
+from .anuncios import Armazem, PADRAO as PADRAO_ANUNCIOS, carregar_snippets, publico
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTES = os.path.join(AQUI, "..", "..", "fonts")
@@ -70,15 +73,16 @@ class Canais:
 class Pagina:
     slug: str
     titulo: str
-    get: callable          # (ctx, consulta: dict) -> html do conteúdo
-    post: callable = None  # (ctx, form: dict) -> (mensagem) ; CSRF já conferido
+    get: callable          # (ctx, consulta) -> html  |  com estado=True: (ctx, consulta, estado) -> html
+    post: callable = None  # (ctx, form) | com estado=True: (ctx, form, usuario) -> [erros]; CSRF já conferido
+    estado: bool = False   # recebe {"csrf", "usuario", "erros", "form"} e devolve erros no POST
 
 
 PAGINAS = []
 
 
-def registrar_pagina(slug, titulo, get, post=None):
-    PAGINAS[:] = [p for p in PAGINAS if p.slug != slug] + [Pagina(slug, titulo, get, post)]
+def registrar_pagina(slug, titulo, get, post=None, estado=False):
+    PAGINAS[:] = [p for p in PAGINAS if p.slug != slug] + [Pagina(slug, titulo, get, post, estado)]
 
 
 def _ler(p):
@@ -179,6 +183,8 @@ registrar_pagina("canais", "Por canal e dia", pag_canais)
 registrar_pagina("plataformas", "Plataformas", pag_plataformas)
 registrar_pagina("top", "Top canais", pag_top)
 registrar_pagina("erros", "Erros", pag_erros)
+from . import pagina_anuncios as _pa  # noqa: E402  (depois das páginas de audiência no menu)
+registrar_pagina("anuncios", "Anúncios", _pa.get, _pa.post, estado=True)
 
 
 def layout(titulo, conteudo, ativo=None, csrf="", usuario=None):
@@ -193,14 +199,15 @@ def layout(titulo, conteudo, ativo=None, csrf="", usuario=None):
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
             f'<title>{escape(titulo)} · Painel Sintoniza</title><link rel="stylesheet" href="/static/painel.css"></head>'
             f'<body><a class="pular" href="#conteudo">Pular para o conteúdo</a><header class="topo"><p class="marca">'
-            f'Sintoniza <span>painel</span></p></header><div class="casco">{nav}<main id="conteudo">'
+            f'Sintoniza <span>painel</span></p></header><div class="casco{"" if usuario else " sem-menu"}">{nav}<main id="conteudo">'
             f'<h1>{escape(titulo)}</h1>{conteudo}</main></div></body></html>')
 
 
 # ---------------- HTTP ----------------
 class Contexto:
-    def __init__(self, banco, canais, credenciais, sessoes=None, limite=None, tentativas=None):
+    def __init__(self, banco, canais, credenciais, sessoes=None, limite=None, tentativas=None, anuncios=None):
         self.banco, self.canais, self.credenciais = banco, canais, credenciais
+        self.anuncios = anuncios  # painel.anuncios.Armazem (None: tudo desligado)
         self.sessoes = sessoes or Sessoes()
         self.limite = limite or LimiteTaxa(60)
         self.tentativas = tentativas or TentativasLogin()
@@ -254,7 +261,13 @@ class Coletor(Base):
         self._enviar(204, extra=[("Cache-Control", "no-store")])
 
     def do_GET(self):
-        self._enviar(204 if urlsplit(self.path).path == "/api/saude" else 404)
+        caminho = urlsplit(self.path).path
+        if caminho == "/api/anuncios":  # config pública de anúncios (IDs públicos); cache curto
+            pub = self.ctx.anuncios.publico() if self.ctx.anuncios else publico(PADRAO_ANUNCIOS, [])
+            return self._enviar(200, json.dumps(pub, ensure_ascii=False).encode(), "application/json; charset=utf-8",
+                                [("Cache-Control", "public, max-age=60"), ("Access-Control-Allow-Origin", "*"),
+                                 ("X-Content-Type-Options", "nosniff")])
+        self._enviar(204 if caminho == "/api/saude" else 404)
 
 
 class Painel(Base):
@@ -323,7 +336,9 @@ class Painel(Base):
         pag = next((p for p in PAGINAS if p.slug == slug), None)
         if not pag:
             return self._html(404, layout("Página não encontrada", _vazio("Escolha uma seção no menu."), csrf=self.ctx.sessoes.csrf(tok), usuario=usuario))
-        self._html(200, layout(pag.titulo, pag.get(self.ctx, parse_qs(url.query)), slug, self.ctx.sessoes.csrf(tok), usuario))
+        q = parse_qs(url.query)
+        conteudo = pag.get(self.ctx, q, {"csrf": self.ctx.sessoes.csrf(tok), "usuario": usuario}) if pag.estado else pag.get(self.ctx, q)
+        self._html(200, layout(pag.titulo, conteudo, slug, self.ctx.sessoes.csrf(tok), usuario))
 
     def do_POST(self):
         caminho = urlsplit(self.path).path
@@ -353,8 +368,14 @@ class Painel(Base):
         pag = next((p for p in PAGINAS if "/" + p.slug == caminho and p.post), None)
         if not pag:
             return self._enviar(404)
-        pag.post(self.ctx, form)
-        self._ir("/" + pag.slug)
+        if not pag.estado:
+            pag.post(self.ctx, form)
+            return self._ir("/" + pag.slug)
+        erros = pag.post(self.ctx, form, usuario)
+        if erros:
+            est = {"csrf": self.ctx.sessoes.csrf(tok), "usuario": usuario, "erros": erros, "form": form}
+            return self._html(400, layout(pag.titulo, pag.get(self.ctx, {}, est), pag.slug, est["csrf"], usuario))
+        self._ir(f"/{pag.slug}?salvo=1")
 
 
 def servir(ctx, coletor=("127.0.0.1", 8791), painel=("127.0.0.1", 8792)):
@@ -384,7 +405,10 @@ def main(argv=None):
         return 0
     ctx = Contexto(Banco(os.environ.get("SINTONIZA_AUDIENCIA_DB", "/var/lib/sintoniza/audiencia.db")),
                    Canais(os.environ.get("SINTONIZA_GRADE", "/var/www/sintoniza/data/grade.json")),
-                   Credenciais.ler(admin))
+                   Credenciais.ler(admin),
+                   anuncios=Armazem(os.environ.get("SINTONIZA_ANUNCIOS", "/var/lib/sintoniza/anuncios.json"),
+                                    os.environ.get("SINTONIZA_ANUNCIOS_LOG", "/var/lib/sintoniza/anuncios-log.jsonl"),
+                                    carregar_snippets(os.path.join(AQUI, "snippets-aprovados.json"))))
     c, p = servir(ctx, _endereco(os.environ.get("COLETOR_ENDERECO", "127.0.0.1:8791")),
                   _endereco(os.environ.get("PAINEL_ENDERECO", "127.0.0.1:8792")))
     print(f"coletor em {c.server_address}, painel em {p.server_address}", flush=True)

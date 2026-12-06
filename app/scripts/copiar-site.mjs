@@ -30,7 +30,7 @@ export function injetarDiagnostico(html) {
 
 export function ajustarConfig(json, servidor) {
   const c = JSON.parse(json);
-  return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json`, gradeReserva: 'data/grade.json', audiencia: `${servidor}/api/evento` }, null, 2) + '\n';
+  return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json`, gradeReserva: 'data/grade.json', audiencia: `${servidor}/api/evento`, anuncios: `${servidor}/api/anuncios` }, null, 2) + '\n';
 }
 
 export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) {

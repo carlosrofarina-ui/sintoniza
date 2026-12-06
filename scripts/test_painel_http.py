@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 
 from painel.auth import Credenciais, hash_senha
 from painel.coletor import Banco, LimiteTaxa
+from painel.anuncios import Armazem
 from painel.servico import Canais, Contexto, servir, registrar_pagina, PAGINAS
 
 SENHA = "senha-de-teste-longa"
@@ -21,7 +22,9 @@ class Http(unittest.TestCase):
         with open(grade, "w") as f:
             json.dump({"canais": [{"id": "musica", "numero": 101, "nome": "Música"}]}, f)
         cls.ctx = Contexto(Banco(os.path.join(cls.dir.name, "a.db")), Canais(grade),
-                           Credenciais("admin", hash_senha(SENHA)), limite=LimiteTaxa(5))
+                           Credenciais("admin", hash_senha(SENHA)), limite=LimiteTaxa(5),
+                           anuncios=Armazem(os.path.join(cls.dir.name, "anuncios.json"),
+                                            os.path.join(cls.dir.name, "anuncios-log.jsonl"), []))
         cls.col, cls.pai = servir(cls.ctx, ("127.0.0.1", 0), ("127.0.0.1", 0))
 
     @classmethod
@@ -112,6 +115,41 @@ class Http(unittest.TestCase):
             self.assertEqual(estado.get("ligado"), "1")
         finally:
             PAGINAS[:] = [p for p in PAGINAS if p.slug != "teste-ext"]
+
+    # ---- anúncios ----
+    def test_api_anuncios_publica_padrao_desligado_com_cache_curto(self):
+        r, corpo = self.req(self.col, "GET", "/api/anuncios")
+        self.assertEqual(r.status, 200)
+        self.assertEqual(r.getheader("Cache-Control"), "public, max-age=60")
+        d = json.loads(corpo)
+        self.assertFalse(d["ligado"])
+        self.assertEqual(self.req(self.pai, "GET", "/api/anuncios")[0].status, 303)  # painel não serve a API
+
+    def test_post_anuncios_valida_publica_e_loga(self):
+        sess = self.entrar().getheader("Set-Cookie").split(";")[0]
+        _, html = self.req(self.pai, "GET", "/anuncios", headers={"Cookie": sess})
+        self.assertIn("Desligado", html)
+        csrf = re.search(r'name="csrf" value="([^"]+)"', html).group(1)
+        h = {"Cookie": sess, "Content-Type": "application/x-www-form-urlencoded"}
+        ruim = urlencode({"csrf": csrf, "ligado": "1", "adsense_ligada": "1", "adsense_client": "pub-errado"})
+        r, html = self.req(self.pai, "POST", "/anuncios", ruim, h)
+        self.assertEqual(r.status, 400)
+        self.assertIn("Nada foi publicado", html)
+        self.assertIn('value="pub-errado"', html)  # mantém o que foi digitado
+        self.assertFalse(json.loads(self.req(self.col, "GET", "/api/anuncios")[1])["ligado"])
+        bom = urlencode({"csrf": csrf, "ligado": "1", "amazon_ligada": "1", "amazon_tag": "sintoniza-20", "espaco_guia": "amazon"})
+        r, _ = self.req(self.pai, "POST", "/anuncios", bom, h)
+        self.assertEqual((r.status, r.getheader("Location")), (303, "/anuncios?salvo=1"))
+        d = json.loads(self.req(self.col, "GET", "/api/anuncios")[1])
+        self.assertTrue(d["ligado"])
+        self.assertEqual(d["espacos"]["guia"], "amazon")
+        _, html = self.req(self.pai, "GET", "/anuncios?salvo=1", headers={"Cookie": sess})
+        self.assertIn("Alterações publicadas", html)
+        self.assertIn("amazon.tag", html)  # histórico
+        r, _ = self.req(self.pai, "POST", "/anuncios", bom.replace(csrf, "x"), h)
+        self.assertEqual(r.status, 403)
+        # volta ao padrão para não afetar outros testes
+        self.req(self.pai, "POST", "/anuncios", urlencode({"csrf": csrf}), h)
 
 
 if __name__ == "__main__":

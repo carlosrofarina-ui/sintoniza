@@ -160,7 +160,13 @@
     "marca": "SINTONIZA"
   },
   "anuncio": {
-    "rotulo": "Publicidade"
+    "rotulo": "Publicidade",
+    "amazon": "Apoie o Sintoniza: compre na Amazon",
+    "consentTitulo": "Anúncios personalizados",
+    "consentTexto": "Este site mostra anúncios do Google. Você aceita anúncios personalizados (com cookies do Google)? Sem aceite, mostramos só anúncios não personalizados.",
+    "consentSim": "Aceitar personalizados",
+    "consentNao": "Só não personalizados",
+    "consentSaiba": "Saiba mais"
   },
   "rodape": {
     "aviso": "Os vídeos são públicos e exibidos pelo player oficial do YouTube. Todos os direitos pertencem aos seus criadores.",

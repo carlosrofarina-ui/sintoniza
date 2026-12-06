@@ -7,7 +7,7 @@ import { Favoritos } from './favoritos.js';
 import { CARTOES_CAA, filtrarCanaisKids, novoDesafio, conferirPortao, falar } from './kids.js';
 import { Player } from './player.js';
 import { GuiaGrade } from './epg.js';
-import { montarAnuncios } from './anuncios.js';
+import { montarAnuncios, carregarConfigAnuncios } from './anuncios.js';
 import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
@@ -49,7 +49,7 @@ function traduzirPagina() {
 }
 
 async function carregarConfig() {
-  try { const r = await fetch('config.json', { cache: 'no-cache' }); if (r.ok) { const c = await r.json(); return { ...CONFIG_PADRAO, ...c, ads: { ...CONFIG_PADRAO.ads, ...c.ads }, consentimento: { ...CONFIG_PADRAO.consentimento, ...c.consentimento } }; } } catch { /* usa padrão */ }
+  try { const r = await fetch('config.json', { cache: 'no-cache' }); if (r.ok) { const c = await r.json(); return { ...CONFIG_PADRAO, ...c }; } } catch { /* usa padrão */ }
   return CONFIG_PADRAO;
 }
 
@@ -351,6 +351,7 @@ async function iniciar() {
   [dic, reserva] = await Promise.all([carregarDicionario(idioma), idioma === 'pt-BR' ? {} : carregarDicionario('pt-BR')]);
   traduzirPagina();
   const config = await carregarConfig();
+  const configAnuncios = carregarConfigAnuncios(config.anuncios); // em paralelo com a grade; falha → desligado
   const app = Boolean(globalThis.Capacitor?.isNativePlatform?.());
   audiencia = criarAudiencia({ endpoint: config.audiencia, idioma, nativo: app, canalAtual: () => estado.atual?.id,
     plataforma: () => (app ? (raiz.classList.contains('modo-tv') ? 'tv' : 'app') : 'site') });
@@ -365,7 +366,7 @@ async function iniciar() {
   estado.epocaMs = Date.parse(estado.grade.epoca);
   estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
   nativo = montarNativo({ t, sintonizar, canais: () => estado.canais });
-  anuncios = montarAnuncios(config, modoKids, t);
+  anuncios = montarAnuncios(await configAnuncios, modoKids, t, document, { nativo: nativo.nativo, admob: nativo.admob });
   if (modoKids) montarKids();
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping

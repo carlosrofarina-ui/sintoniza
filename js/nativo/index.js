@@ -6,6 +6,7 @@ import { criarLembretesNativos } from './lembretes-nativos.js';
 import { ligarVoltar } from './voltar.js';
 import { ligarLinks } from './links.js';
 import { criarTravaTela } from './trava-tela.js';
+import { criarAdmob } from './admob.js';
 import { criarAvisosFavoritos } from './favoritos-nativos.js';
 
 import { ehNativo, plugin } from './cap.js';

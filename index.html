@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; img-src 'self' data: https://i.ytimg.com; style-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.googletagservices.com https://fundingchoicesmessages.google.com https://z-na.amazon-adsystem.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://fundingchoicesmessages.google.com; img-src 'self' data: https://i.ytimg.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self'; font-src 'self'; connect-src 'self' https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://*.g.doubleclick.net https://fundingchoicesmessages.google.com https://z-na.amazon-adsystem.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sintoniza Play — TV ao vivo com canais do YouTube</title>
 <meta name="description" content="Canais temáticos com programação contínua. Escolha um canal e assista ao que está passando agora.">
@@ -184,6 +184,11 @@
   </section>
 </main>
 
+<aside id="consentimento-anuncios" class="consentimento" aria-labelledby="consentimento-titulo" hidden>
+  <h2 id="consentimento-titulo" data-i18n="anuncio.consentTitulo">Anúncios personalizados</h2>
+  <p data-i18n="anuncio.consentTexto">Este site mostra anúncios do Google. Você aceita anúncios personalizados (com cookies do Google)? Sem aceite, mostramos só anúncios não personalizados.</p>
+  <div class="consentimento-acoes"><button type="button" class="botao" data-escolha="sim" data-i18n="anuncio.consentSim">Aceitar personalizados</button><button type="button" class="botao botao-leve" data-escolha="nao" data-i18n="anuncio.consentNao">Só não personalizados</button><a href="privacidade.html" data-i18n="anuncio.consentSaiba">Saiba mais</a></div>
+</aside>
 <footer class="rodape" data-revelar><svg class="rodape-icone" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icone-mono.svg#i"/></svg><p data-i18n="rodape.aviso">Os vídeos são públicos e exibidos pelo player oficial do YouTube.</p><nav class="rodape-links" data-i18n-aria="rodape.links" aria-label="Links do site"><a href="saude.html" data-i18n="rodape.saude">Status dos canais</a><a href="privacidade.html" data-i18n="rodape.privacidade">Privacidade</a><a href="termos.html" data-i18n="rodape.termos">Termos de uso</a><a href="criadores.html" data-i18n="rodape.criadores">Para criadores</a></nav></footer>
 
 <dialog id="portao" class="portao" aria-labelledby="portao-titulo">

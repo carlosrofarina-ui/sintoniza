@@ -5,7 +5,8 @@ Um serviço Python só com stdlib (`scripts/painel/`), sem dependências, com du
 | Porta | O quê | Quem acessa |
 |---|---|---|
 | `127.0.0.1:8791` | coletor `POST /api/evento` (e `GET /api/saude` → 204) | Caddy do site, em `/api/evento` |
-| `127.0.0.1:8792` | painel admin (login) | Caddy num site que escuta **só** no IP da Tailscale |
+| `127.0.0.1:8791` | `GET /api/anuncios` (config pública de anúncios, cache 60 s) | Caddy do site, em `/api/anuncios` |
+| `127.0.0.1:8792` | painel admin (login) | `tailscale serve` em https://carlos.tail2be5ab.ts.net:8443 (só na tailnet) |
 
 As portas 8787/8788 já estavam em uso na VPS, por isso 8791/8792.
 
@@ -39,6 +40,25 @@ As portas 8787/8788 já estavam em uso na VPS, por isso 8791/8792.
   **com CSRF já conferido**. O menu inclui a página automaticamente. Nos formulários, use
   `<input type="hidden" name="csrf" value="…">` com `ctx.sessoes.csrf(token)`. O `layout()` já faz isso no "Sair".
 
+## Como está aplicado (2026-12-06)
+
+- `sintoniza-painel.service` ativo (unit de `deploy/systemd/`).
+- Caddy: trecho (1) de `deploy/caddy/painel.caddy` no bloco do site, por ora só com `/api/evento`.
+- Painel na tailnet **sem Caddy**: `tailscale serve --bg --https=8443 http://127.0.0.1:8792`, em
+  https://carlos.tail2be5ab.ts.net:8443, com certificado da Tailscale. Não precisou mexer no tailscaled.
+  Conferir com `tailscale serve status`; desligar com `tailscale serve --https=8443 off`.
+  Os blocos 2a/2b do `painel.caddy` ficam só como alternativa.
+
+## Anúncios (item 34)
+
+Página **Anúncios** do painel: tem a chave geral, as redes AdSense, Amazon, AdMob (só no app) e
+"outra" (só de `scripts/painel/snippets-aprovados.json`), e a escolha da rede de cada espaço
+(`player`, `guia`). Os IDs são validados pelo formato. Ao publicar, a config vai para
+`/var/lib/sintoniza/anuncios.json` e cada alteração entra em `/var/lib/sintoniza/anuncios-log.jsonl`
+(quem/quando/o quê). O site e o app leem a config em `GET /api/anuncios` (servido pelo coletor, cache
+de 60 s). **Nada é escrito em `/var/www`**, e a unit systemd continua como está. A CSP de cada rede
+e o passo a passo para ligar estão em `docs/anuncios-csp.md`.
+
 ## O que aplicar no servidor (passo a passo, como root)
 
 ```sh
@@ -54,14 +74,11 @@ cp /root/sintoniza/deploy/systemd/sintoniza-painel.service /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now sintoniza-painel
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8791/api/saude      # 204
 
-# 3) Caddy: copiar os dois trechos de deploy/caddy/painel.caddy
+# 3) Caddy: trecho (1) de deploy/caddy/painel.caddy dentro de `sintoniza.38.49.216.109.sslip.io { … }`
 cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak-painel-$(date +%Y%m%d-%H%M%S)
-#   (1) dentro de `sintoniza.38.49.216.109.sslip.io { … }`, logo antes de `file_server`
-#   (2a) bloco novo `carlos.tail2be5ab.ts.net:8443 { … }` (certificado válido da Tailscale), que exige:
-grep -q TS_PERMIT_CERT_UID /etc/default/tailscaled || echo 'TS_PERMIT_CERT_UID=caddy' >> /etc/default/tailscaled
-systemctl restart tailscaled
-#   (ou 2b: `https://100.112.38.104:8443` com `tls internal`, sem mexer no tailscaled; o navegador avisa)
 caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
+#    painel só na tailnet (o que está em uso):
+tailscale serve --bg --https=8443 http://127.0.0.1:8792
 
 # 4) conferir
 curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: text/plain' \
@@ -69,7 +86,8 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: text/plain' \
   https://sintoniza.38.49.216.109.sslip.io/api/evento                         # 204
 curl -s -o /dev/null -w '%{http_code}\n' -X POST --data '{"tipo":"x"}' \
   https://sintoniza.38.49.216.109.sslip.io/api/evento                         # 400
-ss -ltn | grep -E ':(8791|8792|8443)'    # 8791/8792 só em 127.0.0.1; 8443 só em 100.112.38.104
+ss -ltn | grep -E ':(8791|8792)'    # só em 127.0.0.1
+tailscale serve status                # 8443 → 127.0.0.1:8792
 # num aparelho da tailnet: https://carlos.tail2be5ab.ts.net:8443  → tela de login
 ```
 
