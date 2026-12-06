@@ -56,6 +56,20 @@ jobs:
           name: sintoniza-play-debug-${{ matrix.variante }}
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      # Em PR (e no cron): o MESMO caminho do release — lintVitalRelease + assembleRelease/bundleRelease assinados —
+      # com uma keystore descartável gerada aqui (nunca a oficial). Pega antes do merge erros que só o release
+      # acusa (ex.: ManifestResource do widget, item 33). Nada é publicado.
+      - name: Release com keystore descartável (PR)
+        if: matrix.variante == 'local' && !((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
+        working-directory: app/android
+        run: |
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/descartavel.jks" ANDROID_KEYSTORE_PASSWORD=descartavel ANDROID_KEY_ALIAS=ci ANDROID_KEY_PASSWORD=descartavel
+          keytool -genkeypair -v -keystore "$ANDROID_KEYSTORE_FILE" -storepass descartavel -keypass descartavel -alias ci \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Sintoniza CI descartavel" >/dev/null
+          ./gradlew lintVitalRelease assembleRelease bundleRelease --no-daemon
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --verbose app/build/outputs/apk/release/app-release.apk | grep -iE 'verified using|^Verifies'
+          rm -f "$ANDROID_KEYSTORE_FILE"
       # Release assinado só da variante local (oficial, validada no celular pelo dono); em push na main (e manual, para conferir a assinatura sem publicar release).
       - name: Release assinado (APK + AAB)
         if: matrix.variante == 'local' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')

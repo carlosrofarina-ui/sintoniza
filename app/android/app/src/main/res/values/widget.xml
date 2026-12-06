@@ -8,7 +8,6 @@
     <color name="widget_sinal">#0B6A82</color>
     <color name="widget_numero_fundo">#E1EAF6</color>
     <color name="widget_trilho">#E1EAF6</color>
-    <bool name="widget_ativo">true</bool>
     <string name="widget_nome">Agora no Sintoniza</string>
     <string name="widget_descricao_seletor">Canal que você assistiu por último, com o programa no ar e o próximo</string>
     <string name="widget_vazio">Abra o app para sintonizar</string>

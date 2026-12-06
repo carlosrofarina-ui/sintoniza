@@ -161,3 +161,27 @@ test('deep links: ligarLinks devolve o canal do link a frio (ou null) para pular
   assert.equal(await ligarLinks(falso({ getLaunchUrl: { url: 'sintoniza://canal/999' } }), { sintonizar() {}, canais: () => canais }), null);
   assert.equal(await ligarLinks(falso({}), { sintonizar() {}, canais: () => canais }), null);
 });
+
+test('manifest do app: nenhum recurso que varia por configuração (lintVitalRelease/ManifestResource)', async () => {
+  const { readFileSync, readdirSync, existsSync } = await import('node:fs');
+  const raiz = new URL('../app/android/app/src/main/', import.meta.url);
+  if (!existsSync(raiz)) return;
+  const manifest = readFileSync(new URL('AndroidManifest.xml', raiz), 'utf8');
+  const refs = [...manifest.matchAll(/="@(bool|integer|string|dimen|color|xml|drawable|mipmap|style)\/(\w+)"/g)].map((m) => [m[1], m[2]]);
+  // pastas com qualificador que não é só de versão (ex.: values-television, values-night): os nomes delas não podem estar no manifest
+  const res = new URL('res/', raiz);
+  const variantes = readdirSync(res).filter((d) => /-/.test(d) && !/^[a-z]+-v\d+$/.test(d) && !/^(mipmap|drawable)-(l|m|h|xh|xxh|xxxh|any)dpi(-v\d+)?$/.test(d));
+  const ruins = [];
+  for (const [tipo, nome] of refs) {
+    if (tipo === 'mipmap' || tipo === 'drawable' || tipo === 'string') continue; // densidade e tradução são permitidas
+    for (const d of variantes) {
+      if (!d.startsWith(tipo === 'xml' ? 'xml' : 'values')) continue;
+      for (const f of readdirSync(new URL(`${d}/`, res))) {
+        if (new RegExp(`name="${nome}"`).test(readFileSync(new URL(`${d}/${f}`, res), 'utf8'))) ruins.push(`@${tipo}/${nome} em ${d}`);
+      }
+    }
+  }
+  assert.deepEqual(ruins, []);
+  assert.match(manifest, /\.widget\.AgoraWidget"[\s\S]*?android:enabled="true"/);
+  assert.match(readFileSync(new URL('java/app/sintonizaplay/MainActivity.java', raiz), 'utf8'), /setComponentEnabledSetting[\s\S]*COMPONENT_ENABLED_STATE_DISABLED|COMPONENT_ENABLED_STATE_DISABLED[\s\S]*setComponentEnabledSetting/);
+});
