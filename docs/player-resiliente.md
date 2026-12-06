@@ -36,6 +36,11 @@
   - cada bloqueio vale 7 dias desde o último erro; depois o vídeo volta na atualização diária e é testado de novo;
   - `python3 scripts/moderar.py erros` lista os bloqueios;
   - `python3 scripts/moderar.py liberar-erros <id>` devolve o vídeo e impede novo bloqueio por 7 dias.
+- **Canais infantis ficam fora** (PR #47): no modo infantil e em canais infantis o app não envia nenhum evento,
+  nem `erro_player`, por privacidade de crianças. Por isso esses canais **não têm moderação automática por erros**.
+  Vídeos removidos, privados ou com incorporação bloqueada continuam saindo pelo monitor de saúde (YouTube Data API,
+  `monitorar.py`); um vídeo que só falha no player (região, travamento) é pulado no aparelho (`js/resiliencia.js`),
+  mas não sai da grade sozinho: confira na moderação manual se aparecer reclamação.
 
 ## Pré-grade: região
 - `montar_grade.episodio_valido` também recusa vídeos com `contentDetails.regionRestriction` que bloqueie os países-alvo:

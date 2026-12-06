@@ -179,6 +179,23 @@ for (const [nome, opts, url] of [['status desktop escuro', { ...DESK, colorSchem
   await ctx.close();
 }
 
+// Modo infantil e canais infantis: nada é medido (nem erro do player); o modo normal continua medindo
+{
+  const { ctx, p, eventos } = await abrir(CEL, '?modo=kids');
+  await p.evaluate(() => { window.__yt.estado(1); window.__yt.erro(150); });
+  await p.click('#ch-mais').catch(() => {}); await p.waitForTimeout(800);
+  await p.evaluate(() => window.__yt.erro(101)); await p.waitForTimeout(800);
+  relatar('kids: sem audiência', eventos.length ? JSON.stringify(eventos) : '0 eventos', eventos.length === 0);
+  await ctx.close();
+}
+{
+  const { ctx, p, eventos } = await abrir(DESK, '?canal=kids');
+  await p.evaluate(() => window.__yt.erro(150)); await p.waitForTimeout(800);
+  const kids = eventos.filter((e) => e.canal === 'kids');
+  relatar('canal infantil (modo normal): sem eventos dele', kids.length ? JSON.stringify(kids) : '0 eventos', kids.length === 0);
+  await ctx.close();
+}
+
 await b.close();
 console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo ok');
 process.exit(falhas ? 1 : 0);

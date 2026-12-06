@@ -24,14 +24,17 @@ export function semRastreio(nav = globalThis.navigator, win = globalThis) {
  * @param {() => 'site'|'app'|'tv'} o.plataforma
  * @param {() => string|null} o.canalAtual
  * @param {boolean} [o.nativo] app Capacitor: envia app_aberto ao iniciar
+ * @param {boolean} [o.modoKids] modo infantil: nada é medido (nem erro do player)
+ * @param {(canalId: string) => boolean} [o.canalInfantil] canal infantil: nada é medido sobre ele, em qualquer modo
  */
-export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativo = false,
+export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativo = false, modoKids = false, canalInfantil = () => false,
   nav = globalThis.navigator, win = globalThis, relogio = globalThis } = {}) {
-  const ativo = Boolean(endpoint) && typeof nav?.sendBeacon === 'function' && !semRastreio(nav, win) && !ambienteDeTeste(nav);
+  const ativo = !modoKids && Boolean(endpoint) && typeof nav?.sendBeacon === 'function' && !semRastreio(nav, win) && !ambienteDeTeste(nav);
   const lang = idioma === 'es' ? 'es' : 'pt-BR';
   const enviar = (tipo, extra = {}) => {
     if (!ativo) return;
     const canal = 'canal' in extra ? extra.canal : canalAtual?.();
+    if (canal && canalInfantil(canal)) return; // canais infantis nunca são medidos (privacidade de crianças)
     const ev = { tipo, ...(canal ? { canal } : {}), plataforma: plataforma?.() ?? 'site', idioma: lang };
     if (extra.codigo != null) ev.codigo = extra.codigo;
     if (extra.video) ev.video = extra.video; // id público do YouTube (moderação); o coletor só aceita se for do canal

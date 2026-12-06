@@ -7,7 +7,7 @@ import { resumoWidget } from './nativo/widget.js';
 // Identificador do build (canary de cópia; scripts/detectar-copia.md). Em desenvolvimento (sem build) é 'dev'.
 /* global __SINTONIZA_MARCA__ */
 document.documentElement.dataset.sv = typeof __SINTONIZA_MARCA__ === 'string' ? __SINTONIZA_MARCA__ : 'dev';
-import { CONFIG_PADRAO } from './config.js';
+import { CONFIG_PADRAO, canalInfantil } from './config.js';
 import { gradeDoIdioma, chaveCacheGrade, CHAVE_IDIOMA } from './grade-idioma.js'; // item 37: grade por idioma
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { Favoritos } from './favoritos.js';
@@ -398,6 +398,7 @@ async function iniciar() {
   const configAnuncios = carregarConfigAnuncios(config.anuncios); // em paralelo com a grade; falha → desligado
   const app = Boolean(globalThis.Capacitor?.isNativePlatform?.());
   audiencia = criarAudiencia({ endpoint: config.audiencia, idioma, nativo: app, canalAtual: () => estado.atual?.id,
+    modoKids, canalInfantil: (id) => canalInfantil(estado.grade?.canais?.find((c) => c.id === id)), // modo infantil: nada é medido
     plataforma: () => (app ? (raiz.classList.contains('modo-tv') ? 'tv' : 'app') : 'site') });
   player = new Player($('player'), {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },

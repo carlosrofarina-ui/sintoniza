@@ -12,6 +12,7 @@
 Regerar as imagens (Playwright; as telas usam o player oficial do YouTube, então precisa de rede):
 
     node scripts/gerar-play-store.mjs
+    CALMO=1 node scripts/gerar-play-store.mjs   # variante assets/calmo/: player em "Sintonizando…", sem vídeo de terceiros
 
 Conferir os limites de caracteres e se os blocos estão fechados (sem navegador; rode antes de colar no Console):
 

@@ -32,7 +32,9 @@ if (process.argv.includes('--verificar')) {
   }
   process.exit(ruim ? 1 : 0);
 }
-const OUT = `${raiz}docs/play-store/assets/`;
+// CALMO=1: variante sem vídeo de terceiros (o player do YouTube não carrega e fica em "Sintonizando…")
+const CALMO = process.env.CALMO === '1';
+const OUT = `${raiz}docs/play-store/assets/${CALMO ? 'calmo/' : ''}`;
 fs.mkdirSync(OUT, { recursive: true });
 
 async function portaLivre() {
@@ -49,10 +51,11 @@ if (!BASE) {
 const b = await chromium.launch();
 const feitos = [];
 async function tela(nome, url, { vp, dpr, scheme = 'dark', locale = 'pt-BR', passos } = {}) {
-  const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: dpr, colorScheme: scheme, locale, isMobile: dpr > 1, hasTouch: dpr > 1, serviceWorkers: 'block' });
+  const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: dpr, colorScheme: scheme, locale, isMobile: dpr > 1, hasTouch: dpr > 1, serviceWorkers: 'block', bypassCSP: CALMO });
   // a tela de boas-vindas/dicas não aparece para quem "já visitou"
   await ctx.addInitScript(() => { try { localStorage.setItem('sintoniza:visitou', '1'); } catch { /* */ } });
   await ctx.route(/\/api\//, (r) => r.fulfill({ status: 204, body: '' }));
+  if (CALMO) await ctx.route(/youtube(-nocookie)?\.com|ytimg\.com|googlevideo\.com/, (r) => r.abort());
   await ctx.addInitScript(() => addEventListener('message', (e) => {
     try { const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; if (typeof d?.info?.playerState === 'number') window.__ytEstado = d.info.playerState; } catch { /* */ }
   }));
@@ -60,8 +63,10 @@ async function tela(nome, url, { vp, dpr, scheme = 'dark', locale = 'pt-BR', pas
   await p.goto(BASE + url, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('#canal-nome:not(:empty)', { timeout: 30000 }).catch(() => {});
   // player oficial do YouTube: espera o vídeo de fato tocar (sem quadro preto na captura)
-  await p.waitForFunction(() => window.__ytEstado === 1, null, { timeout: 25000 }).catch(() => {});
+  if (!CALMO) await p.waitForFunction(() => window.__ytEstado === 1, null, { timeout: 25000 }).catch(() => {});
   await p.waitForTimeout(vp.width > 1000 ? 9000 : 6000);
+  // calmo: sem vídeo, o player avisa que não carregou; esconde só o aviso (é a tela de "Sintonizando…" que queremos)
+  if (CALMO) await p.addStyleTag({ content: '#aviso, .aviso-player, .aviso { display: none !important; }' });
   if (passos) await passos(p);
   await p.screenshot({ path: `${OUT}${nome}.png` });
   feitos.push(nome);
@@ -112,6 +117,7 @@ async function render(nome, w, h, html) {
   feitos.push(nome);
   await p.close();
 }
+if (CALMO) { await b.close(); srv?.kill(); console.log(`play-store (calmo): ${feitos.length} telas em ${OUT}`); process.exit(0); }
 await render('feature-graphic-1024x500', 1024, 500, arte(1024, 500, 'TV ao vivo com canais do YouTube', 'Zapeie entre canais com programação contínua, guia e modo infantil.', 330));
 await render('feature-graphic-es-1024x500', 1024, 500, arte(1024, 500, 'TV en vivo con canales de YouTube', 'Cambia de canal con programación continua, guía y modo infantil.', 330));
 await render('tv-banner-1280x720', 1280, 720, arte(1280, 720, 'TV ao vivo com canais do YouTube', 'Programação contínua, guia e controle remoto.', 420));

@@ -8,8 +8,8 @@ https://support.google.com/googleplay/android-developer/answer/10787469
 
 | Dado | Quando | Para onde | Guardado como |
 |---|---|---|---|
-| Evento de audiência `{tipo, canal, plataforma, idioma}` (`sintonia`, `tempo_assistido`, `app_aberto`) | uso normal; **nada** com Não rastrear/GPC ligado | nosso coletor (`/api/evento`) | +1 num contador por hora/canal/plataforma/idioma; sem tabela de eventos, sem IP, UA, cookie ou id; apagado após 13 meses |
-| Código de erro do player do YouTube `{tipo: erro, canal, codigo}` | quando um vídeo falha | nosso coletor | contador por canal × código (moderação automática da grade) |
+| Evento de audiência `{tipo, canal, plataforma, idioma}` (`sintonia`, `tempo_assistido`, `app_aberto`) | uso normal; **nada** com Não rastrear/GPC ligado, **nada no modo infantil nem sobre canais infantis** | nosso coletor (`/api/evento`) | +1 num contador por hora/canal/plataforma/idioma; sem tabela de eventos, sem IP, UA, cookie ou id; apagado após 13 meses |
+| Código de erro do player do YouTube `{tipo: erro, canal, codigo}` | quando um vídeo falha (fora do modo infantil e de canais infantis) | nosso coletor | contador por canal × código (moderação automática da grade) |
 | Pedido da grade/config/anúncios (`/data/grade*.json`, `/api/anuncios`) | ao abrir | nosso servidor | não é guardado (sem log de acesso nesses caminhos) |
 | Vídeos | ao assistir | YouTube (player oficial, `youtube-nocookie`) | regido pela política do Google/YouTube |
 
@@ -19,6 +19,9 @@ cada minuto; não é gravado.
 **Fica só no aparelho (não declarar):** favoritos, lembretes e notificações locais, perfis infantis (idade,
 tempo de tela, hora de dormir), canal anterior/último canal, idioma, tema, resumo do widget
 (SharedPreferences), escolha de consentimento de anúncios.
+
+**Modo infantil:** com o modo infantil ligado, o app não envia **nenhum** evento (nem audiência, nem erro do
+player, nem `app_aberto`), e canais infantis nunca são medidos, em qualquer modo (`js/audiencia.js`).
 
 ## Respostas sugeridas
 
