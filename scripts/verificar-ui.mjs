@@ -55,15 +55,16 @@ async function chLivres(p) {
     return (!e || !b.contains(e) || fora) ? [`${s} coberto/cortado por ${e ? e.tagName.toLowerCase() + '.' + [...e.classList].join('.') : 'nada'}`] : [];
   }));
 }
-// trava ativa: CH± clicáveis trocam só entre canais kids (100–102); qualquer outro botão continua inerte
+// trava ativa: CH± clicáveis trocam só entre canais kids (faixa 1xx); qualquer outro botão continua inerte
+// (exceto a sugestão do OSD "sem sinal", dentro do player: ela só leva a outro canal kids)
 async function chNaTrava(p) {
   const prob = [];
   const num = () => p.evaluate(() => Number((document.getElementById('canal-numero').textContent.match(/\d+/) ?? [NaN])[0]));
   const antes = await num();
-  for (let i = 0; i < 4; i++) { await p.click('#ch-mais', { timeout: 3000 }).catch((e) => prob.push('trava: clique em CH+ falhou: ' + e.message.split('\n')[0])); await p.waitForTimeout(300);
-    const n = await num(); if (!(n >= 100 && n <= 102)) prob.push(`trava: CH+ foi para canal não-kids ${n}`); }
-  if (await num() === antes && !prob.length) { /* 4 cliques em 3 canais: deve ter mudado */ prob.push('trava: CH+ não trocou de canal'); }
-  const vivos = await p.evaluate(() => [...document.querySelectorAll('button')].filter((b) => b.checkVisibility() && !b.closest('[inert]') && !['ch-menos', 'ch-mais', 'trava-kids'].includes(b.id) && !b.classList.contains('trava-conta') && !b.closest('dialog')).map((b) => b.id || b.className));
+  for (let i = 0; i < 3; i++) { await p.click('#ch-mais', { timeout: 3000 }).catch((e) => prob.push('trava: clique em CH+ falhou: ' + e.message.split('\n')[0])); await p.waitForTimeout(300);
+    const n = await num(); if (!(n >= 100 && n <= 199)) prob.push(`trava: CH+ foi para canal não-kids ${n}`); }
+  if (await num() === antes && !prob.length) { /* 3 cliques com ≥ 4 canais kids: não volta ao início, deve ter mudado */ prob.push('trava: CH+ não trocou de canal'); }
+  const vivos = await p.evaluate(() => [...document.querySelectorAll('button')].filter((b) => b.checkVisibility() && !b.closest('[inert]') && !['ch-menos', 'ch-mais', 'trava-kids'].includes(b.id) && !b.classList.contains('trava-conta') && !b.closest('dialog') && !b.closest('.sem-sinal-osd')).map((b) => b.id || b.className));
   if (vivos.length) prob.push('trava: botões não inertes: ' + vivos.join(', '));
   const st = await p.evaluate(() => document.querySelector('.trava-acoes [role=status]')?.textContent ?? '');
   if (!/Canal \d+/.test(st)) prob.push('trava: troca de canal não anunciada');
@@ -87,7 +88,10 @@ for (const c of casos.filter((x) => !process.env.SO || x.nome.includes(process.e
   const ctx = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, deviceScaleFactor: 1, locale: 'pt-BR' });
   const p = await ctx.newPage();
   const erros = [];
-  p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+  // O iframe do YouTube pede a API compute-pressure, que não delegamos (allow=): o Chrome loga a violação
+  // de Permissions-Policy no documento pai de forma intermitente. É do player de terceiros, não do site.
+  const TERCEIROS = [/^Permissions policy violation: compute-pressure is not allowed in this document\.$/];
+  p.on('console', (m) => { if (m.type() === 'error' && !TERCEIROS.some((r) => r.test(m.text()))) erros.push(m.text()); });
   p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
   await rotear(p, c);
   if (c.aguardar) { await p.goto(c.url).catch(() => {}); await p.waitForSelector(c.aguardar, { timeout: 30000 }).catch(() => erros.push('não apareceu: ' + c.aguardar)); await p.waitForTimeout(500); }

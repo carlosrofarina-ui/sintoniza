@@ -1,0 +1,50 @@
+# Curadoria de canais — item 36 (mais canais 24/7)
+
+Pesquisa em 2026-12-06 com a YouTube Data API v3: canal resolvido por handle/busca e conferido nos dados do
+próprio canal (inscritos, nº de vídeos, `status.madeForKids`); amostra dos **25 últimos uploads** de cada canal
+em `videos.list` (`status.embeddable`, `madeForKids`, data). A moderação existente (`data/moderacao.json`) vale
+para todos; os infantis passam também pelo filtro kids (exige `madeForKids`, ≤ 60 min, coletâneas só das fontes
+liberadas).
+
+| Nome | ID do canal | URL | Categoria | Nº (canal Sintoniza) | Idioma | 24/7 | Embed (amostra) | Por que é oficial/confiável |
+|---|---|---|---|---|---|---|---|---|
+| CoComelon em Português | UC7G8k15G_FOFQ0hlyj_R7_w | https://www.youtube.com/@cocomelonbr | kids | 103 Desenhos & Canções | pt | acervo grande (1,4 mil vídeos) | 25/25, madeForKids 25/25 | canal oficial PT-BR da marca (Moonbug), 4,4 mi inscritos |
+| Blippi em Português | UCiciNcI9sVSqn3YsGmG3PQQ | https://www.youtube.com/@BlippiPortugues | kids | 103 | pt | acervo grande (1 mil) | 25/25, MFK 25/25 | oficial PT da marca (Moonbug), educativo, 4,6 mi |
+| Little Baby Bum em Português | UCbcL7DLAdd6beWdh2GAnqmA | https://www.youtube.com/@littlebabybumbrasil | kids | 103 | pt | acervo grande (1,9 mil) | 25/25, MFK 25/25 | oficial PT (Moonbug), 3,9 mi |
+| Discovery Kids Brasil | UCb7mSDa6UVj6ZEbvpd8_iyg | https://www.youtube.com/@discoverykidsbr | kids | 103 | pt | acervo grande (4,6 mil) | 25/25, MFK 25/25 | canal oficial da emissora no Brasil, 5,4 mi |
+| Bluey Português Brasil | UCxTmdyNdj-s9t79UjVdLT_g | https://www.youtube.com/@blueyportuguesbrasil-canal | kids | 103 | pt | acervo (739) | 25/25, MFK 25/25 | "Canal Oficial" da BBC Studios/Ludo para o Brasil, 4,3 mi |
+| National Geographic Brasil | UCFupUY6CNLg5Z7U7u4oEb5w | https://www.youtube.com/@natgeobrasil | ciência (documentários) | 305 Documentários | pt | acervo (741) | 25/25 | canal oficial da Nat Geo no Brasil, 939 mil |
+| Canal Futura | UC2mmP8ysfyko40KSn90x6Og | https://www.youtube.com/@canalfuturaorgbr | ciência (documentários) | 305 | pt | acervo enorme (13,6 mil) | 25/25 | canal oficial da TV educativa (Fundação Roberto Marinho), 1 mi |
+| Discovery Brasil | UCt6iLNEJT6v9VHm9hQ04W6g | https://www.youtube.com/@discoverybr | ciência (documentários) | 305 | pt | acervo (6,6 mil) | 25/25 (as lives do canal ficam fora: a grade usa só vídeos não-live) | canal oficial da Discovery no Brasil, 4,8 mi |
+| Free Documentary - History | UCsgPO6cNV0wBG-Og3bUZoFA | https://www.youtube.com/@FreeDocumentaryHistory | ciência (história) | 303 História do Mundo | en | acervo (432 docs longos) | 25/25 | canal oficial da distribuidora (mesma rede do Free Documentary Nature já na grade), 1,1 mi |
+| Tastemade Brasil | UC-ddSPJhtaBX8Nf6DK2RFIg | https://www.youtube.com/@TastemadeBR | culinária | 501 Receitas do Dia | pt | acervo (3,4 mil) | 25/25 | canal oficial da Tastemade no Brasil, 1,4 mi |
+| TudoGostoso | UCBuP6FLScLbgTEUWP0wmI3A | https://www.youtube.com/@tudogostoso | culinária | 501 | pt | acervo (3,1 mil) | 25/25 | canal oficial do maior site de receitas do Brasil, 1 mi |
+| Mohamad Hindi | UC92stP3p40WmY-6-8X14zbQ | https://www.youtube.com/@mohindi | culinária | 501 | pt | acervo (1,7 mil) | 25/25 | canal do próprio chef (conteúdo autoral), 3,2 mi |
+| Cafe Music BGM channel | UCJhjE7wbdYAae1G25m0tHAA | https://www.youtube.com/@cafemusicbgmchannel | música (live) | 404 Café Jazz 24h | instrumental | **sim** — "Relaxing Jazz Piano Radio" ao vivo desde 2019-01-15 (e "Rainy Jazz… Bossa Nova Radio", idem) | live embeddable=true | selo que produz a própria música; já era fonte do 400 (uploads); a live tem histórico de 7 anos |
+| _(reuso)_ Chillhop Music e Lofi Girl | UCOxqgCwgOqC2lMqC5PYz_Dg, UCSJ4gkVC6NrvII8umztf0Ow | — | música | 405 | instrumental | uploads | já vetados (402/400) | selos oficiais já na grade; completam 24 h no 405 |
+| NoCopyrightSounds | UC_aEa8K-EOJ3D6gOs7HcyNg | https://www.youtube.com/@NoCopyrightSounds | música (livre de direitos) | 405 Música Livre | instrumental/en | acervo (2,2 mil) | 25/25 | selo oficial de música livre para criadores, 34 mi |
+| StreamBeats by Harris Heller | UCQ6hCusHlsIDXqoTbbTHSUQ | https://www.youtube.com/@streambeatsbyharrisheller | música (livre de direitos) | 405 | instrumental | acervo (mixes longos; último upload 2026-04) | 25/25 | canal oficial do projeto StreamBeats (música livre para streamers) |
+| Biscoito Fino | UC0MFq331Z7_CoSFimP84Mbw | https://www.youtube.com/@biscoitofino | música (MPB) | 406 Brasilidades (MPB) | pt | acervo enorme (9,5 mil) | 25/25 | canal oficial da gravadora de MPB (Chico Buarque, Maria Bethânia…), 1,3 mi |
+
+**15 fontes novas** (Cafe Music BGM já era fonte; aqui vira também o canal live 404).
+
+## Descartados
+
+- **Vila Sésamo** (@vila_sesamo, oficial, embed 25/25): nenhum vídeo passou no filtro kids na montagem (acervo recente de
+  vídeos longos); fica para quando houver episódios curtos.
+
+- **Masha e o Urso** (@mashaurso, oficial Animaccord): quase todo o acervo recente são coletâneas de 1 h+; o filtro kids
+  (≤ 60 min) não deixa nada, e liberar coletâneas lotaria o canal 103 com poucos vídeos longos. Fica para depois.
+
+- **Smithsonian Channel** (oficial, mas sem upload desde 2024-06): não atende "ativo".
+- **Lives "24/7 jazz/bossa" achadas na busca** (Velvet Cat Jazz, Aube Atelier, The Sunday Parlor, Duskwell, Lofi Brasil,
+  Golden Bossa Nova…): canais anônimos/recentes, sem dono identificável do conteúdo (provável música gerada ou
+  covers sem licença clara). Fora pelo critério "canal oficial do dono do conteúdo".
+- **TV Cultura**: oficial, mas o acervo mistura jornalismo e política; fora do perfil de canal temático.
+- NCS e StreamBeats **não** estavam ao vivo na checagem (`search eventType=live` vazio): entram por acervo, não como live.
+
+## Como foi checado (reproduzível)
+
+`channels.list` (`forHandle`/`id`), `search.list type=channel` só quando o handle era ambíguo (cota: 100/unidade),
+`playlistItems.list` + `videos.list` em lote (1 unidade cada), `search.list eventType=live` só para as lives.
+Total gasto ≈ 2 mil unidades (curadoria + montagem só dos canais alterados). A chave nunca é impressa nem versionada.

@@ -11,7 +11,7 @@ export const CARTOES_CAA = [
 ];
 
 /** Modo kids: só os canais infantis 100–102, nunca um canal +14. */
-export const filtrarCanaisKids = (canais) => canais.filter((c) => c.kids === true && c.numero >= 100 && c.numero <= 102 && c.classificacao !== '14');
+export const filtrarCanaisKids = (canais) => canais.filter((c) => c.kids === true && c.numero >= 100 && c.numero <= 199 && c.classificacao !== '14');
 
 export function novoDesafio(rand = Math.random) {
   return { a: 2 + Math.floor(rand() * 7), b: 2 + Math.floor(rand() * 7) };

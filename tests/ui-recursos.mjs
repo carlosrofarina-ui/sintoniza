@@ -66,10 +66,15 @@ await cenario('ambiente-ocioso', '?canal=lofi', { width: 1440, height: 900 }, 'd
 });
 await cenario('lembretes', '', { width: 1440, height: 900 }, 'dark', async (p) => {
   await p.evaluate(() => localStorage.clear());
-  await p.locator('.bloco.futuro').first().click();
-  await p.locator('.rec-lembrar').click(); await p.waitForTimeout(400);
+  // bloco que começa daqui a ≥ 10 min (o 1º futuro pode virar "atual" no meio do teste) e espera por estado, não por tempo
+  const col = await p.evaluate(() => [...document.querySelectorAll('.bloco.futuro:not(.live)')].map((e) => Number(e.dataset.col))
+    .filter((c) => c > Date.now() + 10 * 60_000).sort((x, y) => x - y)[0]);
+  await p.locator(`.bloco.futuro[data-col="${col}"]`).first().click();
+  await p.locator('.rec-lembrar').click();
+  await p.waitForFunction(() => document.querySelector('.rec-lembrar')?.getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => {});
   relatar('lembrar-me', await p.locator('.rec-lembrar').getAttribute('aria-pressed'), (await p.locator('.rec-lembrar').getAttribute('aria-pressed')) === 'true');
-  await p.locator('.rec-botoes [aria-haspopup=dialog]').click(); await p.waitForTimeout(300);
+  await p.locator('.rec-botoes [aria-haspopup=dialog]').click();
+  await p.locator('.rec-lembretes li .botao').first().waitFor({ timeout: 5000 }).catch(() => {});
   relatar('lista', `${await p.locator('.rec-lembretes li').count()} item`, (await p.locator('.rec-lembretes li .botao').count()) === 1);
 });
 await cenario('kids-sem-recursos', '?modo=kids', { width: 1280, height: 900 }, 'light', async (p) => {

@@ -61,5 +61,5 @@ test('trava: ciclo de CH± fica só nos canais kids (nunca +14 nem não-kids)', 
   const lista = filtrarCanaisKids(canais);
   let i = 0; const vistos = new Set();
   for (let n = 0; n < 7; n++) { i = (i + 1 + lista.length) % lista.length; vistos.add(lista[i]); }
-  assert.ok([...vistos].every((c) => c.kids && c.classificacao !== '14' && c.numero >= 100 && c.numero <= 102));
+  assert.ok([...vistos].every((c) => c.kids && c.classificacao !== '14' && c.numero >= 100 && c.numero <= 199));
 });
