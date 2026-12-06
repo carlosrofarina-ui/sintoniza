@@ -1,0 +1,15 @@
+/* recurso:fav-aviso — chave "Avisar quando começar um programa nos meus favoritos" (só no app Android).
+   Fica no guia, logo abaixo dos filtros (perto do filtro Favoritos). Nunca sobre o player. */
+.fav-aviso { margin: 0 1rem .75rem; padding: .6rem .85rem; border: 1px solid var(--borda); border-radius: var(--r-1);
+  background: var(--superficie); display: grid; gap: .2rem; max-width: 40rem; }
+.fav-aviso-rotulo { display: flex; align-items: center; gap: .75rem; min-height: 44px; cursor: pointer; font-weight: 600; }
+.fav-aviso-chave { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 2.75rem; height: 1.5rem; margin: 0;
+  border-radius: 999px; border: 1px solid var(--borda-forte); background: var(--superficie-2); cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease; }
+.fav-aviso-chave::after { content: ""; position: absolute; top: 50%; left: .2rem; width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: var(--texto-2); transform: translateY(-50%); transition: transform .2s ease, background-color .2s ease; }
+.fav-aviso-chave:checked { background: var(--sinal); border-color: var(--sinal); }
+.fav-aviso-chave:checked::after { background: var(--sobre-sinal); transform: translate(1.2rem, -50%); }
+.fav-aviso-chave:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.fav-aviso-nota { margin: 0 0 0 3.5rem; color: var(--texto-2); font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .fav-aviso-chave, .fav-aviso-chave::after { transition: none; } }

@@ -6,6 +6,7 @@ import { criarLembretesNativos } from './lembretes-nativos.js';
 import { ligarVoltar } from './voltar.js';
 import { ligarLinks } from './links.js';
 import { criarTravaTela } from './trava-tela.js';
+import { criarAvisosFavoritos } from './favoritos-nativos.js';
 
 import { ehNativo, plugin } from './cap.js';
 
@@ -28,5 +29,6 @@ export function montarNativo({ t, sintonizar, canais, cap = globalThis.Capacitor
     /** Fábrica para js/recursos/lembretes.js (que tem o seu próprio t, dos dicionários de recursos). */
     lembretes: (tRec) => criarLembretesNativos(plugin('LocalNotifications', cap), { t: tRec, sintonizar }),
     travaTela,
+    favoritos: criarAvisosFavoritos(plugin('LocalNotifications', cap), { t, sintonizar, canais }),
   };
 }

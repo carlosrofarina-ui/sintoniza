@@ -89,7 +89,8 @@ test('lembretes: navegador no-op; app cancela os antigos, agenda e abre o canal 
   assert.deepEqual(ln.chamadas.map((c) => c[0]), ['requestPermissions', 'schedule', 'cancel']);
   assert.deepEqual(ln.chamadas[2][1], { notifications: [{ id: idNotificacao('k@9') }] });
   ln.ouvintes.localNotificationActionPerformed({ notification: { extra: { canalId: 'k' } } });
-  assert.deepEqual(abertos, ['k']);
+  ln.ouvintes.localNotificationActionPerformed({ notification: { extra: { tipo: 'favorito', canalId: 'z' } } });
+  assert.deepEqual(abertos, ['k'], 'aviso de favorito não é tratado aqui');
 });
 
 const canais = [{ id: 'kids', numero: 100 }, { id: 'cantigas', numero: 102 }];

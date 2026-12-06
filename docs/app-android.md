@@ -179,3 +179,16 @@ debug do CI.
 - **Publicação do site:** `deploy/publicar.sh` lê a lista do que não é site de
   `deploy/rsync-excluir.txt` (app, plugins, package*, README, `_headers` e outros). Esse é o único
   lugar dessa lista, coberto por `scripts/test_publicar.py`.
+## Continuar de onde parou e aviso de favoritos
+
+- **Continuar de onde parou** (site e app, `js/continuar.js`): guarda só o id do último canal
+  (`sintoniza:ultimoCanal`). Ao abrir: deep link (`?canal=` / `sintoniza://canal/…`) > `?tv=1` (abre no padrão) >
+  último canal > 1º canal. No modo kids só retoma canal kids; canal que saiu da grade cai no padrão. Mostra
+  "Voltando ao Canal N — Nome" na linha de aviso abaixo do player (nada sobre o iframe).
+- **Aviso de favoritos** (só no app, opt-in, `js/nativo/favoritos-nativos.js`): chave no guia, abaixo dos filtros,
+  desligada por padrão; `POST_NOTIFICATIONS` só é pedida ao ligar. Ao abrir/voltar ao app e ao mudar favoritos,
+  cancela os avisos de favorito pendentes e agenda os próximos inícios de programa (24 h; até 20; 1 por canal a
+  cada 3 h; nada entre 22h e 8h; nunca canais kids nem modo kids; canais em live ficam de fora). Ids estáveis:
+  sem duplicar. Toque abre o canal pelo mesmo caminho dos deep links (`links.js`). No navegador a chave não aparece.
+- Testes: `tests/continuar.test.mjs` (regras), `tests/ui-continuar.mjs` (Playwright, app simulado),
+  smoke do emulador passo f (pendentes do tipo `favorito` + `dumpsys alarm`).

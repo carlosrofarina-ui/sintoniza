@@ -40,7 +40,8 @@
     "canalFalhou": "Nenhum vídeo do canal {numero} {nome} pode ser exibido agora.",
     "sugerir": "Ir para o canal {numero} {nome}",
     "cinema": "Modo cinema",
-    "cinemaSair": "Sair do modo cinema"
+    "cinemaSair": "Sair do modo cinema",
+    "voltando": "Voltando ao Canal {numero} — {nome}"
   },
   "dial": {
     "rotulo": "Escolher canal"
@@ -241,5 +242,14 @@
     "fechar": "Fechar compartilhar",
     "mensagem": "📺 Tô assistindo *{programa}* no Canal {numero} {nome} do Sintoniza Play, ao vivo agora. Vem ver: {link}",
     "mensagemSemPrograma": "📺 Tô assistindo o Canal {numero} {nome} do Sintoniza Play, ao vivo agora. Vem ver: {link}"
+  },
+  "favAviso": {
+    "chave": "Avisar quando começar um programa nos meus favoritos",
+    "nota": "Até 20 avisos por dia, no máximo 1 por canal a cada 3 horas e nenhum entre 22h e 8h.",
+    "titulo": "Começou no Canal {numero} — {nome}",
+    "corpo": "{titulo}. Toque para assistir.",
+    "ligado": "Avisos dos favoritos ligados",
+    "desligado": "Avisos dos favoritos desligados",
+    "semPermissao": "Sem permissão de notificação: ative nas configurações do Android para receber os avisos."
   }
 }

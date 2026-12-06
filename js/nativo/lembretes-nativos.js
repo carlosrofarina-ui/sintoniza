@@ -25,8 +25,9 @@ export function criarLembretesNativos(ln, { t, sintonizar }) {
   if (!ln) return { ativo: false, sincronizar: async () => {}, pedirPermissao: async () => false };
   let agendados = [];
   ln.addListener?.('localNotificationActionPerformed', (a) => {
-    const id = a?.notification?.extra?.canalId;
-    if (id) sintonizar(id);
+    const extra = a?.notification?.extra;
+    if (extra?.tipo === 'favorito') return; // avisos de favorito: js/nativo/favoritos-nativos.js
+    if (extra?.canalId) sintonizar(extra.canalId);
   });
   return {
     ativo: true,

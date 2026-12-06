@@ -41,7 +41,8 @@
     "canalFalhou": "Ningún video del canal {numero} {nome} se puede mostrar ahora.",
     "sugerir": "Ir al canal {numero} {nome}",
     "cinema": "Modo cine",
-    "cinemaSair": "Salir del modo cine"
+    "cinemaSair": "Salir del modo cine",
+    "voltando": "Volviendo al Canal {numero} — {nome}"
   },
   "dial": {
     "rotulo": ""
@@ -242,5 +243,14 @@
     "fechar": "Cerrar compartir",
     "mensagem": "📺 Estoy viendo *{programa}* en el Canal {numero} {nome} de Sintoniza Play, en vivo ahora. Ven a verlo: {link}",
     "mensagemSemPrograma": "📺 Estoy viendo el Canal {numero} {nome} de Sintoniza Play, en vivo ahora. Ven a verlo: {link}"
+  },
+  "favAviso": {
+    "chave": "Avisarme cuando empiece un programa en mis favoritos",
+    "nota": "Hasta 20 avisos por día, como máximo 1 por canal cada 3 horas y ninguno entre las 22 h y las 8 h.",
+    "titulo": "Empezó en el Canal {numero} — {nome}",
+    "corpo": "{titulo}. Toca para verlo.",
+    "ligado": "Avisos de favoritos activados",
+    "desligado": "Avisos de favoritos desactivados",
+    "semPermissao": "Sin permiso de notificaciones: actívalo en los ajustes de Android para recibir los avisos."
   }
 }
