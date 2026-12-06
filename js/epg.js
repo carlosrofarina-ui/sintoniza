@@ -69,7 +69,9 @@ export class GuiaGrade {
     this.render(true);
     const vis = this.rolagem.clientWidth - this.largCanais;
     const recuo = this.centralizarAgora ? vis / 2 : Math.min(30 * this.pxPorMin, this.rolagem.clientWidth * 0.15); // recurso:app-tv: TV centraliza
-    const x = ((alvo - d.inicioMs) / MIN) * this.pxPorMin - recuo;
+    let x = ((alvo - d.inicioMs) / MIN) * this.pxPorMin - recuo;
+    // fora da TV: a borda esquerda cai numa marca de 30 min, para a régua nunca começar com a hora cortada ("00")
+    if (!this.centralizarAgora) x = Math.floor(x / (30 * this.pxPorMin)) * 30 * this.pxPorMin;
     this.rolagem.scrollTo({ left: Math.max(0, x), behavior: suave && !movimentoReduzido() ? 'smooth' : 'auto' });
     this.render(true);
   }

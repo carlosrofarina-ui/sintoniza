@@ -28,3 +28,16 @@
 
 /* 5. Desktop: título do programa na barra sem cortar cedo (a barra tem espaço; o título ocupa o que sobra). */
 @media (min-width: 700px) { .barra-ep { max-width: none; } }
+
+/* 6. Guia no celular: categorias numa linha e navegação (±30 min, Agora, dias) em outra, com rolagem
+      horizontal e snap, em vez de 3–4 linhas de botões. O foco por teclado rola o botão para a vista. */
+@media (max-width: 699px) {
+  :root:not(.modo-tv) .filtros, :root:not(.modo-tv) .guia-nav {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem; scrollbar-width: none; padding-block: 4px; /* espaço para o anel de foco */ }
+  :root:not(.modo-tv) .filtros::-webkit-scrollbar, :root:not(.modo-tv) .guia-nav::-webkit-scrollbar { display: none; }
+  :root:not(.modo-tv) .filtros > *, :root:not(.modo-tv) .guia-tempo > *, :root:not(.modo-tv) .guia-dias > * { flex: none; scroll-snap-align: start; }
+  :root:not(.modo-tv) .guia-nav { justify-content: flex-start; gap: .35rem; }
+  :root:not(.modo-tv) .guia-tempo, :root:not(.modo-tv) .guia-dias { flex-wrap: nowrap; flex: none; }
+  :root:not(.modo-tv) .filtros .botao, :root:not(.modo-tv) .aba-dia, :root:not(.modo-tv) .guia-tempo .botao { white-space: nowrap; }
+}
