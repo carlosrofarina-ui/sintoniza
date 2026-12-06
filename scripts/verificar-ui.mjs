@@ -3,6 +3,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { sobreposicoes } from './player-limpo.mjs';
+import { esperarTransicoes } from './axe-estavel.mjs';
 const axe = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const OUT = process.env.SHOTS ?? 'shots';
 const base = process.env.BASE ?? 'http://localhost:8080/';
@@ -109,6 +110,7 @@ for (const c of casos.filter((x) => !process.env.SO || x.nome.includes(process.e
   if (c.conferir) sob.push(...await c.conferir(pa)); // recurso:ch-faixa: CH± visíveis e clicáveis (também durante OSD/aviso)
   if (c.conferirApos) { await pa.waitForTimeout(c.conferirApos); sob.push(...await sobreposicoes(pa)); }
   await pa.addScriptTag({ content: axe });
+  await esperarTransicoes(pa); // axe no estado final (scripts/axe-estavel.mjs)
   const r = await pa.evaluate(async () => { const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }); return r.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.length} — ${v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(', ')}`); }).catch(e => ['axe erro: ' + e.message]);
   const csp = erros.filter(e => /Content Security Policy|CSP/i.test(e));
   console.log(`\n## ${c.nome}\naxe: ${r.length ? r.join('\n  ') : 'sem violações'}\nconsole errors: ${erros.length ? erros.join('\n  ') : 'nenhum'}\nCSP: ${csp.length}\nsobre o player do YouTube: ${sob.length ? sob.join(', ') : 'nada'}`);

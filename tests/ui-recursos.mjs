@@ -2,6 +2,7 @@
 // Uso: BASE=http://localhost:8080/ SHOTS=/caminho node tests/ui-recursos.mjs
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { esperarTransicoes } from '../scripts/axe-estavel.mjs';
 const axeSrc = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const BASE = process.env.BASE ?? 'http://localhost:8080/';
 const OUT = process.env.SHOTS ?? 'shots';
@@ -12,6 +13,7 @@ const relatar = (nome, msg, ok) => { console.log(`${ok ? 'ok  ' : 'FALHA'} ${nom
 
 async function axe(p, nome) {
   await p.addScriptTag({ content: axeSrc });
+  await esperarTransicoes(p); // axe no estado final (scripts/axe-estavel.mjs)
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], exclude: [['iframe']] }))
     .violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`));
   relatar(nome, v.length ? v.join(' | ') : 'axe 0 violações', !v.length);
@@ -77,6 +79,19 @@ await cenario('lembretes', '', { width: 1440, height: 900 }, 'dark', async (p) =
   await p.locator('.rec-lembretes li .botao').first().waitFor({ timeout: 5000 }).catch(() => {});
   relatar('lista', `${await p.locator('.rec-lembretes li').count()} item`, (await p.locator('.rec-lembretes li .botao').count()) === 1);
 });
+// Regressão do job dist (main 8cba4d8): o rodapé [data-revelar] sobe de opacidade ao entrar na tela; axe no meio
+// da transição acusava color-contrast falso. Rola até ele (dispara a revelação) e audita logo depois da espera.
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', bypassCSP: true });
+  const p = await ctx.newPage(); await p.goto(BASE, { waitUntil: 'networkidle' }).catch(() => {}); await p.waitForTimeout(1500);
+  await p.evaluate(() => document.querySelector('.rodape').scrollIntoView({ block: 'end' }));
+  await esperarTransicoes(p);
+  await p.addScriptTag({ content: axeSrc });
+  const r = await p.evaluate(async () => ({ opacidade: getComputedStyle(document.querySelector('.rodape')).opacity,
+    v: (await axe.run('.rodape', { runOnly: ['wcag2aa'] })).violations.map((x) => x.id) }));
+  relatar('rodapé revelado: axe no estado final', `opacidade ${r.opacidade}, ${r.v.join(',') || '0 violações'}`, r.opacidade === '1' && !r.v.length);
+  await ctx.close();
+}
 await cenario('kids-sem-recursos', '?modo=kids', { width: 1280, height: 900 }, 'light', async (p) => {
   relatar('kids sem recursos', 'nenhum botão/painel', !(await p.locator('.rec-botoes, .rec-foco').count()));
 });
