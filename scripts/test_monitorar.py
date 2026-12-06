@@ -169,6 +169,20 @@ class Atualizar(unittest.TestCase):
         self.assertEqual(api.cota, 3)  # channels + playlistItems + videos
         self.assertLessEqual(sum(e["duracao"] for e in eps), 24 * 3600 * 1.1 + 3600)
 
+    def test_incremental_com_fonte_por_playlist_le_a_playlist(self):
+        g = grade_base()
+        g["canais"][0]["fontes"] = [{"nome": "A", "channelId": "UC1", "playlistId": "PLdoc"}]
+        fontes = {"epoca": EPOCA, "categorias": g["categorias"], "canais": [
+            {"id": "lofi", "numero": 400, "nome": "Lo-fi", "categoria": "musica",
+             "fontes": [{"nome": "A", "channelId": "UC1", "playlistId": "PLdoc"}]}]}
+        vids = {"NOVO0000001": video("NOVO0000001", dur="PT1H")}
+        http = FakeHttp(vids, {"UC1"}, {"PLdoc": ["NOVO0000001", "v0000000000"]})
+        api = m.mg.Api("k", http)
+        nova = m.atualizar(g, fontes, api, "2026-12-05")
+        self.assertEqual(nova["canais"][0]["episodios"][0]["videoId"], "NOVO0000001")
+        self.assertEqual(nova["canais"][0]["fontes"][0]["playlistId"], "PLdoc")
+        self.assertEqual(api.cota, 2)  # playlistItems + videos, sem channels
+
 
 class Main(unittest.TestCase):
     def test_falha_da_api_mantem_a_grade(self):

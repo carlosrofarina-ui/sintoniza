@@ -16563,6 +16563,450 @@
     }
    ],
    "classificacao": "livre"
+  },
+  {
+   "id": "mexico-es",
+   "numero": 302,
+   "nome": "México Documental",
+   "categoria": "ciencia",
+   "idioma": "es",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Canal 22 · Tratos y retratos 1994",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "playlistId": "PLHXFQrHFFd_XTZiJHTdePgEnUH0I3Qk90"
+    },
+    {
+     "nome": "TV UNAM · Nuestro Golfo de México",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDtZ1NfpMlAMImDD0dbVY6Xq"
+    },
+    {
+     "nome": "Canal 22 · Ancestras",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "playlistId": "PLHXFQrHFFd_XvyRbSBPZ18I-P-e0xBJCg"
+    },
+    {
+     "nome": "TV UNAM · A la conquista del sabor",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDug6yN6M5b5OtV_nHf7Ntiu"
+    },
+    {
+     "nome": "Canal 22 · Tratos y retratos 1995",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "playlistId": "PLHXFQrHFFd_WEN8uOL7ilpJyWhCbF3BxX"
+    },
+    {
+     "nome": "TV UNAM · Tesoros y secretos del Barrio Universitario",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDuIBw5bQ-GF8TaX6eouIuJS"
+    },
+    {
+     "nome": "TV UNAM · Pensar los Museos",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "playlistId": "PLLYD2qbK_hDsXxTiK-7UB_vovWVj9iFdn"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "aTqQz4nh368",
+     "titulo": "Tratos y retratos | Temporada 1994 | Antonio Seguí",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1861,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "P9l6xwYQlRI",
+     "titulo": "Nuestro Golfo de México Capítulo 13",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1939,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_AMVtDxyYCc",
+     "titulo": "Ancestras Capítulo 7: Malintzin, mujer palabra",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 5197,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "u_LA-xE1zEY",
+     "titulo": "A la conquista del sabor: Tehuixtla",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1819,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gN0Pnc9j5-c",
+     "titulo": "Tratos y retratos | Temporada 1995 | Ben Okri Parte 2",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1822,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "X-JQMUvGONw",
+     "titulo": "Tesosros y secretos del Barrio Universitario  Palacio de la Autonomía",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1554,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9rvd0hSZWlE",
+     "titulo": "Pensar los Museos I Capítulo 7: Los museos: la sostenibilidad y la Agenda 2030",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1728,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4ag3UqtgPUM",
+     "titulo": "Tratos y retratos | Temporada 1994 | Juan Villoro",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1608,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DG7CYNPrOfw",
+     "titulo": "Nuestro Golfo de México Capítulo 12",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1766,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IW5u8czXTC4",
+     "titulo": "Ancestras Capítulo 6: Eréndira, Princesa Purépecha",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 4669,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dsxIm0z3AAI",
+     "titulo": "A la conquista del sabor: Xochitepec",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1426,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0s19pozXY_k",
+     "titulo": "Tratos y retratos | Temporada 1995 | Ben Okri Parte 1",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1762,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oRzZTw9aTY4",
+     "titulo": "Tesoros y secretos del Barrio Universitario | Palacio de Medicina",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1656,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kRGEY5r0v4A",
+     "titulo": "Pensar los Museos I Capítulo 6 Los museos universitarios de arte",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1682,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LAzi52rgcZY",
+     "titulo": "Tratos y retratos | Temporada 1994 | Carmen Boullosa",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1917,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0_rE5iASdxc",
+     "titulo": "Nuestro Golfo de México Capítulo 11",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1753,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "noU1sFr_X9Q",
+     "titulo": "Ancestras Capítulo 5: La Reina Roja de Palenque",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 3187,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K4ReaQvIMDM",
+     "titulo": "A la conquista del sabor: Jiutepec \"En el cerro de las piedras preciosas\"",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 2058,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hC610XS7iBU",
+     "titulo": "Tratos y retratos | Temporada 1995 | Sergio de Castro",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1833,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gzBOx-kZpKI",
+     "titulo": "Tesoros y secretos del Barrio Universitasrio  Casa de los Mascarones",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1644,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rF_S3ahqzRw",
+     "titulo": "Pensar los Museos I Capítulo 5: Retos y perspectivas de la gestión contemporánea de los museos",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1574,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OnzxDW7Rj2k",
+     "titulo": "Tratos y retratos | Temporada 1994 | Emilio Garcia Riera. Parte 2",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1612,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U0N2DBZ41o4",
+     "titulo": "Nuestro Golfo de México Capítulo 10",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1594,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RThRdZjxtBs",
+     "titulo": "Ancestras Capítulo 4: Xiuhtlaltzin",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 3048,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CAkyhs_w7AQ",
+     "titulo": "A la conquista del sabor: Tlaquiltenango",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1560,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DrOnbZiKzoU",
+     "titulo": "Tratos y retratos | Temporada 1995 | Jacobo Borges. Parte 2",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 2159,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ggPnhfAhFxw",
+     "titulo": "Tesoros y secretos del Barrio Univesitario  Museo de las Constituciones",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1478,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "g7fmwAI_ZOY",
+     "titulo": "Pensar en los Museos I Capítulo 4: El contrapunto: educación y estudios de público en los museos",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1841,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rOv3eTMGGvc",
+     "titulo": "Tratos y retratos | Temporada 1994 | Ariel Dorfman parte 2",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1468,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kXUpwvxCitA",
+     "titulo": "Nuestro Golfo de México Capítulo 9",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1509,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LOXbbwYOXM8",
+     "titulo": "Ancestras Capítulo 4: Xiuhtlaltzin",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 2761,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sWIWF-A3fYo",
+     "titulo": "A la conquista del sabor: Mazatepec en el cerro del venado",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1743,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yupD8_kT7LE",
+     "titulo": "Tratos y retratos | Temporada 1995 | Ben Okri parte 1",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1763,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pokK6cyjqak",
+     "titulo": "Tesoros y secretos del Barrio Universitario  Palacio de Minería",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1582,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FqeYe0NQjLU",
+     "titulo": "Pensar los Museos | Capítulo 3: La museología aplicada a los museos de ciencias e interactivos",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1683,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y4rxbcpQzWk",
+     "titulo": "Tratos y retratos | Temporada 1994 | Ariel Dorfman parte 1",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1841,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Lfr3ZmG4aMM",
+     "titulo": "Nuestro Golfo de México Capítulo 8",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1526,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kuGCi6ThAac",
+     "titulo": "Ancestras Capítulo 3: La Joven de Amajac",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 3091,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dDwLYAHWbUE",
+     "titulo": "A la conquista del sabor: Mazatepec",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1743,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4YqbCPRyRsw",
+     "titulo": "Tratos y retratos | Temporada 1995 | Antonio Muñoz parte 2",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1470,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4bHfawnBxes",
+     "titulo": "Tesoros y secretos del Barrio Universitario  Museo de Geología",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1654,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J6IlPMn_sWQ",
+     "titulo": "Pensar los Museos | CapÍtulo 2: Los hacedores de la museografía y su institucionalización(1939–2000)",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 1615,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Y8MIb02JmIE",
+     "titulo": "Tratos y retratos | Temporada 1994 | Carlos Saura Parte 2",
+     "canal": "Canal22",
+     "channelId": "UCwFaHK7ir817prgY5Y-qemw",
+     "duracao": 1665,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OLhsb3ywWMQ",
+     "titulo": "Nuestro Golfo de México Capítulo 7",
+     "canal": "TV UNAM",
+     "channelId": "UCrnbT_nd9Dvg87PXefx7pQA",
+     "duracao": 2012,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre"
   }
  ],
  "checadoEm": "2026-12-06T11:55:09Z"

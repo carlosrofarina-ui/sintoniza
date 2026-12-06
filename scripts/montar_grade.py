@@ -5,7 +5,7 @@ Uso:
   YOUTUBE_API_KEY=... python3 scripts/montar_grade.py [--fontes data/fontes.json] [--saida data/grade.json]
   python3 scripts/montar_grade.py --validar data/grade.json   # checagem offline, sem chave
 
-Resolve channelIds, lê a playlist de uploads de cada criador e mantém só vídeos
+Resolve channelIds, lê a playlist de uploads de cada criador (ou a playlistId da fonte) e mantém só vídeos
 públicos, incorporáveis, não-live e com duração >= 60 s, até ~24 h por canal.
 """
 import argparse
@@ -141,6 +141,26 @@ def playlists_de_uploads(ids, api):
     return out
 
 
+def playlist_da_fonte(f, uploads):
+    """Playlist lida para a fonte: a específica (playlistId) ou a de uploads do canal."""
+    if not f.get("channelId"):
+        return None
+    return f.get("playlistId") or uploads.get(f["channelId"])
+
+
+def canais_para_uploads(fontes):
+    """channelIds cujas playlists de uploads precisam ser resolvidas (fontes sem playlistId)."""
+    return list(dict.fromkeys(f["channelId"] for c in fontes["canais"] for f in c["fontes"]
+                              if f.get("channelId") and not f.get("playlistId")))
+
+
+def fonte_publica(f):
+    out = {"nome": f["nome"], "channelId": f["channelId"]}
+    if f.get("playlistId"):
+        out["playlistId"] = f["playlistId"]
+    return out
+
+
 def pagina_do_criador(playlist, api, token=None, mod=None, canal=None):
     """Uma página de uploads: (episódios válidos e permitidos pela moderação, próximo token)."""
     params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
@@ -181,7 +201,7 @@ def videos_kids(fs, uploads, alvo, api, mod, canal, max_paginas=KIDS_MAX_PAGINAS
         if limite_cota is not None and api.cota + 2 > limite_cota:
             break
         i = min(ativos, key=lambda k: (sum(e["duracao"] for e in listas[k]), k))
-        novos, tokens[i] = pagina_do_criador(uploads[fs[i]["channelId"]], api, tokens[i], mod, canal)
+        novos, tokens[i] = pagina_do_criador(playlist_da_fonte(fs[i], uploads), api, tokens[i], mod, canal)
         listas[i] += novos
         paginas[i] += 1
         sem_infantil = paginas[i] >= 2 and not listas[i]  # criador sem nada aproveitável: não insiste
@@ -220,20 +240,20 @@ def cortar(todos, alvo):
 
 def montar_canal(c, uploads, alvo, api, mod=None, limite_cota=None):
     """(canal da grade | None, criadores sem vídeos, motivo)."""
-    fs = [f for f in c["fontes"] if f.get("channelId") in uploads]
+    fs = [f for f in c["fontes"] if playlist_da_fonte(f, uploads)]
     if c.get("kids") and mod and fs:
         listas, _ = videos_kids(fs, uploads, alvo, api, mod, c, max(c.get("paginas", 0), KIDS_MAX_PAGINAS),
                                 limite_cota)
     else:
         paginas = c.get("paginas", MAX_PAGINAS)
-        listas = [videos_do_criador(uploads[f["channelId"]], alvo * 1.2 / len(fs), api, paginas, mod, c)
+        listas = [videos_do_criador(playlist_da_fonte(f, uploads), alvo * 1.2 / len(fs), api, paginas, mod, c)
                   for f in fs]
     sem = [f["nome"] for f, l in zip(fs, listas) if not l]
     eps = cortar(ordenar_kids(listas, c.get("kids")), alvo)
     if not eps:
         return None, sem, "sem fontes resolvidas" if not fs else "sem vídeos válidos"
     canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
-    canal["fontes"] = [{"nome": f["nome"], "channelId": f["channelId"]} for f in fs]
+    canal["fontes"] = [fonte_publica(f) for f in fs]
     canal["episodios"] = eps
     if mod:
         canal["classificacao"] = mod.classificacao_canal(c)
@@ -245,9 +265,7 @@ def montar(fontes, chave, http_get=None, hoje=None, alvo_horas=24, mod=None, lim
     hoje = hoje or datetime.date.today().isoformat()
     alvo = alvo_horas * 3600
     resolvidos, falhas = resolver_canais(fontes, api)
-    cids = list(dict.fromkeys(f["channelId"] for c in fontes["canais"] for f in c["fontes"]
-                              if f.get("channelId")))
-    uploads = playlists_de_uploads(cids, api)
+    uploads = playlists_de_uploads(canais_para_uploads(fontes), api)
     canais, removidos, sem_videos = [], [], []
     # kids por último: a busca funda deles usa só a cota que sobrar até limite_cota
     feitos = {}

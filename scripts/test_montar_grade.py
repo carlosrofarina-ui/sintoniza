@@ -61,8 +61,9 @@ def item(vid, dur="PT10M5S", embeddable=True, canal="UCx", titulo="T", kids=None
 class ApiFalsa:
     """Roteia URLs da API para dados em memória e registra as chamadas."""
 
-    def __init__(self, videos, uploads, busca=None):
+    def __init__(self, videos, uploads, busca=None, playlists=None):
         self.videos = {v["id"]: v for v in videos}
+        self.playlists = playlists or {}  # playlistId específica -> [videoIds]
         self.uploads = uploads  # channelId -> [videoIds]
         self.busca = busca or {}
         self.chamadas = []
@@ -78,8 +79,8 @@ class ApiFalsa:
             return {"items": [{"id": c, "contentDetails": {"relatedPlaylists": {"uploads": "UU" + c[2:]}}}
                               for c in q["id"].split(",") if c in self.uploads]}
         if rota == "playlistItems":
-            canal = "UC" + q["playlistId"][2:]
-            ids = self.uploads.get(canal, [])
+            pl = q["playlistId"]
+            ids = self.playlists[pl] if pl in self.playlists else self.uploads.get("UC" + pl[2:], [])
             ini = int(q.get("pageToken") or 0)
             pag = ids[ini:ini + 50]
             r = {"items": [{"contentDetails": {"videoId": v}} for v in pag]}
@@ -155,6 +156,34 @@ class TestMontagem(unittest.TestCase):
         grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
         self.assertEqual(len(grade["canais"][0]["episodios"]), 1)
         self.assertEqual(api.chamadas.count("videos"), 1)
+
+    def test_fonte_por_playlist_especifica_le_so_a_playlist(self):
+        api = ApiFalsa([item("p1", canal="UCt"), item("p2", canal="UCt"), item("n1", canal="UCt")],
+                       {"UCt": ["n1"]}, playlists={"PLdoc": ["p1", "p2"]})
+        f = self.fontes(fontes=[{"nome": "TV", "channelId": "UCt", "playlistId": "PLdoc"}])
+        grade, rel = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        c = grade["canais"][0]
+        self.assertEqual([e["videoId"] for e in c["episodios"]], ["p1", "p2"])  # nada dos uploads
+        self.assertEqual(c["fontes"], [{"nome": "TV", "channelId": "UCt", "playlistId": "PLdoc"}])
+        self.assertNotIn("channels", api.chamadas)  # sem uploads a resolver: nem channels.list
+        self.assertEqual(rel["cota"], len(api.chamadas))
+
+    def test_mistura_fonte_por_playlist_e_por_uploads(self):
+        api = ApiFalsa([item("p1", canal="UCt"), item("a1", canal="UCa")],
+                       {"UCa": ["a1"], "UCt": ["x"]}, playlists={"PLdoc": ["p1"]})
+        f = self.fontes(fontes=[{"nome": "TV", "channelId": "UCt", "playlistId": "PLdoc"},
+                                {"nome": "A", "channelId": "UCa"}])
+        grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        self.assertEqual([e["videoId"] for e in grade["canais"][0]["episodios"]], ["p1", "a1"])
+        self.assertEqual(grade["canais"][0]["fontes"][1], {"nome": "A", "channelId": "UCa"})
+
+    def test_duas_playlists_do_mesmo_canal(self):
+        api = ApiFalsa([item("p1", canal="UCt"), item("q1", canal="UCt")], {},
+                       playlists={"PL1": ["p1"], "PL2": ["q1"]})
+        f = self.fontes(fontes=[{"nome": "TV a", "channelId": "UCt", "playlistId": "PL1"},
+                                {"nome": "TV b", "channelId": "UCt", "playlistId": "PL2"}])
+        grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        self.assertEqual([e["videoId"] for e in grade["canais"][0]["episodios"]], ["p1", "q1"])
 
     def test_validar_grade(self):
         ok = {"versao": 1, "epoca": "2026-01-01T00:00:00Z", "categorias": [],
