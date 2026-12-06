@@ -1,0 +1,234 @@
+{
+ "epoca": "2026-01-01T00:00:00Z",
+ "categorias": [
+  {
+   "id": "kids"
+  },
+  {
+   "id": "tech"
+  },
+  {
+   "id": "ciencia"
+  },
+  {
+   "id": "musica"
+  },
+  {
+   "id": "culinaria"
+  },
+  {
+   "id": "ambiente"
+  },
+  {
+   "id": "games"
+  },
+  {
+   "id": "esportes"
+  },
+  {
+   "id": "viagem"
+  },
+  {
+   "id": "bemestar"
+  }
+ ],
+ "canais": [
+  {
+   "id": "infantil-es",
+   "numero": 100,
+   "nome": "Canciones Infantiles",
+   "categoria": "kids",
+   "idioma": "es",
+   "kids": true,
+   "fontes": [
+    {
+     "nome": "CoComelon en Español",
+     "channelId": "UCu60hbJGH8nlCSFwfVe_wwA"
+    },
+    {
+     "nome": "Little Baby Bum en Español",
+     "channelId": "UCHicabXz9rUMWLcdMqBtbxQ"
+    },
+    {
+     "nome": "El Reino Infantil",
+     "channelId": "UCK1i2UviaXLUNrZlAFpw_jA"
+    }
+   ]
+  },
+  {
+   "id": "aventuras-es",
+   "numero": 101,
+   "nome": "Aventuras Kids",
+   "categoria": "kids",
+   "idioma": "es",
+   "kids": true,
+   "fontes": [
+    {
+     "nome": "Blippi en Español",
+     "channelId": "UC4YImPQT-_0kCh5joATwyhw"
+    },
+    {
+     "nome": "El Payaso Plim Plim",
+     "channelId": "UCYQo8CdhXD22qfwUBUw591Q"
+    }
+   ]
+  },
+  {
+   "id": "codigo-es",
+   "numero": 200,
+   "nome": "Código y Tecnología",
+   "categoria": "tech",
+   "idioma": "es",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Platzi",
+     "channelId": "UC55-mxUj5Nj3niXFReG44OQ"
+    },
+    {
+     "nome": "EDteam",
+     "channelId": "UCP15FVAA2UL-QOcGhy7-ezA"
+    },
+    {
+     "nome": "HolaMundo",
+     "channelId": "UC4FHiPgS1KXkUMx3dxBUtPg"
+    }
+   ]
+  },
+  {
+   "id": "ciencia-es",
+   "numero": 300,
+   "nome": "Ciencia Curiosa",
+   "categoria": "ciencia",
+   "idioma": "es",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "CuriosaMente",
+     "channelId": "UCX16cLWl6dCjlZMgUBxgGkA"
+    },
+    {
+     "nome": "Canal Encuentro",
+     "channelId": "UC1zLDoKL-eKmd_K7qkUZ-ow"
+    }
+   ]
+  },
+  {
+   "id": "documentales-es",
+   "numero": 301,
+   "nome": "Documentales",
+   "categoria": "ciencia",
+   "idioma": "es",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "DW Documental",
+     "channelId": "UCQ1GpKa15ulyoQuxz7H4rng"
+    },
+    {
+     "nome": "National Geographic Latinoamérica",
+     "channelId": "UCnmlG_YzRYzWzJbW2oDn_ow"
+    }
+   ]
+  },
+  {
+   "id": "lofi-es",
+   "numero": 400,
+   "nome": "Lo-fi 24h",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow"
+    }
+   ],
+   "live": {
+    "nome": "Lofi Girl",
+    "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+    "preferir": "lofi hip hop radio"
+   }
+  },
+  {
+   "id": "tropical-es",
+   "numero": 401,
+   "nome": "Cumbia y Salsa",
+   "categoria": "musica",
+   "idioma": "es",
+   "kids": false,
+   "paginas": 12,
+   "fontes": [
+    {
+     "nome": "Discos Fuentes Edimusica",
+     "channelId": "UCujftLy4DoKZH-E7jttVMAQ"
+    }
+   ]
+  },
+  {
+   "id": "cocina-es",
+   "numero": 500,
+   "nome": "Cocina Latina",
+   "categoria": "culinaria",
+   "idioma": "es",
+   "kids": false,
+   "paginas": 8,
+   "fontes": [
+    {
+     "nome": "Paulina Cocina",
+     "channelId": "UCpNbMDNc_GXApuxL4aHjSsA"
+    },
+    {
+     "nome": "kiwilimón",
+     "channelId": "UC2_z4Qr89l510_kajfPE-iA"
+    },
+    {
+     "nome": "Tastemade Español",
+     "channelId": "UCFVQMp9mG0pklc9yxFCgB1w"
+    }
+   ]
+  },
+  {
+   "id": "viajes-es",
+   "numero": 600,
+   "nome": "Viajes",
+   "categoria": "viagem",
+   "idioma": "es",
+   "kids": false,
+   "paginas": 12,
+   "fontes": [
+    {
+     "nome": "Colombia Travel",
+     "channelId": "UCkrC0S42JiVf3EDFdfW27sg"
+    },
+    {
+     "nome": "Alan por el Mundo",
+     "channelId": "UCTJTpwrK4a-ajXs4-Wry09A"
+    }
+   ]
+  },
+  {
+   "id": "futbol-es",
+   "numero": 700,
+   "nome": "Fútbol",
+   "categoria": "esportes",
+   "idioma": "es",
+   "kids": false,
+   "paginas": 12,
+   "fontes": [
+    {
+     "nome": "River Plate",
+     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg"
+    },
+    {
+     "nome": "Atlético Nacional",
+     "channelId": "UCkrIK625SYrWicaYiLJSXNw"
+    },
+    {
+     "nome": "Liga BBVA MX",
+     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg"
+    }
+   ]
+  }
+ ]
+}

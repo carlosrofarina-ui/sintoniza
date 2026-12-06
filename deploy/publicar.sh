@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Monitora/atualiza a grade e publica o site. Usado pelos timers do systemd (deploy/systemd/).
-#   deploy/publicar.sh monitor     # checagem a cada 6 h (~30 unidades de cota)
-#   deploy/publicar.sh atualizar   # atualização diária: uploads novos (~110 unidades)
+#   deploy/publicar.sh monitor     # checagem a cada 6 h (~30 unidades de cota por grade)
+#   deploy/publicar.sh atualizar   # atualização diária: uploads novos (~110 unidades por grade)
+# Grades: PT (data/fontes.json) e ES (data/fontes-es.json), no mesmo lock e nos mesmos timers.
 # Variáveis (padrões de produção):
 #   SINTONIZA_REPO=/root/sintoniza      checkout que acompanha a main
 #   SINTONIZA_DESTINO=/var/www/sintoniza  pasta servida pelo Caddy
@@ -27,43 +28,64 @@ exec 9>"$ESTADO/.lock"
 if ! flock -w 900 9; then echo "outra execução do Sintoniza ainda está rodando; desistindo" >&2; exit 75; fi
 
 if [[ -f "$ENV_FILE" ]]; then set -a; . "$ENV_FILE"; set +a; fi
+# Uma grade por idioma (item 37): sufixo "" = PT (data/fontes.json → grade.json/status.json) e
+# "-es" = espanhol (data/fontes-es.json → grade-es.json/status-es.json). Moderação compartilhada.
+# Cada grade tem seu próprio hash de entradas no ESTADO; um idioma que falha não impede o outro.
+GRADES=("" "-es")
+
 # Merge com canais novos ou moderação nova vale já na próxima execução (não só no "atualizar" diário):
-# adota a grade do repositório se fontes.json/moderacao.json mudaram desde a última vez
+# adota a grade do repositório se fontes/moderação mudaram desde a última vez
 # ou se a grade do repo foi validada depois da do ESTADO.
-HASH_ENTRADAS="$(cat "$REPO/data/fontes.json" "$REPO/data/moderacao.json" 2>/dev/null | sha256sum | cut -d' ' -f1)"
-adotar=0
-[[ -s "$ESTADO/grade.json" ]] || adotar=1
-[[ "$(cat "$ESTADO/.entradas.sha256" 2>/dev/null)" == "$HASH_ENTRADAS" ]] || adotar=1
-if [[ $adotar -eq 0 ]] && python3 - "$REPO/data/grade.json" "$ESTADO/grade.json" <<'PY'
+adotar_grade() {
+  local suf="$1" fontes="$REPO/data/fontes$1.json" repo_grade="$REPO/data/grade$1.json" est_grade="$ESTADO/grade$1.json"
+  local hash_arq="$ESTADO/.entradas$1.sha256" hash adotar=0
+  hash="$(cat "$fontes" "$REPO/data/moderacao.json" 2>/dev/null | sha256sum | cut -d' ' -f1)"
+  [[ -s "$est_grade" ]] || adotar=1
+  [[ "$(cat "$hash_arq" 2>/dev/null)" == "$hash" ]] || adotar=1
+  if [[ $adotar -eq 0 ]] && python3 - "$repo_grade" "$est_grade" <<'PY'
 import json, sys
 v = lambda p: json.load(open(p, encoding="utf-8")).get("validadoEm", "")
 sys.exit(0 if v(sys.argv[1]) > v(sys.argv[2]) else 1)
 PY
-then adotar=1; fi
-if [[ $adotar -eq 1 ]]; then
-  cp "$REPO/data/grade.json" "$ESTADO/.grade.json.tmp" && mv -f "$ESTADO/.grade.json.tmp" "$ESTADO/grade.json"
-  echo "$HASH_ENTRADAS" > "$ESTADO/.entradas.sha256"
-  echo "grade do repositório adotada (fontes/moderação mudaram ou grade do repo mais nova)"
-fi
+  then adotar=1; fi
+  if [[ $adotar -eq 1 ]]; then
+    cp "$repo_grade" "$est_grade.tmp" && mv -f "$est_grade.tmp" "$est_grade"
+    echo "$hash" > "$hash_arq"
+    echo "grade$suf do repositório adotada (fontes/moderação mudaram ou grade do repo mais nova)"
+  fi
+}
 
 rc=0
-python3 "$REPO/scripts/monitorar.py" "${ARGS[@]}" --grade "$ESTADO/grade.json" --status "$ESTADO/status.json" \
-  --fontes "$REPO/data/fontes.json" || rc=$?
-[[ $rc -ne 0 ]] && echo "monitor terminou com código $rc; publicando a última grade boa" >&2
+for suf in "${GRADES[@]}"; do
+  [[ -f "$REPO/data/fontes$suf.json" ]] || continue
+  adotar_grade "$suf"
+  r=0
+  python3 "$REPO/scripts/monitorar.py" "${ARGS[@]}" --grade "$ESTADO/grade$suf.json" --status "$ESTADO/status$suf.json" \
+    --fontes "$REPO/data/fontes$suf.json" || r=$?
+  if [[ $r -ne 0 ]]; then echo "monitor (grade$suf) terminou com código $r; publicando a última grade boa" >&2; rc=$r; fi
+done
 
 # O que não é site fica em deploy/rsync-excluir.txt (lista única, testada em scripts/test_publicar.py).
 rsync -a --delete --exclude-from "$REPO/deploy/rsync-excluir.txt" "$REPO/" "$DESTINO/"
 # sw.js com versão/casca carimbadas: muda só quando a casca (HTML/JS/CSS/fontes/imagens) muda.
 # O rsync acima não toca em sw.js (evita servir o modelo sem carimbo); escrevemos só no destino, nunca no repositório.
 python3 "$REPO/scripts/carimbar_sw.py" --destino "$DESTINO" --repo "$REPO"
-for f in grade.json status.json; do
-  [[ -s "$ESTADO/$f" ]] || continue
-  cp "$ESTADO/$f" "$DESTINO/data/.$f.tmp" && mv -f "$DESTINO/data/.$f.tmp" "$DESTINO/data/$f"
+for suf in "${GRADES[@]}"; do
+  for f in "grade$suf.json" "status$suf.json"; do
+    [[ -s "$ESTADO/$f" ]] || continue
+    cp "$ESTADO/$f" "$DESTINO/data/.$f.tmp" && mv -f "$DESTINO/data/.$f.tmp" "$DESTINO/data/$f"
+  done
 done
-# Páginas de compartilhar /c/<id>/ (prévia Open Graph do WhatsApp) + metas absolutas da home. Falha não derruba a publicação.
-# Node por caminho absoluto: a unit do systemd não define PATH. URL pública: SINTONIZA_URL_PUBLICA (.env.local) ou o padrão.
+# Páginas de compartilhar /c/<id>/ (PT) e /es/c/<id>/ + /es/ (ES): prévia Open Graph do WhatsApp; metas absolutas da home.
+# Falha não derruba a publicação. Node por caminho absoluto: a unit do systemd não define PATH.
+# URL pública: SINTONIZA_URL_PUBLICA (.env.local) ou o padrão.
+BASE_PUBLICA="${SINTONIZA_URL_PUBLICA:-https://sintoniza.38.49.216.109.sslip.io}"
 /usr/local/bin/node "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
-  --base "${SINTONIZA_URL_PUBLICA:-https://sintoniza.38.49.216.109.sslip.io}" || echo "aviso: páginas de compartilhar não geradas" >&2
+  --base "$BASE_PUBLICA" || echo "aviso: páginas de compartilhar não geradas" >&2
+if [[ -s "$ESTADO/grade-es.json" ]]; then
+  /usr/local/bin/node "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
+    --base "$BASE_PUBLICA" --idioma es || echo "aviso: páginas de compartilhar ES não geradas" >&2
+fi
 chown -R "$DONO" "$DESTINO"
 echo "publicado em $DESTINO ($MODO)"
 exit $rc

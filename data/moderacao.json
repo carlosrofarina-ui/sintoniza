@@ -1,7 +1,13 @@
 {
  "versao": 1,
  "_leiame": "Moderação da grade. Edite com scripts/moderar.py (bloquear/desbloquear/listar). Palavras: comparação sem maiúsculas e sem acentos, por palavra/expressão inteira, no título e na descrição. A lista soTitulo vale só para o título (descrições costumam ter avisos e versões como 'React 18+').",
- "bloqueioVideos": [],
+ "bloqueioVideos": [
+  {
+   "videoId": "qbFZRm514i4",
+   "motivo": "maratona de 10 h (CuriosaTón): domina o canal 300 da grade ES",
+   "em": "2026-12-06"
+  }
+ ],
  "bloqueioPalavras": {
   "todos": [
    "porno",
@@ -48,7 +54,11 @@
    "gilipollas",
    "cabron",
    "adults only",
-   "solo adultos"
+   "solo adultos",
+   "hijueputa",
+   "chinga tu madre",
+   "malparido",
+   "pelotudo"
   ],
   "kids": [
    "merda",
@@ -136,7 +146,17 @@
    "pegadinha",
    "broma pesada",
    "challenge perigoso",
-   "desafio perigoso"
+   "desafio perigoso",
+   "pinche",
+   "chingada",
+   "chingar",
+   "boludo",
+   "gonorrea",
+   "culero",
+   "narco",
+   "narcos",
+   "sicario",
+   "apuesta"
   ],
   "soTitulo": [
    "18+",

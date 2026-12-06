@@ -2,11 +2,11 @@
 // a `reserva` (no app: data/grade.json embutido no APK, ver app/scripts/copiar-site.mjs).
 const CHAVE = 'sintoniza:grade';
 
-const ler = (st) => { try { return JSON.parse(st.getItem(CHAVE)); } catch { return null; } };
+const ler = (st, chave) => { try { return JSON.parse(st.getItem(chave)); } catch { return null; } };
 const etagDe = (r) => r.headers?.get?.('etag') ?? null;
 
-export async function carregarGrade(url, { fetch: f = globalThis.fetch, storage = globalThis.localStorage, reserva = null } = {}) {
-  const salvo = ler(storage);
+export async function carregarGrade(url, { fetch: f = globalThis.fetch, storage = globalThis.localStorage, reserva = null, chave = CHAVE } = {}) {
+  const salvo = ler(storage, chave); // uma entrada por idioma (item 37)
   try {
     if (salvo?.etag) {
       const h = await f(url, { method: 'HEAD', cache: 'no-cache' });
@@ -15,7 +15,7 @@ export async function carregarGrade(url, { fetch: f = globalThis.fetch, storage 
     const r = await f(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const dados = await r.json();
-    try { storage.setItem(CHAVE, JSON.stringify({ etag: etagDe(r), dados })); } catch { /* cota cheia */ }
+    try { storage.setItem(chave, JSON.stringify({ etag: etagDe(r), dados })); } catch { /* cota cheia */ }
     return dados;
   } catch (e) {
     if (salvo?.dados) return salvo.dados;

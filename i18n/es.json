@@ -1,41 +1,40 @@
 {
-  "_status": "esqueleto: textos vazios caem no pt-BR",
   "meta": {
-    "titulo": "",
-    "descricao": ""
+    "titulo": "Sintoniza Play — TV en vivo con canales de YouTube",
+    "descricao": "Canales temáticos con programación continua. Elige un canal y mira lo que está en el aire ahora."
   },
   "nav": {
-    "pular": "",
-    "tema": "",
-    "temaClaro": "",
-    "temaEscuro": "",
-    "kids": "",
-    "idioma": ""
+    "pular": "Saltar a la guía de programación",
+    "tema": "Cambiar entre tema claro y oscuro",
+    "temaClaro": "Usar tema claro",
+    "temaEscuro": "Usar tema oscuro",
+    "kids": "Modo infantil",
+    "idioma": "Idioma"
   },
   "player": {
-    "regiao": "",
-    "aoVivo": "",
-    "sincronizar": "",
-    "sincronizado": "",
+    "regiao": "Canal en el aire",
+    "aoVivo": "En vivo",
+    "sincronizar": "Volver al vivo",
+    "sincronizado": "En el horario de la programación",
     "anterior": "canal anterior",
     "proximo": "siguiente canal",
-    "som": "",
-    "semSom": "",
-    "favoritar": "",
-    "desfavoritar": "",
+    "som": "Activar sonido",
+    "semSom": "Silenciar",
+    "favoritar": "Agregar {canal} a favoritos",
+    "desfavoritar": "Quitar {canal} de favoritos",
     "compartilhar": "Compartir canal",
     "copiado": "Enlace copiado",
-    "restam": "",
-    "aSeguir": "",
-    "por": "",
-    "carregando": "",
-    "erroVideo": "",
-    "erroGrade": "",
-    "canal": "",
-    "legendas": "",
-    "telaCheia": "",
-    "controles": "",
-    "maisControles": "",
+    "restam": "quedan {min} min",
+    "aSeguir": "A continuación, a las {hora}: {titulo}",
+    "por": "de {criador}",
+    "carregando": "Sintonizando…",
+    "erroVideo": "Este video no se puede mostrar aquí. Pasamos al siguiente.",
+    "erroGrade": "No se pudo cargar la programación. Revisa tu conexión y vuelve a cargar la página.",
+    "canal": "Canal {numero}",
+    "legendas": "Subtítulos",
+    "telaCheia": "Pantalla completa",
+    "controles": "Controles del reproductor",
+    "maisControles": "Canal y temporizador",
     "liveSeguir": "Transmisión 24 horas en vivo",
     "liveCaiu": "La transmisión en vivo se cayó. Volviendo a la programación del canal.",
     "canalFalhou": "Ningún video del canal {numero} {nome} se puede mostrar ahora.",
@@ -45,63 +44,63 @@
     "voltando": "Volviendo al Canal {numero} — {nome}"
   },
   "dial": {
-    "rotulo": ""
+    "rotulo": "Elegir canal"
   },
   "timer": {
-    "rotulo": "",
-    "nunca": "",
-    "min": "",
-    "desligada": "",
-    "ativo": ""
+    "rotulo": "Apagar la TV en",
+    "nunca": "No apagar",
+    "min": "{n} min",
+    "desligada": "El temporizador apagó la TV. Elige un canal para volver.",
+    "ativo": "La TV se apaga en {n} min"
   },
   "guia": {
-    "titulo": "",
-    "todos": "",
-    "favoritos": "",
-    "semFavoritos": "",
-    "agora": "",
-    "assistir": "",
-    "filtro": "",
-    "assistirCurto": "",
-    "programacaoDe": "",
-    "agoraAte": "",
-    "hoje": "",
-    "canais": "",
-    "ocultar": "",
-    "mostrar": "",
-    "navTempo": "",
-    "dias": "",
-    "grade": "",
-    "agoraLinha": "",
-    "dicaTeclado": "",
-    "canalRotulo": "",
-    "favorito": "",
-    "sintonizado": "",
+    "titulo": "Guía de programación",
+    "todos": "Todos",
+    "favoritos": "Favoritos",
+    "semFavoritos": "Todavía no tienes canales favoritos. Usa la estrella del reproductor.",
+    "agora": "Ahora",
+    "assistir": "Ver {canal}",
+    "filtro": "Filtrar por categoría",
+    "assistirCurto": "Ver",
+    "programacaoDe": "Programación de {canal}",
+    "agoraAte": "Ahora, hasta las {hora}",
+    "hoje": "Hoy",
+    "canais": "Canales ({n})",
+    "ocultar": "Ocultar guía",
+    "mostrar": "Mostrar guía",
+    "navTempo": "Moverse por el horario",
+    "dias": "Día de la programación",
+    "grade": "Programación por canal y horario",
+    "agoraLinha": "Ahora",
+    "dicaTeclado": "Usa las flechas para moverte. Enter sintoniza el canal o muestra los detalles. F agrega el canal a favoritos.",
+    "canalRotulo": "Canal {numero}, {nome}, {categoria}{idioma}",
+    "favorito": "favorito",
+    "sintonizado": "sintonizado ahora",
     "idioma": {
-      "pt": "",
-      "en": "",
-      "es": ""
+      "pt": "en portugués",
+      "en": "en inglés",
+      "es": "en español"
     },
-    "blocoRotulo": "",
+    "blocoRotulo": "hasta las {fim}, de {criador}. {estado}",
     "estado": {
-      "atual": "",
-      "futuro": "",
-      "passado": ""
+      "atual": "En el aire. Enter para verlo.",
+      "futuro": "A continuación. Enter para ver los detalles.",
+      "passado": "Ya se emitió."
     },
-    "detalheQuando": "",
-    "detalheFuturo": "",
-    "detalhePassado": "",
-    "fecharDetalhe": "",
-    "agoraPassando": "",
-    "voltar": "",
-    "avancar": "",
+    "detalheQuando": "{dia}, de {inicio} a {fim}",
+    "detalheFuturo": "Todavía no empieza. Vuelve a esa hora para verlo.",
+    "detalhePassado": "Este programa ya se emitió.",
+    "fecharDetalhe": "Cerrar detalles",
+    "agoraPassando": "Ahora en el canal {numero}, {nome}: {titulo}",
+    "voltar": "Atrás",
+    "avancar": "Adelante",
     "aoVivo24": "24h en vivo"
   },
   "categorias": {
-    "kids": "",
-    "tech": "",
-    "ciencia": "",
-    "musica": "",
+    "kids": "Infantil",
+    "tech": "Tecnología",
+    "ciencia": "Ciencia",
+    "musica": "Música",
     "culinaria": "Cocina",
     "ambiente": "Ambiente",
     "games": "Videojuegos",
@@ -110,55 +109,55 @@
     "bemestar": "Bienestar"
   },
   "kids": {
-    "titulo": "",
-    "conforto": "",
-    "confortoDica": "",
-    "prancha": "",
-    "pranchaDica": "",
-    "sair": "",
-    "portaoTitulo": "",
-    "portaoPergunta": "",
-    "portaoResposta": "",
-    "portaoErro": "",
-    "confirmar": "",
-    "cancelar": "",
+    "titulo": "Sintoniza Play Kids",
+    "conforto": "Confort sensorial",
+    "confortoDica": "Colores suaves, sin animaciones y volumen más bajo",
+    "prancha": "Tablero de comunicación",
+    "pranchaDica": "Toca una tarjeta para escuchar la frase",
+    "sair": "Salir del modo infantil",
+    "portaoTitulo": "Zona para adultos",
+    "portaoPergunta": "¿Cuánto es {a} + {b}?",
+    "portaoResposta": "Respuesta",
+    "portaoErro": "Respuesta incorrecta. Inténtalo de nuevo.",
+    "confirmar": "Confirmar",
+    "cancelar": "Cancelar",
     "cartoes": {
       "agua": [
-        "",
-        ""
+        "Agua",
+        "Quiero tomar agua"
       ],
       "fome": [
-        "",
-        ""
+        "Comer",
+        "Tengo hambre"
       ],
       "banheiro": [
-        "",
-        ""
+        "Baño",
+        "Necesito ir al baño"
       ],
       "pausa": [
-        "",
-        ""
+        "Pausa",
+        "Quiero una pausa"
       ],
       "ajuda": [
-        "",
-        ""
+        "Ayuda",
+        "Necesito ayuda"
       ],
       "abraco": [
-        "",
-        ""
+        "Abrazo",
+        "Quiero un abrazo"
       ],
       "sim": [
-        "",
-        ""
+        "Sí",
+        "Sí"
       ],
       "nao": [
-        "",
-        ""
+        "No",
+        "No"
       ]
     },
-    "atalhoConforto": "",
-    "atalhoComunicar": "",
-    "marca": ""
+    "atalhoConforto": "Confort/TEA",
+    "atalhoComunicar": "Comunicar",
+    "marca": "SINTONIZA"
   },
   "anuncio": {
     "rotulo": "Publicidad",
@@ -170,7 +169,7 @@
     "consentSaiba": "Más información"
   },
   "rodape": {
-    "aviso": "",
+    "aviso": "Los videos son públicos y se muestran con el reproductor oficial de YouTube. Todos los derechos pertenecen a sus creadores.",
     "saude": "Estado de los canales",
     "privacidade": "Privacidad",
     "termos": "Términos de uso",
@@ -178,10 +177,10 @@
     "links": "Enlaces del sitio"
   },
   "hero": {
-    "titulo": "",
-    "sub": "",
-    "cta": "",
-    "guia": ""
+    "titulo": "Canales de YouTube, en vivo, como en la tele.",
+    "sub": "Elige un canal y entra a lo que está en el aire ahora. Programación continua de tecnología, ciencia, música, deportes, viajes, cocina e infantil.",
+    "cta": "Ver ahora",
+    "guia": "Ver la programación"
   },
   "zapping": {
     "surpreenda": "Sorpréndeme",

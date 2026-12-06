@@ -72,10 +72,11 @@ for (const scheme of ['dark', 'light']) {
 
 // ---------- ES ----------
 {
-  const { ctx, p } = await abrir({ locale: 'es' }, SEM_SHARE, '?canal=dev&lang=es');
+  // lang=es abre a grade ES (item 37): canal 200 é codigo-es e o link vai para /es/c/<id>/
+  const { ctx, p } = await abrir({ locale: 'es' }, SEM_SHARE, '?canal=codigo-es&lang=es');
   await p.click('#compartilhar'); await p.waitForTimeout(300);
   const msg = await p.textContent('#cmp-msg');
-  relatar('mensagem ES', msg, /^📺 Estoy viendo (\*[^*]+\* en el|el) Canal 200 Dev & Código de Sintoniza Play, en vivo ahora\. Ven a verlo: https:\/\/\S+\/c\/dev\/$/.test(msg));
+  relatar('mensagem ES', msg, /^📺 Estoy viendo (\*[^*]+\* en el|el) Canal 200 Código y Tecnología de Sintoniza Play, en vivo ahora\. Ven a verlo: https:\/\/\S+\/es\/c\/codigo-es\/$/.test(msg));
   await ctx.close();
 }
 

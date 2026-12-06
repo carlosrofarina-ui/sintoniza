@@ -3,6 +3,7 @@ import { pontoAtual, pularFalhas, ERROS_PULAR } from './agenda.js';
 import { carregarGrade } from './cache.js';
 import { resumoWidget } from './nativo/widget.js';
 import { CONFIG_PADRAO } from './config.js';
+import { gradeDoIdioma, chaveCacheGrade, CHAVE_IDIOMA } from './grade-idioma.js'; // item 37: grade por idioma
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { Favoritos } from './favoritos.js';
 import { CARTOES_CAA, filtrarCanaisKids, novoDesafio, conferirPortao, falar } from './kids.js';
@@ -26,7 +27,8 @@ import { criarAudiencia } from './audiencia.js'; // audiência anônima (painel)
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const modoKids = params.get('modo') === 'kids';
-const idioma = escolherIdioma(location.search, navigator.languages ?? []);
+const lerSalvo = () => { try { return localStorage.getItem(CHAVE_IDIOMA); } catch { return null; } };
+const idioma = escolherIdioma(location.search, navigator.languages ?? [], lerSalvo());
 const raiz = document.documentElement;
 const favs = new Favoritos();
 
@@ -45,6 +47,8 @@ const aviso = (msg) => { $('aviso').classList.remove('sr'); $('aviso').textConte
 function traduzirPagina() {
   raiz.lang = idioma;
   document.title = t('meta.titulo');
+  if (idioma === 'es') document.querySelectorAll('[data-href-es]').forEach((a) => { a.href = a.dataset.hrefEs; }); // páginas legais/status em ES
+  document.querySelector('meta[name=description]')?.setAttribute('content', t('meta.descricao'));
   document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
 }
@@ -343,7 +347,9 @@ function ligarControles() {
   $('fav').addEventListener('click', () => alternarFavorito(estado.atual.id));
   $('timer').addEventListener('change', (e) => { const n = Number(e.target.value); estado.timerFim = n ? Date.now() + n * 60_000 : 0; aviso(n ? t('timer.ativo', { n }) : ''); });
   $('idioma').value = idioma;
-  $('idioma').addEventListener('change', (e) => { const u = new URL(location.href); u.searchParams.set('lang', e.target.value); location.href = u; });
+  $('idioma').addEventListener('change', (e) => { // troca manual: persiste e recarrega na grade do idioma
+    try { localStorage.setItem(CHAVE_IDIOMA, e.target.value); } catch { /* sem storage: vale só pela URL */ }
+    const u = new URL(location.href); u.searchParams.set('lang', e.target.value); u.searchParams.delete('canal'); location.href = u; });
   const btnTema = $('tema');
   const escuroAtual = () => (raiz.dataset.tema ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro')) === 'escuro';
   const rotular = () => { btnTema.setAttribute('aria-pressed', String(escuroAtual())); btnTema.setAttribute('aria-label', t(escuroAtual() ? 'nav.temaClaro' : 'nav.temaEscuro')); };
@@ -369,7 +375,7 @@ async function iniciar() {
     aoEstado: (s) => { trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s); }, // recurso:trava-kids; nativo:tela-acesa; audiência
   });
   ligarControles();
-  try { estado.grade = await carregarGrade(config.grade, { reserva: config.gradeReserva }); }
+  try { estado.grade = await carregarGrade(gradeDoIdioma(config, idioma), { reserva: config.gradesReserva?.[idioma] ?? config.gradeReserva, chave: chaveCacheGrade(idioma) }); }
   catch { $('player').replaceChildren(Object.assign(document.createElement('p'), { className: 'player-msg', textContent: t('player.erroGrade') })); return; }
   estado.epocaMs = Date.parse(estado.grade.epoca);
   estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
@@ -382,7 +388,7 @@ async function iniciar() {
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
   if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on) });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
-  montarCompartilhar({ t, aviso, config, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
+  montarCompartilhar({ t, aviso, config, idioma, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   montarBusca({ t, idioma, obterCanais: () => estado.canais, epocaMs: () => estado.epocaMs, fimJanela: () => guia.dias.at(-1).fimMs, // recurso:busca
     sintonizar, mostrarDetalhe, aviso });

@@ -67,6 +67,38 @@ class Publicar(unittest.TestCase):
             self.rodar(d)  # 2ª publicação: o --delete do rsync não apaga /c (rsync-excluir.txt)
             self.assertTrue(os.path.exists(os.path.join(www, "c", grade["canais"][0]["id"], "index.html")))
 
+    def test_publica_tambem_a_grade_es_com_adocao_independente(self):
+        repo_es = json.load(open(os.path.join(RAIZ, "data", "grade-es.json"), encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            self.rodar(d)
+            www = os.path.join(d, "www", "data")
+            publicada = json.load(open(os.path.join(www, "grade-es.json"), encoding="utf-8"))
+            self.assertEqual([c["id"] for c in publicada["canais"]], [c["id"] for c in repo_es["canais"]])
+            self.assertTrue(os.path.exists(os.path.join(d, "estado", "grade-es.json")))
+            self.assertTrue(os.path.exists(os.path.join(d, "estado", ".entradas-es.sha256")))
+            # ESTADO ES mais novo e mesmas entradas: mantém a do ESTADO, sem mexer na PT
+            caminho = os.path.join(d, "estado", "grade-es.json")
+            with open(caminho, "w", encoding="utf-8") as f:
+                json.dump(dict(repo_es, canais=repo_es["canais"][:2], validadoEm="2999-01-01"), f)
+            pt = self.rodar(d)
+            self.assertEqual(len(json.load(open(os.path.join(www, "grade-es.json"), encoding="utf-8"))["canais"]), 2)
+            self.assertGreater(len(pt["canais"]), 2)
+
+    @unittest.skipUnless(os.path.exists("/usr/local/bin/node"), "requer /usr/local/bin/node (como no servidor)")
+    def test_gera_paginas_es_em_es_c_e_previa_da_home_es(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.rodar(d)
+            www = os.path.join(d, "www")
+            es = json.load(open(os.path.join(www, "data", "grade-es.json"), encoding="utf-8"))
+            for c in es["canais"]:
+                with open(os.path.join(www, "es", "c", c["id"], "index.html"), encoding="utf-8") as f:
+                    h = f.read()
+                self.assertIn('<html lang="es">', h)
+                self.assertIn(f"lang=es&amp;canal={c['id']}", h)
+            with open(os.path.join(www, "es", "index.html"), encoding="utf-8") as f:
+                self.assertIn('og:locale" content="es_419"', f.read())
+            self.rodar(d)  # o --delete do rsync não apaga /es
+            self.assertTrue(os.path.exists(os.path.join(www, "es", "c", es["canais"][0]["id"], "index.html")))
 
 if __name__ == "__main__":
     unittest.main()

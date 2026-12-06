@@ -30,7 +30,11 @@ export function injetarDiagnostico(html) {
 
 export function ajustarConfig(json, servidor) {
   const c = JSON.parse(json);
-  return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json`, gradeReserva: 'data/grade.json', audiencia: `${servidor}/api/evento`, anuncios: `${servidor}/api/anuncios` }, null, 2) + '\n';
+  return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json`, gradeReserva: 'data/grade.json',
+    // item 37: uma grade por idioma, do servidor, com a cópia embutida de cada uma como reserva offline
+    grades: { 'pt-BR': `${servidor}/data/grade.json`, es: `${servidor}/data/grade-es.json` },
+    gradesReserva: { 'pt-BR': 'data/grade.json', es: 'data/grade-es.json' },
+    audiencia: `${servidor}/api/evento`, anuncios: `${servidor}/api/anuncios` }, null, 2) + '\n';
 }
 
 export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) {
@@ -49,11 +53,12 @@ export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) 
     await writeFile(p, html);
   }
   await mkdir(join(destino, 'data'), { recursive: true });
-  await cp(join(raiz, 'data/grade.json'), join(destino, 'data/grade.json'));
+  for (const g of ['grade.json', 'grade-es.json']) await cp(join(raiz, 'data', g), join(destino, 'data', g));
   const cfg = join(destino, 'config.json');
   await writeFile(cfg, ajustarConfig(await readFile(cfg, 'utf8'), origem));
   const saude = join(destino, 'js/saude.js');
-  await writeFile(saude, (await readFile(saude, 'utf8')).replaceAll("'data/status.json'", `'${origem}/data/status.json'`));
+  await writeFile(saude, (await readFile(saude, 'utf8')).replaceAll("'data/status.json'", `'${origem}/data/status.json'`)
+    .replaceAll("'data/status-es.json'", `'${origem}/data/status-es.json'`));
   await cp(resolve(dirname(fileURLToPath(import.meta.url)), '../nativo'), join(destino, 'nativo'), { recursive: true });
 }
 

@@ -8,7 +8,7 @@ WorkingDirectory=/root/sintoniza/scripts
 ExecStart=/usr/bin/python3 -m painel.servico
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=SINTONIZA_AUDIENCIA_DB=/var/lib/sintoniza/audiencia.db
-Environment=SINTONIZA_GRADE=/var/www/sintoniza/data/grade.json
+Environment=SINTONIZA_GRADES=/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json
 Environment=SINTONIZA_ADMIN=/var/lib/sintoniza/painel-admin.json
 Environment=COLETOR_ENDERECO=127.0.0.1:8791
 Environment=PAINEL_ENDERECO=127.0.0.1:8792

@@ -22,5 +22,8 @@ __pycache__
 /sw.js
 /data/grade.json
 /data/status.json
+/data/grade-es.json
+/data/status-es.json
 # páginas /c/<id>/ geradas no destino por scripts/gerar-compartilhar.mjs (o --delete não as apaga)
 /c
+/es

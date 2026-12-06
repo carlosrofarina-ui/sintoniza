@@ -23,13 +23,13 @@ export function caminhoCompartilhar(w = globalThis) {
   return 'painel';
 }
 
-export function montarCompartilhar({ t, aviso, config = {}, obter, barra = document.querySelector('.barra-ctrl'), botao = document.getElementById('compartilhar') }) {
+export function montarCompartilhar({ t, aviso, config = {}, idioma = 'pt-BR', obter, barra = document.querySelector('.barra-ctrl'), botao = document.getElementById('compartilhar') }) {
   if (!botao || !barra) return null;
   const base = () => baseCompartilhar(config, location.origin);
   const dados = () => {
     const { canal, programa } = obter();
     const b = base();
-    const link = b ? linkCanal(b, canal.id) : new URL(`?canal=${encodeURIComponent(canal.id)}`, location.href).href;
+    const link = b ? linkCanal(b, canal.id, idioma) : new URL(`?${idioma === 'es' ? 'lang=es&' : ''}canal=${encodeURIComponent(canal.id)}`, location.href).href;
     return { link, texto: mensagemCompartilhar(t, { canal, programa, link }), titulo: `Canal ${canal.numero} ${canal.nome} | Sintoniza Play` };
   };
 

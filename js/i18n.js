@@ -1,11 +1,13 @@
 export const IDIOMAS = ['pt-BR', 'es'];
 export const PADRAO = 'pt-BR';
 
-export function escolherIdioma(search = '', linguas = []) {
+/** Ordem: ?lang > idioma salvo (troca manual no seletor) > idiomas do navegador > pt-BR. */
+export function escolherIdioma(search = '', linguas = [], salvo = null) {
   const p = new URLSearchParams(search).get('lang');
   const casar = (l) => IDIOMAS.find((i) => i.toLowerCase() === l.toLowerCase())
     ?? IDIOMAS.find((i) => i.split('-')[0] === l.split('-')[0].toLowerCase());
   if (p && casar(p)) return casar(p);
+  if (salvo && IDIOMAS.includes(salvo)) return salvo;
   for (const l of linguas) { const m = casar(l); if (m) return m; }
   return PADRAO;
 }

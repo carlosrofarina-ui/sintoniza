@@ -5,7 +5,9 @@
 
 Variáveis (padrões de produção):
   SINTONIZA_AUDIENCIA_DB=/var/lib/sintoniza/audiencia.db
-  SINTONIZA_GRADE=/var/www/sintoniza/data/grade.json     canais válidos e nomes
+  SINTONIZA_GRADES=/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json
+                                                         canais válidos e nomes (todas as grades, ':')
+  SINTONIZA_GRADE=...                                    (antiga, uma grade só; vale se GRADES não existir)
   SINTONIZA_ADMIN=/var/lib/sintoniza/painel-admin.json   usuário + hash scrypt (600)
   SINTONIZA_ADMIN_SENHA=/root/.sintoniza-admin-senha     senha em texto, só para o dono (600)
   SINTONIZA_ANUNCIOS=/var/lib/sintoniza/anuncios.json    config de anúncios (painel → GET /api/anuncios)
@@ -42,21 +44,34 @@ ERROS_YT = {2: "parâmetro inválido (id do vídeo)", 5: "erro do player HTML5",
 
 
 # ---------------- canais (da grade publicada) ----------------
+def caminhos_grades(env):
+    """Grades cujos canais o coletor aceita (item 37: PT + ES). SINTONIZA_GRADES > SINTONIZA_GRADE > padrão."""
+    return env.get("SINTONIZA_GRADES") or env.get("SINTONIZA_GRADE") or \
+        "/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json"
+
+
 class Canais:
+    """`caminho`: uma grade ou várias separadas por ':' (ids das grades não colidem: ES usa sufixo -es)."""
     def __init__(self, caminho, validade=300):
         self.caminho, self.validade = caminho, validade
+        self.caminhos = [c for c in str(caminho).split(":") if c]
         self._lido, self._mapa = 0, {}
         self._trava = threading.Lock()
 
     def mapa(self):
         with self._trava:
             if time.time() - self._lido > self.validade:
-                try:
-                    with open(self.caminho, encoding="utf-8") as f:
-                        g = json.load(f)
-                    self._mapa = {c["id"]: (c.get("numero", 0), c.get("nome", c["id"])) for c in g.get("canais", [])}
-                except (OSError, ValueError, KeyError):
-                    pass  # mantém o último mapa bom
+                novo, algum = {}, False
+                for caminho in self.caminhos:
+                    try:
+                        with open(caminho, encoding="utf-8") as f:
+                            g = json.load(f)
+                        novo.update({c["id"]: (c.get("numero", 0), c.get("nome", c["id"])) for c in g.get("canais", [])})
+                        algum = True
+                    except (OSError, ValueError, KeyError):
+                        novo.update({k: v for k, v in self._mapa.items() if k not in novo})  # mantém o último mapa bom
+                if algum:
+                    self._mapa = novo
                 self._lido = time.time()
             return self._mapa
 
@@ -404,7 +419,7 @@ def main(argv=None):
         print(f"senha gravada em {arq} (600); hash em {admin}")  # nunca imprime a senha
         return 0
     ctx = Contexto(Banco(os.environ.get("SINTONIZA_AUDIENCIA_DB", "/var/lib/sintoniza/audiencia.db")),
-                   Canais(os.environ.get("SINTONIZA_GRADE", "/var/www/sintoniza/data/grade.json")),
+                   Canais(caminhos_grades(os.environ)),
                    Credenciais.ler(admin),
                    anuncios=Armazem(os.environ.get("SINTONIZA_ANUNCIOS", "/var/lib/sintoniza/anuncios.json"),
                                     os.environ.get("SINTONIZA_ANUNCIOS_LOG", "/var/lib/sintoniza/anuncios-log.jsonl"),

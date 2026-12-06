@@ -1,8 +1,14 @@
 // Páginas legais: idioma (pt-BR/es para rótulos) e e-mail de contato vindo do config.json.
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { CONFIG_PADRAO } from './config.js';
+import { CHAVE_IDIOMA } from './grade-idioma.js';
 
-const idioma = escolherIdioma(location.search, navigator.languages ?? []);
+let salvo = null; try { salvo = localStorage.getItem(CHAVE_IDIOMA); } catch { /* sem storage */ }
+const idioma = document.documentElement.lang === 'es' ? 'es' : escolherIdioma(location.search, navigator.languages ?? [], salvo);
+if (idioma === 'es') {
+  document.querySelectorAll('[data-href-es]').forEach((a) => { a.href = a.dataset.hrefEs; });
+  document.querySelectorAll('a[href="./"]').forEach((a) => { a.href = './?lang=es'; });
+}
 const [dic, reserva] = await Promise.all([carregarDicionario(idioma), idioma === 'pt-BR' ? {} : carregarDicionario('pt-BR')]).catch(() => [{}, {}]);
 document.querySelectorAll('[data-i18n]').forEach((e) => { const v = traduzir(dic, e.dataset.i18n, {}, reserva); if (v && v !== e.dataset.i18n) e.textContent = v; });
 document.querySelectorAll('[data-i18n-aria]').forEach((e) => { const v = traduzir(dic, e.dataset.i18nAria, {}, reserva); if (v && v !== e.dataset.i18nAria) e.setAttribute('aria-label', v); });
