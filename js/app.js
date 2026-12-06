@@ -24,6 +24,7 @@ import { montarPerfisKids } from './recursos/perfis-kids.js'; // recurso:perfis-
 import { canaisDoPerfil } from './perfis.js';
 import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
 import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:compartilhar
+import { montarNaTv } from './recursos/na-tv.js'; // recurso:na-tv
 import { montarBusca } from './recursos/busca.js'; // recurso:busca
 import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { vigiarAtualizacao } from './atualizacao.js';
@@ -425,6 +426,8 @@ async function iniciar() {
   if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on), adulto: perfisKids?.adulto });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
   montarCompartilhar({ t, aviso, config, idioma, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
+  montarNaTv({ t, idioma, config, ativo: !modoKids && !raiz.classList.contains('modo-tv'), // recurso:na-tv (fora do kids e da TV)
+    obter: () => ({ canal: estado.atual, ponto: estado.ponto, tempoPlayer: player?.tempo?.() ?? 0 }) });
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   montarBusca({ t, idioma, obterCanais: () => estado.canais, epocaMs: () => estado.epocaMs, fimJanela: () => guia.dias.at(-1).fimMs, // recurso:busca
     sintonizar, mostrarDetalhe, aviso });

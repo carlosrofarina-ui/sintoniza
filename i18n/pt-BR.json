@@ -404,5 +404,18 @@
     "fechar": "Concluir",
     "nenhum": "Ainda não há perfis.",
     "chip": "Perfil de {nome}. Trocar ou editar pede o PIN dos pais."
+  },
+  "naTv": {
+    "botao": "Assistir na TV",
+    "titulo": "Assistir na TV",
+    "fechar": "Fechar",
+    "appTitulo": "Com o app do Sintoniza na TV",
+    "appTexto": "O Sintoniza Play tem app para Android TV e Google TV (inclui Chromecast com Google TV), com os mesmos canais, guia e controle remoto.",
+    "qrTexto": "Aponte a câmera do celular ou abra na TV este endereço, que já entra no modo TV neste canal:",
+    "qrRotulo": "QR code para abrir {link}",
+    "youtubeTitulo": "Transmitir só este vídeo pelo YouTube",
+    "youtubeTexto": "Abre o programa atual no YouTube, no ponto em que está. Lá, use o botão Transmitir do próprio YouTube.",
+    "abrirYoutube": "Abrir este vídeo no YouTube",
+    "youtubeNota": "A TV toca só este vídeo; depois segue as sugestões do YouTube, não a programação do Sintoniza."
   }
 }
