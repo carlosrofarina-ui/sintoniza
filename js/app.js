@@ -76,7 +76,7 @@ function sintonizar(id) {
   $('ep-seguir').textContent = p.live ? t('player.liveSeguir') : t('player.aSeguir', { hora: hora(p.inicioMs + p.episodio.duracao * 1000), titulo: p.proximo.titulo });
   atualizarFav();
   document.querySelectorAll('.dial-botao').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === c.id)));
-  document.querySelector(`.dial-botao[data-id="${c.id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  centrarNoDial(document.querySelector(`.dial-botao[data-id="${c.id}"]`));
   aviso('');
   guia?.definirAtual(c.id);
   zap?.aoSintonizar(c, p); // recurso:zapping
@@ -278,6 +278,14 @@ function montarKids() {
   });
 }
 
+// Centra o canal no dial rolando SÓ a lista na horizontal (scrollIntoView também rolava a página,
+// e na TV/1280x720 o player abria cortado no topo).
+function centrarNoDial(b) {
+  const lista = b?.closest('.dial-lista'); if (!lista) return;
+  const l = lista.getBoundingClientRect(), r = b.getBoundingClientRect();
+  lista.scrollLeft += (r.left + r.width / 2) - (l.left + l.width / 2);
+}
+
 function ligarControles() {
   $('ch-menos').addEventListener('click', () => passo(-1));
   $('ch-mais').addEventListener('click', () => passo(1));
@@ -327,7 +335,7 @@ async function iniciar() {
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
   if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on) });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
-  montarAppTV({ passo, t, zappingAtivo: !!zap }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
+  montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();

@@ -84,7 +84,7 @@ export function naBordaDoGuia(cel, dir) {
 const rectDoc = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
 
 /** Move o foco na direção; devolve o elemento focado ou null. */
-export function moverFoco(direcao, doc = document) {
+export function moverFoco(direcao, doc = document, { entrarNoGuia } = {}) {
   const atual = doc.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null;
   const lista = candidatosVisiveis(doc, atual);
   if (!lista.length) return null;
@@ -96,6 +96,11 @@ export function moverFoco(direcao, doc = document) {
     const i = proximoEspacial(rectDoc(atual), viz.map(rectDoc), direcao); alvo = i < 0 ? null : viz[i];
   }
   if (!alvo) return null;
+  // vindo de fora, o guia recebe o foco no canal sintonizado (não na última célula visitada)
+  if (alvo.closest('.grade') && !atual?.closest?.('.grade') && entrarNoGuia?.()) {
+    doc.activeElement?.closest?.('.grade')?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    return doc.activeElement;
+  }
   alvo.focus({ preventScroll: true, focusVisible: true });
   if (!alvo.closest('.grade')) alvo.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
   return alvo;
@@ -116,7 +121,7 @@ function aplicarCorTema(doc, nativo) {
 /**
  * Monta o recurso. passo(delta) troca de canal; zappingAtivo diz se o zapping já trata ↑/↓ no player.
  */
-export function montarAppTV({ passo, t, zappingAtivo = false, doc = document, w = window }) {
+export function montarAppTV({ passo, t, zappingAtivo = false, entrarNoGuia, doc = document, w = window }) {
   const raiz = doc.documentElement;
   const nativo = detectarNativo(w);
   const tv = detectarTV({ search: w.location.search, casa: (q) => w.matchMedia(q).matches, toques: w.navigator.maxTouchPoints });
@@ -146,6 +151,19 @@ export function montarAppTV({ passo, t, zappingAtivo = false, doc = document, w 
       }
       e.preventDefault();
       if (doc.fullscreenElement) { doc.exitFullscreen?.().catch?.(() => {}); return; }
+      // Painéis abertos fecham antes de sair (ordem: painel de foco, detalhe do guia, <details>).
+      const painelFoco = doc.getElementById('rec-foco');
+      if (painelFoco && !painelFoco.hidden) {
+        if (e.key === 'Escape' && painelFoco.contains(alvo)) return; // o painel trata o próprio Esc (bolha)
+        painelFoco.querySelector('.rec-fechar')?.click(); return;
+      }
+      const detalhe = doc.getElementById('guia-detalhe');
+      if (detalhe?.childElementCount && (detalhe.contains(alvo) || alvo?.closest?.('.grade'))) {
+        detalhe.replaceChildren();
+        const celula = doc.querySelector('.grade [tabindex="0"]'); // linha pode ter saído da virtualização
+        if (celula) celula.focus({ preventScroll: true, focusVisible: true }); else entrarNoGuia?.();
+        return;
+      }
       const aberto = alvo?.closest?.('details[open]');
       if (aberto) { aberto.open = false; aberto.querySelector('summary')?.focus(); return; }
       if (alvo !== moldura) { moldura.focus({ preventScroll: true, focusVisible: true }); moldura.scrollIntoView({ block: 'center', behavior: 'instant' }); }
@@ -163,7 +181,7 @@ export function montarAppTV({ passo, t, zappingAtivo = false, doc = document, w 
     }
     if (alvo?.closest?.('.grade') && !naBordaDoGuia(alvo, dir)) return; // o EPG trata (roving tabindex)
     e.preventDefault(); e.stopPropagation();
-    moverFoco(dir, doc);
+    moverFoco(dir, doc, { entrarNoGuia });
   }, true);
 
   // Começa no player, como uma TV ligada.
