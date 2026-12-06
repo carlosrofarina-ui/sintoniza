@@ -418,5 +418,24 @@
     "youtubeTexto": "Abre o programa atual no YouTube, no ponto em que está. Lá, use o botão Transmitir do próprio YouTube.",
     "abrirYoutube": "Abrir este vídeo no YouTube",
     "youtubeNota": "A TV toca só este vídeo; depois segue as sugestões do YouTube, não a programação do Sintoniza."
+  },
+  "minhaGrade": {
+    "titulo": "Minha grade",
+    "ligada": "ligada",
+    "dica": "Escolha os canais e a ordem. Com “Só minha grade” ligado, CH+/CH−, os números, o guia e o controle remoto passam só por eles.",
+    "so": "Só minha grade",
+    "usarFavoritos": "Adicionar favoritos",
+    "escolhidos": "Na minha grade",
+    "outros": "Outros canais",
+    "vazia": "Nenhum canal ainda. Adicione abaixo ou use seus favoritos.",
+    "subir": "Subir {canal}",
+    "descer": "Descer {canal}",
+    "remover": "Tirar {canal} da minha grade",
+    "adicionar": "Adicionar {canal} à minha grade",
+    "posicao": "{canal} agora é o {n}º",
+    "removido": "{canal} saiu da minha grade",
+    "adicionado": "{canal} entrou na minha grade",
+    "anuncioLigada": "Só minha grade: ligado. CH+ e CH− passam só pelos seus canais.",
+    "anuncioDesligada": "Só minha grade: desligado. Todos os canais de volta."
   }
 }

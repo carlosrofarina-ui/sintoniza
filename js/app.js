@@ -27,6 +27,8 @@ import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:comp
 import { montarNaTv } from './recursos/na-tv.js'; // recurso:na-tv
 import { montarBusca } from './recursos/busca.js'; // recurso:busca
 import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
+import { MinhaGrade, canaisDaGrade } from './minha-grade.js'; // recurso:minha-grade
+import { montarMinhaGrade } from './recursos/minha-grade-ui.js'; // recurso:minha-grade
 import { vigiarAtualizacao } from './atualizacao.js';
 import { montarNativo } from './nativo/index.js';
 import { escolherCanalInicial, lerUltimo, gravarUltimo } from './continuar.js'; // nativo: app Android (no-op no navegador)
@@ -39,11 +41,12 @@ const lerSalvo = () => { try { return localStorage.getItem(CHAVE_IDIOMA); } catc
 const idioma = escolherIdioma(location.search, navigator.languages ?? [], lerSalvo());
 const raiz = document.documentElement;
 const favs = new Favoritos();
+const minhaGrade = new MinhaGrade((() => { try { return localStorage; } catch { return null; } })(), idioma); // recurso:minha-grade (uma por idioma)
 
 let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
-const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
+const estado = { grade: null, base: [], canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
 // pular sozinho: 3 pulos seguidos por canal → sem sinal; live reconecta 1x; travado 15 s sem tocar = falha
 const resil = criarResiliencia({ aoTravar: () => falhaPlayer(ERRO_TRAVOU) });
@@ -212,6 +215,16 @@ function desenharDial() {
     b.addEventListener('click', () => sintonizar(c.id));
     const li = document.createElement('li'); li.append(b); ol.append(li);
   }
+}
+
+function aplicarMinhaGrade() { // recurso:minha-grade
+  const antes = estado.canais; estado.canais = canaisDaGrade(estado.base, minhaGrade);
+  if (antes.length === estado.canais.length && antes.every((c, i) => c === estado.canais[i])) return;
+  desenharDial(); desenharGuia();
+  if (!estado.atual) return;
+  if (!estado.canais.includes(estado.atual)) { sintonizar(estado.canais[0].id); return; }
+  document.querySelectorAll('.dial-botao').forEach((d) => d.setAttribute('aria-current', String(d.dataset.id === estado.atual.id)));
+  chFaixa?.atualizar(estado.canais, estado.atual); // CH± mostram os vizinhos dentro da grade
 }
 
 function desenharFiltros() {
@@ -417,7 +430,7 @@ async function iniciar() {
   // recurso:perfis-kids — perfil ativo filtra os canais kids pela faixa etária; tempo diário e hora de dormir
   if (modoKids) perfisKids = montarPerfisKids({ t, moldura: document.querySelector('.moldura'), tela: document.querySelector('.tela-video'),
     painel: $('kids-painel'), atalhos: $('kids-atalhos'), player, aviso, travaTela: nativo.travaTela, retomar: () => estado.atual && sintonizar(estado.atual.id) });
-  estado.canais = (modoKids ? canaisDoPerfil(filtrarCanaisKids(estado.grade.canais), perfisKids.perfil) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
+  estado.base = (modoKids ? canaisDoPerfil(filtrarCanaisKids(estado.grade.canais), perfisKids.perfil) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
   anuncios = montarAnuncios(await configAnuncios, modoKids, t, document, { nativo: nativo.nativo, admob: nativo.admob });
   if (modoKids) montarKids();
   montarGuia();
@@ -432,6 +445,9 @@ async function iniciar() {
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   montarBusca({ t, idioma, obterCanais: () => estado.canais, epocaMs: () => estado.epocaMs, fimJanela: () => guia.dias.at(-1).fimMs, // recurso:busca
     sintonizar, mostrarDetalhe, aviso });
+  // recurso:minha-grade — com "Só minha grade", CH±, números, guia e D-pad passam só pelos canais escolhidos
+  estado.canais = canaisDaGrade(estado.base, minhaGrade);
+  montarMinhaGrade({ t, grade: minhaGrade, base: () => estado.base, favoritos: () => favs.lista(), aoMudar: aplicarMinhaGrade });
   desenharDial(); desenharFiltros(); desenharGuia();
   // continuar de onde parou: deep link > ?tv=1 > último canal (kids só canal kids) > padrão
   const inicial = escolherCanalInicial({ params, canais: estado.canais, ultimo: lerUltimo(), modoKids });

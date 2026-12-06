@@ -1,0 +1,26 @@
+/* recurso:minha-grade — painel no guia (fluxo normal da página, nunca sobre o vídeo). Tokens de css/app.css. */
+.mg-abrir { gap: .5rem; }
+.mg-selo { font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--sinal); color: var(--sobre-sinal); }
+.mg-selo[hidden] { display: none; }
+.minha-grade { margin: .75rem 0 1rem; padding: 1rem; border: 1px solid var(--borda); border-left: 4px solid var(--sinal); border-radius: var(--r-1); background: var(--superficie); }
+.minha-grade[hidden] { display: none; }
+.mg-titulo { margin: 0 0 .25rem; font-family: var(--condensada, inherit); font-size: 1.15rem; }
+.mg-dica { margin: 0 0 .75rem; color: var(--texto-2); font-size: .9rem; max-width: 70ch; }
+.mg-acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.mg-ligar[aria-pressed="true"] { background: var(--sinal); color: var(--sobre-sinal); border-color: var(--sinal); font-weight: 700; }
+.mg-ligar:disabled, .minha-grade .botao:disabled { opacity: .55; cursor: not-allowed; }
+.mg-sub { margin: .5rem 0 .35rem; font-size: .85rem; font-weight: 700; color: var(--texto-2); }
+.mg-vazio { margin: 0 0 .5rem; color: var(--texto-2); font-size: .9rem; }
+.mg-vazio[hidden] { display: none; }
+.mg-lista { list-style: none; margin: 0; padding: 0; counter-reset: mg; display: grid; gap: .35rem; }
+.mg-item { counter-increment: mg; display: flex; align-items: center; gap: .35rem; padding: .25rem .25rem .25rem .6rem; border: 1px solid var(--borda); border-radius: var(--r-1); background: var(--solido); cursor: grab; }
+.mg-item::before { content: counter(mg); min-width: 1.6rem; font-weight: 700; color: var(--sinal-texto); font-variant-numeric: tabular-nums; }
+.mg-item.arrastando { opacity: .5; }
+.mg-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-num { font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-end: .15rem; }
+.mg-mini { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+.mg-outros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: .35rem; }
+.mg-outros .mg-add { width: 100%; justify-content: flex-start; text-align: start; }
+.mg-add { min-height: 44px; gap: .35rem; }
+.mg-mais { color: var(--sinal-texto); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .mg-item { transition: opacity .15s; } }

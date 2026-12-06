@@ -418,5 +418,24 @@
     "youtubeTexto": "Abre el programa actual en YouTube, en el punto donde va. Ahí usa el botón Transmitir del propio YouTube.",
     "abrirYoutube": "Abrir este video en YouTube",
     "youtubeNota": "La TV reproduce solo este video; después sigue las sugerencias de YouTube, no la programación de Sintoniza."
+  },
+  "minhaGrade": {
+    "titulo": "Mi grilla",
+    "ligada": "activa",
+    "dica": "Elige los canales y el orden. Con “Solo mi grilla” activado, CH+/CH−, los números, la guía y el control remoto pasan solo por ellos.",
+    "so": "Solo mi grilla",
+    "usarFavoritos": "Agregar favoritos",
+    "escolhidos": "En mi grilla",
+    "outros": "Otros canales",
+    "vazia": "Todavía no hay canales. Agrégalos abajo o usa tus favoritos.",
+    "subir": "Subir {canal}",
+    "descer": "Bajar {canal}",
+    "remover": "Quitar {canal} de mi grilla",
+    "adicionar": "Agregar {canal} a mi grilla",
+    "posicao": "{canal} ahora es el n.º {n}",
+    "removido": "{canal} salió de mi grilla",
+    "adicionado": "{canal} entró en mi grilla",
+    "anuncioLigada": "Solo mi grilla: activado. CH+ y CH− pasan solo por tus canales.",
+    "anuncioDesligada": "Solo mi grilla: desactivado. Vuelven todos los canales."
   }
 }
