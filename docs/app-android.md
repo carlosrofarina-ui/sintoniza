@@ -152,3 +152,30 @@ node app/scripts/cdp-webview.mjs 9222 'Capacitor.Plugins.TravaTela.estado()'
   `SERVIDOR_PADRAO`/`SINTONIZA_SERVIDOR` em `app/scripts/copiar-site.mjs`), com cache ETag em localStorage
   (`js/cache.js`). Sem rede e sem cache, usa a `data/grade.json` embutida no APK (`gradeReserva`). O fetch passa
   pelo `CapacitorHttp` (nativo), então não precisa de CORS no servidor; a CSP da cópia já inclui a origem.
+
+## Release assinado e distribuição de teste
+
+**Decisão (2026-12-06):** o dono testou as duas variantes no celular e o YouTube tocou nas duas. A
+variante **local** é a oficial: só ela sai em release assinado. A `remota` continua só como APK
+debug do CI.
+
+- **Keystore:** fica fora do repositório, em `/root/.sintoniza-keys/` na VPS (pasta 700, arquivos 600):
+  `sintoniza-release.jks` (PKCS12, RSA 4096, alias `sintoniza`, validade de 30 anos) e
+  `senhas.txt`. **Perder esse arquivo impede atualizar o app na Play Store**: guardar uma cópia
+  fora da VPS. No GitHub ele chega como os secrets `ANDROID_KEYSTORE_BASE64`,
+  `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`.
+- **Assinatura:** `app/android/app/build.gradle` só assina quando `ANDROID_KEYSTORE_FILE` existe
+  no ambiente. Localmente, sem essa variável, o release sai sem assinatura.
+- **Workflow (push na main, ou manual sem publicar):** o job `apk` também gera o APK e o AAB release
+  assinados, só da variante `local`, com `versionCode` = número do run e
+  `versionName` = `AAAA.MM.DD-<sha7>`. Os artefatos ficam em `sintoniza-play-release-*`. O job
+  `release` cria a pré-release `teste-<AAAA-MM-DD>-<run>`; o run entra no nome para não colidir
+  com vários pushes no mesmo dia.
+- **Download direto:** `deploy/publicar-apk.sh`, rodado pelo coordenador, pega a pré-release
+  `teste-*` mais recente com `gh` e grava em `/var/www/sintoniza-app/` os arquivos
+  `sintoniza-play-local.apk` e `index.html` (pt-BR, com versão, data
+  e instruções). A troca é atômica. Servir essa pasta exige um bloco no Caddyfile, que é decisão do
+  coordenador.
+- **Publicação do site:** `deploy/publicar.sh` lê a lista do que não é site de
+  `deploy/rsync-excluir.txt` (app, plugins, package*, README, `_headers` e outros). Esse é o único
+  lugar dessa lista, coberto por `scripts/test_publicar.py`.

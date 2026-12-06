@@ -42,6 +42,18 @@ class Publicar(unittest.TestCase):
                 json.dump(velha, f)
             self.assertEqual(len(self.rodar(d)["canais"]), len(repo["canais"]))
 
+    def test_publica_so_o_site(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.rodar(d)
+            www = set(os.listdir(os.path.join(d, "www")))
+            for fora in ("app", "app-assets", "android-plugins", "package.json", "package-lock.json", "README.md",
+                         "_headers", "docs", "tests", "scripts", "deploy", "node_modules", ".git", ".github", ".gitignore"):
+                self.assertNotIn(fora, www)
+            for dentro in ("index.html", "js", "css", "img", "i18n", "fonts", "config.json", "manifest.webmanifest",
+                           "sw.js", "data", "saude.html"):
+                self.assertIn(dentro, www)
+            self.assertFalse(any(n.startswith(".env") for n in www))
+
 
 if __name__ == "__main__":
     unittest.main()

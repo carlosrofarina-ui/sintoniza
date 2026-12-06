@@ -16,13 +16,13 @@ defaults:
     working-directory: app
 jobs:
   apk:
-    name: APK debug (${{ matrix.variante }})
+    name: APK (${{ matrix.variante }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        # local = assets no APK em https://localhost (escolhida); remota = server.url (comparação).
+        # local = assets no APK em https://localhost (OFICIAL, validada no celular); remota = server.url (só debug).
         # pacote/ua ficam no case abaixo para rodar o spike manualmente, se preciso.
         variante: [local, remota]
     steps:
@@ -56,6 +56,58 @@ jobs:
           name: sintoniza-play-debug-${{ matrix.variante }}
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      # Release assinado só da variante local (oficial, validada no celular pelo dono); em push na main (e manual, para conferir a assinatura sem publicar release).
+      - name: Release assinado (APK + AAB)
+        if: matrix.variante == 'local' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
+        working-directory: app/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SINTONIZA_VERSION_CODE: ${{ github.run_number }}
+          V: ${{ matrix.variante }}
+        run: |
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          printf %s "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_FILE"
+          export SINTONIZA_VERSION_NAME="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          rm -f "$ANDROID_KEYSTORE_FILE"
+          mkdir -p "$GITHUB_WORKSPACE/release"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/release/sintoniza-play-$V.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/release/sintoniza-play-$V.aab"
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --verbose --print-certs "$GITHUB_WORKSPACE/release/sintoniza-play-$V.apk" > "$RUNNER_TEMP/certs.txt"
+          grep -iE 'verified using|certificate (DN|SHA-256)' "$RUNNER_TEMP/certs.txt" || cat "$RUNNER_TEMP/certs.txt"
+          echo "$SINTONIZA_VERSION_NAME" > "$GITHUB_WORKSPACE/release/versao.txt"
+      - uses: actions/upload-artifact@v4
+        if: matrix.variante == 'local' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
+        with:
+          name: sintoniza-play-release-${{ matrix.variante }}
+          path: release/
+          if-no-files-found: error
+
+  release:
+    # Pré-release "teste-<data>-<run>" com o APK/AAB assinado da variante local.
+    name: GitHub Release (pré-release de teste)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults: { run: { working-directory: . } }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: sintoniza-play-release-*, path: rel, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          VERSAO="$(cat rel/versao.txt)"
+          TAG="teste-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          gh release create "$TAG" rel/*.apk rel/*.aab --prerelease --target "$GITHUB_SHA" \
+            --title "Teste $VERSAO (run ${{ github.run_number }})" \
+            --notes "APK/AAB release assinados, versionName $VERSAO, versionCode ${{ github.run_number }}. Variante local (casca no APK, oficial). Instalação: docs/app-android.md."
 
   nativo:
     # Smoke BLOQUEANTE dos recursos nativos (TravaTela, deep link, notificação local, KeepAwake) no
