@@ -1,0 +1,72 @@
+/* recurso:perfis-kids (item 40) — telas no LUGAR do vídeo (a .tela-video fica oculta; nada sobre o iframe).
+   Calmo de propósito: sem animação automática, céu parado, texto grande, contraste AA. */
+.kids-tela { grid-area: tela; aspect-ratio: 16 / 9; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center;
+  background: radial-gradient(120% 90% at 50% 110%, #1D3A6E 0%, #0E1F45 55%, #091634 100%); color: #EEF3FB; }
+.kids-tela[hidden] { display: none; }
+.kids-tela:focus { outline: none; }
+.kids-tela-corpo { width: min(100%, 34rem); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; text-align: center; }
+.kids-tela h2 { margin: 0; font-family: var(--condensada); font-size: clamp(1.4rem, 3.6vw, 2.2rem); font-weight: 600; line-height: 1.15; }
+.kids-tela p { margin: 0; font-size: 1.1rem; color: #C9D6EA; max-width: 30ch; }
+
+/* avatares: forma clara sobre disco; cores fixas (marca), sem foto */
+.avatar { width: 2rem; height: 2rem; flex: none; }
+.avatar-grande { width: clamp(4.5rem, 12vw, 6.5rem); height: auto; }
+.av-fundo { fill: #1C3B73; stroke: #8FC9D6; stroke-width: 1.5; }
+.av-forma { fill: #F4D58A; }
+.av-claro { fill: #1C3B73; }
+.av-chama { fill: #F2A9B4; }
+.av-traco { fill: none; stroke: #F4D58A; stroke-width: 3; stroke-linecap: round; }
+
+/* Quem vai assistir? */
+.perfis-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.perfis-escolha { display: flex; flex-direction: column; align-items: center; gap: .45rem; min-width: 7.5rem; padding: .8rem; border-radius: var(--r-2);
+  border: 2px solid transparent; background: rgb(255 255 255 / .06); color: inherit; font: inherit; font-size: 1.15rem; font-weight: 600; cursor: pointer; }
+.perfis-escolha:hover, .perfis-escolha:focus-visible { border-color: #8FC9D6; background: rgb(143 201 214 / .14); }
+.perfis-escolha:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+
+/* acabou o tempo / hora de dormir */
+.kids-fim-ceu { position: relative; display: grid; place-items: center; }
+.kids-fim-lua { position: absolute; top: -.6rem; right: -1.4rem; width: 2rem; height: 2rem; fill: #F4D58A; opacity: .85; }
+.kids-fim-tempo .kids-fim-lua { display: none; }
+.kids-fim-pais, .kids-fim-opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: 100%; }
+.kids-tela .botao-leve { color: #EEF3FB; border-color: rgb(238 243 251 / .45); }
+
+/* formulários dos pais (em linha, não-modais) */
+.perfis-adulto, .perfis-form { width: 100%; max-width: 24rem; text-align: start; display: flex; flex-direction: column; gap: .4rem; }
+.perfis-adulto h3, .perfis-form h3, .perfis-pais h3 { margin: 0 0 .2rem; font-family: var(--condensada); font-size: 1.2rem; }
+.perfis-adulto input, .perfis-form input:not([type=radio]):not([type=checkbox]), .perfis-form select {
+  min-height: 44px; border: 1px solid var(--borda-forte); background: var(--fundo); color: var(--texto); border-radius: var(--r-1); padding: .4rem .6rem; font: inherit; }
+.kids-tela .perfis-adulto input { background: #0A1838; color: #EEF3FB; }
+.campo-pin[type=password] { letter-spacing: .5em; font-size: 1.4rem; max-width: 9rem; }
+.perfis-erro:empty { display: none; }
+.perfis-alerta { padding: .6rem .75rem; border-radius: var(--r-1); border: 1px solid #F2A9B4; background: rgb(242 169 180 / .12); }
+.perfis-segurar { position: relative; overflow: hidden; --p: 0; }
+.perfis-segurar::before { content: ""; position: absolute; inset: 0; background: rgb(242 169 180 / .35); transform-origin: left; transform: scaleX(var(--p)); pointer-events: none; }
+.perfis-campo { display: flex; flex-direction: column; gap: .25rem; }
+.perfis-chave { flex-direction: row; align-items: center; gap: .5rem; min-height: 44px; }
+.perfis-horas { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.perfis-rotulo { margin: .2rem 0 0; }
+.perfis-avatares { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.perfis-av-opcao { display: grid; place-items: center; min-height: 52px; border-radius: var(--r-1); border: 2px solid var(--borda); cursor: pointer; }
+.perfis-av-opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.perfis-av-opcao .avatar { width: 2.6rem; height: 2.6rem; }
+.perfis-av-opcao:has(input:checked) { border-color: var(--sinal); background: rgb(94 235 255 / .1); }
+.perfis-av-opcao:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* área dos pais no painel kids */
+.perfis-pais { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--borda); }
+.perfis-pais h2 { margin: 0; font-family: var(--condensada); font-size: 1.2rem; }
+.perfis-pais-corpo { margin-top: .6rem; display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.perfis-editor { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; width: 100%; }
+.perfis-item { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.perfis-item .avatar { width: 2.6rem; height: 2.6rem; }
+.perfis-item-texto { display: flex; flex-direction: column; flex: 1 1 10rem; }
+.perfis-item-texto span { color: var(--texto-2); font-size: .95rem; }
+.perfis-item-acoes { display: flex; gap: .4rem; }
+.perfis-chip { display: inline-flex; align-items: center; gap: .4rem; }
+.perfis-chip .avatar { width: 1.6rem; height: 1.6rem; }
+/* celular deitado (app-tv.css esconde tudo na .moldura menos o vídeo): a tela kids ocupa o lugar dele */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  :root:not(.modo-tv) .moldura > .kids-tela:not([hidden]) { display: grid; aspect-ratio: auto; height: 100%; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .perfis-segurar::before { transition: none; } }
