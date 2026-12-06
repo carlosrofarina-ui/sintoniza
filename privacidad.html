@@ -26,62 +26,85 @@
 <main id="conteudo" class="legal-palco">
   <p class="legal-rascunho" role="note">Borrador: revisar con un abogado antes de publicar.</p>
   <h1>Política de privacidad</h1>
-  <p class="legal-atualizado">Última actualización: 06/12/2026</p>
+  <p class="legal-atualizado">Última actualización: 06/12/2026 · Vigencia: a partir del 06/12/2026</p>
 
-  <p>Sintoniza Play es un sitio estático que organiza videos públicos de YouTube en canales con programación continua. Esta política explica qué datos se tratan y cómo los controlas, conforme a la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018), país donde está el responsable, y a los principios de las leyes de datos personales de Argentina (Ley 25.326), Colombia (Ley 1581 de 2012) y México (LFPDPPP).</p>
+  <p>Esta política explica, según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018), qué datos tratan el sitio y la app Sintoniza Play, para qué, y cómo los controlas tú. En resumen: <strong>no tenemos cuentas ni registro, tus preferencias quedan en tu dispositivo y la medición de audiencia es anónima.</strong></p>
 
-  <h2>No hay cuenta ni registro</h2>
-  <p>No pedimos nombre, correo ni inicio de sesión, y no tenemos una base de datos de usuarios. El servidor registra solo lo necesario para entregar las páginas (registros técnicos de acceso, como cualquier sitio).</p>
+  <h2>1. Responsable y contacto</h2>
+  <p>Responsable: <strong>CGRFARINA SERVIÇOS</strong>, CNPJ 56.307.067/0001-04 (Brasil). Canal de atención al titular y del encargado de protección de datos (DPO): <a data-contato href="#">CONTATO_EMAIL</a>.</p>
 
-  <h2>Lo que queda guardado en tu dispositivo (localStorage)</h2>
-  <p>Algunas preferencias se guardan solo en tu navegador, en el <code>localStorage</code>. No nos llegan y puedes borrarlas cuando quieras limpiando los datos del sitio en el navegador.</p>
+  <h2>2. No tenemos cuentas ni registro</h2>
+  <p>No pedimos nombre, correo ni inicio de sesión, y no tenemos base de datos de usuarios. Si nos escribes por correo, usamos el mensaje solo para responderte.</p>
+
+  <h2>3. Lo que queda en tu dispositivo (localStorage)</h2>
+  <p>Algunas preferencias se guardan solo en tu navegador o en la app, en el <code>localStorage</code>. <strong>No se nos envían</strong> y puedes borrarlas limpiando los datos del sitio o de la app.</p>
   <table class="legal-tabela">
-    <thead><tr><th scope="col">Clave</th><th scope="col">Para qué sirve</th></tr></thead>
+    <thead><tr><th scope="col">Clave</th><th scope="col">Para qué</th></tr></thead>
     <tbody>
       <tr><td><code>sintoniza:favoritos</code></td><td>Canales que marcaste como favoritos.</td></tr>
       <tr><td><code>sintoniza:tema</code></td><td>Tema claro u oscuro elegido.</td></tr>
-      <tr><td><code>sintoniza:conforto</code></td><td>Modo de confort sensorial del espacio infantil.</td></tr>
+      <tr><td><code>sintoniza:idioma</code></td><td>Idioma elegido (portugués o español).</td></tr>
+      <tr><td><code>sintoniza:legendas</code></td><td>Si los subtítulos quedan activados.</td></tr>
       <tr><td><code>sintoniza:lembretes</code></td><td>Recordatorios de programas que pediste.</td></tr>
-      <tr><td><code>sintoniza:foco</code></td><td>Preferencias del modo enfoque/ambiente.</td></tr>
-      <tr><td><code>sintoniza:grade</code>, <code>sintoniza:grade:es</code></td><td>Copia de la programación (en portugués y en español), para abrir más rápido y funcionar con conexión débil.</td></tr>
+      <tr><td><code>sintoniza:foco:prefs</code>, <code>sintoniza:foco:tarefas</code></td><td>Preferencias y tareas del modo foco/ambiente.</td></tr>
+      <tr><td><code>sintoniza:conforto</code></td><td>Modo de confort sensorial del espacio infantil.</td></tr>
+      <tr><td><code>sintoniza:perfis</code>, <code>sintoniza:perfil</code></td><td>Perfiles kids (apodo, rango de edad, límites) y cuál está activo.</td></tr>
+      <tr><td><code>sintoniza:pin</code>, <code>sintoniza:pin-tentativas</code></td><td>PIN de los adultos, guardado solo como hash con sal (nunca el número), y el bloqueo tras intentos fallidos.</td></tr>
+      <tr><td><code>sintoniza:tempo</code></td><td>Tiempo de pantalla ya usado hoy por el perfil kids.</td></tr>
       <tr><td><code>sintoniza:consentimento-anuncios</code></td><td>Tu elección sobre anuncios personalizados (solo existe si los anuncios de Google están activados).</td></tr>
-      <tr><td><code>sintoniza:idioma</code></td><td>Idioma elegido en el selector (español o portugués).</td></tr>
+      <tr><td><code>sintoniza:grade</code></td><td>Copia de la programación, para abrir más rápido y funcionar con conexión débil (incluye la programación en español, si la usas).</td></tr>
     </tbody>
   </table>
-  <p>El sitio también usa un service worker para guardar en caché archivos del propio sitio, por el mismo motivo.</p>
+  <p>El sitio también usa un service worker para guardar en caché los archivos del propio sitio, por el mismo motivo.</p>
 
-  <h2>Medición de audiencia (anónima)</h2>
+  <h2>4. Medición de audiencia (anónima)</h2>
   <p>Para saber qué canales se ven y qué videos tienen problemas, el sitio y la app envían a nuestro propio servidor avisos breves, sin ningún dato personal:</p>
   <ul>
     <li>que se sintonizó un canal;</li>
     <li>cada minuto de video reproducido en un canal;</li>
-    <li>errores del reproductor de YouTube (el número del error, por ejemplo 150);</li>
+    <li>errores del reproductor de YouTube (el número del error y el video con problema);</li>
     <li>que la conexión se cayó y volvió;</li>
     <li>que se abrió la app.</li>
   </ul>
-  <p>Cada aviso lleva solo el tipo, el canal, la plataforma (sitio, app o TV) y el idioma de la página. No enviamos ni guardamos dirección IP, identificador del dispositivo, cookies ni el “user-agent” del navegador, y no hay forma de vincular un aviso con una persona. El servidor solo suma los avisos por hora y por canal; los totales se guardan 13 meses y después se borran. Estos números no se venden ni se comparten.</p>
-  <p>Si tu navegador tiene activado <strong>Do Not Track</strong> (“No rastrear”) o <strong>Global Privacy Control</strong>, no se envía nada.</p>
+  <p>Cada aviso lleva solo el tipo, el canal, la plataforma (sitio, app o TV) y el idioma de la página. No enviamos ni guardamos dirección IP, identificador del dispositivo, cookies ni el “user-agent” del navegador, y no hay forma de vincular un aviso a una persona. El servidor solo suma los avisos por hora y por canal; los totales se guardan 13 meses y luego se borran. Estos números no se venden ni se comparten. Si tu navegador tiene <strong>Do Not Track</strong> o <strong>Global Privacy Control</strong> activado, no se envía nada.</p>
 
-  <h2>YouTube como tercero</h2>
-  <p>Los videos los reproduce el reproductor oficial de YouTube (Google), integrado en la página. Al mirarlos, YouTube puede recopilar datos y usar cookies según sus propias reglas, no las nuestras. Usamos el dominio <code>youtube-nocookie.com</code> siempre que es posible. Lee la <a href="https://policies.google.com/privacy?hl=es-419" rel="noopener">Política de Privacidad de Google</a> y las <a href="https://www.youtube.com/t/terms?hl=es-419" rel="noopener">Condiciones del Servicio de YouTube</a>.</p>
+  <h2>5. Registros técnicos del servidor</h2>
+  <p>Como cualquier sitio, el servidor que entrega las páginas registra datos técnicos de acceso (como dirección IP, fecha y hora). Se guardan por el plazo que exige la ley brasileña (Marco Civil de Internet, Ley 12.965/2014, art. 15: 6 meses), en un entorno controlado, y se usan solo para seguridad y para cumplir la ley.</p>
 
-  <h2>Anuncios y cookies</h2>
+  <h2>6. YouTube como tercero</h2>
+  <p>Los videos los reproduce el <strong>reproductor oficial de YouTube</strong> (Google), insertado en la página. Al ver, YouTube puede recopilar datos y usar cookies según sus propias reglas, no las nuestras. Usamos el dominio <code>youtube-nocookie.com</code> siempre que es posible. Lee la <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidad de Google</a> y los <a href="https://www.youtube.com/t/terms" rel="noopener">Términos del Servicio de YouTube</a>. Puedes gestionar tus datos de Google en <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
+
+  <h2>7. Anuncios, cookies y consentimiento</h2>
   <p>Por defecto el sitio no muestra anuncios ni usa cookies propias. Si activamos anuncios, aparecen solo en espacios reservados, lejos del video, y <strong>nunca</strong> en el modo infantil ni en canales infantiles.</p>
   <ul>
-    <li><strong>Google AdSense:</strong> Google y sus socios pueden usar cookies para mostrar y medir anuncios. Antes te preguntamos si aceptas anuncios personalizados. Sin tu aceptación, mostramos solo anuncios no personalizados. Puedes cambiar tu elección borrando los datos del sitio en el navegador.</li>
-    <li><strong>Amazon Associados:</strong> un enlace a Amazon con nuestro código de afiliado. Si compras, Amazon puede pagarnos una comisión, sin costo para ti. Lo que pasa en Amazon se rige por su propia política.</li>
+    <li><strong>Google AdSense:</strong> Google y sus socios pueden usar cookies para mostrar y medir anuncios. Antes te preguntamos si aceptas anuncios personalizados. Sin tu aceptación, mostramos solo anuncios no personalizados. Puedes retirar el consentimiento cuando quieras borrando los datos del sitio en el navegador.</li>
+    <li><strong>Amazon Associados:</strong> un enlace a Amazon con nuestro código de afiliado. Si compras, Amazon puede pagarnos una comisión, sin costo para ti. Lo que pasa en Amazon se rige por su política.</li>
     <li><strong>App Android:</strong> si está activado, la app puede mostrar un banner de Google AdMob, solo no personalizado y nunca en el modo infantil.</li>
   </ul>
-  <p>Actualizamos esta política cada vez que se activa una red de anuncios.</p>
+  <p>Actualizamos esta política cada vez que se active una red de anuncios.</p>
 
-  <h2>Niños y niñas</h2>
-  <p>El modo infantil no recopila datos personales ni muestra publicidad. Solo entra en el conteo anónimo descrito arriba.</p>
+  <h2>8. Niños y perfiles kids</h2>
+  <p>El modo infantil no recopila datos personales ni muestra publicidad. Los perfiles kids (apodo, rango de edad, límites de tiempo) y el PIN quedan <strong>solo en el dispositivo</strong>, nunca se envían a nuestro servidor, y el adulto puede borrarlos en la configuración o limpiando los datos del sitio/app. El modo infantil solo entra en el conteo anónimo del punto 4. Recomendamos usar apodos, no nombres completos.</p>
 
-  <h2>Tus derechos</h2>
-  <p>Puedes pedir confirmación, acceso, corrección o eliminación de datos. Como las preferencias se guardan solo en tu dispositivo, tú mismo puedes borrarlas en cualquier momento.</p>
+  <h2>9. Bases legales (LGPD, art. 7)</h2>
+  <ul>
+    <li><strong>Interés legítimo</strong> (art. 7, IX): seguridad del servicio y registros técnicos del servidor. La medición de audiencia del punto 4 no usa datos personales.</li>
+    <li><strong>Cumplimiento de una obligación legal</strong> (art. 7, II): conservación de los registros de acceso que exige el Marco Civil de Internet.</li>
+    <li><strong>Consentimiento</strong> (art. 7, I): anuncios personalizados, solo si los aceptas.</li>
+    <li><strong>Atención a un pedido del titular</strong> (art. 7, V): responder los correos que nos envíes.</li>
+  </ul>
 
-  <h2>Responsable y contacto</h2>
-  <p>Responsable del tratamiento: <strong>CGRFARINA SERVIÇOS</strong>, CNPJ 56.307.067/0001-04 (Brasil). Dudas o pedidos sobre privacidad: <a data-contato href="#">CONTATO_EMAIL</a>.</p>
+  <h2>10. Compartición y transferencia internacional</h2>
+  <p>No vendemos datos. YouTube/Google y, si están activadas, las redes de anuncios tratan datos como responsables propios y pueden hacerlo fuera de Brasil, según sus políticas. Nuestro servidor está en un proveedor de nube contratado por nosotros.</p>
+
+  <h2>11. Tus derechos (LGPD, art. 18)</h2>
+  <p>Puedes pedir: confirmación de que tratamos tus datos; acceso; corrección; anonimización, bloqueo o eliminación de datos innecesarios; portabilidad; información sobre con quién se comparten; y retirar tu consentimiento. Escríbenos a <a data-contato href="#">CONTATO_EMAIL</a>; respondemos en un plazo de hasta 15 días. Como tus preferencias quedan solo en tu dispositivo, tú mismo puedes borrarlas cuando quieras. También puedes presentar un reclamo ante la autoridad de protección de datos de Brasil (<a href="https://www.gov.br/anpd" rel="noopener">ANPD</a>) o la de tu país.</p>
+
+  <h2>12. Seguridad</h2>
+  <p>El sitio usa HTTPS y una política de seguridad de contenido restrictiva, y el servidor guarda lo mínimo posible. Ningún sistema es 100 % seguro; si ocurre un incidente relevante, avisaremos a la ANPD y a las personas afectadas, según la ley.</p>
+
+  <h2>13. Cambios en esta política</h2>
+  <p>La fecha de vigencia de arriba indica la versión actual. Avisaremos en el sitio de los cambios importantes.</p>
 </main>
 <footer class="rodape"><svg class="rodape-icone" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icone-mono.svg#i"/></svg><p>Los videos son públicos y se muestran con el reproductor oficial de YouTube.</p><nav class="rodape-links" aria-label="Enlaces del sitio"><a href="saude.html?lang=es">Estado de los canales</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos de uso</a><a href="creadores.html">Para creadores</a></nav></footer>
 </body>

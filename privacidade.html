@@ -26,71 +26,85 @@
 <main id="conteudo" class="legal-palco">
   <p class="legal-rascunho" role="note" data-i18n="legal.rascunho">Rascunho — revisar com advogado antes de publicar.</p>
   <h1 data-i18n="legal.privacidade">Política de privacidade</h1>
-  <p class="legal-atualizado"><span data-i18n="legal.atualizado">Última atualização</span>: 06/12/2026</p>
+  <p class="legal-atualizado"><span data-i18n="legal.atualizado">Última atualização</span>: 06/12/2026 · Vigência: a partir de 06/12/2026</p>
 
-  <p>O Sintoniza Play é um site estático que organiza vídeos públicos do YouTube em canais com programação contínua. Esta política explica, conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018), quais dados são tratados e como você controla isso.</p>
+  <p>Esta política explica, conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018), quais dados o site e o app Sintoniza Play tratam, por quê, e como você controla isso. Resumo: <strong>não temos conta nem cadastro, suas preferências ficam no seu aparelho e a medição de audiência é anônima.</strong></p>
 
-  <h2>Não temos conta nem cadastro</h2>
-  <p>Não pedimos nome, e-mail ou login, e não mantemos banco de dados de usuários. O servidor registra apenas o necessário para entregar as páginas (registros técnicos de acesso, como em qualquer site).</p>
+  <h2>1. Controlador e contato</h2>
+  <p>Controlador: <strong>CGRFARINA SERVIÇOS</strong>, CNPJ 56.307.067/0001-04 (Brasil). Canal de atendimento do titular e do encarregado (DPO): <a data-contato href="#">CONTATO_EMAIL</a>.</p>
 
-  <h2>O que fica guardado no seu aparelho (localStorage)</h2>
-  <p>Algumas preferências ficam salvas só no seu navegador, no <code>localStorage</code>. Elas não são enviadas para nós e você pode apagá-las limpando os dados do site no navegador.</p>
+  <h2>2. Não temos conta nem cadastro</h2>
+  <p>Não pedimos nome, e-mail ou login, e não mantemos banco de dados de usuários. Se você nos escrever por e-mail, usamos a mensagem só para responder.</p>
+
+  <h2>3. O que fica guardado no seu aparelho (localStorage)</h2>
+  <p>Algumas preferências ficam salvas só no seu navegador ou no app, no <code>localStorage</code>. Elas <strong>não são enviadas para nós</strong> e você pode apagá-las limpando os dados do site ou do app.</p>
   <table class="legal-tabela">
     <thead><tr><th scope="col">Chave</th><th scope="col">Para quê</th></tr></thead>
     <tbody>
       <tr><td><code>sintoniza:favoritos</code></td><td>Canais que você marcou como favoritos.</td></tr>
       <tr><td><code>sintoniza:tema</code></td><td>Tema claro ou escuro escolhido.</td></tr>
-      <tr><td><code>sintoniza:conforto</code></td><td>Modo de conforto sensorial do espaço infantil.</td></tr>
+      <tr><td><code>sintoniza:idioma</code></td><td>Idioma escolhido (português ou espanhol).</td></tr>
+      <tr><td><code>sintoniza:legendas</code></td><td>Se as legendas ficam ligadas.</td></tr>
       <tr><td><code>sintoniza:lembretes</code></td><td>Lembretes de programas que você pediu.</td></tr>
-      <tr><td><code>sintoniza:foco</code></td><td>Preferências do modo foco/ambiente.</td></tr>
+      <tr><td><code>sintoniza:foco:prefs</code>, <code>sintoniza:foco:tarefas</code></td><td>Preferências e tarefas do modo foco/ambiente.</td></tr>
+      <tr><td><code>sintoniza:conforto</code></td><td>Modo de conforto sensorial do espaço infantil.</td></tr>
+      <tr><td><code>sintoniza:perfis</code>, <code>sintoniza:perfil</code></td><td>Perfis kids (apelido, faixa de idade, limites) e qual está ativo.</td></tr>
+      <tr><td><code>sintoniza:pin</code>, <code>sintoniza:pin-tentativas</code></td><td>PIN dos adultos, guardado só como hash com sal (nunca o número), e o bloqueio após tentativas erradas.</td></tr>
+      <tr><td><code>sintoniza:tempo</code></td><td>Tempo de tela já usado hoje pelo perfil kids.</td></tr>
       <tr><td><code>sintoniza:consentimento-anuncios</code></td><td>Sua escolha sobre anúncios personalizados (só existe se os anúncios do Google estiverem ligados).</td></tr>
-      <tr><td><code>sintoniza:grade</code></td><td>Cópia da programação, para abrir mais rápido e funcionar com conexão fraca.</td></tr>
-      <tr><td><code>sintoniza:grade:es</code></td><td>Cópia da programação em espanhol, se você usa o site nesse idioma.</td></tr>
-      <tr><td><code>sintoniza:idioma</code></td><td>Idioma escolhido no seletor (português ou espanhol).</td></tr>
+      <tr><td><code>sintoniza:grade</code></td><td>Cópia da programação, para abrir mais rápido e funcionar com conexão fraca (inclui a grade em espanhol, se usada).</td></tr>
     </tbody>
   </table>
   <p>O site também usa um service worker para guardar arquivos do próprio site em cache, pelo mesmo motivo.</p>
 
-  <h2>Medição de audiência (anônima)</h2>
+  <h2>4. Medição de audiência (anônima)</h2>
   <p>Para saber quais canais são assistidos e quais vídeos estão com problema, o site e o app enviam ao nosso próprio servidor avisos curtos, sem nenhum dado pessoal:</p>
   <ul>
     <li>que um canal foi sintonizado;</li>
     <li>cada minuto de vídeo tocado num canal;</li>
-    <li>erros do player do YouTube (o número do erro, por exemplo 150);</li>
+    <li>erros do player do YouTube (o número do erro e o vídeo com problema);</li>
     <li>que a conexão caiu e voltou;</li>
     <li>que o app foi aberto.</li>
   </ul>
-  <p>Cada aviso leva só o tipo, o canal, a plataforma (site, app ou TV) e o idioma da página. Não enviamos nem guardamos endereço IP, identificador do aparelho, cookies ou o “user-agent” do navegador, e não há como ligar um aviso a uma pessoa. O servidor apenas soma os avisos por hora e por canal; os totais ficam guardados por 13 meses e depois são apagados. Esses números não são vendidos nem compartilhados.</p>
-  <p>Se o seu navegador estiver com <strong>Do Not Track</strong> (“Não rastrear”) ou <strong>Global Privacy Control</strong> ligado, nada é enviado.</p>
+  <p>Cada aviso leva só o tipo, o canal, a plataforma (site, app ou TV) e o idioma da página. Não enviamos nem guardamos endereço IP, identificador do aparelho, cookies ou o “user-agent” do navegador, e não há como ligar um aviso a uma pessoa. O servidor apenas soma os avisos por hora e por canal; os totais ficam guardados por 13 meses e depois são apagados. Esses números não são vendidos nem compartilhados. Se o seu navegador estiver com <strong>Do Not Track</strong> (“Não rastrear”) ou <strong>Global Privacy Control</strong> ligado, nada é enviado.</p>
 
-  <h2>YouTube como terceiro</h2>
-  <p>Os vídeos são reproduzidos pelo player oficial do YouTube (Google), incorporado na página. Ao assistir, o YouTube pode coletar dados e usar cookies segundo as regras dele, não as nossas. Usamos o domínio <code>youtube-nocookie.com</code> sempre que possível. Leia a <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a> e os <a href="https://www.youtube.com/t/terms" rel="noopener">Termos de Serviço do YouTube</a>.</p>
+  <h2>5. Registros técnicos do servidor</h2>
+  <p>Como qualquer site, o servidor que entrega as páginas registra dados técnicos de acesso (como endereço IP, data e hora). Eles são guardados pelo prazo exigido pelo Marco Civil da Internet (Lei 12.965/2014, art. 15: 6 meses), em ambiente controlado, e usados só para segurança e para cumprir a lei.</p>
 
-  <h2>Anúncios e cookies</h2>
+  <h2>6. YouTube como terceiro</h2>
+  <p>Os vídeos são reproduzidos pelo <strong>player oficial do YouTube</strong> (Google), incorporado na página. Ao assistir, o YouTube pode coletar dados e usar cookies segundo as regras dele, não as nossas. Usamos o domínio <code>youtube-nocookie.com</code> sempre que possível. Leia a <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a> e os <a href="https://www.youtube.com/t/terms" rel="noopener">Termos de Serviço do YouTube</a>. Você pode gerenciar os dados do Google em <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
+
+  <h2>7. Anúncios, cookies e consentimento</h2>
   <p>Por padrão o site não exibe anúncios nem usa cookies próprios. Se ligarmos anúncios, eles aparecem só em espaços reservados, longe do vídeo, e <strong>nunca</strong> no modo infantil nem em canais infantis.</p>
   <ul>
-    <li><strong>Google AdSense:</strong> o Google e parceiros podem usar cookies para exibir e medir anúncios. Antes, perguntamos se você aceita anúncios personalizados. Sem o seu aceite, mostramos só anúncios não personalizados. Você pode mudar a escolha apagando os dados do site no navegador.</li>
+    <li><strong>Google AdSense:</strong> o Google e parceiros podem usar cookies para exibir e medir anúncios. Antes, perguntamos se você aceita anúncios personalizados. Sem o seu aceite, mostramos só anúncios não personalizados. Você pode retirar o consentimento a qualquer momento apagando os dados do site no navegador.</li>
     <li><strong>Amazon Associados:</strong> um link para a Amazon com o nosso código de afiliado. Se você comprar, a Amazon pode nos pagar uma comissão, sem custo para você. O que acontece na Amazon segue a política dela.</li>
     <li><strong>App Android:</strong> se ligado, o app pode mostrar um banner do Google AdMob, apenas não personalizado, nunca no modo infantil.</li>
   </ul>
   <p>Esta política é atualizada sempre que uma rede de anúncios for ligada.</p>
 
-  <h2>Crianças</h2>
-  <p>O modo infantil não coleta dados pessoais e não exibe publicidade. Ele entra apenas na contagem anônima descrita acima.</p>
+  <h2>8. Crianças e perfis kids</h2>
+  <p>O modo infantil não coleta dados pessoais e não exibe publicidade. Os perfis kids (apelido, faixa de idade, limites de tempo) e o PIN ficam <strong>só no aparelho</strong>, nunca são enviados ao nosso servidor, e podem ser apagados pelo adulto nas configurações ou limpando os dados do site/app. O modo infantil entra apenas na contagem anônima do item 4. Recomendamos usar apelidos, não nomes completos.</p>
 
-  <h2>Seus direitos</h2>
-  <p>Pela LGPD você pode pedir confirmação, acesso, correção ou eliminação de dados. Como guardamos as preferências apenas no seu aparelho, você mesmo pode apagá-las a qualquer momento.</p>
+  <h2>9. Bases legais (LGPD, art. 7º)</h2>
+  <ul>
+    <li><strong>Legítimo interesse</strong> (art. 7º, IX): segurança do serviço e registros técnicos do servidor. A medição de audiência do item 4 não usa dados pessoais.</li>
+    <li><strong>Cumprimento de obrigação legal</strong> (art. 7º, II): guarda dos registros de acesso exigida pelo Marco Civil da Internet.</li>
+    <li><strong>Consentimento</strong> (art. 7º, I): anúncios personalizados, só se você aceitar.</li>
+    <li><strong>Execução de pedido do titular</strong> (art. 7º, V): responder e-mails que você nos enviar.</li>
+  </ul>
 
-  <h2>Responsável e contato</h2>
-  <p>Responsável pelo tratamento: <strong>CGRFARINA SERVIÇOS</strong>, CNPJ 56.307.067/0001-04. Dúvidas ou pedidos sobre privacidade: <a data-contato href="#">CONTATO_EMAIL</a>.</p>
+  <h2>10. Compartilhamento e transferência internacional</h2>
+  <p>Não vendemos dados. O YouTube/Google e, se ligadas, as redes de anúncios tratam dados como controladores próprios e podem fazê-lo fora do Brasil, conforme as políticas deles. O nosso servidor fica em provedor de nuvem contratado por nós.</p>
 
-  <section lang="es" class="legal-es">
-    <h2>Resumen en español</h2>
-    <p><strong>Medición de audiencia (anónima).</strong> El sitio y la app envían a nuestro propio servidor avisos breves, sin datos personales: que se sintonizó un canal, cada minuto de video reproducido, errores del reproductor de YouTube (solo el número del error), que la conexión se cayó y volvió, y que se abrió la app. Cada aviso lleva solo el tipo, el canal, la plataforma (sitio, app o TV) y el idioma. No enviamos ni guardamos dirección IP, identificador del dispositivo, cookies ni el “user-agent” del navegador. El servidor solo suma los avisos por hora y por canal; los totales se guardan 13 meses y luego se borran. Si tu navegador tiene <strong>Do Not Track</strong> o <strong>Global Privacy Control</strong> activado, no se envía nada.</p>
-    <p><strong>Preferencias.</strong> Favoritos, tema, recordatorios, tu elección sobre anuncios personalizados y una copia de la programación quedan solo en tu dispositivo (<code>localStorage</code>). Los videos los reproduce el reproductor oficial de YouTube (Google), con sus propias reglas.</p>
-    <p><strong>Anuncios.</strong> Por defecto no hay anuncios. Si los activamos, aparecen solo en espacios reservados, lejos del video, y nunca en el modo infantil ni en canales infantiles. Con Google AdSense te preguntamos si aceptas anuncios personalizados; sin aceptación, solo no personalizados. Los enlaces de Amazon Associados pueden darnos una comisión, sin costo para ti.</p>
-    <p><strong>Responsable:</strong> CGRFARINA SERVIÇOS, CNPJ 56.307.067/0001-04. Contacto: <a data-contato href="#">CONTATO_EMAIL</a>.</p>
-  </section>
+  <h2>11. Seus direitos (LGPD, art. 18)</h2>
+  <p>Você pode pedir: confirmação de que tratamos seus dados; acesso; correção; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; informação sobre compartilhamento; e revogação do consentimento. Escreva para <a data-contato href="#">CONTATO_EMAIL</a>; respondemos em até 15 dias. Como as preferências ficam só no seu aparelho, você mesmo pode apagá-las a qualquer momento. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd" rel="noopener">ANPD</a>).</p>
+
+  <h2>12. Segurança</h2>
+  <p>O site usa HTTPS e uma política de segurança de conteúdo restritiva, e o servidor guarda o mínimo possível. Nenhum sistema é 100% seguro; se houver um incidente relevante, avisaremos a ANPD e os afetados, conforme a lei.</p>
+
+  <h2>13. Mudanças nesta política</h2>
+  <p>A data de vigência no topo indica a versão atual. Mudanças relevantes serão avisadas no site.</p>
 </main>
 <footer class="rodape"><svg class="rodape-icone" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icone-mono.svg#i"/></svg><p data-i18n="rodape.aviso">Os vídeos são públicos e exibidos pelo player oficial do YouTube.</p><nav class="rodape-links" data-i18n-aria="rodape.links" aria-label="Links do site"><a href="saude.html" data-href-es="saude.html?lang=es" data-i18n="rodape.saude">Status dos canais</a><a href="privacidade.html" data-href-es="privacidad.html" data-i18n="rodape.privacidade">Privacidade</a><a href="termos.html" data-href-es="terminos.html" data-i18n="rodape.termos">Termos de uso</a><a href="criadores.html" data-href-es="creadores.html" data-i18n="rodape.criadores">Para criadores</a></nav></footer>
 </body>
