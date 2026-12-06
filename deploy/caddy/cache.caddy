@@ -1,0 +1,29 @@
+# Cache HTTP e /es — trechos para o Caddyfile (NÃO é carregado sozinho; o coordenador/dono aplica à mão).
+# Medição e motivo: docs/desempenho-2026-12.md. Cole DENTRO do bloco `sintoniza.38.49.216.109.sslip.io { ... }`,
+# antes de `file_server` (a ordem real dos handlers é a do Caddy; header/redir valem em qualquer posição do bloco).
+#
+# Nomes com hash que o build gera (scripts/build.mjs → dist/), e só eles, ficam em cache por 1 ano:
+#   js/app-QPJHJTKJ.js, js/c/O57YV77W.js (esbuild: 8 letras/dígitos maiúsculos)
+#   js/tema-inicial-26fae642e5.js, css/folhas-d7b470c23a.css, css/recursos/zapping-….css (10 hex)
+# Conteúdo novo → nome novo; o HTML (sempre revalidado) aponta para o nome novo.
+
+	# (1) Assets com hash: nunca revalidam.
+	@hash path_regexp hash ^/(js|css)/(.*[-/])?([A-Z0-9]{8}|[0-9a-f]{10})\.(js|css)$
+	header @hash Cache-Control "public, max-age=31536000, immutable"
+
+	# (2) O que muda sem trocar de nome: sempre revalida (ETag/Last-Modified do file_server → 304 barato).
+	#     HTML (/, /es/, /c/<id>/, *.html), o service worker, a grade e os demais JSON, i18n e config.
+	#     Substitui a linha antiga `@grade path /data/grade.json` + `header @grade Cache-Control no-cache` (pode apagá-las).
+	@revalidar path / */ *.html /sw.js /data/*.json /i18n/* /config.json /manifest.webmanifest
+	header @revalidar Cache-Control no-cache
+
+	# (3) /es: hoje são 2 saltos (308 /es → /es/ pelo file_server + meta refresh de /es/index.html para /?lang=es).
+	#     Com isto, /es vai direto (1 resposta 302, sem baixar a prévia). /es/ continua existindo: é a prévia
+	#     Open Graph do WhatsApp (metas em espanhol) e o robô precisa recebê-la com 200.
+	redir /es /?lang=es 302
+
+# Conferir depois do reload (systemctl reload caddy):
+#   curl -sI https://sintoniza.38.49.216.109.sslip.io/es | grep -i '^location'          → /?lang=es
+#   curl -sI https://sintoniza.38.49.216.109.sslip.io/ | grep -i cache-control           → no-cache
+#   curl -sI https://sintoniza.38.49.216.109.sslip.io/sw.js | grep -i cache-control      → no-cache
+#   curl -sI "https://sintoniza.38.49.216.109.sslip.io/$(curl -s https://sintoniza.38.49.216.109.sslip.io/ | grep -o 'css/folhas-[0-9a-f]*\.css')" | grep -i cache-control  → immutable

@@ -2,7 +2,8 @@
 // Build de produção: gera dist/ a partir da raiz do repo (que continua servível direto, para desenvolvimento).
 //  - JS: bundle ESM por página (app, movimento, saude, legal) com code splitting, minificado, nomes com hash;
 //    tema-inicial.js (script clássico, roda antes do CSS) só minificado e com hash. Sem source maps.
-//  - CSS: cada folha minificada, com hash no nome (as url() relativas continuam valendo: mesma pasta).
+//  - CSS: cada folha minificada, com hash no nome; e, por página, todas as folhas juntas (ordem do HTML) num só
+//    css/folhas-<hash>.css — 1 requisição em vez de 13 (as url() relativas continuam valendo: mesma pasta css/).
 //  - HTML: src/href reescritos para os nomes com hash. A CSP não muda (sem inline: tudo continua em arquivo).
 //  - Marca: cabeçalho de licença em todo JS/CSS + identificador do build (canary) — ver scripts/detectar-copia.md.
 //  - Copia o resto do site (img, fonts, i18n, data, manifest, config.json, sw.js-modelo) e grava dist/build.json
@@ -49,6 +50,16 @@ export function reescreverHtml(html, mapa) {
   return html.replace(/\b(src|href)="([^":?#]+\.(?:m?js|css))"/g, (m, attr, url) => (mapa[url] ? `${attr}="${mapa[url]}"` : m));
 }
 
+const RE_FOLHA = /<link rel="stylesheet" href="(css\/[^":?#]+\.css)">/g;
+/** Folhas locais de uma página, na ordem do HTML (só <link rel="stylesheet"> sem media: o build junta todas). */
+export const folhasDaPagina = (html) => [...html.matchAll(RE_FOLHA)].map((m) => m[1]);
+
+/** Troca as folhas da página por uma só (a primeira <link> vira o pacote; as outras saem, comentários ficam). */
+export function juntarFolhas(html, destino) {
+  let primeira = true;
+  return html.replace(RE_FOLHA, () => (primeira ? ((primeira = false), `<link rel="stylesheet" href="${destino}">`) : ''));
+}
+
 async function listar(dir, ext) {
   const out = [];
   for (const e of await readdir(join(RAIZ, dir), { withFileTypes: true })) {
@@ -92,16 +103,40 @@ export async function construir({ saida = join(RAIZ, 'dist'), id } = {}) {
     await writeFile(join(saida, alvo), final);
     mapa[rel] = alvo;
   }
+  // Uma folha por página (item desempenho): as folhas na ordem do HTML viram um arquivo css/folhas-<hash>.css.
+  // Fica em css/ para as url("../fonts/…") de css/app.css continuarem valendo; folha em subpasta com url()
+  // relativa quebraria, então o build recusa.
+  const pacotes = {};
   for (const p of PAGINAS) {
-    const html = reescreverHtml(await readFile(join(RAIZ, p), 'utf8'), mapa)
+    const lista = folhasDaPagina(await readFile(join(RAIZ, p), 'utf8'));
+    if (lista.length < 2) continue;
+    const chave = lista.join('|');
+    if (!pacotes[chave]) {
+      let fonte = '';
+      for (const rel of lista) {
+        const css = await readFile(join(RAIZ, rel), 'utf8');
+        if (dirname(rel) !== 'css' && /url\(\s*["']?(?!data:|https?:|\/)/.test(css)) throw new Error(`${rel}: url() relativa fora de css/ não pode entrar no pacote`);
+        fonte += `/* ${rel} */\n${css}\n`;
+      }
+      const { code } = await transform(fonte, { minify: true, loader: 'css', legalComments: 'none' });
+      const final = `${banner}\n${code}`;
+      const alvo = `css/folhas-${hashCurto(final)}.css`;
+      await writeFile(join(saida, alvo), final);
+      pacotes[chave] = alvo;
+    }
+  }
+  for (const p of PAGINAS) {
+    const bruto = await readFile(join(RAIZ, p), 'utf8');
+    const lista = folhasDaPagina(bruto);
+    const html = reescreverHtml(lista.length > 1 ? juntarFolhas(bruto, pacotes[lista.join('|')]) : bruto, mapa)
       .replace(/<html([^>]*)>/, `<!-- Sintoniza Play © ${TITULAR}. Todos os direitos reservados. ${MARCA} -->\n<html$1>`);
     await writeFile(join(saida, p), html);
   }
   for (const c of COPIAR) {
     await cp(join(RAIZ, c), join(saida, c), { recursive: true, filter: (s) => !s.includes('__pycache__') && !DATA_FORA.has(s.split(/[\\/]/).pop()) });
   }
-  await writeFile(join(saida, 'build.json'), JSON.stringify({ id, marca: MARCA, arquivos: mapa }, null, 2) + '\n');
-  return { id, mapa };
+  await writeFile(join(saida, 'build.json'), JSON.stringify({ id, marca: MARCA, arquivos: mapa, folhas: pacotes }, null, 2) + '\n');
+  return { id, mapa, folhas: pacotes };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -31,7 +31,7 @@ test('reescreverHtml: só caminhos locais exatos do mapa', () => {
 
 test('build: dist/ minificado, com hash, licença e marca em todo JS/CSS; sem source maps; CSP igual', async () => {
   const saida = join(await mkdtemp(join(tmpdir(), 'dist-')), 'dist');
-  const { mapa } = await construir({ saida, id: 'teste1' });
+  const { mapa, folhas } = await construir({ saida, id: 'teste1' });
   const todos = await arquivos(saida);
   assert.equal(todos.filter((f) => f.endsWith('.map')).length, 0, 'sem source maps');
   const codigo = todos.filter((f) => /\.(js|css)$/.test(f) && !f.endsWith('/sw.js'));
@@ -56,7 +56,7 @@ test('build: dist/ minificado, com hash, licença e marca em todo JS/CSS; sem so
     assert.match(html, /<!DOCTYPE html>\n<!-- Sintoniza Play © /);
     for (const [, url] of html.matchAll(/\b(?:src|href)="((?:js|css)\/[^"]+)"/g)) {
       assert.ok(todos.includes(join(saida, url)), `${p} → ${url} existe no dist`);
-      assert.ok(Object.values(mapa).includes(url), `${p} → ${url} é o nome com hash`);
+      assert.ok(Object.values(mapa).includes(url) || Object.values(folhas).includes(url), `${p} → ${url} é o nome com hash`);
     }
   }
   assert.ok(todos.includes(join(saida, 'sw.js')) && todos.includes(join(saida, 'LICENSE')));
