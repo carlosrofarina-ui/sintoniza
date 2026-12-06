@@ -2,6 +2,8 @@
 # Monitora/atualiza a grade e publica o site. Usado pelos timers do systemd (deploy/systemd/).
 #   deploy/publicar.sh monitor     # checagem a cada 6 h (~30 unidades de cota por grade)
 #   deploy/publicar.sh atualizar   # atualização diária: uploads novos (~110 unidades por grade)
+#   deploy/publicar.sh site        # só build + publicação a partir da última grade boa do ESTADO: 0 unidades
+#                                  # (não roda monitorar.py nem fala com a YouTube Data API; use depois de um merge)
 # Grades: PT (data/fontes.json) e ES (data/fontes-es.json), no mesmo lock e nos mesmos timers.
 # Variáveis (padrões de produção):
 #   SINTONIZA_REPO=/root/sintoniza      checkout que acompanha a main
@@ -20,7 +22,8 @@ DONO="${SINTONIZA_DONO:-caddy:caddy}"
 case "$MODO" in
   monitor) ARGS=() ;;
   atualizar) ARGS=(--completo) ;;
-  *) echo "uso: $0 monitor|atualizar" >&2; exit 2 ;;
+  site) ARGS=() ;;
+  *) echo "uso: $0 monitor|atualizar|site" >&2; exit 2 ;;
 esac
 
 mkdir -p "$ESTADO" "$DESTINO"
@@ -58,7 +61,8 @@ PY
 rc=0
 for suf in "${GRADES[@]}"; do
   [[ -f "$REPO/data/fontes$suf.json" ]] || continue
-  adotar_grade "$suf"
+  adotar_grade "$suf"  # só copia arquivos (sem rede): merge com canais/moderação novos aparece também no modo site
+  [[ "$MODO" == site ]] && continue  # modo site: nenhum monitor, nenhuma chamada à API
   r=0
   python3 "$REPO/scripts/monitorar.py" "${ARGS[@]}" --grade "$ESTADO/grade$suf.json" --status "$ESTADO/status$suf.json" \
     --fontes "$REPO/data/fontes$suf.json" || r=$?
