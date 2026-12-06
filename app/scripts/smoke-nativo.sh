@@ -35,6 +35,21 @@ ligar_cdp() {
   espera 60 curl -sf http://127.0.0.1:$PORTA/json
 }
 
+# Diálogo "App is pinned" do SystemUI (ScreenPinningConfirmation): toca em "Got it".
+# uiautomator dump --compressed (o dump completo do API 34 às vezes quebra no nafCheck); se não achar,
+# toca na posição do botão relativa à tela (canto inferior direito do diálogo).
+confirmar_fixacao() {
+  adb shell dumpsys window | grep -q ScreenPinningConfirmation || return 0
+  adb shell uiautomator dump --compressed /sdcard/ui.xml >/dev/null 2>&1
+  local alvo; alvo=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oE '(text="(Got it|GOT IT|Entendi)"|resource-id="com.android.systemui:id/screen_pinning_ok_button")[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+  if [ -n "$alvo" ]; then
+    set -- $(echo "$alvo" | grep -oE '[0-9]+' | tail -4); adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+  else
+    set -- $(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr x ' ')
+    adb shell input tap $(( $1 * 74 / 100 )) $(( $2 * 944 / 1000 ))
+  fi
+}
+
 tentativa() {
   local ok=0
   adb uninstall $PKG >/dev/null 2>&1
@@ -56,9 +71,7 @@ tentativa() {
   for _ in $(seq 1 20); do
     fixada=$(cdp 'Capacitor.Plugins.TravaTela.estado().then((r) => r.fixada)')
     [ "$fixada" = true ] && break
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-    alvo=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oE 'text="(Got it|GOT IT|OK|Start|Entendi|Iniciar)"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
-    if [ -n "$alvo" ]; then set -- $(echo "$alvo" | grep -oE '[0-9]+' | tail -4); adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); fi
+    confirmar_fixacao
     sleep 1
   done
   lock=$(adb shell dumpsys activity activities | grep -m1 -oE 'mLockTaskModeState=[A-Z]+' | tr -d '\r')
@@ -90,7 +103,8 @@ tentativa() {
 
   # a) de novo, no fim: nenhum crash durante todo o teste
   adb logcat -d > "$OUT/logcat.txt"
-  if grep -q 'FATAL EXCEPTION' "$OUT/logcat.txt"; then grep -A20 'FATAL EXCEPTION' "$OUT/logcat.txt" | head -40; falha "a) FATAL EXCEPTION no logcat"; ok=1
+  # só crashes do app (o uiautomator do sistema também pode registrar FATAL EXCEPTION próprio)
+  if grep -A2 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep -q "Process: $PKG"; then grep -A20 'FATAL EXCEPTION' "$OUT/logcat.txt" | grep -A18 "Process: $PKG" | head -40; falha "a) FATAL EXCEPTION no logcat"; ok=1
   else log "a) ok: logcat sem FATAL EXCEPTION"; fi
   adb exec-out screencap -p > "$OUT/tela.png" 2>/dev/null
   return $ok
