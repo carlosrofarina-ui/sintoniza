@@ -42,9 +42,10 @@ if __name__ == "__main__":
     canais = Canais(os.path.join(RAIZ, "data", "grade.json"))
     banco = Banco(os.path.join(pasta, "demo.db"))
     agora = time.time()
-    agora = agora - (agora % 3600) + 2400  # 40 min dentro da hora: números estáveis
+    agora = agora_fixo = agora - (agora % 3600) + 2400  # 40 min dentro da hora
     semear(banco, canais.ids(), agora)
-    banco.audiencia_agora = (lambda f: (lambda agora=None: f(agora=agora_fixo)))(banco.audiencia_agora) if (agora_fixo := agora) else None
+    original = banco.audiencia_agora
+    banco.audiencia_agora = lambda agora=None: original(agora=agora_fixo)  # relógio fixo: capturas estáveis
     servir(Contexto(banco, canais, Credenciais("demo", hash_senha("demo-sintoniza"))), ("127.0.0.1", 0), ("127.0.0.1", porta))
     print("pronto", flush=True)
     threading.Event().wait()
