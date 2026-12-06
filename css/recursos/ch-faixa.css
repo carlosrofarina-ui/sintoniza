@@ -44,3 +44,7 @@
 #sync.sync-icone { padding-inline: .6rem; }
 #sync.sync-icone > [data-i18n] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #sync.sync-icone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* aviso de pulo SUBSTITUI o conteúdo da pílula (fundo sólido, nada do texto de baixo aparece); máx. 3 linhas */
+.faixa-meio .aviso-player { background: #050B1F; padding-block: .15rem; }
+@media (max-width: 599px) { .faixa-meio .aviso-player { font-size: .72rem; line-height: 1.12; padding-inline: .5rem; } }
+.faixa-meio:has(> .aviso-player:not([hidden])) > :not(.aviso-player) { visibility: hidden; }

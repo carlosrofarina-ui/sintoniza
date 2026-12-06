@@ -65,6 +65,11 @@ const avisoVisivel = (p) => p.evaluate(() => { const a = document.querySelector(
   relatar('erro 150 → próximo programa do canal', `${t0} → ${t1}`, t1 !== t0 && (await p.evaluate(() => window.__yt.v)) !== v0);
   relatar('aviso discreto na faixa', av, av === 'Programa indisponível, seguindo para o próximo');
   relatar('#aviso (leitor de tela) recebe o mesmo texto', await p.textContent('#aviso'), (await p.textContent('#aviso')) === av);
+  const encav = await p.evaluate(() => { const a = document.querySelector('.faixa-meio .aviso-player'); if (!a) return 'sem pílula';
+    const fundo = getComputedStyle(a).backgroundColor; const outros = [...a.parentElement.children].filter((e) => e !== a && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+    const ar = a.getBoundingClientRect(); const ok = a.scrollHeight <= a.clientHeight + 1 && ar.height > 0;
+    return /rgba\(.*, 0?\.\d+\)$/.test(fundo) || outros.length || !ok ? `fundo ${fundo}, visíveis ${outros.length}, cabe ${ok}` : ''; });
+  relatar('aviso não encavala com o texto da pílula', encav || 'ok', !encav);
   await p.locator('.tela-video').scrollIntoViewIfNeeded();
   await p.screenshot({ path: `${OUT}/pulo-celular-390.png` });
   const ev = eventos.find((e) => e.tipo === 'erro_player');
@@ -81,6 +86,18 @@ const avisoVisivel = (p) => p.evaluate(() => { const a = document.querySelector(
   await p.click('.sem-sinal-osd button'); await p.waitForTimeout(400);
   relatar('botão sintoniza outro canal e o player volta', await p.textContent('#canal-nome'), !(await p.locator('.tela-video.sem-sinal-on').count()));
   await conferirCSP('pulo', erros);
+  await ctx.close();
+}
+
+// ---------- aviso em ES no celular (texto mais longo) ----------
+{
+  const { ctx, p } = await abrir({ ...CEL, locale: 'es' }, '?canal=dev&lang=es');
+  await p.evaluate(() => window.__yt.erro(150)); await p.waitForTimeout(400);
+  const r = await p.evaluate(() => { const a = document.querySelector('.faixa-meio .aviso-player'); const outros = [...a.parentElement.children].filter((e) => e !== a && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+    return { txt: a.textContent, visiveis: outros.length, cabe: a.scrollHeight <= a.clientHeight + 1 }; });
+  relatar('ES: aviso substitui a pílula', JSON.stringify(r), r.txt === 'Programa no disponible, pasando al siguiente' && !r.visiveis);
+  await p.locator('.tela-video').scrollIntoViewIfNeeded();
+  await p.screenshot({ path: `${OUT}/pulo-celular-390-es.png` });
   await ctx.close();
 }
 
