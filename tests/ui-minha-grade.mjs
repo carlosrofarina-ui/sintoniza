@@ -143,8 +143,7 @@ for (const cs of ['dark', 'light']) {
   await p.goto(BASE + '?modo=kids'); await p.waitForSelector('.dial-botao', { state: 'attached' }); await p.waitForTimeout(800);
   const k = await dial(p);
   relatar('kids', `só canais kids da grade, na ordem (${k})`, k.join() === 'curiosos,kids');
-  const outros = await p.$$eval('#mg-outros [data-id]', (l) => l.map((x) => x.dataset.id));
-  relatar('kids', 'editor oferece só canais kids', !outros.some((id) => ['dev', 'lofi', 'tech'].includes(id)));
+  relatar('kids', 'editor escondido (vale a grade do adulto)', (await p.locator('#mg-abrir, #minha-grade').count()) === 0);
   await ctx.close();
 }
 

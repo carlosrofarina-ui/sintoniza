@@ -22,6 +22,7 @@
     "criado": "Recordatorio creado: te avisaremos {min} minutos antes de {titulo}.",
     "criadoSemNotificacao": "Recordatorio creado: el aviso de {titulo} aparece aquí en el sitio {min} minutos antes. Mantén la pestaña abierta.",
     "notificacaoTitulo": "Sintoniza: está por empezar",
+    "comecouTitulo": "Sintoniza: empezó ahora",
     "emMinutos": "{titulo} empieza en {min} min en el canal {canal}.", "comecou": "{titulo} está empezando en el canal {canal}."
   }
 }
