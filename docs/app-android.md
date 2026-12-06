@@ -182,8 +182,8 @@ debug do CI.
 ## Continuar de onde parou e aviso de favoritos
 
 - **Continuar de onde parou** (site e app, `js/continuar.js`): guarda só o id do último canal
-  (`sintoniza:ultimoCanal`). Ao abrir: deep link (`?canal=` / `sintoniza://canal/…`) > `?tv=1` (abre no padrão) >
-  último canal > 1º canal. No modo kids só retoma canal kids; canal que saiu da grade cai no padrão. Mostra
+  (`sintoniza:ultimoCanal`). Ao abrir: deep link (`?canal=` / `sintoniza://canal/…`) >
+  último canal > 1º canal (`?tv=1` só liga o layout TV). Aberto a frio por deep link, não mostra o "Voltando…". No modo kids só retoma canal kids; canal que saiu da grade cai no padrão. Mostra
   "Voltando ao Canal N — Nome" na linha de aviso abaixo do player (nada sobre o iframe).
 - **Aviso de favoritos** (só no app, opt-in, `js/nativo/favoritos-nativos.js`): chave no guia, abaixo dos filtros,
   desligada por padrão; `POST_NOTIFICATIONS` só é pedida ao ligar. Ao abrir/voltar ao app e ao mudar favoritos,

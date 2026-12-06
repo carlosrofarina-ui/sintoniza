@@ -154,3 +154,10 @@ test('deep links: link que abriu o app a frio (getLaunchUrl) também sintoniza',
   await espera();
   assert.deepEqual(abertos, ['cantigas']);
 });
+
+test('deep links: ligarLinks devolve o canal do link a frio (ou null) para pular o "Voltando…"', async () => {
+  assert.equal(await ligarLinks(null, { sintonizar() {}, canais: () => canais }), null);
+  assert.equal(await ligarLinks(falso({ getLaunchUrl: { url: 'sintoniza://canal/102' } }), { sintonizar() {}, canais: () => canais }), 'cantigas');
+  assert.equal(await ligarLinks(falso({ getLaunchUrl: { url: 'sintoniza://canal/999' } }), { sintonizar() {}, canais: () => canais }), null);
+  assert.equal(await ligarLinks(falso({}), { sintonizar() {}, canais: () => canais }), null);
+});

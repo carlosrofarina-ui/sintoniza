@@ -12,10 +12,11 @@ test('último canal: grava e lê; storage bloqueado não quebra', () => {
   assert.equal(lerUltimo(quebrado), null); assert.doesNotThrow(() => gravarUltimo(quebrado, 'x'));
 });
 
-test('abertura: deep link > ?tv=1 > último canal > padrão', () => {
+test('abertura: deep link > último canal > padrão (?tv=1 não muda a ordem)', () => {
   const e = (search, ultimo, o = {}) => escolherCanalInicial({ params: new URLSearchParams(search), canais, ultimo, ...o });
   assert.deepEqual(e('?canal=curiosos', 'dev'), { id: 'curiosos', retomado: false });
-  assert.deepEqual(e('?tv=1', 'dev'), { id: 'kids', retomado: false });
+  assert.deepEqual(e('?tv=1', 'dev'), { id: 'dev', retomado: true });
+  assert.deepEqual(e('?tv=1&canal=curiosos', 'dev'), { id: 'curiosos', retomado: false });
   assert.deepEqual(e('', 'dev'), { id: 'dev', retomado: true });
   assert.deepEqual(e('', 'saiu-da-grade'), { id: 'kids', retomado: false });
   assert.deepEqual(e('', null), { id: 'kids', retomado: false });

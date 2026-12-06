@@ -21,9 +21,11 @@ export function montarNativo({ t, sintonizar, canais, cap = globalThis.Capacitor
   const travaTela = criarTravaTela(plugin('TravaTela', cap));
   const app = plugin('App', cap);
   const voltar = ligarVoltar(app, { t, sintonizar });
-  ligarLinks(app, { sintonizar, canais });
+  const linkInicial = ligarLinks(app, { sintonizar, canais });
   return {
     nativo: ehNativo(cap),
+    /** Promise do canal do deep link que abriu o app a frio (null no navegador/sem link). */
+    linkInicial,
     aoEstado: (s) => telaAcesa.aoEstado(s),
     aoSintonizar: (id) => voltar.aoSintonizar(id),
     /** Fábrica para js/recursos/lembretes.js (que tem o seu próprio t, dos dicionários de recursos). */

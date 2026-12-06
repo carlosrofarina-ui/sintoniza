@@ -25,10 +25,12 @@ const pronto = (p) => p.waitForSelector('.dial-botao', { state: 'attached', time
   const aviso = (await p.evaluate(() => window.__avisos)).find((x) => /Voltando/.test(x)) ?? '';
   relatar('navegador', `reabre no último canal: ${await canal(p)} — aviso "${aviso}"`, (await canal(p)) === 'dev' && /Voltando ao Canal 200/.test(aviso));
   await p.screenshot({ path: `${OUT}/continuar-navegador.png` });
+  const gut = await p.evaluate(() => { const a = document.getElementById('aviso').getBoundingClientRect(), b = document.querySelector('.barra-ctrl').getBoundingClientRect(); return { a: a.left, b: b.left }; });
+  relatar('navegador', `#aviso alinhado ao gutter da barra (${gut.a} = ${gut.b})`, gut.a === gut.b && gut.a > 0);
   await p.goto(BASE + '?canal=curiosos'); await pronto(p);
   relatar('navegador', `deep link vence: ${await canal(p)}`, (await canal(p)) === 'curiosos');
   await p.goto(BASE + '?tv=1'); await pronto(p);
-  relatar('navegador', `?tv=1 abre no padrão: ${await canal(p)}`, (await canal(p)) !== 'curiosos');
+  relatar('navegador', `?tv=1 também continua de onde parou: ${await canal(p)}`, (await canal(p)) === 'curiosos');
   await p.goto(BASE + '?canal=dev'); await pronto(p);
   await p.goto(BASE + '?modo=kids'); await pronto(p);
   relatar('navegador', `modo kids não reabre canal adulto: ${await canal(p)}`, (await canal(p)) !== 'dev');
@@ -78,6 +80,7 @@ for (const tema of ['dark', 'light']) {
   relatar(`app ${tema}`, `reagendar não duplica (${fav.length} → ${n2})`, n2 === fav.length);
   await p.locator('.fav-aviso').scrollIntoViewIfNeeded();
   await p.locator('.fav-aviso').screenshot({ path: `${OUT}/fav-aviso-${tema}.png` });
+  await p.evaluate(() => document.getElementById('aviso').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200);
   await p.screenshot({ path: `${OUT}/fav-aviso-${tema}-tela.png` });
   await p.addScriptTag({ content: axeSrc });
   const v = await p.evaluate(async () => (await axe.run('.fav-aviso', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map((x) => x.id));

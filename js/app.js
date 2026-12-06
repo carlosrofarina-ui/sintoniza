@@ -371,7 +371,8 @@ async function iniciar() {
   // continuar de onde parou: deep link > ?tv=1 > último canal (kids só canal kids) > padrão
   const inicial = escolherCanalInicial({ params, canais: estado.canais, ultimo: lerUltimo(), modoKids });
   sintonizar(inicial.id);
-  if (inicial.retomado) aviso(t('player.voltando', { numero: estado.atual.numero, nome: estado.atual.nome }));
+  // aberto a frio por deep link (getLaunchUrl): o link vence e o "Voltando…" não aparece (sem pisca)
+  if (inicial.retomado) nativo.linkInicial.then((link) => { if (!link) aviso(t('player.voltando', { numero: estado.atual.numero, nome: estado.atual.nome })); });
   if (!modoKids) montarAvisoFavoritos();
   guia.irPara(0, Date.now()); desenharDias();
   if (!modoKids) montarRecursos({ idioma, moldura: document.querySelector('.moldura'), controles: $('controles') ?? document.querySelector('.controles'), sintonizar, lembretesNativos: nativo.lembretes, // recurso:foco-lembretes
