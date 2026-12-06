@@ -83,10 +83,14 @@ await cenario('lembretes', '', { width: 1440, height: 900 }, 'dark', async (p) =
 // da transição acusava color-contrast falso. Rola até ele (dispara a revelação) e audita logo depois da espera.
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', bypassCSP: true });
+  // observador da revelação atrasado de propósito (400 ms), como num runner lento: sem esperar a condição, o axe pega o meio
+  await ctx.addInitScript(() => { const IO = window.IntersectionObserver; window.IntersectionObserver = class extends IO { constructor(cb, o) { super((es, io) => setTimeout(() => cb(es, io), 400), o); } }; });
   const p = await ctx.newPage(); await p.goto(BASE, { waitUntil: 'networkidle' }).catch(() => {}); await p.waitForTimeout(1500);
+  // CPU 6× mais lenta (como no runner do CI): o IntersectionObserver demora a disparar depois da rolagem
+  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  await p.addScriptTag({ content: axeSrc }); // axe já carregado: a auditoria começa logo depois da espera
   await p.evaluate(() => document.querySelector('.rodape').scrollIntoView({ block: 'end' }));
   await esperarTransicoes(p);
-  await p.addScriptTag({ content: axeSrc });
   const r = await p.evaluate(async () => ({ opacidade: getComputedStyle(document.querySelector('.rodape')).opacity,
     v: (await axe.run('.rodape', { runOnly: ['wcag2aa'] })).violations.map((x) => x.id) }));
   relatar('rodapé revelado: axe no estado final', `opacidade ${r.opacidade}, ${r.v.join(',') || '0 violações'}`, r.opacidade === '1' && !r.v.length);
