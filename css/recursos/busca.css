@@ -1,0 +1,66 @@
+/* recurso:busca — campo no topo do guia e resultados em fluxo (nada sobre o iframe). */
+.guia-topo { position: relative; }
+.busca { display: flex; align-items: center; margin: 0; }
+.busca-abrir { display: none; }
+.busca-campo { position: relative; display: flex; align-items: center; width: clamp(15rem, 28vw, 24rem); }
+.busca-campo > svg { position: absolute; left: .8rem; width: 20px; height: 20px; color: var(--texto-2); pointer-events: none; }
+.busca-campo svg, .busca-abrir svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#busca-q { flex: 1; min-width: 0; min-height: 44px; padding: .45rem 2.6rem .45rem 2.6rem; border: 1px solid var(--borda); border-radius: 999px;
+  background: var(--fundo); color: var(--texto); font: inherit; }
+#busca-q::placeholder { color: var(--texto-2); opacity: 1; }
+#busca-q::-webkit-search-cancel-button { display: none; } /* o × próprio/Esc limpam */
+#busca-q:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.busca-atalho { position: absolute; right: .7rem; min-width: 1.5rem; padding: .05rem .35rem; border: 1px solid var(--borda-forte); border-radius: 6px;
+  font: 600 .8rem/1.4 var(--corpo); color: var(--texto-2); text-align: center; pointer-events: none; }
+#busca-q:focus ~ .busca-atalho, #busca-q:not(:placeholder-shown) ~ .busca-atalho { display: none; }
+.busca-fechar { display: none; }
+
+/* resultados */
+.busca-resultados { margin: 0 1rem .8rem; border: 1px solid var(--borda-forte); border-radius: var(--r-2); background: var(--solido);
+  overflow: hidden; } /* sem rolagem interna: a lista é curta (limites) e fica em fluxo — nada a alcançar só por scroll */
+.busca-grupo { padding: .35rem 0; }
+.busca-grupo + .busca-grupo { border-top: 1px solid var(--borda); }
+.busca-grupo-titulo { padding: .45rem 1rem .25rem; font: 700 .78rem/1.2 var(--condensada); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-2); }
+.busca-opcao { position: relative; display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) auto; align-items: center; gap: .25rem .8rem;
+  min-height: 52px; padding: .45rem 1rem; cursor: pointer; }
+.busca-opcao[aria-selected="true"] { background: var(--superficie-2); box-shadow: inset 4px 0 0 var(--sinal); outline: 2px solid var(--foco); outline-offset: -2px; }
+.busca-num { font: 700 1.35rem/1 var(--condensada); color: var(--sinal-texto); font-variant-numeric: tabular-nums; }
+.busca-hora { font: 600 .9rem/1.2 var(--corpo); color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.busca-texto { display: grid; min-width: 0; }
+.busca-titulo { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.busca-meta { font-size: .85rem; color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.busca-selo { justify-self: end; padding: .15rem .5rem; border: 1px solid currentColor; border-radius: 999px; font: 700 .72rem/1.3 var(--condensada); letter-spacing: .08em; white-space: nowrap; }
+.busca-selo-aovivo { color: var(--estado-fora-texto); } /* vermelho de texto do tema (AA nos dois temas, também na linha ativa) */
+.busca-selo-agora { color: var(--sinal-texto); }
+.busca-selo-depois { color: var(--texto-2); }
+.busca-vazio { margin: 0; padding: 1rem; color: var(--texto-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .busca-opcao { transition: background-color .12s ease-out; }
+  .busca-resultados { animation: busca-entra .16s ease-out; }
+}
+@keyframes busca-entra { from { opacity: 0; transform: translateY(-4px); } }
+
+/* toque: sem dica de teclado */
+@media (pointer: coarse) { .busca-atalho { display: none; } #busca-q { min-height: 48px; } }
+
+/* celular: lupa no topo do guia; o campo abre POR CIMA da linha do título (mesma altura → sem layout shift) */
+@media (max-width: 699px) {
+  .busca-abrir { display: inline-flex; }
+  .busca-campo { display: none; width: auto; }
+  .busca.aberta .busca-campo { display: flex; position: absolute; inset: 0 1rem; z-index: 4; background: var(--solido); gap: .4rem; align-items: center; }
+  .busca.aberta .busca-fechar { display: inline-flex; }
+  .busca-resultados { margin-inline: .75rem; }
+  .busca-opcao { grid-template-columns: 3.6rem minmax(0, 1fr); }
+  .busca-opcao .busca-selo { grid-column: 2; justify-self: start; }
+}
+
+/* TV: maior e dentro do overscan (o guia já está na área segura) */
+:root.modo-tv .busca-campo { width: clamp(18rem, 26vw, 30rem); }
+:root.modo-tv #busca-q { min-height: 56px; }
+:root.modo-tv .busca-atalho { display: none; }
+:root.modo-tv .busca-opcao { min-height: 64px; }
+:root.modo-tv .busca-opcao[aria-selected="true"] { outline-width: 4px; }
+
+/* kids: calmo */
+:root.kids .busca-resultados { border-color: var(--borda); }

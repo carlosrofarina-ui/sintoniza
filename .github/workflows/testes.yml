@@ -103,3 +103,25 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-compartilhar, path: shots, if-no-files-found: ignore }
+
+  # recurso:busca — combobox de canais/programas (desktop, celular, kids, TV, ES), em paralelo
+  busca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BASE: http://127.0.0.1:8080/
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Servidor estático
+        run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+      - name: Busca (combobox, D-pad, kids, axe claro/escuro, CSP, player-limpo)
+        run: timeout 420 node tests/ui-busca.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots-busca, path: shots, if-no-files-found: ignore }
