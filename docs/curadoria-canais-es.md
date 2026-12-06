@@ -10,7 +10,7 @@ muestra de los últimos 25 uploads (`playlistItems` + `videos`): embeddable, `ma
 Grade armada con `scripts/montar_grade.py --fontes data/fontes-es.json --saida data/grade-es.json` (todos los canales
 con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la curaduría + armado: ~480 unidades.
 
-**24 fuentes, 11 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700).
+**26 fuentes, 12 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700; fase 3: + Paka Paka y CNTV Infantil en el 102 nuevo, 7–12 años).
 
 | Nombre | Channel ID | URL | Categoría | Número | Idioma / país | 24/7 | Embeddable (muestra) | Por qué es oficial |
 |---|---|---|---|---|---|---|---|---|
@@ -19,6 +19,8 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
 | El Reino Infantil | UCK1i2UviaXLUNrZlAFpw_jA | https://www.youtube.com/@elreinoinfantil | kids | 100 | es · AR | acervo | 25/25, MFK 25/25 | sello argentino Leader Music (71,7 M, 2,2 mil videos) |
 | Blippi en Español | UC4YImPQT-_0kCh5joATwyhw | https://www.youtube.com/@BlippiEspanol | kids | 101 Aventuras Kids | es | acervo | 25/25, MFK 25/25 | canal oficial de Blippi en español (19,7 M) |
 | El Payaso Plim Plim | UCYQo8CdhXD22qfwUBUw591Q | https://www.youtube.com/@elcanaldeplimplim | kids | 101 | es · AR | acervo | 25/25, MFK 25/25 | canal oficial de Plim Plim (Argentina, 35,8 M) |
+| Paka Paka _(fase 3)_ | UCVVNYxncuD4EfHpKDlPIYcQ | https://www.youtube.com/@canalpakapaka | kids | 102 Mundo Curioso (7–12) | es · AR | acervo (4,6 mil) | 25/25, MFK 25/25 | canal público infantil de Argentina (929 mil); series educativas propias (Zamba, Plumín, ciencia, emociones) |
+| CNTV Infantil _(fase 3)_ | UCau4-kG-esaX6dc3X1g44vg | https://www.youtube.com/@cntvinfantil | kids | 102 | es · CL | acervo (1,7 mil) | 25/25, MFK 25/25 | Consejo Nacional de Televisión de Chile (939 mil): series propias y financiadas por el fondo CNTV (pueblos originarios, personajes, deportes) |
 | Platzi | UC55-mxUj5Nj3niXFReG44OQ | https://www.youtube.com/@Platzi | tech | 200 Código y Tecnología | es · CO | acervo | 25/25 | plataforma educativa colombiana (1,95 M) |
 | EDteam | UCP15FVAA2UL-QOcGhy7-ezA | https://www.youtube.com/@EDteam | tech | 200 | es · PE/LatAm | acervo | 25/25 | escuela online de programación (1 M) |
 | HolaMundo | UC4FHiPgS1KXkUMx3dxBUtPg | https://www.youtube.com/@HolaMundoDev | tech | 200 | es · LatAm | acervo | 25/25 | canal del creador (988 mil), tutoriales de programación |
@@ -60,8 +62,12 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
   al acervo del sello (24 h).
 - Fútbol, fase 2: el 700 suma El Canal de Boca. Sus transmisiones completas son del propio club (reserva, femenino,
   eventos), así que no hay derechos de terceros.
-- Kids ES fase 2: **ningún canal kids nuevo**, así que `docs/faixas-etarias.md` no cambia. Sigue pendiente un canal ES
-  para 7–12.
+- Kids ES fase 2: ningún canal kids nuevo. **Fase 3 (2026-12-06):** 102 Mundo Curioso (7–12) con **Paka Paka** (AR) y
+  **CNTV Infantil** (CL; prioridad CO/AR/MX: Paka Paka solo da 20,4 h y no encontramos canal infantil 7–12 oficial y activo en
+  CO/MX: `@MiSenal` sin videos públicos, `@OnceNinos`/`@onceninosmx`/`@SenalColombiaKids` inexistentes). Títulos revisados
+  contra miedo/violencia: se bloqueó `T39nmKz5L88` ("La casa embrujada") en `data/moderacao.json`; "Miedo" de Tiku es
+  educación emocional y queda. Verificación por `channels.forHandle` + `playlistItems` + `videos` (sin `search`) y
+  `montar_grade.py --so-canais curiosos-es`: **~80 unidades** de cuota.
 - Fase 2 (2026-12-06): búsquedas, verificación y `montar_grade.py --so-canais salsa-es,futbol-es` + `monitorar.py`.
   Aproximadamente 1 060 unidades de cuota.
 - Fútbol: solo canales de clubes/ligas con videos embeddables; partidos completos con derechos no entran.

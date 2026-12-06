@@ -82,6 +82,28 @@
    ]
   },
   {
+   "id": "curiosos-es",
+   "numero": 102,
+   "nome": "Mundo Curioso",
+   "categoria": "kids",
+   "idioma": "es",
+   "kids": true,
+   "idades": [
+    7,
+    12
+   ],
+   "fontes": [
+    {
+     "nome": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ"
+    },
+    {
+     "nome": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg"
+    }
+   ]
+  },
+  {
    "id": "codigo-es",
    "numero": 200,
    "nome": "Código y Tecnología",
