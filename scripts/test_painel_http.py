@@ -20,7 +20,7 @@ class Http(unittest.TestCase):
         cls.dir = tempfile.TemporaryDirectory()
         grade = os.path.join(cls.dir.name, "grade.json")
         with open(grade, "w") as f:
-            json.dump({"canais": [{"id": "musica", "numero": 101, "nome": "Música"}]}, f)
+            json.dump({"canais": [{"id": "musica", "numero": 101, "nome": "Música", "episodios": [{"videoId": "abcdefghijk"}]}]}, f)
         cls.ctx = Contexto(Banco(os.path.join(cls.dir.name, "a.db")), Canais(grade),
                            Credenciais("admin", hash_senha(SENHA)), limite=LimiteTaxa(5),
                            anuncios=Armazem(os.path.join(cls.dir.name, "anuncios.json"),
@@ -61,6 +61,24 @@ class Http(unittest.TestCase):
         r, _ = self.req(self.pai, "POST", "/login", urlencode({"csrf": pre, "usuario": "admin", "senha": SENHA}),
                         {"Content-Type": "application/x-www-form-urlencoded", "Cookie": ck, "X-Forwarded-For": "5.5.5.5"})
         return r
+
+    def test_status_publico_e_video(self):
+        ev = {"tipo": "erro_player", "canal": "musica", "plataforma": "site", "idioma": "pt-BR", "codigo": 150,
+              "video": "abcdefghijk"}
+        c = http.client.HTTPConnection(*self.col.server_address)
+        c.request("POST", "/api/evento", json.dumps(ev), {"Content-Type": "text/plain", "X-Forwarded-For": "7.7.7.7"})
+        self.assertEqual(c.getresponse().status, 204)
+        c.request("POST", "/api/evento", json.dumps({**ev, "video": "outrovideo1"}), {"Content-Type": "text/plain", "X-Forwarded-For": "7.7.7.7"})
+        self.assertEqual(c.getresponse().status, 400)
+        c.request("GET", "/api/status-publico")
+        r = c.getresponse()
+        self.assertEqual(r.status, 200)
+        self.assertIn("max-age=300", r.getheader("Cache-Control"))
+        d = json.loads(r.read())
+        self.assertEqual(set(d), {"geradoEm", "janelaHoras", "erros24h"})
+        self.assertGreaterEqual(d["erros24h"]["musica"], 1)
+        self.assertNotIn("abcdefghijk", json.dumps(d))  # público: nada por vídeo
+        c.close()
 
     def test_sem_login_redireciona(self):
         r, _ = self.req(self.pai, "GET", "/agora")

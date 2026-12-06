@@ -114,3 +114,68 @@ class Taxa(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlayerResiliente(unittest.TestCase):
+    VIDEOS = {"musica": {"abcdefghijk", "LIVE_000001"}, "cantigas": {"zzzzzzzzzzz"}}
+
+    def ev(self, **kw):
+        base = {"tipo": "erro_player", "canal": "musica", "plataforma": "site", "idioma": "pt-BR", "codigo": 150}
+        base.update(kw)
+        return validar(json.dumps({k: v for k, v in base.items() if v is not None}).encode(), CANAIS, self.VIDEOS)
+
+    def test_codigos_novos(self):
+        self.assertEqual(self.ev(codigo=153)["codigo"], 153)
+        self.assertEqual(self.ev(codigo=900)["codigo"], 900)  # travou sem tocar
+
+    def test_video_validacao_estrita(self):
+        self.assertEqual(self.ev(video="abcdefghijk")["video"], "abcdefghijk")
+        self.assertNotIn("video", self.ev())
+        for kw in ({"video": "zzzzzzzzzzz"},            # vídeo de outro canal
+                   {"video": "naoexiste000"[:11] + "x"},  # tamanho errado
+                   {"video": "abc def ghi"},             # caractere inválido
+                   {"video": 12345678901},               # não é texto
+                   {"video": "aaaaaaaaaaa"},             # fora da grade
+                   {"tipo": "sintonia", "codigo": None, "video": "abcdefghijk"}):  # só em erro_player
+            with self.assertRaises(EventoInvalido, msg=kw):
+                self.ev(**kw)
+        # sem a lista de vídeos da grade o campo nunca é aceito
+        with self.assertRaises(EventoInvalido):
+            validar(json.dumps({"tipo": "erro_player", "canal": "musica", "plataforma": "site", "idioma": "pt-BR",
+                                "codigo": 150, "video": "abcdefghijk"}).encode(), CANAIS)
+
+    def test_agregados_publicos_e_moderacao(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = Banco(os.path.join(d, "a.db"))
+            for _ in range(3):
+                b.registrar(self.ev(video="abcdefghijk"), T0)
+            b.registrar(self.ev(codigo=900), T0)
+            b.registrar(self.ev(canal="cantigas", codigo=100, video="zzzzzzzzzzz"), T0 - 2 * 86400)  # fora das 24 h
+            self.assertEqual(b.erros_24h(T0 + 60), {"musica": 4})
+            self.assertEqual(b.videos_com_erro(dias=7, minimo=3, agora=T0), [("musica", "abcdefghijk", 3)])
+            self.assertEqual(b.videos_com_erro(dias=7, minimo=1, agora=T0)[-1], ("cantigas", "zzzzzzzzzzz", 1))
+            # retenção curta da tabela por vídeo (30 dias); agregados seguem 13 meses
+            b.limpar(T0 + 31 * 86400)
+            self.assertEqual(b.videos_com_erro(dias=60, minimo=1, agora=T0 + 31 * 86400), [])
+            self.assertEqual(b.contagem("erro_player", dias=60, agora=T0 + 31 * 86400), 5)
+            colunas = {r[1] for r in sqlite3.connect(os.path.join(d, "a.db")).execute("pragma table_info(erros_video)")}
+            self.assertEqual(colunas, {"dia", "canal", "video", "codigo", "n"})  # nada de IP/UA/cliente
+            b.fechar()
+
+
+class CanaisDuasGrades(unittest.TestCase):
+    def test_videos_das_grades_pt_e_es(self):
+        from painel.servico import Canais
+        with tempfile.TemporaryDirectory() as d:
+            pt, es = os.path.join(d, "pt.json"), os.path.join(d, "es.json")
+            with open(pt, "w") as f:
+                json.dump({"canais": [{"id": "musica", "episodios": [{"videoId": "abcdefghijk"}],
+                                       "live": {"videoId": "LIVE_000001"}}]}, f)
+            with open(es, "w") as f:
+                json.dump({"canais": [{"id": "es-musica", "episodios": [{"videoId": "zzzzzzzzzzz"}]}]}, f)
+            c = Canais(f"{pt}:{es}")
+            self.assertEqual(c.ids(), {"musica", "es-musica"})
+            self.assertEqual(c.videos(), {"musica": {"abcdefghijk", "LIVE_000001"}, "es-musica": {"zzzzzzzzzzz"}})
+            ev = validar(json.dumps({"tipo": "erro_player", "canal": "es-musica", "plataforma": "site", "idioma": "es",
+                                     "codigo": 150, "video": "zzzzzzzzzzz"}).encode(), c.ids(), c.videos())
+            self.assertEqual(ev["video"], "zzzzzzzzzzz")

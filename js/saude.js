@@ -1,63 +1,87 @@
-// Página de saúde dos canais: lê data/status.json (gerado por scripts/monitorar.py).
-export const ESTADOS = ['ok', 'degradado', 'fora'];
+// Página "Status dos canais": data/status.json (scripts/monitorar.py, a cada 6 h) + erros do player nas últimas
+// 24 h (api/status-publico, agregado do coletor, sem dado pessoal). PT/ES, claro/escuro.
+import { escolherIdioma, carregarDicionario, traduzir } from './i18n.js';
+
+export const ESTADOS = ['ok', 'instavel', 'fora'];
+export const LIMIAR_INSTAVEL = 10; // erros do player em 24 h que tornam um canal "instável"
 
 export function linhasSaude(status) {
   return Object.entries(status?.canais ?? {}).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.numero - b.numero);
 }
 
-export function resumoSaude(status) {
-  const r = { ok: 0, degradado: 0, fora: 0 };
-  for (const l of linhasSaude(status)) if (l.estado in r) r[l.estado] += 1;
+/** Estado mostrado ao público: fora do ar > instável (monitor degradado ou muitos erros do player) > no ar. */
+export function estadoPublico(l, erros24h) {
+  if (l?.estado === 'fora') return 'fora';
+  if (l?.estado === 'degradado' || (erros24h ?? 0) >= LIMIAR_INSTAVEL) return 'instavel';
+  return 'ok';
+}
+
+export function resumoSaude(status, erros = {}) {
+  const r = { ok: 0, instavel: 0, fora: 0 };
+  for (const l of linhasSaude(status)) r[estadoPublico(l, erros[l.id])] += 1;
   return r;
 }
 
-const ROTULO = { ok: 'No ar', degradado: 'Degradado', fora: 'Fora do ar' };
 export const MOTIVOS_FILTRO = { bloqueado: 'bloqueado pelo dono', palavra: 'palavra proibida', kidsNaoInfantil: 'não é infantil', kidsDuracao: 'longo demais p/ kids' };
 
 /** Filtrados pela moderação de um canal, maiores primeiro: [{motivo, rotulo, n}]. */
-export function filtradosCanal(l) {
+export function filtradosCanal(l, rotulo = (m) => MOTIVOS_FILTRO[m] ?? m) {
   return Object.entries(l?.filtrados ?? {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])
-    .map(([motivo, n]) => ({ motivo, rotulo: MOTIVOS_FILTRO[motivo] ?? motivo, n }));
+    .map(([motivo, n]) => ({ motivo, rotulo: rotulo(motivo), n }));
 }
-
-const LIVE = { no_ar: '24h ao vivo no ar', fora: 'Live fora do ar', 'n/a': '—' };
-const quando = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
 
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-export function renderizar(status, doc = document) {
+export function renderizar(status, { t, idioma, erros = null, doc = document } = {}) {
   const $ = (id) => doc.getElementById(id);
-  const r = resumoSaude(status);
-  for (const k of ESTADOS) $(`n-${k}`).textContent = String(r[k]);
+  const num = (n, o) => Number(n).toLocaleString(idioma, o);
+  const quando = (iso) => (iso ? new Date(iso).toLocaleString(idioma, { dateStyle: 'short', timeStyle: 'short' }) : '—');
+  const r = resumoSaude(status, erros ?? {});
+  for (const k of ESTADOS) $(`n-${k}`).textContent = num(r[k]);
   $('gerado').textContent = quando(status.geradoEm);
-  const c = status.cota ?? {};
-  $('cota').textContent = `${c.execucao ?? '—'} unidades na última execução · ~${c.estimadaDia ?? '—'}/dia`;
-  if (status.ultimoErro) { $('erro').hidden = false; $('erro').textContent = `Última execução falhou em ${quando(status.ultimoErro.em)} (${status.ultimoErro.erro}); exibindo a última grade boa.`; }
+  $('erros-fonte').textContent = erros ? t('saude.errosFonte', { limiar: LIMIAR_INSTAVEL }) : t('saude.errosIndisponivel');
+  if (status.ultimoErro) { $('erro').hidden = false; $('erro').textContent = t('saude.falhaMonitor', { quando: quando(status.ultimoErro.em) }); }
   const corpo = $('linhas'); corpo.replaceChildren();
   for (const l of linhasSaude(status)) {
-    const tr = el('tr', `estado-${l.estado}`);
+    const n = erros?.[l.id] ?? 0;
+    const est = estadoPublico(l, erros?.[l.id]);
+    const tr = el('tr', `estado-${est}`);
     const th = el('th'); th.scope = 'row';
     const cab = el('span', 'col-canal'); cab.append(el('span', 'numero', String(l.numero)), el('span', 'saude-nome', l.nome));
-    if (l.classificacao === '14') { const s = el('span', 'selo-14', '+14'); s.title = 'Não recomendado para menores de 14 anos'; cab.append(s); }
+    if (l.classificacao === '14') { const s = el('span', 'selo-14', '+14'); s.title = t('saude.selo14'); cab.append(s); }
     th.append(cab);
-    const est = el('td'); const pill = el('span', `pilula pilula-${l.estado}`, ROTULO[l.estado] ?? l.estado); est.append(pill);
-    if (l.motivo) est.append(el('span', 'motivo', l.motivo));
-    const horas = el('td', 'num', `${Number(l.horasDisponiveis ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 1 })} h`);
-    const vids = el('td', 'num', `${l.videos ?? '—'}${l.videosRemovidos ? ` (−${l.videosRemovidos})` : ''}`);
-    const live = el('td', l.live === 'no_ar' ? 'live-on' : '', LIVE[l.live] ?? l.live);
-    const filt = el('td'); const fs = filtradosCanal(l);
-    if (fs.length) { const ul = el('ul', 'filtrados'); for (const f of fs) { const li = el('li', 'filtrado'); li.append(el('strong', null, String(f.n)), ` ${f.rotulo}`); ul.append(li); } filt.append(ul); }
+    const tdEst = el('td'); tdEst.dataset.rotulo = t('saude.col.estado');
+    tdEst.append(el('span', `pilula pilula-${est}`, t(`saude.estado.${est}`)));
+    const motivo = l.estado === 'ok' && est === 'instavel' ? t('saude.motivoErros') : l.motivo;
+    if (motivo) tdEst.append(el('span', 'motivo', motivo));
+    const cel = (cls, txt, rot) => { const td = el('td', cls, txt); td.dataset.rotulo = t(`saude.col.${rot}`); return td; };
+    const tdErros = cel(`num${n >= LIMIAR_INSTAVEL ? ' erros-alto' : ''}`, erros ? num(n) : '—', 'erros');
+    const horas = cel('num', `${num(l.horasDisponiveis ?? 0, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} h`, 'programacao');
+    const vids = cel('num', `${l.videos ?? '—'}${l.videosRemovidos ? ` (−${l.videosRemovidos})` : ''}`, 'videos');
+    const filt = cel('', null, 'filtrados'); const fs = filtradosCanal(l, (m) => t(`saude.motivos.${m}`));
+    if (fs.length) { const ul = el('ul', 'filtrados'); for (const f of fs) { const li = el('li', 'filtrado'); li.append(el('strong', null, num(f.n)), ` ${f.rotulo}`); ul.append(li); } filt.append(ul); }
     else filt.textContent = '0';
-    tr.append(th, est, horas, vids, filt, live, el('td', 'quando', quando(l.ultimaChecagem)));
+    const live = cel(l.live === 'no_ar' ? 'live-on' : '', t(`saude.live.${l.live === 'no_ar' || l.live === 'fora' ? l.live : 'na'}`), 'live');
+    tr.append(th, tdEst, tdErros, horas, vids, filt, live, cel('quando', quando(l.ultimaChecagem), 'checagem'));
     corpo.append(tr);
   }
 }
 
-if (typeof document !== 'undefined' && document.getElementById('linhas')) {
-  // item 37: ?lang=es lê o status da grade em espanhol
-  const arqStatus = new URLSearchParams(location.search).get('lang') === 'es' ? 'data/status-es.json' : 'data/status.json';
-  fetch(arqStatus, { cache: 'no-cache' })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((s) => renderizar(s))
-    .catch(() => { const e = document.getElementById('erro'); e.hidden = false; e.textContent = `Não foi possível ler ${arqStatus}.`; });
+async function iniciar() {
+  const idioma = escolherIdioma(location.search, navigator.languages ?? []);
+  const [dic, reserva] = await Promise.all([carregarDicionario(idioma), idioma === 'pt-BR' ? {} : carregarDicionario('pt-BR')]);
+  const t = (k, v) => traduzir(dic, k, v, reserva);
+  document.documentElement.lang = idioma;
+  document.title = t('saude.tituloPagina');
+  document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+  if (idioma !== 'pt-BR') document.querySelectorAll('a[href="./"]').forEach((a) => { a.href = `./?lang=${idioma}`; });
+  const json = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const [st, pub] = await Promise.allSettled([json(idioma === 'es' ? 'data/status-es.json' : 'data/status.json'), json('api/status-publico')]); // item 37: grade ES tem status próprio
+  if (st.status !== 'fulfilled') { const e = document.getElementById('erro'); e.hidden = false; e.textContent = t('saude.semStatus'); return; }
+  const erros = pub.status === 'fulfilled' && pub.value && typeof pub.value.erros24h === 'object' ? pub.value.erros24h : null;
+  renderizar(st.value, { t, idioma, erros });
+  document.querySelector('.saude-palco')?.setAttribute('aria-busy', 'false');
 }
+
+if (typeof document !== 'undefined' && document.getElementById('linhas')) iniciar();

@@ -40,7 +40,8 @@ COOKIE_SESSAO, COOKIE_PRE = "__Host-sp_sessao", "__Host-sp_pre"
 CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; form-action 'self'; "
        "frame-ancestors 'none'; base-uri 'none'")
 ERROS_YT = {2: "parâmetro inválido (id do vídeo)", 5: "erro do player HTML5", 100: "vídeo removido ou privado",
-            101: "dono não permite incorporar", 150: "dono não permite incorporar"}
+            101: "dono não permite incorporar", 150: "dono não permite incorporar",
+            153: "player sem referência de origem", 900: "travou sem tocar (15 s)"}
 
 
 # ---------------- canais (da grade publicada) ----------------
@@ -55,25 +56,36 @@ class Canais:
     def __init__(self, caminho, validade=300):
         self.caminho, self.validade = caminho, validade
         self.caminhos = [c for c in str(caminho).split(":") if c]
-        self._lido, self._mapa = 0, {}
+        self._lido, self._mapa, self._videos = 0, {}, {}
         self._trava = threading.Lock()
 
     def mapa(self):
         with self._trava:
             if time.time() - self._lido > self.validade:
-                novo, algum = {}, False
+                novo, videos, algum = {}, {}, False
                 for caminho in self.caminhos:
                     try:
                         with open(caminho, encoding="utf-8") as f:
                             g = json.load(f)
                         novo.update({c["id"]: (c.get("numero", 0), c.get("nome", c["id"])) for c in g.get("canais", [])})
+                        for c in g.get("canais", []):  # vídeos por canal (validação estrita do campo `video`)
+                            v = {e.get("videoId") for e in c.get("episodios", [])}
+                            if isinstance(c.get("live"), dict) and c["live"].get("videoId"):
+                                v.add(c["live"]["videoId"])
+                            videos.setdefault(c["id"], set()).update(v)
                         algum = True
                     except (OSError, ValueError, KeyError):
                         novo.update({k: v for k, v in self._mapa.items() if k not in novo})  # mantém o último mapa bom
+                        videos.update({k: v for k, v in self._videos.items() if k not in videos})
                 if algum:
-                    self._mapa = novo
+                    self._mapa, self._videos = novo, videos
                 self._lido = time.time()
             return self._mapa
+
+    def videos(self):
+        """{canal: set(videoIds)} da grade publicada (validação estrita do campo `video`)."""
+        self.mapa()
+        return self._videos
 
     def ids(self):
         return set(self.mapa())
@@ -269,7 +281,7 @@ class Coletor(Base):
         if corpo is None:
             return self._enviar(413)
         try:
-            ev = validar(corpo, self.ctx.canais.ids())
+            ev = validar(corpo, self.ctx.canais.ids(), self.ctx.canais.videos())
         except EventoInvalido:
             return self._enviar(400)
         self.ctx.banco.registrar(ev)
@@ -282,6 +294,12 @@ class Coletor(Base):
             return self._enviar(200, json.dumps(pub, ensure_ascii=False).encode(), "application/json; charset=utf-8",
                                 [("Cache-Control", "public, max-age=60"), ("Access-Control-Allow-Origin", "*"),
                                  ("X-Content-Type-Options", "nosniff")])
+        if caminho == "/api/status-publico":
+            # agregado público para saude.html: só erros por canal nas últimas 24 h (nada por pessoa ou vídeo)
+            corpo = json.dumps({"geradoEm": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "janelaHoras": 24,
+                                "erros24h": self.ctx.banco.erros_24h()}, separators=(",", ":")).encode()
+            return self._enviar(200, corpo, "application/json; charset=utf-8",
+                                extra=[("Cache-Control", "public, max-age=300")])
         self._enviar(204 if caminho == "/api/saude" else 404)
 
 

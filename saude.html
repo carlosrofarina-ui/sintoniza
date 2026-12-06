@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#050B1F">
-<title>Saúde dos canais — Sintoniza Play</title>
+<title>Status dos canais — Sintoniza Play</title>
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/saude.css">
@@ -21,28 +21,29 @@
     <svg class="marca-icone" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="img/icone-mono.svg#i"/></svg>
     <span class="marca-texto marca-nome">SINTONIZA <span class="marca-selo">PLAY</span></span>
   </a>
-  <a class="botao botao-leve" href="./">Voltar à TV</a>
+  <a class="botao botao-leve" href="./" data-i18n="saude.voltar">Voltar à TV</a>
 </header>
-<main class="saude-palco">
+<main class="saude-palco" aria-busy="true">
   <div class="saude-cabeca">
-    <h1>Saúde dos canais</h1>
-    <p class="saude-sub">Checagem automática a cada 6 horas: vídeos que saíram do ar são retirados da programação sem mudar o que está passando agora.</p>
+    <p class="saude-sobre" data-i18n="saude.sobretitulo">Sinal da grade</p>
+    <h1 data-i18n="saude.titulo">Status dos canais</h1>
+    <p class="saude-sub" data-i18n="saude.sub">Checagem automática a cada 6 horas: vídeos que saíram do ar são retirados da programação sem mudar o que está passando agora. Se um vídeo falhar no seu aparelho, o player segue sozinho para o próximo programa.</p>
   </div>
-  <ul class="saude-resumo" aria-label="Resumo">
-    <li class="cartao-estado estado-ok"><span id="n-ok" class="cartao-n">—</span><span>no ar</span></li>
-    <li class="cartao-estado estado-degradado"><span id="n-degradado" class="cartao-n">—</span><span>degradados</span></li>
-    <li class="cartao-estado estado-fora"><span id="n-fora" class="cartao-n">—</span><span>fora do ar</span></li>
+  <ul class="saude-resumo" data-i18n-aria="saude.resumo" aria-label="Resumo">
+    <li class="cartao-estado estado-ok"><span id="n-ok" class="cartao-n">—</span><span data-i18n="saude.resumoOk">no ar</span></li>
+    <li class="cartao-estado estado-instavel"><span id="n-instavel" class="cartao-n">—</span><span data-i18n="saude.resumoInstavel">instáveis</span></li>
+    <li class="cartao-estado estado-fora"><span id="n-fora" class="cartao-n">—</span><span data-i18n="saude.resumoFora">fora do ar</span></li>
   </ul>
-  <p class="saude-meta">Gerado em <strong id="gerado">—</strong> · Cota da API: <span id="cota">—</span></p>
+  <p class="saude-meta"><span data-i18n="saude.ultimaVerificacao">Última verificação</span>: <strong id="gerado">—</strong> · <span id="erros-fonte">—</span></p>
   <p id="erro" class="saude-erro" role="alert" hidden></p>
-  <div class="saude-tabela-rolagem" tabindex="0" role="region" aria-label="Tabela de canais">
+  <div class="saude-tabela-rolagem" tabindex="0" role="region" data-i18n-aria="saude.tabela" aria-label="Tabela de canais">
     <table class="saude-tabela">
-      <caption class="sr">Estado de cada canal</caption>
-      <thead><tr><th scope="col">Canal</th><th scope="col">Estado</th><th scope="col" class="num">Programação</th><th scope="col" class="num">Vídeos</th><th scope="col">Filtrados (moderação)</th><th scope="col">Live</th><th scope="col">Última checagem</th></tr></thead>
+      <caption class="sr" data-i18n="saude.legendaTabela">Estado de cada canal</caption>
+      <thead><tr><th scope="col" data-i18n="saude.col.canal">Canal</th><th scope="col" data-i18n="saude.col.estado">Estado</th><th scope="col" class="num" data-i18n="saude.col.erros">Erros 24 h</th><th scope="col" class="num" data-i18n="saude.col.programacao">Programação</th><th scope="col" class="num" data-i18n="saude.col.videos">Vídeos</th><th scope="col" data-i18n="saude.col.filtrados">Filtrados (moderação)</th><th scope="col" data-i18n="saude.col.live">Live</th><th scope="col" data-i18n="saude.col.checagem">Última checagem</th></tr></thead>
       <tbody id="linhas"></tbody>
     </table>
   </div>
-  <p class="saude-legenda">Degradado: menos de 12 h de programação ou um criador com erro. Fora do ar: nenhum vídeo válido. Filtrados: vídeos retirados pela moderação (data/moderacao.json), acumulados por motivo.</p>
+  <p class="saude-legenda" data-i18n="saude.legenda">Instável: menos de 12 h de programação, um criador com erro ou muitos erros do player nas últimas 24 h. Fora do ar: nenhum vídeo válido. Filtrados: vídeos retirados pela moderação, por motivo.</p>
 </main>
 </body>
 </html>

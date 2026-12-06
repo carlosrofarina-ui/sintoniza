@@ -41,7 +41,9 @@
     "sugerir": "Ir al canal {numero} {nome}",
     "cinema": "Modo cine",
     "cinemaSair": "Salir del modo cine",
-    "voltando": "Volviendo al Canal {numero} — {nome}"
+    "voltando": "Volviendo al Canal {numero} — {nome}",
+    "pulando": "Programa no disponible, pasando al siguiente",
+    "liveReconectando": "La transmisión en vivo se cayó. Reconectando…"
   },
   "dial": {
     "rotulo": "Elegir canal"
@@ -276,6 +278,53 @@
       "aovivo": "EN VIVO",
       "agora": "AHORA",
       "depois": "MÁS TARDE"
+    }
+  },
+  "saude": {
+    "tituloPagina": "Estado de los canales — Sintoniza Play",
+    "voltar": "Volver a la TV",
+    "sobretitulo": "Señal de la programación",
+    "titulo": "Estado de los canales",
+    "sub": "Revisión automática cada 6 horas: los videos que dejaron de estar disponibles se retiran de la programación sin cambiar lo que se emite ahora. Si un video falla en tu dispositivo, el reproductor pasa solo al siguiente programa.",
+    "resumo": "Resumen",
+    "resumoOk": "al aire",
+    "resumoInstavel": "inestables",
+    "resumoFora": "fuera del aire",
+    "ultimaVerificacao": "Última revisión",
+    "errosFonte": "Errores del reproductor en las últimas 24 h, sumados de todos los espectadores (anónimo). Con {limiar} o más el canal queda inestable.",
+    "errosIndisponivel": "El conteo de errores del reproductor no está disponible ahora.",
+    "falhaMonitor": "La última revisión falló el {quando}; se muestra la última programación buena.",
+    "semStatus": "No se pudo leer el estado de los canales ahora. Inténtalo de nuevo en un momento.",
+    "tabela": "Tabla de canales",
+    "legendaTabela": "Estado de cada canal",
+    "selo14": "No recomendado para menores de 14 años",
+    "motivoErros": "muchos errores del reproductor en las últimas 24 h",
+    "legenda": "Inestable: menos de 12 h de programación, un creador con error o muchos errores del reproductor en las últimas 24 h. Fuera del aire: ningún video válido. Filtrados: videos retirados por la moderación, por motivo.",
+    "col": {
+      "canal": "Canal",
+      "estado": "Estado",
+      "erros": "Errores 24 h",
+      "programacao": "Programación",
+      "videos": "Videos",
+      "filtrados": "Filtrados (moderación)",
+      "live": "En vivo",
+      "checagem": "Última revisión"
+    },
+    "estado": {
+      "ok": "Al aire",
+      "instavel": "Inestable",
+      "fora": "Fuera del aire"
+    },
+    "live": {
+      "no_ar": "24 h en vivo al aire",
+      "fora": "En vivo fuera del aire",
+      "na": "—"
+    },
+    "motivos": {
+      "bloqueado": "bloqueado por el dueño",
+      "palavra": "palabra prohibida",
+      "kidsNaoInfantil": "no es infantil",
+      "kidsDuracao": "demasiado largo para kids"
     }
   }
 }

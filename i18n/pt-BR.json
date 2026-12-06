@@ -41,7 +41,9 @@
     "sugerir": "Ir para o canal {numero} {nome}",
     "cinema": "Modo cinema",
     "cinemaSair": "Sair do modo cinema",
-    "voltando": "Voltando ao Canal {numero} — {nome}"
+    "voltando": "Voltando ao Canal {numero} — {nome}",
+    "pulando": "Programa indisponível, seguindo para o próximo",
+    "liveReconectando": "A transmissão ao vivo caiu. Reconectando…"
   },
   "dial": {
     "rotulo": "Escolher canal"
@@ -276,6 +278,53 @@
       "aovivo": "AO VIVO",
       "agora": "AGORA",
       "depois": "MAIS TARDE"
+    }
+  },
+  "saude": {
+    "tituloPagina": "Status dos canais — Sintoniza Play",
+    "voltar": "Voltar à TV",
+    "sobretitulo": "Sinal da grade",
+    "titulo": "Status dos canais",
+    "sub": "Checagem automática a cada 6 horas: vídeos que saíram do ar são retirados da programação sem mudar o que está passando agora. Se um vídeo falhar no seu aparelho, o player segue sozinho para o próximo programa.",
+    "resumo": "Resumo",
+    "resumoOk": "no ar",
+    "resumoInstavel": "instáveis",
+    "resumoFora": "fora do ar",
+    "ultimaVerificacao": "Última verificação",
+    "errosFonte": "Erros do player nas últimas 24 h, somados de todos os espectadores (anônimo). {limiar} ou mais deixam o canal instável.",
+    "errosIndisponivel": "Contagem de erros do player indisponível agora.",
+    "falhaMonitor": "A última checagem falhou em {quando}; exibindo a última grade boa.",
+    "semStatus": "Não foi possível ler o status dos canais agora. Tente de novo em instantes.",
+    "tabela": "Tabela de canais",
+    "legendaTabela": "Estado de cada canal",
+    "selo14": "Não recomendado para menores de 14 anos",
+    "motivoErros": "muitos erros do player nas últimas 24 h",
+    "legenda": "Instável: menos de 12 h de programação, um criador com erro ou muitos erros do player nas últimas 24 h. Fora do ar: nenhum vídeo válido. Filtrados: vídeos retirados pela moderação, por motivo.",
+    "col": {
+      "canal": "Canal",
+      "estado": "Estado",
+      "erros": "Erros 24 h",
+      "programacao": "Programação",
+      "videos": "Vídeos",
+      "filtrados": "Filtrados (moderação)",
+      "live": "Live",
+      "checagem": "Última checagem"
+    },
+    "estado": {
+      "ok": "No ar",
+      "instavel": "Instável",
+      "fora": "Fora do ar"
+    },
+    "live": {
+      "no_ar": "24 h ao vivo no ar",
+      "fora": "Live fora do ar",
+      "na": "—"
+    },
+    "motivos": {
+      "bloqueado": "bloqueado pelo dono",
+      "palavra": "palavra proibida",
+      "kidsNaoInfantil": "não é infantil",
+      "kidsDuracao": "longo demais p/ kids"
     }
   }
 }

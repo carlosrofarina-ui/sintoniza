@@ -21,9 +21,35 @@
 .live-on { color: var(--vivo); font-weight: 700; }
 .quando { color: var(--texto-2); font-variant-numeric: tabular-nums; }
 .estado-ok { --cor-estado: var(--estado-ok); --cor-estado-texto: var(--estado-ok-texto); }
-.estado-degradado { --cor-estado: var(--estado-alerta); --cor-estado-texto: var(--estado-alerta-texto); }
+.estado-instavel { --cor-estado: var(--estado-alerta); --cor-estado-texto: var(--estado-alerta-texto); }
 .estado-fora { --cor-estado: var(--vivo); --cor-estado-texto: var(--estado-fora-texto); }
 @media (max-width: 599px) { .saude-resumo { grid-template-columns: 1fr; } .cartao-n { font-size: 1.7rem; } }
 .filtrados { display: flex; flex-wrap: wrap; gap: .25rem; }
 .filtrado { font-size: .8rem; color: var(--texto-2); border: 1px solid var(--borda); border-radius: 999px; padding: 0 .45rem; white-space: nowrap; }
 .filtrado strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+
+/* status público: sobretítulo, erros e cartões no celular */
+.saude-sobre { margin: 0 0 .3rem; font: 700 .78rem/1.2 var(--condensada); letter-spacing: .16em; text-transform: uppercase; color: var(--sinal-texto); }
+.erros-alto { color: var(--estado-alerta-texto); font-weight: 700; }
+.saude-tabela-rolagem:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+@media (max-width: 699px) {
+  .saude-tabela-rolagem { overflow: visible; background: none; border: 0; }
+  .saude-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .saude-tabela, .saude-tabela tbody { display: block; }
+  .saude-tabela tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem 1rem; margin-bottom: .75rem; padding: .8rem 1rem; background: var(--superficie);
+    border: 1px solid var(--borda); border-left: 4px solid var(--cor-estado); border-radius: var(--r-2); box-shadow: none; }
+  .saude-tabela tbody tr > * { display: block; padding: .3rem 0; border: 0; white-space: normal; text-align: left; }
+  .saude-tabela tbody th { grid-column: 1 / -1; font-size: 1.05rem; }
+  .saude-tabela tbody td[data-rotulo]::before { content: attr(data-rotulo); display: block; font: 600 .72rem/1.3 var(--condensada); letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+  .saude-tabela tbody td:nth-child(2), .saude-tabela tbody td:nth-child(6) { grid-column: 1 / -1; }
+}
+.filtrados { list-style: none; margin: 0; padding: 0; max-width: 22rem; }
+.saude-tabela td:has(> .filtrados) { white-space: normal; }
+.saude-tabela th, .saude-tabela td { padding-inline: .7rem; }
+@media (max-width: 699px) {
+  .saude-tabela tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .saude-tabela tbody td.num { text-align: left; }
+  .saude-tabela tbody td:nth-child(2), .saude-tabela tbody td:nth-child(6) { grid-column: 1 / -1; }
+}
+.saude-tabela td.quando, .saude-tabela td.live-on, .saude-tabela thead th { white-space: normal; }
+.saude-palco { width: min(1200px, 100% - 2rem); }
