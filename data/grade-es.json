@@ -15637,6 +15637,932 @@
     }
    ],
    "classificacao": "livre"
+  },
+  {
+   "id": "colombiana-es",
+   "numero": 403,
+   "nome": "Música Colombiana",
+   "categoria": "musica",
+   "idioma": "es",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "_-_hoagjAxw",
+     "titulo": "Señora, Yairo Torres - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 288,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cyq_BSkSel0",
+     "titulo": "Claro, Yairo Torres -  Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 321,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3RCZciu9kXM",
+     "titulo": "Suruco, Grupo Niche - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 309,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PGyefZyNDgM",
+     "titulo": "Renunciación, Alci Acosta - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 155,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ifk3Gd5E6RM",
+     "titulo": "Tormenta de amor, Yairo Torres -  Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 270,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-H2XoPuNhaQ",
+     "titulo": "La Saramuya, Juan Piña - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 210,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "v2eZOWgEy38",
+     "titulo": "Porque Este Amor, Yairo  Torres - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 327,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q_Ho4lTzQtw",
+     "titulo": "Grandes Éxitos Tropicales",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 3469,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jZ95qKnB3Y0",
+     "titulo": "Kraken, Documental - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 2042,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gBzDGqeb-KE",
+     "titulo": "Dime, Grupo Galé - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 254,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "raQgA7XrLMo",
+     "titulo": "Ahora Contigo, Yairo Torres - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 267,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bluX9WBXOIk",
+     "titulo": "Condéname A Tú Amor, Yairo Torres - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 365,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gicayyBn8_4",
+     "titulo": "MIX TROPICAL, Los Bailables Que Nunca Pasan De Moda - Los Melódicos, Nelson Y Sus Estrellas",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 4386,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0Yfw1DL9jL0",
+     "titulo": "El Cumbión Del Junior, Juan Piña - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 238,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VSsoXADGS10",
+     "titulo": "Siempre Seré, Yairo Torres - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 320,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MdpMQZebuyk",
+     "titulo": "Mi Cuchi Cuchi, Darío Gómez - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oHdITRQQ3ZE",
+     "titulo": "¿En Dónde Está?, Elia Y Elizabeth – Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SwgrD-SuM7Y",
+     "titulo": "Mochila, Juan Piña - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 227,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TcDG0SEeHsY",
+     "titulo": "Yo Te Vi, Daniel Calderón & Los Gigantes Del Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bA4MXeJW7wY",
+     "titulo": "Amor De Verdad, Grupo Galé – Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 260,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FVYzac74Iw8",
+     "titulo": "Niña Bonita Remix, Argüello, Binomio De Oro De América - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 219,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uwouvqCVgbw",
+     "titulo": "Muere Libre, Kraken -  Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 235,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kWuuNMuaHyw",
+     "titulo": "El Fuete, Juan Piña - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 246,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BqOLXl61gd8",
+     "titulo": "Quién Eres Tú, Daniel Calderón & Los Gigantes Del Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 270,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Z8EkSVPtb6M",
+     "titulo": "Curaste Mi Mal, Los Gigantes Del Vallenato - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 271,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GqnrHf3o-PU",
+     "titulo": "Guarapo E' Piña, Juan Piña - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 195,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ju6Cjnj_gXY",
+     "titulo": "Qué Le Diré Al Corazón, Daniel Calderón & Los Gigantes Del Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 263,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9k-lqm8peTI",
+     "titulo": "Soy Tuyo, Maelo Ruiz - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 286,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "srRxW9qYvww",
+     "titulo": "Compañera, Juan Piña - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eH-ccRK0mS8",
+     "titulo": "Dime Quién, Binomio De Oro De América – Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 243,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hZ-siJUZ0B0",
+     "titulo": "Ninguna Como Tú, Los Diablitos - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 266,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VouVtwA8H3g",
+     "titulo": "Enganchado Tropical De Fin De Año",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 3914,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "znbFrsp-wxY",
+     "titulo": "El Abogado, Juan Piña - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 204,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zgQBh65TaDc",
+     "titulo": "Un Camino Lejano, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 299,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ALLetVvIjCw",
+     "titulo": "Mi Vida Eres Tú, Luis Cueto - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 220,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SzgxTdoBG9M",
+     "titulo": "Corazón Vencido, Darío Gómez –Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "icPl09g_TCA",
+     "titulo": "La Aventurera, Juan Piña - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 185,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uxOBwNP2Wv0",
+     "titulo": "Me Parte El Corazón, Daniel Calderón & Los Gigantes Del Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 275,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1Z3H2oaOjIA",
+     "titulo": "Luz De Mi Vida, Darío Gómez –Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xjAt_FXJsd0",
+     "titulo": "Si Tú Estás Aquí, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 290,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fAfqec-pr-w",
+     "titulo": "Mix Viejoteca Bailable - Los Melódicos, La Billo's Caracas Boys, Nelson Y Sus Estrellas",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 2945,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9IvXaX8GqV8",
+     "titulo": "Infiel, Daniel Calderón & Los Gigantes Del Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 247,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2yaC1TbyHrA",
+     "titulo": "Mi Preferida, Binomio de Oro de América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 225,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ROFRwEI6ci0",
+     "titulo": "Me Gustas Tú, Binomio De Oro De América  - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 200,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qJl0o5Pq9C8",
+     "titulo": "Pa´ Pasarla Sabroso, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 230,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PrmMIb4luYk",
+     "titulo": "La última Palabra, Binomio De Oro De América  - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 289,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0KRTwlpPU-s",
+     "titulo": "¿Dónde Quedaron Las Promesas?, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 263,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jwQm616C0T4",
+     "titulo": "Binomio Internacional, Binomio De Oro De América  - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 266,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6DjMtJe2bkE",
+     "titulo": "Ese No Era Yo, Binomio De Oro De América  - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 221,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FwrPiWwewgw",
+     "titulo": "Me Encantas Tú, Binomio De Oro De América  - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 258,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1Vcy6w8HGCA",
+     "titulo": "Llenarte De Mil Besos, Binomio De Oro De América  - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 244,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wdZVYxrPVgc",
+     "titulo": "Te Amo, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 203,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "i1GArN8XMBk",
+     "titulo": "Melodía De Tú Risa, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 266,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Qq3KJEH7zOs",
+     "titulo": "La Máquina Del Tiempo, Binomio de Oro de América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 289,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yS_xvl_PGLo",
+     "titulo": "Dos Inviernos, Binomio De Oro De América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 214,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-XyHJEuvQTs",
+     "titulo": "Solo Apariencias, Binomio De Oro De América -  Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 279,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gZz3a_OQAZY",
+     "titulo": "Hey Tú, Binomio De Oro De América -  Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 285,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UM0_MlMqpTk",
+     "titulo": "Un Millón De Sueños, Binomio de Oro de América - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 266,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5_hAP1gi-2A",
+     "titulo": "Voy A Amarte, Los Gigantes Del Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 251,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_0xOhL8fNkM",
+     "titulo": "Mix Vallenato Y Salsa Para Enamorados",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 5584,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "W2KDB3KR2Tk",
+     "titulo": "Adiós Amor, Conjunto Sentir Vallenato - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 221,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_L0ssByhRIk",
+     "titulo": "Muchacha Encantadora, Conjunto Sentir Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 259,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "woLEeM8dSUA",
+     "titulo": "Deme Un Galeritas, El Combo De Las Estrellas - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 234,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MzZd05qbiu4",
+     "titulo": "Bailables De Fin De Año Mix, Éxitos Navideños Inolvidables 2026",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 2873,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vE220_wXCeE",
+     "titulo": "Me Quedo En Ecuador, Grupo Galé - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 235,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fKNGcmXVLGk",
+     "titulo": "2 Horas De Solo Vallenato",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 7476,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1JewbVatNHE",
+     "titulo": "Por Qué Me Has Traicionado, Los Terrícolas - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 230,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FKy3MAUY-VY",
+     "titulo": "Pajarito Mensajero, Darío Gómez - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HuC3NNstlx0",
+     "titulo": "Prefiero Estar Solo, El Combo De Las Estrellas - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 240,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "B3SZh3G7aDk",
+     "titulo": "No Hay Quién Pueda, Fresto - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 287,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HFpM07bQHeg",
+     "titulo": "La Gente Pide, Grupo Galé - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 254,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "f-6uB5hg2eE",
+     "titulo": "Propuesta, Grupo Galé - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 287,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y9pA0Kk5j0s",
+     "titulo": "Música Para La Feria De Las Flores 2026, Los Mejores Éxitos",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 2370,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ilkeTHDfEg4",
+     "titulo": "Una Aventura, Grupo Niche - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 345,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IkM7yV0usaE",
+     "titulo": "El Temblor De Tierra, Darío Gómez - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 192,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-j8ltmhkxmI",
+     "titulo": "Gracias México, Diego Galé y Grupo Galé - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 295,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1q6c7Rc5ZjI",
+     "titulo": "El Amor Que Te Doy, El Combo De Las Estrellas – Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 286,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fiCZo2Of4bg",
+     "titulo": "Noche Gris, El Chico Jaramillo - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 204,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3eneue-qBYk",
+     "titulo": "Te Juro Que Te Amo, Los Terrícolas",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 243,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mmsClEq8tiM",
+     "titulo": "Grandes Éxitos Del Vallenato, Nelson Velásquez",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 4352,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5XtqWBqX80Q",
+     "titulo": "En Silencio Te Amaré, El Combo De Las Estrellas –Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 239,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RPpBRTmjggQ",
+     "titulo": "Ceniza Fría, Conjunto Sentir Vallenato - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 246,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NFKQ3WEMt-0",
+     "titulo": "No Vuelvo A Amar, Darío Gómez – Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SGt0qNbLP-Q",
+     "titulo": "Los Clásicos Del Vallenato, Binomio de Oro De América, Nelson Velásquez, Los Diablitos Y Más",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 6020,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "20rVk9iTVuo",
+     "titulo": "No Pude Quitarte Las Espinas, Conjunto Sentir Vallenato - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 293,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EiH1oaMv1E8",
+     "titulo": "Te Va A Doler, Maelo Ruiz - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 291,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zohzCkoazkc",
+     "titulo": "Un Loco Enamorado, Los Diablitos - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 237,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KmkEqvckhDU",
+     "titulo": "Entrégame Tu Amor, Nelson Velásquez - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 256,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "z_ohKc0KGeU",
+     "titulo": "Baladas Románticas, Los Terrícolas - 1 Hora de Grandes Éxitos",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 2957,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ybOSkdvRUYo",
+     "titulo": "Llorarás, Los Terrícolas - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 216,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wIc1JPO8Cfk",
+     "titulo": "Tatuaje En El Alma, Conjunto Sentir Vallenato - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 301,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J0GADHZT67U",
+     "titulo": "Uno Se Cura, Salsa Power Band - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 334,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J5HA9DcGb-A",
+     "titulo": "Vallenato Para Dedicar, 1 Hora De Vallenatos Románticos",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 6043,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mi3hzS0jVP8",
+     "titulo": "La Puteria, Octavio Mesa - Video",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 197,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dZ0yZd6KV2I",
+     "titulo": "Lo Mejor De La Salsa Romántica Vol.2",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 6577,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HT1bKMG4tq8",
+     "titulo": "Mi Presidio, Conjunto Sentir Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 278,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ERKKO-qeVII",
+     "titulo": "Corazón De Araña Negra, The New York Sextet - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 245,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pTP3RRPTqVA",
+     "titulo": "Mujeres Divinas, Alex D' Castro & Carlos D' Castro - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 275,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y0qU0qSCE0I",
+     "titulo": "En Defensa Propia, Alex D' Castro - Video Oficial",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 343,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ADwiydbyf84",
+     "titulo": "Música Popular, La Tripleta Del Despecho",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 4028,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "99rAn9xCpPA",
+     "titulo": "La Dueña De Mi Suerte, Conjunto Sentir Vallenato - Video Letra",
+     "canal": "Codiscos",
+     "channelId": "UCMt4GuchIJh48XJFB3iyXQQ",
+     "duracao": 298,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre"
   }
  ],
  "checadoEm": "2026-12-06T11:55:09Z"

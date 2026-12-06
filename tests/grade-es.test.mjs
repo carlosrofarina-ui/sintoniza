@@ -93,6 +93,11 @@ test('grade-es: todos os canais com ≥ 24 h ou live, sem colisão com a grade P
   const kids = filtrarCanaisKids(grade.canais);
   assert.ok(kids.length >= 2);
   assert.ok(kids.every((c) => c.numero >= 100 && c.numero <= 199 && c.kids === true));
+  // canal 24h de criador da Colômbia/México (prioridade do dono): 403 Música Colombiana (Codiscos)
+  const col = grade.canais.find((c) => c.id === 'colombiana-es');
+  assert.deepEqual([col?.numero, col?.categoria, col?.kids], [403, 'musica', false]);
+  assert.ok(!col.episodios.some((e) => ['KbfiLnjNAaA', 'YMFkhoc4lI0'].includes(e.videoId)), 'vídeos bloqueados na moderação');
+  assert.ok(col.episodios.every((e) => e.duracao <= 3 * 3600), 'nenhuma maratona domina o canal');
   // faixa 7–12 coberta por canal feito para ela (não só pelo recuo para canais de menores)
   for (const idade of [7, 10, 12]) assert.ok(kids.some((c) => c.idades?.[0] <= idade && idade <= c.idades?.[1] && c.idades[0] >= 6), `ES sem canal para ${idade} anos`);
   const curiosos = grade.canais.find((c) => c.id === 'curiosos-es');
