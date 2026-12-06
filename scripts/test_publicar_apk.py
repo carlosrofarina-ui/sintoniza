@@ -13,8 +13,8 @@ case "$1 $2" in
   "release view") echo "Teste 2026.12.06-abc1234 (run 7)" ;;
   "release download")
     while [[ $# -gt 0 ]]; do [[ "$1" == -D ]] && d="$2"; shift; done
-    [[ -n "${SO_LOCAL:-}" ]] && { echo apk > "$d/sintoniza-play-local.apk"; exit 0; }
-    echo apk > "$d/sintoniza-play-local.apk"; echo apk > "$d/sintoniza-play-remota.apk" ;;
+    [[ -n "${SEM_APK:-}" ]] && exit 0
+    echo apk > "$d/sintoniza-play-local.apk" ;;
 esac
 """
 
@@ -36,13 +36,14 @@ class PublicarApk(unittest.TestCase):
             r = self.rodar(d)
             self.assertEqual(r.returncode, 0, r.stderr)
             www = os.path.join(d, "www")
-            self.assertEqual(sorted(os.listdir(www)), ["index.html", "sintoniza-play-local.apk", "sintoniza-play-remota.apk"])
+            self.assertEqual(sorted(os.listdir(www)), ["index.html", "sintoniza-play-local.apk"])
             html = open(os.path.join(www, "index.html"), encoding="utf-8").read()
             self.assertIn('lang="pt-BR"', html)
             self.assertIn("teste-2026-12-06-7", html)
             self.assertIn("2026.12.06-abc1234", html)
             self.assertNotIn("<script", html)
             self.assertNotIn("style=", html)
+            self.assertNotIn("sintoniza-play-remota.apk", html)
 
     def test_sem_release_falha_sem_tocar_destino(self):
         with tempfile.TemporaryDirectory() as d:
@@ -52,7 +53,7 @@ class PublicarApk(unittest.TestCase):
 
     def test_apk_faltando_falha_sem_tocar_destino(self):
         with tempfile.TemporaryDirectory() as d:
-            r = self.rodar(d, SO_LOCAL="1")
+            r = self.rodar(d, SEM_APK="1")
             self.assertNotEqual(r.returncode, 0)
             self.assertFalse(os.path.exists(os.path.join(d, "www")))
 

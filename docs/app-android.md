@@ -155,6 +155,10 @@ node app/scripts/cdp-webview.mjs 9222 'Capacitor.Plugins.TravaTela.estado()'
 
 ## Release assinado e distribuição de teste
 
+**Decisão (2026-12-06):** o dono testou as duas variantes no celular e o YouTube tocou nas duas. A
+variante **local** é a oficial: só ela sai em release assinado. A `remota` continua só como APK
+debug do CI.
+
 - **Keystore:** fica fora do repositório, em `/root/.sintoniza-keys/` na VPS (pasta 700, arquivos 600):
   `sintoniza-release.jks` (PKCS12, RSA 4096, alias `sintoniza`, validade de 30 anos) e
   `senhas.txt`. **Perder esse arquivo impede atualizar o app na Play Store**: guardar uma cópia
@@ -163,13 +167,13 @@ node app/scripts/cdp-webview.mjs 9222 'Capacitor.Plugins.TravaTela.estado()'
 - **Assinatura:** `app/android/app/build.gradle` só assina quando `ANDROID_KEYSTORE_FILE` existe
   no ambiente. Localmente, sem essa variável, o release sai sem assinatura.
 - **Workflow (push na main, ou manual sem publicar):** o job `apk` também gera o APK e o AAB release
-  assinados das variantes `local` e `remota`, com `versionCode` = número do run e
+  assinados, só da variante `local`, com `versionCode` = número do run e
   `versionName` = `AAAA.MM.DD-<sha7>`. Os artefatos ficam em `sintoniza-play-release-*`. O job
   `release` cria a pré-release `teste-<AAAA-MM-DD>-<run>`; o run entra no nome para não colidir
   com vários pushes no mesmo dia.
 - **Download direto:** `deploy/publicar-apk.sh`, rodado pelo coordenador, pega a pré-release
   `teste-*` mais recente com `gh` e grava em `/var/www/sintoniza-app/` os arquivos
-  `sintoniza-play-local.apk`, `sintoniza-play-remota.apk` e `index.html` (pt-BR, com versão, data
+  `sintoniza-play-local.apk` e `index.html` (pt-BR, com versão, data
   e instruções). A troca é atômica. Servir essa pasta exige um bloco no Caddyfile, que é decisão do
   coordenador.
 - **Publicação do site:** `deploy/publicar.sh` lê a lista do que não é site de

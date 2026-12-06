@@ -5,7 +5,8 @@
 #   SINTONIZA_APK_DESTINO=/var/www/sintoniza-app   pasta servida (o Caddy precisa apontar para ela)
 #   SINTONIZA_GH_REPO=carlosrofarina-ui/sintoniza
 #   SINTONIZA_DONO=caddy:caddy
-# Gera sintoniza-play-local.apk, sintoniza-play-remota.apk e index.html (pt-BR) com versão e data.
+# Gera sintoniza-play-local.apk (variante oficial) e index.html (pt-BR) com versão e data.
+# A variante remota é só debug (artefato do CI) e não é publicada aqui.
 set -euo pipefail
 DESTINO="${SINTONIZA_APK_DESTINO:-/var/www/sintoniza-app}"
 REPO_GH="${SINTONIZA_GH_REPO:-carlosrofarina-ui/sintoniza}"
@@ -17,8 +18,8 @@ TAG="$(gh release list -R "$REPO_GH" --limit 50 --json tagName,isPrerelease,crea
 TITULO="$(gh release view "$TAG" -R "$REPO_GH" --json name -q .name)"
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-gh release download "$TAG" -R "$REPO_GH" -p 'sintoniza-play-*.apk' -D "$TMP"
-for v in local remota; do [[ -s "$TMP/sintoniza-play-$v.apk" ]] || { echo "faltou sintoniza-play-$v.apk em $TAG" >&2; exit 1; }; done
+gh release download "$TAG" -R "$REPO_GH" -p 'sintoniza-play-local.apk' -D "$TMP"
+for v in local; do [[ -s "$TMP/sintoniza-play-$v.apk" ]] || { echo "faltou sintoniza-play-$v.apk em $TAG" >&2; exit 1; }; done
 
 DATA="$(date '+%d/%m/%Y %H:%M')"
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
@@ -39,15 +40,14 @@ cat > "$TMP/index.html" <<HTML
 <p>Versão: <strong>${TITULO_H}</strong> (${TAG_H}). Publicado em ${DATA}.</p>
 <h2>Baixar</h2>
 <ul>
-<li><a href="sintoniza-play-local.apk">sintoniza-play-local.apk</a> ($(tam "$TMP/sintoniza-play-local.apk")) — app com a casca embutida; abre mesmo sem internet.</li>
-<li><a href="sintoniza-play-remota.apk">sintoniza-play-remota.apk</a> ($(tam "$TMP/sintoniza-play-remota.apk")) — app que abre o site direto do servidor.</li>
+<li><a href="sintoniza-play-local.apk">sintoniza-play-local.apk</a> ($(tam "$TMP/sintoniza-play-local.apk")): o app Sintoniza Play, que abre mesmo sem internet.</li>
 </ul>
 <h2>Como instalar no Android</h2>
 <ol>
-<li>Abra esta página no celular (ou na TV) e toque no APK que quer testar.</li>
+<li>Abra esta página no celular (ou na TV) e toque no APK.</li>
 <li>Se o Android avisar, permita “Instalar apps desconhecidos” para o navegador e confirme.</li>
 <li>Abra o “Sintoniza Play”. O primeiro canal deve começar a tocar sem som em alguns segundos.</li>
-<li>As duas versões têm o mesmo nome e não convivem: para trocar, desinstale a atual antes.</li>
+<li>Se você instalou uma versão de teste anterior (debug ou “remota”), desinstale-a antes.</li>
 <li>Para atualizar, baixe de novo e instale por cima (os dados ficam).</li>
 </ol>
 <p>Versão de teste, fora da Play Store.</p>
@@ -57,7 +57,7 @@ cat > "$TMP/index.html" <<HTML
 HTML
 
 mkdir -p "$DESTINO"
-for f in sintoniza-play-local.apk sintoniza-play-remota.apk index.html; do
+for f in sintoniza-play-local.apk index.html; do
   cp "$TMP/$f" "$DESTINO/.$f.tmp" && mv -f "$DESTINO/.$f.tmp" "$DESTINO/$f"
 done
 chown -R "$DONO" "$DESTINO"

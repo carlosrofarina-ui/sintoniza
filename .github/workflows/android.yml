@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # local = assets no APK em https://localhost (escolhida); remota = server.url (comparação).
+        # local = assets no APK em https://localhost (OFICIAL, validada no celular); remota = server.url (só debug).
         # pacote/ua ficam no case abaixo para rodar o spike manualmente, se preciso.
         variante: [local, remota]
     steps:
@@ -56,9 +56,9 @@ jobs:
           name: sintoniza-play-debug-${{ matrix.variante }}
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      # Release assinado: em push na main (e manual, para conferir a assinatura sem publicar release).
+      # Release assinado só da variante local (oficial, validada no celular pelo dono); em push na main (e manual, para conferir a assinatura sem publicar release).
       - name: Release assinado (APK + AAB)
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        if: matrix.variante == 'local' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
         working-directory: app/android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -81,14 +81,14 @@ jobs:
           grep -iE 'verified using|certificate (DN|SHA-256)' "$RUNNER_TEMP/certs.txt" || cat "$RUNNER_TEMP/certs.txt"
           echo "$SINTONIZA_VERSION_NAME" > "$GITHUB_WORKSPACE/release/versao.txt"
       - uses: actions/upload-artifact@v4
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        if: matrix.variante == 'local' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
         with:
           name: sintoniza-play-release-${{ matrix.variante }}
           path: release/
           if-no-files-found: error
 
   release:
-    # Pré-release "teste-<data>-<run>" com os APKs/AABs assinados das duas variantes.
+    # Pré-release "teste-<data>-<run>" com o APK/AAB assinado da variante local.
     name: GitHub Release (pré-release de teste)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: apk
@@ -107,7 +107,7 @@ jobs:
           TAG="teste-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
           gh release create "$TAG" rel/*.apk rel/*.aab --prerelease --target "$GITHUB_SHA" \
             --title "Teste $VERSAO (run ${{ github.run_number }})" \
-            --notes "APK/AAB release assinados, versionName $VERSAO, versionCode ${{ github.run_number }}. Variantes: local (casca no APK) e remota (server.url). Instalação: docs/app-android.md."
+            --notes "APK/AAB release assinados, versionName $VERSAO, versionCode ${{ github.run_number }}. Variante local (casca no APK, oficial). Instalação: docs/app-android.md."
 
   nativo:
     # Smoke BLOQUEANTE dos recursos nativos (TravaTela, deep link, notificação local, KeepAwake) no
