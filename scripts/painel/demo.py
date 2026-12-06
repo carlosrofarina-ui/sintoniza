@@ -10,6 +10,7 @@ import time
 from .auth import Credenciais, hash_senha
 from .coletor import Banco
 from .servico import Canais, Contexto, servir
+from .anuncios import Armazem, validar_form
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
@@ -46,6 +47,15 @@ if __name__ == "__main__":
     semear(banco, canais.ids(), agora)
     original = banco.audiencia_agora
     banco.audiencia_agora = lambda agora=None: original(agora=agora_fixo)  # relógio fixo: capturas estáveis
-    servir(Contexto(banco, canais, Credenciais("demo", hash_senha("demo-sintoniza"))), ("127.0.0.1", 0), ("127.0.0.1", porta))
+    snippets = [{"id": "exemplo", "nome": "Rede de exemplo (aprovada)", "src": "https://ads.exemplo.example/tag.js",
+                 "csp": {"script-src": ["https://ads.exemplo.example"]}}]
+    arm = Armazem(os.path.join(pasta, "anuncios.json"), os.path.join(pasta, "anuncios-log.jsonl"), snippets)
+    if os.environ.get("DEMO_ANUNCIOS") == "ligado":  # estado de exemplo: AdSense + Amazon ligados, com histórico
+        cfg, _ = validar_form({"ligado": "1", "adsense_ligada": "1", "adsense_client": "ca-pub-0000000000000000",
+                               "adsense_slot_player": "1111111111", "amazon_ligada": "1", "amazon_tag": "sintoniza-20",
+                               "espaco_player": "adsense", "espaco_guia": "amazon"}, snippets)
+        arm.salvar(cfg, "demo", agora=agora - 3600)
+    servir(Contexto(banco, canais, Credenciais("demo", hash_senha("demo-sintoniza")), anuncios=arm),
+           ("127.0.0.1", 0), ("127.0.0.1", porta))
     print("pronto", flush=True)
     threading.Event().wait()

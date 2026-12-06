@@ -161,7 +161,13 @@
     "marca": ""
   },
   "anuncio": {
-    "rotulo": ""
+    "rotulo": "Publicidad",
+    "amazon": "Apoya a Sintoniza: compra en Amazon",
+    "consentTitulo": "Anuncios personalizados",
+    "consentTexto": "Este sitio muestra anuncios de Google. ¿Aceptas anuncios personalizados (con cookies de Google)? Sin aceptación, mostramos solo anuncios no personalizados.",
+    "consentSim": "Aceptar personalizados",
+    "consentNao": "Solo no personalizados",
+    "consentSaiba": "Más información"
   },
   "rodape": {
     "aviso": "",

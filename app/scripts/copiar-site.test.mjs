@@ -18,11 +18,12 @@ test('CSP ganha a origem do servidor em connect-src e img-src, sem unsafe-inline
 });
 
 test('config aponta a grade para o servidor e mantém o resto', () => {
-  const c = JSON.parse(ajustarConfig('{"ads":{"enabled":false}}', S));
+  const c = JSON.parse(ajustarConfig('{"contato":{"email":"x"}}', S));
   assert.equal(c.grade, `${S}/data/grade.json`);
   assert.equal(c.gradeReserva, 'data/grade.json');
   assert.equal(c.audiencia, `${S}/api/evento`);
-  assert.equal(c.ads.enabled, false);
+  assert.equal(c.anuncios, `${S}/api/anuncios`);
+  assert.equal(c.contato.email, 'x');
 });
 
 test('diagnóstico entra antes de app.js, uma vez só', () => {

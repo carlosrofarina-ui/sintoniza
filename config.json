@@ -1,15 +1,4 @@
 {
-  "ads": {
-    "enabled": false,
-    "client": "",
-    "slots": {
-      "player": "",
-      "guia": ""
-    }
-  },
-  "consentimento": {
-    "cmp": false
-  },
   "contato": {
     "email": "fbaixar@gmail.com"
   },

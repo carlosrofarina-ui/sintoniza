@@ -1,9 +1,8 @@
 // Configuração do site. Para ligar anúncios: ads.enabled=true, ads.client='ca-pub-...'
 // e ajuste a CSP conforme docs/anuncios-csp.md.
 export const CONFIG_PADRAO = Object.freeze({
-  ads: Object.freeze({ enabled: false, client: '', slots: Object.freeze({ player: '', guia: '' }) }),
-  // CMP certificada do Google (Privacy & messaging / Funding Choices). Só carrega com ads ligados.
-  consentimento: Object.freeze({ cmp: false }),
+  // Anúncios: config publicada pelo painel admin (GET /api/anuncios, cache de 60 s). Padrão: tudo desligado.
+  anuncios: 'api/anuncios',
   contato: Object.freeze({ email: 'CONTATO_EMAIL' }),
   grade: 'data/grade.json',
   urlPublica: '', // base dos links de compartilhar (/c/<id>/); vazio = origem do site
@@ -14,12 +13,16 @@ export const CONFIG_PADRAO = Object.freeze({
 /** Canal infantil: categoria kids ou flag kids. */
 export const canalInfantil = (canal) => Boolean(canal && (canal.kids === true || canal.categoria === 'kids'));
 
-/** Anúncios só com config ligada, fora do modo kids e nunca em canal infantil. */
-export function anunciosPermitidos(config, modoKids, canal = null) {
-  return !modoKids && !canalInfantil(canal) && config?.ads?.enabled === true && Boolean(config.ads.client);
+/** Rede ligada e com o que precisa (cfg já normalizado por js/anuncios.js). */
+export const redeAtiva = (cfg, rede) => Boolean(cfg?.ligado && rede && cfg.redes?.[rede]?.ligada);
+
+/** Anúncios só com a chave mestra ligada, algum espaço com rede ativa, fora do modo kids e nunca em canal infantil. */
+export function anunciosPermitidos(cfg, modoKids, canal = null) {
+  return !modoKids && !canalInfantil(canal) && cfg?.ligado === true
+    && Object.values(cfg.espacos ?? {}).some((r) => redeAtiva(cfg, r));
 }
 
-/** A CMP só entra quando anúncios estão ligados e a flag de consentimento também. */
-export function cmpPermitida(config) {
-  return config?.ads?.enabled === true && Boolean(config.ads.client) && config?.consentimento?.cmp === true;
+/** A CMP do Google só entra com AdSense ligado e a opção de CMP marcada no painel. */
+export function cmpPermitida(cfg) {
+  return redeAtiva(cfg, 'adsense') && cfg.redes.adsense.cmp === true;
 }

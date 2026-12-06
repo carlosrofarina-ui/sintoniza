@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { escolherIdioma, traduzir, IDIOMAS } from '../js/i18n.js';
 import { carregarGrade } from '../js/cache.js';
 import { anunciosPermitidos, CONFIG_PADRAO } from '../js/config.js';
+import { DESLIGADO, normalizar } from '../js/anuncios.js';
 import { Favoritos } from '../js/favoritos.js';
 import { CARTOES_CAA, filtrarCanaisKids, conferirPortao } from '../js/kids.js';
 
@@ -47,13 +48,12 @@ test('carregarGrade baixa de novo com ETag diferente e cai no cache offline', as
 });
 
 test('anúncios desligados por padrão e nunca no kids', () => {
-  assert.equal(CONFIG_PADRAO.ads.enabled, false);
-  assert.equal(CONFIG_PADRAO.ads.client, '');
-  assert.equal(anunciosPermitidos(CONFIG_PADRAO, false), false);
-  const on = { ads: { enabled: true, client: 'ca-pub-1' } };
+  assert.equal(CONFIG_PADRAO.anuncios, 'api/anuncios');
+  assert.equal(anunciosPermitidos(DESLIGADO, false), false);
+  const on = normalizar({ ligado: true, redes: { amazon: { ligada: true, tag: 'sintoniza-20' } }, espacos: { guia: 'amazon' } });
   assert.equal(anunciosPermitidos(on, false), true);
   assert.equal(anunciosPermitidos(on, true), false);
-  assert.equal(anunciosPermitidos({ ads: { enabled: true, client: '' } }, false), false);
+  assert.equal(anunciosPermitidos(normalizar({ ...on, espacos: {} }), false), false, 'nenhum espaço com rede');
 });
 
 test('favoritos persistem', () => {

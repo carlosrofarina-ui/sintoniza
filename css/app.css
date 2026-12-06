@@ -477,3 +477,11 @@ select { border-radius: 12px; background: var(--solido); }
 .info-canal .selo-14 { align-self: center; }
 .dial-botao .selo-14 { margin-left: .2rem; font-size: .65rem; }
 :root.conforto .selo-14 { background: #D9A26E; }
+
+/* anúncios: link de afiliado (Amazon) e aviso de consentimento do AdSense (no fim da página, nunca sobre o player) */
+.anuncio-amazon { display: flex; align-items: center; justify-content: center; height: 100%; padding: 1.5rem 1rem .75rem; text-align: center; font-weight: 700; color: var(--sinal-texto); }
+.anuncio-outra { width: 100%; height: 100%; }
+.consentimento { max-width: 60rem; margin: 2rem auto 0; padding: 1.25rem 1.5rem; border: 1px solid var(--borda); border-radius: var(--r-2); background: var(--superficie-2); }
+.consentimento h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.consentimento p { margin: 0 0 1rem; max-width: 65ch; }
+.consentimento-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
