@@ -14,7 +14,7 @@ const css = ler('css/app.css');
 
 test('canais novos presentes com números e categorias pedidos', () => {
   const por = Object.fromEntries(fontes.canais.map((c) => [c.numero, c]));
-  for (const [n, cat] of [[303, 'ciencia'], [304, 'ciencia'], [403, 'musica'], [700, 'games'], [800, 'esportes'], [900, 'viagem'], [950, 'bemestar'], [960, 'natureza'], [850, 'radicais']]) {
+  for (const [n, cat] of [[303, 'ciencia'], [304, 'ciencia'], [403, 'musica'], [700, 'games'], [800, 'esportes'], [900, 'viagem'], [950, 'bemestar'], [960, 'natureza'], [850, 'radicais'], [250, 'aulas']]) {
     assert.equal(por[n]?.categoria, cat, `canal ${n}`);
     assert.equal(por[n].kids, false);
   }
@@ -35,6 +35,13 @@ test('canais novos presentes com números e categorias pedidos', () => {
   assert.ok(!rad.episodios.some((e) => /wipeout|crash|slam|accident|acidente|injur|hospital/i.test(e.titulo)), '850: sem quedas/acidentes');
   assert.equal(pt.categorias.radicais, 'Esportes Radicais');
   assert.equal(es.categorias.radicais, 'Deportes extremos');
+  // 250 Aulas & Cursos: só playlists de aulas da Khan Academy Brasil e da UNIVESP (universidade pública)
+  assert.ok(por[250].fontes.every((f) => /^PL/.test(f.playlistId) && ['UCXj2oSzwg6G0iBjKg33joMQ', 'UCBL2tfrwhEhX52Dze_aO3zA'].includes(f.channelId)));
+  const aulas = grade.canais.find((c) => c.id === 'aulas');
+  assert.ok(aulas.episodios.every((e) => e.duracao <= 60 * 60), '250: ≤ 60 min');
+  assert.ok(!aulas.episodios.some((e) => /khanmigo|turma|matr[ií]cula|inscri|desconto|promo|elei[çc]|partido/i.test(e.titulo)), '250: sem tutorial de plataforma, venda ou política');
+  assert.equal(pt.categorias.aulas, 'Aulas & Cursos');
+  assert.equal(es.categorias.aulas, 'Clases y cursos');
   assert.equal(new Set(fontes.canais.map((c) => c.numero)).size, fontes.canais.length, 'números únicos');
 });
 
@@ -59,7 +66,7 @@ test('grade e status cobrem todos os canais com ≥ 24 h (ou live) e modo kids s
   }
   const kids = filtrarCanaisKids(grade.canais);
   assert.ok(kids.length >= 3 && kids.every((c) => c.kids === true && c.categoria === 'kids'));
-  assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar', 'natureza', 'radicais'].includes(c.categoria)));
+  assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar', 'natureza', 'radicais', 'aulas'].includes(c.categoria)));
 });
 
 // Item 36: mais canais 24/7 curados (ver docs/curadoria-canais.md).

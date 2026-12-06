@@ -26770,6 +26770,1846 @@
     }
    ],
    "classificacao": "livre"
+  },
+  {
+   "id": "aulas",
+   "numero": 250,
+   "nome": "Aulas & Cursos",
+   "categoria": "aulas",
+   "idioma": "pt",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Khan Academy Brasil · Matemática avançada",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCl7DF5-pl4ya-Gd434Lme0q"
+    },
+    {
+     "nome": "Khan Academy Brasil · Física EM",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCmT_K8Q7a54dKmMjFNYRt5c"
+    },
+    {
+     "nome": "Khan Academy Brasil · Biologia EM",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCkhdxdRQZxI0Km1Um8k0DYh"
+    },
+    {
+     "nome": "Khan Academy Brasil · Álgebra",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCmfihnZoCVaThXVEBIvKEW3"
+    },
+    {
+     "nome": "Khan Academy Brasil · Probabilidade",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbClX9xzz92TDgzZsQ1Q6E8PU"
+    },
+    {
+     "nome": "Khan Academy Brasil · Química EM",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbClYq1ylv5CcSP2yC451vd2z"
+    },
+    {
+     "nome": "Khan Academy Brasil · Ciências Ambientais",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCkEQPzdTsfJvhJTKQePdVnc"
+    },
+    {
+     "nome": "Khan Academy Brasil · Ciências EM: Evolução",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbClxqml0fLJLCEG7ladbJJQn"
+    },
+    {
+     "nome": "UNIVESP · Inglês (Ciclo Básico)",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "playlistId": "PLPutmrnyo8N8"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "JZ5JZ0YN23g",
+     "titulo": "Introdução à derivação de funções relacionadas.",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UF6XhQPpepM",
+     "titulo": "Gráficos de posição versus tempo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 373,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5y-3p2nhcJg",
+     "titulo": "Anatomia de uma célula de músculo esquelético",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 682,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZRV-dUbH5yQ",
+     "titulo": "Problema de razão parte:todo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 221,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SpQveJzT77o",
+     "titulo": "Regra dos 10% de assumir \"independência\" entre ensaios",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 485,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uw9z-H6Lm0w",
+     "titulo": "Identifique os sais como neutros, ácidos ou bases",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 435,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XO4-HHbiHI8",
+     "titulo": "Produtividade primária em ecossistemas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 611,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "h2xyGp4n7w4",
+     "titulo": "As galáxias - parte 1",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 411,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZhwZWmysQbk",
+     "titulo": "Inglês - Let's review! (Parte 2)  - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1640,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "T4a7uMIHucE",
+     "titulo": "Como estimar os valores de limites a partir de gráficos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 435,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LI4Ag-VL9qE",
+     "titulo": "LeBron pergunta: que músculos usamos ao fazer uma cesta?",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 218,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_n-CO32R3bI",
+     "titulo": "Urinar",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 597,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "H8BaFtuJlA8",
+     "titulo": "Modelo de área para multiplicação de polinômios com termos negativos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 373,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uMgYtrj1G_o",
+     "titulo": "Funções binompdf e binomcdf da TI-84",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 421,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OB2tFYqku5M",
+     "titulo": "Introdução às enzimas e à catálise",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 445,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_6FaseFAzCs",
+     "titulo": "Regra dos 70 para aproximar o tempo de duplicação da população",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 222,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E9i2-A1YZtY",
+     "titulo": "As galáxias - parte 2",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 188,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "y51uoDjlUUk",
+     "titulo": "Inglês | Let's review! - ( LIBRAS )",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1142,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jGTBSVK_duU",
+     "titulo": "Limites infinitos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 194,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t69xJyRFZ70",
+     "titulo": "Distância e deslocamento em uma dimensão",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 505,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SrP34D0yUro",
+     "titulo": "Fertilização humana e desenvolvimento embrionário",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 561,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "R5pLYosdqBI",
+     "titulo": "Exemplo: representação gráfica de y=3⋅sen(½⋅x)-2",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 227,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ypzQie28U10",
+     "titulo": "Valor esperado de uma variável binomial",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 398,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9Li7nqevqrU",
+     "titulo": "Ligações covalentes",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 765,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9znjnfSEi34",
+     "titulo": "Modelo de transição demográfica",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 487,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ksoEJeQaYMM",
+     "titulo": "Como os telescópios funcionam",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 439,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5aB7X3YysAg",
+     "titulo": "Inglês | What have tou done  - ( LIBRAS )",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1058,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CF2XgyYsBFk",
+     "titulo": "Exemplos resolvidos: cálculo de integrais definidas usando propriedades algébricas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vwnV6lwQKQk",
+     "titulo": "Exemplo resolvido sobre velocidade vetorial média e velocidade escalar",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 389,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KHKi_AlGTcI",
+     "titulo": "Olfato - estrutura e função",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 638,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cI596cYukz0",
+     "titulo": "Exemplo: representação gráfica de y=-cos(π⋅x)+1,5",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 216,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BgOLK5W6v5w",
+     "titulo": "Como encontrar a média e o desvio-padrão de uma variável aleatória binomial",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 380,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3R8Q9O3jsAI",
+     "titulo": "Ácidos/bases fortes e fracos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 339,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1zDoeDmvdZQ",
+     "titulo": "Triângulo textural",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 445,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iwjN--eRMnI",
+     "titulo": "Ampliação do telescópio",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 458,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vE-9SGQ0haA",
+     "titulo": "Inglês - Learning to write - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1524,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mO9f40Tz13Q",
+     "titulo": "Área entre curvas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 341,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7_5EnACQnMY",
+     "titulo": "Tipos de força e diagramas de corpo livre",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 626,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "U9vlNqXTYpo",
+     "titulo": "Paladar - estrutura e função",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 692,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "56iVuJAHKJk",
+     "titulo": "Introdução a relações proporcionais",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 373,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ujOXG7G2fCU",
+     "titulo": "Probabilidade de uma variável aleatória geométrica",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 223,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IqdgfpDaa5I",
+     "titulo": "Reações exotérmicas e endotérmicas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 681,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NndPKkrE7Ow",
+     "titulo": "Fluxo de energia em um ecossistema marinho",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 454,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SYV7bQteCm4",
+     "titulo": "Como era a vida dos seres humanos na Era Paleolítica",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 543,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sWzeV2GEsIg",
+     "titulo": "Inglês - Talking about the future - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 884,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AhqKr-2tiic",
+     "titulo": "Conexão de limites e comportamento gráfico",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 298,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nmmJRkflS04",
+     "titulo": "Diagrama de corpo livre com forças obliquas: exemplo resolvido",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 390,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QQZwzjKMnvs",
+     "titulo": "Dicas visuais",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 464,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "W_nfAC7qpms",
+     "titulo": "Constante de proporcionalidade de um gráfico",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "svIe97ThObM",
+     "titulo": "Probabilidade geométrica cumulativa (maior que um valor)",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 313,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "p3e09NUF9Vc",
+     "titulo": "Exotérmico e endotérmico: Processos comuns e exemplos resolvidos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 399,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "V4b9KzlYG60",
+     "titulo": "Estratégias de crescimento populacional K-selecionadas e r-selecionadas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 428,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tYvHtOUXxa8",
+     "titulo": "A Terra em seu início",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 455,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PY_NK650QoI",
+     "titulo": "Inglês - Working at a conference - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1350,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cun7X7wVFi4",
+     "titulo": "Derivadas de segunda ordem (equações implícitas): calcular a derivada",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 319,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MWAcT-LEf3A",
+     "titulo": "Distância ou comprimento do arco do deslocamento angular",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 511,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JlHE7VUzIHc",
+     "titulo": "Dor e temperatura",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 497,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xJuI40832ow",
+     "titulo": "Como identificar a constante de proporcionalidade a partir de uma equação",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 280,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0bATQGDrFGM",
+     "titulo": "Variância de uma variável binomial",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 507,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xgUXjWfvhBM",
+     "titulo": "Entalpia",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 502,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wmlEE425YZo",
+     "titulo": "Dinâmica da população humana",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 419,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MoceanmkkKc",
+     "titulo": "Marco 1: o Big Bang",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 167,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1lzD8IcpvzY",
+     "titulo": "Inglês - Talking about the past - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1117,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mN56IIxWpKI",
+     "titulo": "Interpretação do significado da derivada em contexto",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 304,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ruNt-Vo289I",
+     "titulo": "Exemplo resolvido: distância e deslocamento a partir de gráficos de posição versus tempo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 647,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dNHKyQYzHPc",
+     "titulo": "Cladística",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qLLLjmC246g",
+     "titulo": "Modelagem com várias variáveis: montanha-russa",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q4RPF3pm65U",
+     "titulo": "Introdução às variáveis aleatórias geométricas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 408,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t3xirzeEAmw",
+     "titulo": "Definição de um gás ideal e lei dos gases ideais",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 310,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0Nk26vQ-THk",
+     "titulo": "Impactos das práticas agrícolas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 685,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Qhfx06_J8_U",
+     "titulo": "Como as estrelas foram formadas?",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 190,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oM6kbFnOchg",
+     "titulo": "Inglês - English around the world: o uso da língua em interações e comunicações... | LIBRAS",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 959,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9V5IueHQhFo",
+     "titulo": "Introdução ao movimento unidimensional com cálculo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 492,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2Hq_Ae52Hxw",
+     "titulo": "Gráficos de movimento de projéteis",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 452,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kh9kjB5Bsw4",
+     "titulo": "Replicação viral: lítica versus lisogênica",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 309,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "O_z7Ye3fNGg",
+     "titulo": "Constante de proporcionalidade em tabelas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 240,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KRJGYSXFs4I",
+     "titulo": "Probabilidade geométrica cumulativa (menor que um valor)",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 310,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "s8BpCPATPK4",
+     "titulo": "A formação dos elementos a partir do Big Bang",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 471,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fN7y6-ExeBI",
+     "titulo": "Padrões de vento globais",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 446,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E8-0kbmQuFk",
+     "titulo": "Marco 2: As estrelas surgiram",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 203,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "z3MPfdkX6F0",
+     "titulo": "Inglês - English around the world: o uso da língua em interações e comunicações... - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1478,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QDEHBn2SCTA",
+     "titulo": "Como interpretar o sentido do movimento a partir do gráfico velocidade/tempo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QpR6JC32VAQ",
+     "titulo": "Distância ou comprimento do arco do deslocamento angular",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 511,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "a7s3HldZDN4",
+     "titulo": "Ouvido humano - estrutura e funcionamento",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 352,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fUUqO7EnDqk",
+     "titulo": "Comparação de constantes de proporcionalidade",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 314,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Z7f59jzTV5Q",
+     "titulo": "Identificação de variáveis binomiais",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 461,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uB-AYOA-VgM",
+     "titulo": "Os elementos químicos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 216,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4XggmLGdGiI",
+     "titulo": "Impacto humano em ambientes aquáticos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 364,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jvQyZjTrzUs",
+     "titulo": "Os primórdios da atmosfera terrestre",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 437,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "4iFrny7xRCg",
+     "titulo": "Inglês - Learning to read: Estratégias para Leitura de Textos em Inglês (Parte 3) - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1023,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fcsZDKp7sJM",
+     "titulo": "Como interpretar a variação da velocidade escalar a partir do gráfico velocidade/tempo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 358,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rCYek6hDl0E",
+     "titulo": "Como relacionar período e frequência à velocidade angular",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 435,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3OlauCCQEtE",
+     "titulo": "Processamento auditivo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 387,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vFkPyq8bBKo",
+     "titulo": "Exemplo trabalhado: ponto extremo absoluto e relativo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 313,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8QeFVoRtAbE",
+     "titulo": "Demonstração do valor esperado da variável aleatória geométrica.",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 464,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ty0cFv3hTUM",
+     "titulo": "Simulando os elementos químicos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 438,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7-XtKgjy7-Y",
+     "titulo": "Manejo integrado de pragas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 478,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hlKBXNPlWD0",
+     "titulo": "Introdução à Cosmologia, a Ciência que estuda o Universo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 166,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UywERm_R8A0",
+     "titulo": "Inglês - Learning to read: Estratégias para Leitura de Textos em Inglês (Parte 2) - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1261,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wxwIDSaMcGA",
+     "titulo": "Exemplo resolvido: Problemas de movimento com derivadas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 439,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "E5g3MjJnHxw",
+     "titulo": "Comparação do raio a partir da velocidade escalar e da velocidade angular: exemplo resolvido",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 227,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Dse_NNoS19s",
+     "titulo": "Propriocepção e cinestesia",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 294,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bkiweho-LSc",
+     "titulo": "Modelagem com várias variáveis: panquecas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "f5KfiVmp-Pc",
+     "titulo": "Variância da soma e diferença de variáveis aleatórias",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 542,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "54unbzNf4po",
+     "titulo": "A tabela periódica - os elementos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1_wKWW8EG5Q",
+     "titulo": "Energia solar",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 485,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "amaVicY5OFA",
+     "titulo": "Como nossa visão do Universo mudou ao longo dos tempos?",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 171,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xYkR9pBCoGo",
+     "titulo": "Inglês - Learning to read: Estratégias para Leitura de Textos em Inglês (Parte 1) - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1230,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tb14gSULMvA",
+     "titulo": "Análise de problemas de taxas relacionadas: equações (Pitágoras)",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 256,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rgbpJsK6H4I",
+     "titulo": "Variação no período e na frequência a partir da variação na velocidade angular: exemplos resolvidos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 364,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-5bYi9XTln4",
+     "titulo": "Homúnculo somatossensorial",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 280,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BNCjBSfjMbc",
+     "titulo": "Modelagem com várias variáveis: barraquinha de tacos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 185,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FOVgSws599g",
+     "titulo": "Arranjos fatoriais e de contagem de assentos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 381,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "okoOhgzgZak",
+     "titulo": "A tabela periódica - períodos e famílias",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 783,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "No3Funj04jw",
+     "titulo": "Chuva ácida",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 575,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_KuJX9hf7B0",
+     "titulo": "Primeiras evidências da aprendizagem coletiva",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 209,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "k7xE_juGr3I",
+     "titulo": "Inglês - Inglês sem mistério (Parte 3) - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1084,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "noikYuIUaxc",
+     "titulo": "Como estimar limites a partir de tabelas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 221,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aAB4CL9Xn34",
+     "titulo": "Como derivar a fórmula da aceleração centrípeta a partir da velocidade angular",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 267,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8Eyb9OexqiU",
+     "titulo": "Exemplo de como identificar as funções em uma teia alimentar",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 168,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "umxM_xu92BM",
+     "titulo": "Modelagem com várias variáveis: sorveteria",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 196,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dwLU0N5RtWQ",
+     "titulo": "Exemplo de resultado esperado: bilhete de loteria",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 284,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TRXrxRmGoWc",
+     "titulo": "O efeito estufa e os gases do efeito estufa",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 447,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "F-L9MpRuU28",
+     "titulo": "Marco 6:  Os humanos e a aprendizagem coletiva",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 193,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HyJxj4LWg4Y",
+     "titulo": "Inglês - Inglês sem mistério  (Parte 2) - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 970,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YV_H5iDIQus",
+     "titulo": "Limites de funções combinadas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 217,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NAkWiUF4nYc",
+     "titulo": "Introdução à força centrípeta",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 310,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "GyA0H3gYcVE",
+     "titulo": "Exemplo de quadro de Punnett para características recessivas ligadas ao sexo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 298,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_a2vVcWb3ko",
+     "titulo": "Interpretação de expressões com várias variáveis: resistores",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 232,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0N3Ztm1pI3M",
+     "titulo": "Introdução à modelagem de experimentos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 481,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ag5tdkM_4Us",
+     "titulo": "A atmosfera e o clima",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 280,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ACGozkbQqG0",
+     "titulo": "Introdução à Geologia",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 291,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mMP_H6poDbo",
+     "titulo": "Inglês - Inglês sem mistério (Parte 1) - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 1032,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0wcKI7Uy7jg",
+     "titulo": "Exemplo resolvido: ponto onde uma função não é contínua",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 234,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3wxDxANHFUs",
+     "titulo": "Espelhos côncavos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 633,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KtdoM0ZwAc4",
+     "titulo": "Relação entre evolução e classificação",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 598,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ye0pQWKbHwQ",
+     "titulo": "Interpretação de expressões com várias variáveis: cilindro",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NkYCcQRPmoQ",
+     "titulo": "Exemplo da regra geral da multiplicação: eventos independentes",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 249,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nF4fpIOYNGQ",
+     "titulo": "El Niño e La Niña",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 422,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "f0kn0TCnORw",
+     "titulo": "Como se relacionam a vida e a Terra",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 598,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mDnjeOijhQo",
+     "titulo": "Inglês -  Apresentação - (LIBRAS)",
+     "canal": "UNIVESP",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "duracao": 112,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "78Icli2_6_Q",
+     "titulo": "Análise de limites infinitos: função racional",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 367,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MWv83NRR5XM",
+     "titulo": "Uso de espelhos côncavos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 424,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K2neE8ddidU",
+     "titulo": "Visão geral das arqueas, protistas e bactérias",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 423,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1y3oHvira40",
+     "titulo": "Rótulos e escalas de gráficos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 185,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lqgz8Cuh7aU",
+     "titulo": "Exemplo da regra geral da multiplicação: eventos dependentes",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 255,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Z-8a4DO8OGY",
+     "titulo": "Impactos da urbanização",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 590,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JH9hEQ6-ROk",
+     "titulo": "Marco 3: Surgimento de novos elementos químicos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 184,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0FKJ5ERj6RY",
+     "titulo": "Análise de problemas de taxas relacionadas: equações (trigonometria)",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 485,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hxVd3aqEa-c",
+     "titulo": "Uso de espelhos convexos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 475,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JgXnljkY51g",
+     "titulo": "Partículas subvirais: viroides e príons",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 350,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "acoZJuU21dI",
+     "titulo": "Interprete o gráfico de uma expressão do segundo grau",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 225,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WM5Ofkx66A8",
+     "titulo": "Exemplo de probabilidade com permutações e combinações: teste de sabor",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 287,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ktuqO7U_4eI",
+     "titulo": "Introdução à sustentabilidade",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 541,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eEdhXvP3RJY",
+     "titulo": "A produção de ferramentas de pedra",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lLkwF8QPSxw",
+     "titulo": "Exemplo resolvido: derivando funções relacionadas.",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 522,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7J0l5R_z7fM",
+     "titulo": "Diagramas de raios de espelhos convexos e côncavos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 731,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dgHj2kYir8A",
+     "titulo": "Partes sexuais das flores (unissexual e bissexual)",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 300,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZwXhd0SU5HQ",
+     "titulo": "Interprete modelos de segundo grau: forma fatorada",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 348,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Ajuz9xlxSZk",
+     "titulo": "Exemplo de probabilidade com combinações: escolha de grupos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 307,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "k_kzjqb7lBg",
+     "titulo": "Fontes de energia não renováveis",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 635,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2ED9sWCJfnY",
+     "titulo": "Por que a composição das estrelas é importante?",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 259,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8zzoSTyVxZQ",
+     "titulo": "Linearidade local e diferenciabilidade",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 477,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Omd-hW7rdok",
+     "titulo": "Espelhos esféricos e parabólicos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 332,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sMADiyG8IrI",
+     "titulo": "Flor: partes do estame e carpelo",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 253,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ChwKfYvFbLE",
+     "titulo": "Como escrever funções com decaimento exponencial",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 286,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2sslmhdYTdo",
+     "titulo": "Exemplo de probabilidade com combinações: escolha de cartas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 180,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WsFOQnDCpYI",
+     "titulo": "Acidificação do oceano",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 369,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RZXhfVMTbd0",
+     "titulo": "Introdução à Astrofísica",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 137,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "u8xFPIPhI4M",
+     "titulo": "Exemplo resolvido: aproximação com linearidade local",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 289,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PKxnJEno5QE",
+     "titulo": "Espelhos esféricos, raio de curvatura e comprimento focal",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 613,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ysPgF9PT6Rk",
+     "titulo": "Microsporogênese",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 522,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JK-uQfJVpkE",
+     "titulo": "Interprete modelos de segundo grau: forma canônica",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 397,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2CH9ebz5kLI",
+     "titulo": "Exemplo de distribuição de probabilidade teórica: tabelas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 223,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qiAzU2FNYPc",
+     "titulo": "Descarte de resíduos sólidos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 616,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UVJntZMk9tA",
+     "titulo": "Como provamos que os dinossauros foram extintos por um asteróide?",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 166,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "f86F09MIgEw",
+     "titulo": "Limites de funções definidas por partes",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 231,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "beGFrOFpRSY",
+     "titulo": "Derivação da fórmula do espelho",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 673,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Pm-_VzbllKA",
+     "titulo": "Autopolinização e polinização cruzada",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 426,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WwBFqaI7mXw",
+     "titulo": "Interpretação de uma parábola no contexto",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 205,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jT96zBmSFDE",
+     "titulo": "Exemplo de distribuição de probabilidade teórica: multiplicação",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 245,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Hqa2DH4DOdE",
+     "titulo": "Patógenos e o ambiente",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 329,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "n4oTaaxBC0A",
+     "titulo": "Escala do tempo geológico",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 406,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fCFb4ju5uhA",
+     "titulo": "Introdução a limites infinitos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 386,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "smxztIBXrsY",
+     "titulo": "Convenções de quadrantes no plano cartesiano que envolvem espelhos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 745,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "77v-m1hBLdo",
+     "titulo": "Crescimento aritmético das plantas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 336,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "q4M4gxSOtCg",
+     "titulo": "Uso de unidades para resolver problemas: viagem na estrada",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 267,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FY4MUg6wq8c",
+     "titulo": "Distribuições de probabilidade de dados empíricos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 208,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OH_qUpZIlWE",
+     "titulo": "Métodos para economizar energia",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 467,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qB9yMohXt08",
+     "titulo": "Aproximação linear de uma função racional",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 367,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mK9Rlcgr5Wo",
+     "titulo": "Exemplo resolvido: Fórmula do espelho",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 514,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JEYcGh-SFlM",
+     "titulo": "Vernalização",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 242,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J_c6mRK6AgU",
+     "titulo": "Uso de unidades para resolver problemas: fábrica de brinquedos",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 205,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_Jq1dsQbOvM",
+     "titulo": "Exemplo de uso da probabilidade para tomar decisões justas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 271,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cmReyCA2eT4",
+     "titulo": "Poluentes no ar interno",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 568,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y3WxpTUJyv4",
+     "titulo": "Limites de funções trigonométricas",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 308,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZPVI5JV2Wig",
+     "titulo": "Refração através de um bloco de vidro",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 791,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ukJPeO4Wx7Q",
+     "titulo": "Dormência das sementes",
+     "canal": "Khan Academy Brasil",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "duracao": 406,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre"
   }
  ],
  "checadoEm": "2026-12-06T03:11:36Z"

@@ -439,6 +439,21 @@
    "motivo": "",
    "classificacao": "livre",
    "filtrados": {}
+  },
+  "aulas": {
+   "nome": "Aulas & Cursos",
+   "numero": 250,
+   "categoria": "aulas",
+   "estado": "ok",
+   "horasDisponiveis": 24.0,
+   "videos": 198,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-06T03:11:36Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   }
  },
  "moderacao": {
