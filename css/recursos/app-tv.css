@@ -1,0 +1,65 @@
+/* recurso:app-tv — celular no app (safe areas, toques ≥ 48px, deitado = player em tela cheia do contêiner)
+   e Android TV (10-foot UI: fontes maiores, overscan 5%, anel de foco grande). Nada sobre o iframe:
+   o anel do player é o outline da .moldura (desenhado FORA da caixa) e o modo deitado só redimensiona. */
+
+/* ---------- Safe areas (viewport-fit=cover; no navegador comum os insets valem 0) ---------- */
+.topo { padding-top: max(.75rem, env(safe-area-inset-top)); padding-left: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left)); padding-right: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right)); }
+.palco { padding-left: max(var(--palco-x, 0px), env(safe-area-inset-left)); padding-right: max(var(--palco-x, 0px), env(safe-area-inset-right)); }
+@media (min-width: 700px) { .palco { --palco-x: clamp(.75rem, 3vw, 2rem); } }
+.rodape { padding-bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem)); padding-left: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left)); }
+
+/* Dentro do app não há "instalar"/PWA: qualquer chamada marcada como só-web some. */
+:root.app-nativo [data-so-web] { display: none !important; }
+:root.app-nativo { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Toque: alvos ≥ 48px e nada que dependa de hover ---------- */
+@media (pointer: coarse) {
+  /* !important: vence os min-height de 40–46px espalhados por contexto (.barra-ctrl, .hero-acoes, recursos) */
+  .botao, select, .dial-botao, .filtros .botao, .aba-dia, .rodape-links a, summary { min-height: 48px !important; }
+  .botao-icone { min-width: 48px !important; }
+  .estrela { width: 48px; height: 48px; }
+  .rodape-links a { display: inline-flex; align-items: center; }
+}
+@media (hover: none) {
+  /* sem "brilho grudado" depois do toque; o estado vem do foco/aria-pressed */
+  .botao:hover { background: var(--superficie); border-color: var(--borda); box-shadow: none; }
+  .botao.botao-forte:hover { background: var(--sinal); border-color: var(--sinal); }
+}
+
+/* ---------- Celular deitado: o player ocupa o contêiner inteiro (sem fullscreen API, sem overlay) ---------- */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  :root:not(.modo-tv) { overflow: hidden; }
+  :root:not(.modo-tv) .moldura { position: fixed; inset: 0; z-index: 70; border-radius: 0; box-shadow: none; background: #000;
+    grid-template-rows: minmax(0, 1fr); padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+  :root:not(.modo-tv) .moldura .tela-video { aspect-ratio: auto; height: 100%; }
+  :root:not(.modo-tv) .moldura > :not(.tela-video) { display: none; }
+  :root:not(.modo-tv) .rec-toasts { display: none; } /* nada flutuando por cima do vídeo */
+}
+
+/* ---------- Android TV ---------- */
+:root.modo-tv { font-size: clamp(18px, 1.15vw, 30px); scroll-padding-block: 15vh; }
+:root.modo-tv body { padding: 5vh 5vw; box-sizing: border-box; } /* overscan seguro: 5% em cada borda */
+:root.modo-tv .hero, :root.modo-tv .pular, :root.modo-tv .anuncio { display: none !important; }
+:root.modo-tv .topo { padding: 0 0 .75rem; }
+:root.modo-tv .palco { max-width: none; padding: .75rem 0 0; gap: 1rem 1.5rem;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  grid-template-areas: "player info" "barra ctrl" "aviso dial" "guia guia" "kids kids"; align-items: start; }
+:root.modo-tv .info, :root.modo-tv .dial { display: block; }
+:root.modo-tv .barra-ep { display: none; }
+:root.modo-tv .moldura { max-height: 62vh; }
+:root.modo-tv .tela-video { max-height: calc(62vh - 4.6rem); margin-inline: auto; width: 100%; }
+:root.modo-tv .grade { --linha: 76px; --col: 16rem; --px-min: 5; }
+:root.modo-tv .grade-rolagem { max-height: 52vh; }
+:root.modo-tv .botao, :root.modo-tv select { min-height: 56px; }
+
+/* Anel de foco de 10 pés: grosso, alto contraste, com halo. Nunca dentro do vídeo (outline fica fora). */
+:root.modo-tv :focus-visible { outline: 6px solid var(--foco); outline-offset: 4px; box-shadow: 0 0 0 12px var(--brilho); }
+:root.modo-tv .moldura:focus-visible { outline-offset: 6px; box-shadow: 0 0 0 1px var(--borda-forte), 0 0 0 14px var(--brilho); }
+:root.modo-tv .bloco:focus-visible, :root.modo-tv .canal:focus-visible { outline-width: 5px; outline-offset: -5px; box-shadow: none; z-index: 5; }
+:root.modo-tv .botao:focus-visible { background: var(--superficie-2); }
+@media (prefers-reduced-motion: no-preference) { :root.modo-tv :focus-visible { transition: outline-offset .12s ease-out, box-shadow .12s ease-out; } }
+:root.modo-tv.conforto :focus-visible { box-shadow: none; }
+:root.modo-tv .ep-titulo { font-size: 1.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Na TV nada fica apagado: a revelação por rolagem (opacity 0 até cruzar a tela) não dispara com o foco
+   movido por D-pad + scrollIntoView em listas altas; o destaque é só do anel de foco. */
+:root.modo-tv [data-revelar] { opacity: 1 !important; transform: none !important; transition: none !important; }

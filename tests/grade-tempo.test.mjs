@@ -63,3 +63,16 @@ test('blocoNoTempo acha o bloco que contém um instante', () => {
   assert.equal(blocoNoTempo(blocos, 40), 1);
   assert.equal(blocoNoTempo([], 5), -1);
 });
+
+test('diasGuia: folgaFimMs estende "hoje" em volta da meia-noite (TV centraliza o agora)', () => {
+  const agora = new Date(2026, 11, 5, 23, 50).getTime();
+  const [hoje, amanha] = diasGuia(agora, 'pt-BR', 'Hoje', 3, 3 * 3600_000);
+  assert.equal(hoje.fimMs, agora + 3 * 3600_000);
+  assert.equal(amanha.inicioMs, inicioDoDia(agora + 3600_000)); // abas seguintes inalteradas
+  const cedo = new Date(2026, 11, 5, 10, 0).getTime();
+  assert.equal(diasGuia(cedo, 'pt-BR', 'Hoje', 3, 3 * 3600_000)[0].fimMs, inicioDoDia(cedo + 86_400_000)); // sem efeito longe da meia-noite
+  const madrugada = new Date(2026, 11, 6, 0, 20).getTime();
+  assert.equal(diasGuia(madrugada, 'pt-BR', 'Hoje', 3, 3 * 3600_000)[0].inicioMs, madrugada - 3 * 3600_000);
+  assert.equal(diasGuia(cedo, 'pt-BR', 'Hoje', 3, 3 * 3600_000)[0].inicioMs, inicioDoDia(cedo));
+  assert.deepEqual(diasGuia(agora, 'pt-BR', 'Hoje').map((d) => d.fimMs), diasGuia(agora, 'pt-BR', 'Hoje', 3, 0).map((d) => d.fimMs));
+});

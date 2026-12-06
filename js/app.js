@@ -14,6 +14,7 @@ import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
 import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
 import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
+import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { vigiarAtualizacao } from './atualizacao.js';
 import { montarNativo } from './nativo/index.js'; // nativo: app Android (no-op no navegador)
 
@@ -220,7 +221,7 @@ function mostrarDetalhe(d) {
 }
 function montarGuia() {
   guia = new GuiaGrade($('guia-corpo'), {
-    epocaMs: estado.epocaMs, idioma, t, favs,
+    epocaMs: estado.epocaMs, idioma, t, favs, centralizarAgora: raiz.classList.contains('modo-tv'), // recurso:app-tv
     aoSintonizar: (id) => { $('guia-detalhe').replaceChildren(); sintonizar(id); },
     aoFavoritar: alternarFavorito,
     aoDetalhe: mostrarDetalhe,
@@ -326,6 +327,7 @@ async function iniciar() {
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
   if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on) });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
+  montarAppTV({ passo, t, zappingAtivo: !!zap }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);
   guia.irPara(0, Date.now()); desenharDias();

@@ -228,5 +228,8 @@
   },
   "nativo": {
     "voltarSair": "Toca Atrás de nuevo para salir"
+  },
+  "appTv": {
+    "areaPlayer": "Reproductor en vivo. Flechas arriba y abajo cambian de canal; a los lados, CH− y CH+."
   }
 }

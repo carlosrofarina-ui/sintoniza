@@ -227,5 +227,8 @@
   },
   "nativo": {
     "voltarSair": "Toque em Voltar de novo para sair"
+  },
+  "appTv": {
+    "areaPlayer": "Player ao vivo. Setas para cima e para baixo trocam de canal; para os lados, CH− e CH+."
   }
 }
