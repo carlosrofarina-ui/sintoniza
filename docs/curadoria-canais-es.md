@@ -10,7 +10,7 @@ muestra de los últimos 25 uploads (`playlistItems` + `videos`): embeddable, `ma
 Grade armada con `scripts/montar_grade.py --fontes data/fontes-es.json --saida data/grade-es.json` (todos los canales
 con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la curaduría + armado: ~480 unidades.
 
-**22 fuentes, 10 canales** (21 fuentes nuevas + Lofi Girl, ya aprobado en la grade PT).
+**24 fuentes, 11 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700).
 
 | Nombre | Channel ID | URL | Categoría | Número | Idioma / país | 24/7 | Embeddable (muestra) | Por qué es oficial |
 |---|---|---|---|---|---|---|---|---|
@@ -36,16 +36,33 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
 | River Plate | UCXq6nwzvf5x4QKxA3CjHXbg | https://www.youtube.com/@RiverPlate | esportes | 700 Fútbol | es · AR | acervo | 25/25 | canal oficial del club (661 mil) |
 | Atlético Nacional | UCkrIK625SYrWicaYiLJSXNw | https://www.youtube.com/@nacionaloficial | esportes | 700 | es · CO | acervo | 25/25 | canal oficial del club (Atlético Nacional TV) |
 | Liga BBVA MX | UCq8BPLXtFeiSFOvmJrknWGg | https://www.youtube.com/@ligabbvamx | esportes | 700 | es · MX | acervo | 25/25 | canal oficial de la liga mexicana (1,45 M, 24 mil videos) |
+| El Canal de Boca _(fase 2)_ | UCPlRurmY1Vn_lfwn-vKX6BQ | https://www.youtube.com/@elcanaldeboca | esportes | 700 | es · AR | acervo (3,3 mil) | 50/50; 6/50 con `regionRestriction` (el montaje descarta los bloqueados en CO/AR/MX) | canal oficial del Club Atlético Boca Juniors (desde 2008, 547 mil): lo dice la descripción, coincide con el sitio del club y transmite reserva/femenino del propio club |
+| Fania Records _(fase 2)_ | UC8ZpFsxodudZcJRBLq6aQTA | https://www.youtube.com/@faniarecords | música | 402 Salsa Fania 24h | es/en · salsa (NY/PR) | **sí**: "The Fania YouTube STATION" | 50/50, 0 bloqueados en CO/AR/MX | sello histórico de la salsa (desde 2009, 1,48 M); la live son lyric videos de su propio catálogo, no reuploads |
 
 ## Descartados
 - **Jauja Cocina Mexicana** (9,5 M): 0/25 embeddable.
 - **Pocoyó Español** (@pocoyo): canal de España y solo 10/25 embeddable.
-- **Boca Juniors**: no se encontró el canal oficial por handle (el `@bocajrs` es de un particular); queda para la fase 2.
+- **Boca Juniors** (fase 1): no estaba en los handles probados; **resuelto en la fase 2** con `El Canal de Boca` (arriba).
+- Lives 24/7 de noticias (fase 2): **NTN24** (`jwPDuxta-p0`) bloqueada en **CO** y US; **N+ FORO** (Televisa, al aire desde
+  2025-02-28, embeddable) bloqueada en US y territorios: válida para CO/AR/MX, pero exige una categoría de noticias que la
+  grade no tiene. **DW Español** y **FRANCE 24 Español** (embeddables, sin bloqueos) no son latinas. Quedan como opción.
+- Lives de "radio latina 24/7" de la búsqueda (Fusión Latina, Latin Sounds, CumbiaTube, Cali Salsa Radio, etc.): mezclas de
+  otros artistas sin dueño de los derechos, es decir, reuploads. Fania es la excepción: sello dueño del catálogo.
 - **Discovery Kids Latinoamérica**, **Plim Plim** `@PlimPlimOficial`, `@CoComelonenEspanol`: handles sin videos o de terceros;
   se usan los canales oficiales encontrados por búsqueda.
 - Lives 24/7 "latinas" anónimas: sin dueño identificable (mismo criterio del item 36).
 
 ## Observaciones
-- 400 usa la live de Lofi Girl (instrumental); un sello latino con live 24/7 oficial queda para la fase 2.
+- 400 usa la live de Lofi Girl (instrumental). **Fase 2:** el sello latino con live 24/7 oficial es **Fania Records**
+  (402 Salsa Fania 24h). La live `Gi5a798DMAE` está al aire sin cortes desde **2026-08-07**, es embeddable y está bloqueada
+  solo en CH/PT/TR. Antes ya había transmisiones regulares del sello: Raíces (2025-10, 2026-02), Salsa Sundays, tributos a
+  Lavoe, Ponceña y Maelo, y Fania All Stars. Si la estación sale del aire, `monitorar.py` marca `noAr: false` y el 402 pasa
+  al acervo del sello (24 h).
+- Fútbol, fase 2: el 700 suma El Canal de Boca. Sus transmisiones completas son del propio club (reserva, femenino,
+  eventos), así que no hay derechos de terceros.
+- Kids ES fase 2: **ningún canal kids nuevo**, así que `docs/faixas-etarias.md` no cambia. Sigue pendiente un canal ES
+  para 7–12.
+- Fase 2 (2026-12-06): búsquedas, verificación y `montar_grade.py --so-canais salsa-es,futbol-es` + `monitorar.py`.
+  Aproximadamente 1 060 unidades de cuota.
 - Fútbol: solo canales de clubes/ligas con videos embeddables; partidos completos con derechos no entran.
 - Kids ES: los mismos filtros (`kids: true`, rango 100–199, `madeForKids`, ≤ 60 min).

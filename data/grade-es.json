@@ -3826,7 +3826,8 @@
      "madeForKids": false
     }
    ],
-   "classificacao": "livre"
+   "classificacao": "livre",
+   "deslocamento": 0
   },
   {
    "id": "documentales-es",
@@ -4414,7 +4415,7 @@
     "videoId": "rFZHOHl-L8A",
     "titulo": "lofi hip hop radio 📚 beats to relax/study to",
     "canal": "Lofi Girl",
-    "verificadoEm": "2026-12-06T06:13:19Z"
+    "verificadoEm": "2026-12-06T11:55:09Z"
    },
    "fontes": [
     {
@@ -11019,6 +11020,10 @@
     {
      "nome": "Liga BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg"
+    },
+    {
+     "nome": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ"
     }
    ],
    "episodios": [
@@ -11041,11 +11046,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "ZNwuvz2PBYs",
-     "titulo": "Así es cubrir un partido de liguilla como CM de la Liga BBVA MX",
+     "videoId": "oWxKQ5oOSqk",
+     "titulo": "CRUZ AZUL 2-0 TOLUCA | ¡La Máquina está en otra final y va por el Bicampeonato! | Semis Vuelta AP26",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 123,
+     "duracao": 680,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Kq3s0EB55Rk",
+     "titulo": "BOCA vs INDEPENDIENTE EN VIVO | FECHA 35 | TORNEO de JUVENILES | EL CANAL DE BOCA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 22685,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11068,11 +11082,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "9Ma7IVRBKC8",
-     "titulo": "Las Jugadas Más Salsas del mes de Noviembre",
+     "videoId": "ZNwuvz2PBYs",
+     "titulo": "Así es cubrir un partido de liguilla como CM de la Liga BBVA MX",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 106,
+     "duracao": 123,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ujKbEvI6TE0",
+     "titulo": "ORLANDO MEDINA EN VIVO en EL TEMPLO | EL CANAL DE BOCA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 4296,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11095,11 +11118,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "mIdxWx7Bv6U",
-     "titulo": "MONTERREY 0-0 CHIVAS | Rayados y Rojiblancos no se hacen daño en el BBVA | Semis Ida AP26",
+     "videoId": "9Ma7IVRBKC8",
+     "titulo": "Las Jugadas Más Salsas del mes de Noviembre",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 719,
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1-JqLa1JARQ",
+     "titulo": "¡La RESERVA de BOCA GOLEÓ a INDEPENDIENTE y ESTÁ EN LA FINAL! | EL CANAL DE BOCA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 281,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11122,11 +11154,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "oSdI018Sg8Y",
-     "titulo": "Una historia con final feliz en mi Liga BBVA MX con los Rayados",
+     "videoId": "mIdxWx7Bv6U",
+     "titulo": "MONTERREY 0-0 CHIVAS | Rayados y Rojiblancos no se hacen daño en el BBVA | Semis Ida AP26",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 65,
+     "duracao": 719,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SqraOB3MmmM",
+     "titulo": "EN VIVO DESDE BOCA PREDIO con la PREVIA de BOCA-CENTRAL y la RESERVA FINALISTA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 1447,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11149,11 +11190,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "EkxpNpmA3Gc",
-     "titulo": "TOLUCA 2-1 CRUZ AZUL SF IDA AP26 | ¡El DIABLO hace pesar el INFIERNO y toma ventaja en JUEGAZO!",
+     "videoId": "oSdI018Sg8Y",
+     "titulo": "Una historia con final feliz en mi Liga BBVA MX con los Rayados",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 595,
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "G6VAPITNBoc",
+     "titulo": "¡GOLEADA, PASE A LA FINAL Y DEDICATORIAS DE PRIMERA! 🏆💙💛💙 | #bocajuniors #bocapredio",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 71,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11176,11 +11226,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "qA399P_5Gbo",
-     "titulo": "#5DatosQueElevanElSaborDeLaJornada",
+     "videoId": "EkxpNpmA3Gc",
+     "titulo": "TOLUCA 2-1 CRUZ AZUL SF IDA AP26 | ¡El DIABLO hace pesar el INFIERNO y toma ventaja en JUEGAZO!",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 91,
+     "duracao": 595,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LpL4E9Mk_vs",
+     "titulo": "TODOS LOS GOLES de BOCA en la COPA ARGENTINA 2026 | CÁMARA EXCLUSIVA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 521,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11203,11 +11262,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "-TGYoH2bL7A",
-     "titulo": "¡Se define la Final! Te contamos cómo se juegan las Semis en #LaPrevia entregada por @AmazonMex",
+     "videoId": "qA399P_5Gbo",
+     "titulo": "#5DatosQueElevanElSaborDeLaJornada",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 1924,
+     "duracao": 91,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "11T8WoAoBe0",
+     "titulo": "BOCA CAMPEÓN: el RESUMEN y los FESTEJOS DESDE ADENTRO | COPA ARGENTINA 2026",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 1126,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11230,11 +11298,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "BBh30a3x7Co",
-     "titulo": "Chivas y Helinho se llevan los premios a LO MEJOR de los CUARTOS DE FINAL | Apertura 2026",
+     "videoId": "-TGYoH2bL7A",
+     "titulo": "¡Se define la Final! Te contamos cómo se juegan las Semis en #LaPrevia entregada por @AmazonMex",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 270,
+     "duracao": 1924,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "S8Fo0qkRzEs",
+     "titulo": "¡Así se vivieron los goles de Villa, Velasco y Bareiro que consagraron a Boca campeón! 💙💛💙🏆| #cabj",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 73,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11257,11 +11334,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "gperqHDVaqw",
-     "titulo": "¡Pequeños aficionados, grandes emociones! 🥰⚽️ | #LosAficionadosDelFuturo",
+     "videoId": "BBh30a3x7Co",
+     "titulo": "Chivas y Helinho se llevan los premios a LO MEJOR de los CUARTOS DE FINAL | Apertura 2026",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 73,
+     "duracao": 270,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-agdy7js4pc",
+     "titulo": "¡BUEN DÍA CAMPEONES! Desde PREDIO con NOTAS EXCLUSIVAS post COPA ARGENTINA | EL CANAL DE BOCA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 1800,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11284,11 +11370,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "MgWp1bodSSw",
-     "titulo": "¡#ElRecuento de grandes Fair Plays en nuestra Liga! 👏🏻",
+     "videoId": "gperqHDVaqw",
+     "titulo": "¡Pequeños aficionados, grandes emociones! 🥰⚽️ | #LosAficionadosDelFuturo",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 89,
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vVkugj1_6aA",
+     "titulo": "BAREIRO, VELASCO y BELMONTE EN EXCLUSIVA post BOCA CAMPEÓN de la COPA ARGENTINA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 168,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11311,11 +11406,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "UnbFizcThnM",
-     "titulo": "¡Uff! 🥵⚽ | No te puedes perder los MEJORES MOMENTOS de los Cuartos de Final del AP26",
+     "videoId": "MgWp1bodSSw",
+     "titulo": "¡#ElRecuento de grandes Fair Plays en nuestra Liga! 👏🏻",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 121,
+     "duracao": 89,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dC1FbA61QyE",
+     "titulo": "BAREIRO: \"ESTE CLUB TE INCITA A GANAR TODO EL TIEMPO\" 🏆💙💛💙| #bocajuniors #cabj",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 84,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11338,11 +11442,20 @@
      "madeForKids": false
     },
     {
-     "videoId": "Wg0B2qcvguI",
-     "titulo": "Los MEJORES MOMENTOS de la Gran Final de Expansión AP26 | Presentados por ‪@CalientemxTV",
+     "videoId": "UnbFizcThnM",
+     "titulo": "¡Uff! 🥵⚽ | No te puedes perder los MEJORES MOMENTOS de los Cuartos de Final del AP26",
      "canal": "LIGA BBVA MX",
      "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 107,
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Owu8zAPP7ec",
+     "titulo": "BOCA CAMPEÓN COPA ARGENTINA 2026 | BOCA 3-0 PLATENSE | EL CANAL DE BOCA",
+     "canal": "El Canal de Boca",
+     "channelId": "UCPlRurmY1Vn_lfwn-vKX6BQ",
+     "duracao": 18051,
      "embeddable": true,
      "madeForKids": false
     },
@@ -11363,355 +11476,1346 @@
      "duracao": 3509,
      "embeddable": true,
      "madeForKids": false
-    },
+    }
+   ],
+   "classificacao": "livre",
+   "deslocamento": 0
+  },
+  {
+   "id": "salsa-es",
+   "numero": 402,
+   "nome": "Salsa Fania 24h",
+   "categoria": "musica",
+   "idioma": "es",
+   "kids": false,
+   "live": {
+    "nome": "Fania Records",
+    "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+    "preferir": "Fania YouTube STATION",
+    "noAr": true,
+    "videoId": "Gi5a798DMAE",
+    "titulo": "The Fania YouTube STATION: Non-Stop Lyric Videos: ALL DAY Classic Salsa, Latin R&B, Boogaloo & More!",
+    "canal": "Fania Records",
+    "verificadoEm": "2026-12-06T11:55:09Z"
+   },
+   "fontes": [
     {
-     "videoId": "bK7i4Qs7xFU",
-     "titulo": "CRUZ AZUL 2 (6)- (2) 2 LEÓN CF VUELTA AP26| La Máquina VA POR EL BICAMPEONATO tras echar a La Fiera",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 720,
+     "nome": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "vnnQ3nvlQL4",
+     "titulo": "Tributo Pa’ Ismael Rivera | Celebrando a Maelo @LuloRecords #IsmaelRivera #Maelo #FaniaRecords",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 3704,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "OuAw-hewPGk",
-     "titulo": "El viaje a Mar Del Plata, la gente y los tres puntos🎥 | OJO MILLONARIO vs. Aldosivi",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 569,
+     "videoId": "Ye1k_HxSSQ4",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - When (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 164,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "bJMducpzQd8",
-     "titulo": "FESTIVAL HINCHA VERDOLAGA | La Tertulia Verdolaga",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 264,
+     "videoId": "YsocQDGDP1E",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - Amanecer (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 177,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "mlAz6fXdJz8",
-     "titulo": "CHIVAS 4 (5) - (3) 1 PACHUCA CF Vuelta AP26 | ¡El Rebaño golea y avanza!",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 642,
+     "videoId": "jH0nXZrnNe4",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - Dónde (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 152,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "kH1DeIFK0wI",
-     "titulo": "🎙️🙌🏻 Debut en primera división y victoria con el Manto Sagrado para Santiago Espíndola",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 60,
+     "videoId": "ArAnA5E7_Wg",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - El Pescador (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 355,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "1MVows87K34",
-     "titulo": "ENTREVISTA A JAMES RODRÍGUEZ - PRIMER GOL CON NACIONAL",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 217,
+     "videoId": "xni1RG_-jTg",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - Solo (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 166,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "9trPoFYylGU",
-     "titulo": "AMÉRICA 0-2 RAYADOS CF Vuelta AP26 | ¡Los Rayados de Almeyda ELIMINAN al América a domicilio!",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 721,
+     "videoId": "U96lh0HpHpg",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - Juan Gonzalez (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 242,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "3JGrMNxV1cs",
-     "titulo": "Aldosivi 0 - River 2 | Torneo Clausura 2026 [RESUMEN COMPLETO]",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 193,
+     "videoId": "_Ci_GmeJa0k",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - De Panamá a Nueva York (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 265,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "vnpvC2CHu0A",
-     "titulo": "Atlético Nacional vs Once Caldas | Copa 2026 | Semifinal Ida | MATCHDAY",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 414,
+     "videoId": "mNe5i2UXFxg",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - Hey Man (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 227,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "vZ-8DkGGyS4",
-     "titulo": "ATLAS 2(2)-(4)2 TOLUCA | ¡Se apareció el Diablo en el Jalisco y está en Semis! | CF Vuelta AP26",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 731,
+     "videoId": "oG246-OX26g",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - El Bravo (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 221,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "rS65iCMCDn4",
-     "titulo": "River vs. Argentinos Jrs. | Liga Senior",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 6231,
+     "videoId": "DSYmTJkfpTM",
+     "titulo": "Rubén Blades con la Orquesta de Pete Rodriguez - Descarga Caliente (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 330,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "HE8esayR2fU",
-     "titulo": "Atlético Nacional vs Once Caldas | Highlights | Copa 2026 - II | Semifinal Ida",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 387,
+     "videoId": "nDRgtGIgDrY",
+     "titulo": "Pete Rodriguez - I Like It Like That (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 265,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "JsL98j82Q2g",
-     "titulo": "LEÓN 0-4 CRUZ AZUL CF IDA AP26 | ¡La Máquina APLASTA a La Fiera y tiene pie y medio en Semis!",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 720,
+     "videoId": "F03JDn8XH2Q",
+     "titulo": "Orlando Marin & His Orchestra - La Casa (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 171,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "E8n0dYXY-k0",
-     "titulo": "Rumbo a La Boca 👊🤍❤️🤍",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 86,
+     "videoId": "29DnO8LNLLw",
+     "titulo": "Louie Ramirez - El Títere (Visualizador Oficial) Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 159,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "GD4pKcaB5-o",
-     "titulo": "Pacho Maturana en Urabá | Fundación Atlético Nacional",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 81,
+     "videoId": "7VCQdbGJhXk",
+     "titulo": "Alegre All Stars - Tema Alegre (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 310,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "IwL3xTam7so",
-     "titulo": "PACHUCA 2-1 CHIVAS CF IDA AP26 | ¡Los Tuzos remontaron en el Huracán para llevarse la ventaja!",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 719,
+     "videoId": "wuNUe-Lsl8w",
+     "titulo": "Alegre All Stars - Se Acabó Lo Qué Se Daba (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 380,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "F6vh0TOMmmY",
-     "titulo": "De Australia al Monumental: así se vivió el 𝙍𝙞𝙫𝙚𝙧 𝙏𝙧𝙖𝙞𝙣𝙞𝙣𝙜 𝙋𝙧𝙤𝙜𝙧𝙖𝙢 con Adelaide United 🇦🇺⚽️",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 365,
+     "videoId": "yr438zc8wiw",
+     "titulo": "Eddie Palmieri - Lázaro Y Su Micrófono (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 189,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "by0zMpSptEk",
-     "titulo": "Creemos en el talento de Urabá 💚",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 64,
+     "videoId": "iKJJwsLmccg",
+     "titulo": "Roberto Roena - Take Five (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 256,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "68J0uZ13_T0",
-     "titulo": "#ElPasillo | ¡Pachuca y Chivas se enfrentan en vibrante duelo de Liguilla!",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 60,
+     "videoId": "2rGKg2_onDI",
+     "titulo": "Angel Canales - Lejos De Ti (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 254,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "Xvpb6QDYr4E",
-     "titulo": "Jornada de entrenamiento en el Monumental 🔛 🏟️",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 163,
+     "videoId": "THt9_cIxJok",
+     "titulo": "Ricardo \"Richie\" Ray - Lookie Lookie (Visualizador Oficial) Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 214,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "SOLv0LDgO2Q",
-     "titulo": "Copa Atlético Nacional | Urabá, Antioquia",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 257,
+     "videoId": "qiKEVePz1wk",
+     "titulo": "Johnny Pacheco - El Güiro De Macorina (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 177,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "Vmv0rS_KMn0",
-     "titulo": "MONTERREY 0-0 AMÉRICA CF IDA AP26 | ¡Enorme actuación del MOCHIS CÁRDENAS salva a Rayados!",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 861,
+     "videoId": "_7mPHM1pxD0",
+     "titulo": "Mon Rivera - Monina (Visualizador Oficial) - Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 169,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "ingzN0vWEF4",
-     "titulo": "24HS EN EL CLUB ATLÉTICO RIVER PLATE | 𝙑𝙇𝙊𝙂",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 582,
+     "videoId": "EmeeflWtd3w",
+     "titulo": "Charlie Palmieri - La Hija De Lola (Visualizador Oficial) Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 272,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "uM9vvetHyHU",
-     "titulo": "EL EJE CAFETERO ES VERDOLAGA | Viajando con Nacional",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 187,
+     "videoId": "5vCMrGzU26k",
+     "titulo": "Louie Ramírez - El Títere (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 160,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "F_TDa16ivis",
-     "titulo": "TOLUCA 2-0 ATLAS CF IDA AP26 RESUMEN | Helinho y los DIABLOS hacen que el Atlas viva un INFIERNO",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 719,
+     "videoId": "TMwrvdsJkRQ",
+     "titulo": "Roberto Roena - Take Five (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 258,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "GM0xFElDEYk",
-     "titulo": "EL VLOG DE RIVER | La victoria ante Racing 💪⚽",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 555,
+     "videoId": "90PnEOdVsDo",
+     "titulo": "Eddie Palmieri - Lázaro y Su Micrófono (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 191,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "5HPX-MKphJo",
-     "titulo": "Atlético Nacional vs Millonarios | Torneo Nacional Sub17 | semifinal ida | MATCHDAY",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 291,
+     "videoId": "DyFDcDK9lDA",
+     "titulo": "Johnny Pacheco - El Güiro de Macorina (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 178,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "lxt-TquZwao",
-     "titulo": "¡Comienza la liguilla! Todo lo que tienes que saber en #LaPrevia entregada por @AmazonMex",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 2050,
+     "videoId": "Tu_HyeMVwZw",
+     "titulo": "Pete Rodríguez - I Like It Like That (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 267,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "Iz4NpJ5j9c8",
-     "titulo": "River ganó y así lo vivió el Monumental 🎥 | OJO MILLONARIO vs. Racing",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 402,
+     "videoId": "fStTvzDhe8o",
+     "titulo": "Alegre All Stars - Se Acabó lo Que Se Daba (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 383,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "x3MeU74BTu0",
-     "titulo": "Atlético Nacional vs Pereira | Liga Colombiana - 2026-II | Fecha 18 | MATCHDAY",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 460,
+     "videoId": "CBUDP5kn-Eo",
+     "titulo": "Ricardo \"Richie\" Ray - Lookie Lookie (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 216,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "D_ocGNHHUF8",
-     "titulo": "Las Chivas líderes del Apertura 2026 dominan los premios a lo MEJOR de la JORNADA 17",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 286,
+     "videoId": "32VFdXJi0E4",
+     "titulo": "Alegre All Stars - Tema Alegre (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 314,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "inutaW8kKdE",
-     "titulo": "🏟️ Desde la tribuna vs. Racing | Recibimiento, el gol de Rivero y la hinchada 🤍❤️🤍",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
+     "videoId": "6mXDZp01IEA",
+     "titulo": "Orlando Marin & His Orchestra - La Casa (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 174,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "N6UCZu3Dqds",
+     "titulo": "Louie Ramirez - El Títere (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
      "duracao": 162,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "7MjbVvexOQw",
-     "titulo": "Atlético Nacional vs Pereira | Highlights | Liga 2026 - II | Fecha 18",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 684,
+     "videoId": "eBCs88HF4VQ",
+     "titulo": "Mon Rivera - Monina (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 170,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "WlyshROrb-0",
-     "titulo": "Los MEJORES MOMENTOS de la Jornada 17, Apertura 2026 | Presentado por ‪@CalientemxTV",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 114,
+     "videoId": "Hlq-zOSfRqI",
+     "titulo": "Charlie Palmieri La Hija de Lola (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 275,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "zPbNDQasAfA",
-     "titulo": "River 1 - Racing 0 | Torneo Clausura 2026 [RESUMEN COMPLETO]",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
+     "videoId": "YhSiawDfZyo",
+     "titulo": "Angel Canales - Lejos de Ti (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "SF5egTeIuvU",
+     "titulo": "FANIA presents SALSA SUNDAYS #salsa #dance #livestream",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 10303,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WevGOXDQYfw",
+     "titulo": "Willie Colón - Güaracha (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 312,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "AvKu5dQiSKY",
+     "titulo": "Willie Colón - Potpourrí III (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 267,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dS85RXgd3iY",
+     "titulo": "Willie Colón - Toma (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dX7eH1rd2-s",
+     "titulo": "Willie Colón - I Feel Campesino (Theme Realidades) - Visualizador Oficial",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 216,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "9qLBA5AdDSs",
+     "titulo": "Willie Colón - El Cazanguero (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 249,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eKRrpp8P6WA",
+     "titulo": "Willie Colón - Cua Cua Ra, Cua Cua (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 206,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "voAoXpbPtfw",
+     "titulo": "Willie Colón - Qué Bien Te Ves (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 220,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "71cfECsFKAY",
+     "titulo": "Willie Colón - Doña Toña (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 211,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KyAwot9CVX4",
+     "titulo": "Willie Colón - MC² (Theme Realidades) - Visualizador Oficial",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 226,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6xHirY2OeYY",
+     "titulo": "Ismael Rivera - Celebrando al Sonero Mayor #IsmaelRivera #Salsa #FaniaRecords",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 4429,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UlU402kBvTE",
+     "titulo": "Rubén Blades - Chana (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 376,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "doObq2JYdP8",
+     "titulo": "Héctor Lavoe - Celebrando al Cantante #HectorLavoe #Salsa #FaniaRecords",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 8515,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jPcvVg21Z0Q",
+     "titulo": "SONORA PONCEÑA TRIBUTE LIVESTREAM #sonoraponceña #salsadura #salsaclassics",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 3650,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qwvldZX37Ig",
+     "titulo": "FANIA presents SALSA SUNDAYS #salsa #dance #livestream",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 7252,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ffOCaB2jUtI",
+     "titulo": "Celia Cruz & Willie Colón - Come Down to Miami (G'harah “PK” Degeddingseze Remix)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 179,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6F4rLltuYlQ",
+     "titulo": "Celia Cruz & Willie Colón - Come Down to Miami (G'harah “PK” Degeddingseze Remix) - Instrumental",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 177,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "L3zFmtaq06M",
+     "titulo": "Fania All Stars - Quiero Saber (Letra Oficial) Version 2",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 394,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aFiiFip1mHw",
+     "titulo": "FANIA ALL STARS – LIVE IN PUERTO RICO ‘94 CONCERT LIVESTREAM",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 5615,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UZRoJBmbmBk",
+     "titulo": "Rubén Blades - Duele (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 236,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fcqHyQXlWOM",
+     "titulo": "Rubén Blades - Mi Jibarita (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 285,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LhvdnNZc9kc",
+     "titulo": "Rubén Blades - Sin Fe (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 363,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nh5ofieZC00",
+     "titulo": "Rubén Blades - Siembra (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hOpBHISRtcs",
+     "titulo": "Rubén Blades - El Cantante (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 381,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jhFHF6Yq8gU",
+     "titulo": "Rubén Blades - Usted (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 224,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xUwH8EWGLgk",
+     "titulo": "Rubén Blades - El Corrido del Caballo Blanco (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 338,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_QYqGBSiIoc",
+     "titulo": "Rubén Blades - Amor Pa' Qué (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 259,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UWM7yYwnisE",
+     "titulo": "Rubén Blades - Ya No Te Puedo Querer (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 330,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Y8pwzjfCUKQ",
+     "titulo": "Rubén Blades - Mucho Mejor (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 304,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "X4Rpocojums",
+     "titulo": "Rubén Blades - Noé (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 267,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1yY0Zsor-UI",
+     "titulo": "Rubén Blades - Privilegio (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 314,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "l1zQ7WZsKtg",
+     "titulo": "Rubén Blades - Duele (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 236,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JAsua4wzkhc",
+     "titulo": "Rubén Blades - Privilegio (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 315,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LrvkCTQ8OQo",
+     "titulo": "Rubén Blades - Sin Fe (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 366,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iFmVxy02ORg",
+     "titulo": "Rubén Blades - No Hay Chance (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 244,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "u18G-LxnOE4",
+     "titulo": "Rubén Blades - Mi Jibarita (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 283,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DmLfI2QtD10",
+     "titulo": "Rubén Blades - Chana (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 376,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3ZpeOd86F9M",
+     "titulo": "Rubén Blades - El Cantante (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 381,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0evWnChZg-Q",
+     "titulo": "Sonora Ponceña - Caridad (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 229,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rYLITzq9_vE",
+     "titulo": "Rubén Blades - No Hay Chance (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 241,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "x5dNp024D_o",
+     "titulo": "Sonora Ponceña - El Hablador (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 263,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iwXpXrq7EMM",
+     "titulo": "Sonora Ponceña - Casabe Sabe (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 216,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "UJADH4HSVVE",
+     "titulo": "Willie Rosario and His Orchestra - Let's Boogaloo (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 217,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EdpFYCh3n1w",
+     "titulo": "Sonora Ponceña - Casabe Sabe (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 221,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JtHHIHGvXPg",
+     "titulo": "Sonora Ponceña - El Hablador (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 268,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1m9f_D3cVnI",
+     "titulo": "Sonora Ponceña - Sancocho Prieto (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 202,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sMPD8h443so",
+     "titulo": "Sonora Ponceña - Rinkinkalla (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 234,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-HeuN04NKXs",
+     "titulo": "Sonora Ponceña - Aprendí Más Que Tú (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 212,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IdU1K537Xq4",
+     "titulo": "Sonora Ponceña - Caridad (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 234,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "qa0MduB90D4",
+     "titulo": "Sonora Ponceña - Fuego en el 23 (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 290,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BFQAhJ97-0A",
+     "titulo": "Sonora Ponceña - Nosotros (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 257,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "K8CKrMDuPsc",
+     "titulo": "Sonora Ponceña - Tercio de Acero (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 281,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YXmDrHUFWMQ",
+     "titulo": "Sonora Ponceña - Deseo Salvaje (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 191,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iOXKEXv9OFc",
+     "titulo": "Sonora Ponceña - La Clave (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 466,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1MMZan7iENU",
+     "titulo": "Sonora Ponceña - El Pío Pío (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 300,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JFD5ggsrN5I",
+     "titulo": "Sonora Ponceña - Ñáñara Caí (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 365,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OBGc7Jg7Z8w",
+     "titulo": "Fania Presents RAÍCES LIVESTREAM🇵🇷 Celebrating PR Day Parade #puertoricandayparade #salsa #newyork",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 7505,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "efkfqr7KQwk",
+     "titulo": "Celia Cruz, Johnny Pacheco & Pete \"El Conde\" Rodríguez  - Me Voy Contigo (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 359,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cdhDGh9_5iI",
+     "titulo": "Sonora Ponceña - La Pollera Colorá (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 240,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OFoBXpBln7E",
+     "titulo": "Pete \"El Conde\" Rodríguez - El Conde Negro (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 323,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-Xbnz4NMD0Y",
+     "titulo": "Pete \"El Conde\" Rodríguez - Babaila (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 330,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YQhm1TcMf9I",
+     "titulo": "Pete \"El Conde\" Rodríguez - Lo Quiso Dios (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 215,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eVegMM87lc4",
+     "titulo": "Pete \"El Conde\" Rodríguez - Sombras que Pasó (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 258,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wpR7yfmCJPs",
+     "titulo": "Pete \"El Conde\" Rodríguez - Soy Guajiro de Verdad (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 287,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YdFDLq7K588",
+     "titulo": "Pete \"El Conde\" Rodríguez - Blanca Palomo (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 260,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Pq9dtIohaSM",
+     "titulo": "Pete \"El Conde\" Rodríguez - Un Toque Pa' Yambao  (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 286,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0cqmWea8ClA",
+     "titulo": "Pete \"El Conde\" Rodríguez - Los Compadres  (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 342,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1-2HgPvW0VA",
+     "titulo": "Pete \"El Conde\" Rodríguez - Perdón y Olvida (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 239,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oAz3I9Vt9Ms",
+     "titulo": "Pete \"El Conde\" Rodríguez - Fiesta En El Cielo (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 265,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "mnFTxOmGw68",
+     "titulo": "Ismael Rivera - La Gata Montesa (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 216,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "W-Hj2kzAxsc",
+     "titulo": "Ismael Rivera - Maña Maña (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gylMxiBosuw",
+     "titulo": "Ismael Rivera - Hasta Mañana (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 169,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "s-cxJIzc-sY",
+     "titulo": "Ismael Rivera - Traigo Salsa (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 256,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3fiFJ4Rgo1s",
+     "titulo": "Ismael Rivera - La Vaca Lechera (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 189,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3Paa6x-N4Gc",
+     "titulo": "Ismael Rivera - San Miguel Arcangel (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 207,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "z1qQfR-b7OI",
+     "titulo": "Ismael Rivera - La Manía de Tu Mujer (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 245,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "d8AoZnzlwVw",
+     "titulo": "Ismael Rivera  - Dime por Qué (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 215,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-x66FG8BvXw",
+     "titulo": "Ismael Rivera - Yumbo Agua Taña Oh! (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 206,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "77gH11R9q7A",
+     "titulo": "Ismael Rivera - Incomprendido (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 177,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kVdcDNj8Sz4",
+     "titulo": "Sonora Ponceña - Fuego en el 23 (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 284,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dPAXU42kN5k",
+     "titulo": "Sonora Ponceña - Nosotros (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 250,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ABmy_RfGztY",
+     "titulo": "Sonora Ponceña - Casabe Sabe (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 214,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XE3eCVWQeQw",
+     "titulo": "Sonora Ponceña - Deseo Salvaje (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 185,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-4GMsrYbGpE",
+     "titulo": "Sonora Ponceña - El Hablador (Visualizador Oficial de la Serie Raíces) -*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 263,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WFyfDMPDfh8",
+     "titulo": "Sonora Ponceña - Tercio de Acero (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 274,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "53LlZq7RoT4",
+     "titulo": "Sonora Ponceña - Caridad (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 226,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QLyJQk43M6c",
+     "titulo": "Sonora Ponceña - Aprendí Más Que Tú (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 204,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tV3JMVT1_wo",
+     "titulo": "Sonora Ponceña - Sancocho Prieto (Visualizador Oficial de la Serie Raíces)-*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
      "duracao": 195,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "5t5HbZYBwUY",
-     "titulo": "DRAFT INTERNACIONAL | Tercera jornada - Sede Deportiva de Atlético Nacional",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 16568,
+     "videoId": "qNsaBnjhFP4",
+     "titulo": "Sonora Ponceña - Rinkinkalla (Visualizador Oficial de la Serie Raíces)-1*",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 231,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "IpjgWr7Ng1o",
-     "titulo": "Las Jugadas Más Salsas de la Jornada 17 presentadas por Hunt's",
-     "canal": "LIGA BBVA MX",
-     "channelId": "UCq8BPLXtFeiSFOvmJrknWGg",
-     "duracao": 136,
+     "videoId": "sVZhUwjm1xU",
+     "titulo": "Tommy Olivencia y Su Orquesta  - El Amor (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 214,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "C6Xdt8_8G44",
-     "titulo": "Conferencia de prensa | Leonardo Ponzio | River vs. Racing",
-     "canal": "River Plate",
-     "channelId": "UCXq6nwzvf5x4QKxA3CjHXbg",
-     "duracao": 666,
+     "videoId": "ib_EoBa8Rs0",
+     "titulo": "Tommy Olivencia y Su Orquesta  - A La Yumbae (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 178,
      "embeddable": true,
      "madeForKids": false
     },
     {
-     "videoId": "x0NSpATejpc",
-     "titulo": "DRAFT INTERNACIONAL | Segunda Jornada - Sede Deportiva de Atlético Nacional",
-     "canal": "Atlético Nacional TV",
-     "channelId": "UCkrIK625SYrWicaYiLJSXNw",
-     "duracao": 15710,
+     "videoId": "BF6f1Kc29zE",
+     "titulo": "Tommy Olivencia y Su Orquesta - A Mi Pai Chango (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 281,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "CJA2NTpFT9Q",
+     "titulo": "Tommy Olivencia y Su Orquesta - Casimira (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 278,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6xT_uZp5BIQ",
+     "titulo": "Tommy Olivencia y Su Orquesta - Trucutu (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 303,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "m4FZXE4S64w",
+     "titulo": "Tommy Olivencia y Su Orquesta - Evelio y la Rumba (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 333,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t05yDLnJB6g",
+     "titulo": "Tommy Olivencia - Plante Bandera (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 273,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1xKesfgcCU4",
+     "titulo": "Tommy Olivencia y Su Orquesta - Como Novela de Amor (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 239,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ezZF9F8eRSM",
+     "titulo": "Tommy Olivencia - Si Estas Herido (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 276,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jDnYq7rBqYo",
+     "titulo": "Sonora Ponceña - Ecue Baroni (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 313,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EtAj7Zmwtlg",
+     "titulo": "Sonora Ponceña - La Llave y la Cerradura (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 232,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "YmRJnFIlEwM",
+     "titulo": "Sonora Ponceña - La Vida Te Doy (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 293,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sgJi4WpvecU",
+     "titulo": "Sonora Ponceña - Juana Bayona (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 285,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "r_SKgtJ5jwg",
+     "titulo": "Sonora Ponceña - Si Fué por Tí (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 244,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FZjbfrlfSv8",
+     "titulo": "Sonora Ponceña - Las Mujeres Son de Azúcar (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 394,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "7IvYsQMpI2w",
+     "titulo": "Sonora Ponceña - Mi Corazón Que Te Amo (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 326,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uXYhmrQWBJQ",
+     "titulo": "Sonora Ponceña - Las Lenguas (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 446,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dargi_ZLWWQ",
+     "titulo": "Sonora Ponceña - Telaraña (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 299,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1AA6n7adwNg",
+     "titulo": "Sonora Ponceña - Lloré y Reí (Visualizador Oficial de la Serie Raíces)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 242,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J8feK3r2-bg",
+     "titulo": "Sonora Ponceña - Bomba Carambomba (Letra Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 313,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J4OxYtJl-Mw",
+     "titulo": "Sonora Ponceña - Esta es Venezuela (Visualizador Oficial)",
+     "canal": "Fania Records",
+     "channelId": "UC8ZpFsxodudZcJRBLq6aQTA",
+     "duracao": 305,
      "embeddable": true,
      "madeForKids": false
     }
@@ -11720,5 +12824,5 @@
    "deslocamento": 0
   }
  ],
- "checadoEm": "2026-12-06T06:13:19Z"
+ "checadoEm": "2026-12-06T11:55:09Z"
 }
