@@ -34,8 +34,12 @@ const csp = (erros) => erros.filter((e) => /Content Security Policy|CSP/i.test(e
   await p.click('#compartilhar'); await p.waitForTimeout(300);
   relatar('painel abre', 'aria-expanded=true', (await p.locator('#cmp-painel').isVisible()) && (await p.getAttribute('#compartilhar', 'aria-expanded')) === 'true');
   const msg = await p.textContent('#cmp-msg');
-  const titulo = await p.textContent('#ep-titulo');
-  relatar('mensagem PT', msg, msg.startsWith('📺 Tô assistindo *') && msg.includes('no Canal 200 Dev & Código do Sintoniza Play, ao vivo agora. Vem ver: ') && msg.endsWith(`${URL_PUB}/c/dev/`) && msg.includes(titulo.replace(/\*/g, '').trim().slice(0, 20)));
+  // com programa no ar: forma longa com o título em *negrito*; sem sinal (ex.: CI sem YouTube): forma curta
+  const prog = await p.evaluate(() => (document.querySelector('.sem-sinal-on') ? '' : document.getElementById('ep-titulo').textContent.replace(/\*/g, '').trim()));
+  const esperada = prog && msg.includes('*')
+    ? `📺 Tô assistindo *${prog}* no Canal 200 Dev & Código do Sintoniza Play, ao vivo agora. Vem ver: ${URL_PUB}/c/dev/`
+    : `📺 Tô assistindo o Canal 200 Dev & Código do Sintoniza Play, ao vivo agora. Vem ver: ${URL_PUB}/c/dev/`;
+  relatar('mensagem PT', msg, msg === esperada);
   const href = await p.getAttribute('.cmp-whats', 'href');
   relatar('WhatsApp (wa.me) com a mesma mensagem', href.slice(0, 40) + '…', href.startsWith('https://wa.me/?text=') && decodeURIComponent(href.split('text=')[1]) === msg);
   relatar('foco vai para o WhatsApp', await p.evaluate(() => document.activeElement.className), await p.evaluate(() => document.activeElement.classList.contains('cmp-whats')));
@@ -71,7 +75,7 @@ for (const scheme of ['dark', 'light']) {
   const { ctx, p } = await abrir({ locale: 'es' }, SEM_SHARE, '?canal=dev&lang=es');
   await p.click('#compartilhar'); await p.waitForTimeout(300);
   const msg = await p.textContent('#cmp-msg');
-  relatar('mensagem ES', msg, msg.startsWith('📺 Estoy viendo *') && msg.includes('en el Canal 200 Dev & Código de Sintoniza Play') && msg.endsWith('/c/dev/'));
+  relatar('mensagem ES', msg, /^📺 Estoy viendo (\*[^*]+\* en el|el) Canal 200 Dev & Código de Sintoniza Play, en vivo ahora\. Ven a verlo: https:\/\/\S+\/c\/dev\/$/.test(msg));
   await ctx.close();
 }
 
