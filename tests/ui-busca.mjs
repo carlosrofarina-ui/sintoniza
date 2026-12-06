@@ -64,7 +64,14 @@ const digitar = async (p, txt) => { await p.fill('#busca-q', ''); await p.type('
   await digitar(p, '402');
   relatar('número exato primeiro', await p.locator('.busca-opcao').first().textContent(), /^402/.test(await p.locator('.busca-opcao').first().textContent()));
   // programa futuro → detalhe com Lembrar-me; Esc/fechar volta ao campo
-  await digitar(p, 'a');
+  // título distintivo de um programa futuro tirado do próprio guia (não depende do volume da grade)
+  const alvoFut = await p.evaluate(() => {
+    const titulos = [...document.querySelectorAll('.grade .bloco .bloco-titulo')].map((e) => e.textContent.trim());
+    const conta = (t) => titulos.filter((x) => x === t).length;
+    return [...document.querySelectorAll('.grade .bloco.futuro:not(.live) .bloco-titulo')].map((e) => e.textContent.trim())
+      .filter((t) => t.length >= 12 && conta(t) === 1).sort((x, y) => y.length - x.length)[0] ?? 'a';
+  });
+  await digitar(p, alvoFut);
   const futuro = p.locator('.busca-opcao:has(.busca-selo-depois)').first();
   const tituloFut = await futuro.locator('.busca-titulo').textContent();
   await futuro.click(); await p.waitForTimeout(300);
