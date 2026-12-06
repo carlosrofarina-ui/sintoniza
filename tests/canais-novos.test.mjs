@@ -14,7 +14,7 @@ const css = ler('css/app.css');
 
 test('canais novos presentes com números e categorias pedidos', () => {
   const por = Object.fromEntries(fontes.canais.map((c) => [c.numero, c]));
-  for (const [n, cat] of [[303, 'ciencia'], [304, 'ciencia'], [403, 'musica'], [700, 'games'], [800, 'esportes'], [900, 'viagem'], [950, 'bemestar'], [960, 'natureza']]) {
+  for (const [n, cat] of [[303, 'ciencia'], [304, 'ciencia'], [403, 'musica'], [700, 'games'], [800, 'esportes'], [900, 'viagem'], [950, 'bemestar'], [960, 'natureza'], [850, 'radicais']]) {
     assert.equal(por[n]?.categoria, cat, `canal ${n}`);
     assert.equal(por[n].kids, false);
   }
@@ -28,6 +28,13 @@ test('canais novos presentes com números e categorias pedidos', () => {
   assert.ok(!nat.episodios.some((e) => /asmr|whisper|sussurr|christmas|natal|fireplace|lareira/i.test(e.titulo)), '960: sem fala/ASMR/Natal');
   assert.equal(pt.categorias.natureza, 'Natureza & Relaxar');
   assert.equal(es.categorias.natureza, 'Naturaleza y relax');
+  // 850 Esportes Radicais: só playlists de produção própria de Red Bull e GoPro, sem quedas em destaque
+  assert.ok(por[850].fontes.every((f) => /^PL/.test(f.playlistId) && ['UCblfuW_4rakIf2h6aqANefA', 'UCqhnX4jA0A5paNd1v-zEysw'].includes(f.channelId)));
+  const rad = grade.canais.find((c) => c.id === 'radicais');
+  assert.ok(rad.episodios.every((e) => e.duracao <= 60 * 60), '850: ≤ 60 min');
+  assert.ok(!rad.episodios.some((e) => /wipeout|crash|slam|accident|acidente|injur|hospital/i.test(e.titulo)), '850: sem quedas/acidentes');
+  assert.equal(pt.categorias.radicais, 'Esportes Radicais');
+  assert.equal(es.categorias.radicais, 'Deportes extremos');
   assert.equal(new Set(fontes.canais.map((c) => c.numero)).size, fontes.canais.length, 'números únicos');
 });
 
@@ -52,7 +59,7 @@ test('grade e status cobrem todos os canais com ≥ 24 h (ou live) e modo kids s
   }
   const kids = filtrarCanaisKids(grade.canais);
   assert.ok(kids.length >= 3 && kids.every((c) => c.kids === true && c.categoria === 'kids'));
-  assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar', 'natureza'].includes(c.categoria)));
+  assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar', 'natureza', 'radicais'].includes(c.categoria)));
 });
 
 // Item 36: mais canais 24/7 curados (ver docs/curadoria-canais.md).
