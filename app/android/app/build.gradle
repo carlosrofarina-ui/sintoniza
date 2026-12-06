@@ -29,11 +29,20 @@ android {
             }
         }
     }
+    buildFeatures { buildConfig true }
     buildTypes {
+        debug {
+            buildConfigField "boolean", "WEBVIEW_DEPURAVEL", "true"
+        }
         release {
-            if (keystore) signingConfig signingConfigs.release
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // Sem keystore (CI de PR, -Psmoke): assina com a chave de debug só para instalar no emulador; nunca é publicado.
+            signingConfig keystore ? signingConfigs.release : signingConfigs.debug
+            // R8: encolhe e ofusca o Java (nomes de classes/métodos), remove código e recursos não usados.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Inspeção remota do WebView (chrome://inspect) desligada no release publicado; -Psmoke liga para o smoke do CI.
+            buildConfigField "boolean", "WEBVIEW_DEPURAVEL", project.hasProperty('smoke') ? "true" : "false"
         }
     }
 }
