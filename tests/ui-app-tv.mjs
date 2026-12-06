@@ -330,6 +330,21 @@ for (const tema of ['claro', 'escuro']) {
   });
 }
 
+// ---------- abertura em 1280x720: player inteiro na tela (página não rola sozinha) ----------
+for (const [nome, vp] of [['tv-720', { width: 1280, height: 720 }], ['tv-1080', TV]]) {
+  const ctx = await b.newContext({ viewport: vp, locale: 'pt-BR', colorScheme: 'dark' });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '?tv=1&canal=lofi', { waitUntil: 'networkidle' }).catch(() => {});
+  await p.waitForTimeout(2000);
+  const ver = () => p.evaluate(() => { const r = document.querySelector('.moldura').getBoundingClientRect(); return { y: Math.round(scrollY), topo: Math.round(r.top), base: Math.round(r.bottom), h: innerHeight }; });
+  const a = await ver();
+  relatar(`${nome} abre com o player inteiro`, JSON.stringify(a), a.y === 0 && a.topo >= 0 && a.base <= a.h);
+  await p.keyboard.press('ArrowUp'); await p.waitForTimeout(700); // CH+ no player também não rola a página
+  const d = await ver();
+  relatar(`${nome} CH+ não rola a página`, JSON.stringify(d), d.y === a.y);
+  await p.screenshot({ path: `${OUT}/${nome}-abertura.png` });
+  await ctx.close();
+}
 await b.close();
 console.log(falhas ? `\n${falhas} falha(s)` : '\nTudo ok');
 process.exit(falhas ? 1 : 0);
