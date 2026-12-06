@@ -1,6 +1,7 @@
 // Página "Status dos canais": data/status.json (scripts/monitorar.py, a cada 6 h) + erros do player nas últimas
 // 24 h (api/status-publico, agregado do coletor, sem dado pessoal). PT/ES, claro/escuro.
 import { escolherIdioma, carregarDicionario, traduzir } from './i18n.js';
+import { CHAVE_IDIOMA } from './grade-idioma.js';
 
 export const ESTADOS = ['ok', 'instavel', 'fora'];
 export const LIMIAR_INSTAVEL = 10; // erros do player em 24 h que tornam um canal "instável"
@@ -68,7 +69,8 @@ export function renderizar(status, { t, idioma, erros = null, doc = document } =
 }
 
 async function iniciar() {
-  const idioma = escolherIdioma(location.search, navigator.languages ?? []);
+  let salvo = null; try { salvo = localStorage.getItem(CHAVE_IDIOMA); } catch { /* sem storage */ }
+  const idioma = escolherIdioma(location.search, navigator.languages ?? [], salvo); // ?lang > idioma escolhido no site > navegador
   const [dic, reserva] = await Promise.all([carregarDicionario(idioma), idioma === 'pt-BR' ? {} : carregarDicionario('pt-BR')]);
   const t = (k, v) => traduzir(dic, k, v, reserva);
   document.documentElement.lang = idioma;

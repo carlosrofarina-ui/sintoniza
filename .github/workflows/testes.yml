@@ -187,6 +187,8 @@ jobs:
         run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
       - name: Grade ES (es-CO/es-AR/es-MX, ?lang, idioma salvo, kids ES, legais ES, axe claro/escuro, CSP, player-limpo)
         run: timeout 420 node tests/ui-grade-es.mjs
+      - name: Páginas estáticas PT/ES (creadores, rodapé/voltar no idioma escolhido, tema, axe claro/escuro, CSP)
+        run: timeout 300 node tests/ui-paginas-estaticas.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-grade-es, path: shots, if-no-files-found: ignore }

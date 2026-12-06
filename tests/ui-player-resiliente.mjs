@@ -118,15 +118,15 @@ const avisoVisivel = (p) => p.evaluate(() => { const a = document.querySelector(
 // ---------- travado 15 s sem tocar → pula (relógio falso) ----------
 {
   const { ctx, p, eventos } = await abrir(DESK, '?canal=dev', { relogio: true });
-  const t0 = await titulo(p);
+  // conta pulos pelo evento 900 (o título pode mudar sozinho: o programa da grade pode acabar no meio do teste)
+  const travados = () => eventos.filter((e) => e.tipo === 'erro_player' && e.codigo === 900).length;
   await p.clock.runFor(10_000);
-  relatar('antes de 15 s não pula', await titulo(p), (await titulo(p)) === t0);
+  relatar('antes de 15 s não pula', `${travados()} pulos`, travados() === 0);
   await p.clock.runFor(6_000);
-  const t1 = await titulo(p);
-  relatar('travado > 15 s → próximo programa', `${t0} → ${t1}`, t1 !== t0 && eventos.some((e) => e.tipo === 'erro_player' && e.codigo === 900));
-  await p.evaluate(() => window.__yt.estado(1)); const t2 = await titulo(p);
+  relatar('travado > 15 s → pula (erro 900)', `${travados()} pulos`, travados() === 1);
+  await p.evaluate(() => window.__yt.estado(1)); const n2 = travados();
   await p.clock.runFor(30_000);
-  relatar('tocando não pula', await titulo(p), (await titulo(p)) === t2);
+  relatar('tocando não pula', `${travados() - n2} pulos novos`, travados() === n2);
   await ctx.close();
 }
 
