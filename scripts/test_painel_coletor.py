@@ -1,0 +1,116 @@
+import json
+import os
+import sqlite3
+import tempfile
+import unittest
+from datetime import datetime, timezone
+
+from painel.coletor import (Banco, EventoInvalido, LimiteTaxa, validar, RETENCAO_DIAS)
+
+CANAIS = {"musica", "cantigas"}
+T0 = datetime(2026, 12, 6, 14, 30, tzinfo=timezone.utc).timestamp()
+
+
+class Validacao(unittest.TestCase):
+    def ok(self, **kw):
+        base = {"tipo": "sintonia", "canal": "musica", "plataforma": "site", "idioma": "pt-BR"}
+        base.update(kw)
+        return validar(json.dumps({k: v for k, v in base.items() if v is not None}).encode(), CANAIS)
+
+    def test_aceita_eventos_validos(self):
+        self.assertEqual(self.ok()["tipo"], "sintonia")
+        self.assertEqual(self.ok(tipo="tempo_assistido")["tipo"], "tempo_assistido")
+        self.assertEqual(self.ok(tipo="erro_player", codigo=150)["codigo"], 150)
+        self.assertEqual(self.ok(tipo="app_aberto", canal=None, plataforma="app")["canal"], "")
+        self.assertEqual(self.ok(tipo="offline", canal=None, plataforma="tv", idioma="es")["plataforma"], "tv")
+
+    def test_rejeita_campos_e_valores_desconhecidos(self):
+        for kw in ({"extra": 1}, {"tipo": "clique"}, {"canal": "inexistente"}, {"plataforma": "ios"},
+                   {"idioma": "en"}, {"tipo": "erro_player", "codigo": 999}, {"tipo": "erro_player"},
+                   {"codigo": 150}, {"tipo": "sintonia", "canal": None}, {"uid": "abc"}):
+            with self.assertRaises(EventoInvalido, msg=kw):
+                self.ok(**kw)
+
+    def test_rejeita_corpo_ruim(self):
+        for corpo in (b"", b"nao-json", b"[]", b"{}", b"x" * 2000):
+            with self.assertRaises(EventoInvalido):
+                validar(corpo, CANAIS)
+
+    def test_codigo_booleano_nao_passa(self):
+        with self.assertRaises(EventoInvalido):
+            self.ok(tipo="erro_player", codigo=True)
+
+
+class Agregacao(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.caminho = os.path.join(self.dir.name, "a.db")
+        self.b = Banco(self.caminho)
+
+    def tearDown(self):
+        self.b.fechar(); self.dir.cleanup()
+
+    def ev(self, **kw):
+        e = {"tipo": "tempo_assistido", "canal": "musica", "plataforma": "site", "idioma": "pt-BR", "codigo": 0}
+        e.update(kw)
+        return e
+
+    def test_agrega_por_hora_canal_sem_dado_bruto(self):
+        for _ in range(3):
+            self.b.registrar(self.ev(), agora=T0)
+        self.b.registrar(self.ev(canal="cantigas"), agora=T0)
+        self.b.registrar(self.ev(), agora=T0 + 3600)
+        linhas = sqlite3.connect(self.caminho).execute(
+            "select hora, tipo, canal, n from agregados order by hora, canal").fetchall()
+        self.assertEqual(linhas, [("2026-12-06T14", "tempo_assistido", "cantigas", 1),
+                                  ("2026-12-06T14", "tempo_assistido", "musica", 3),
+                                  ("2026-12-06T15", "tempo_assistido", "musica", 1)])
+        cols = [c[1] for c in sqlite3.connect(self.caminho).execute("pragma table_info(agregados)")]
+        for proibido in ("ip", "ua", "user_agent", "cookie", "uid", "id_cliente"):
+            self.assertNotIn(proibido, cols)
+
+    def test_retencao_13_meses(self):
+        self.assertGreaterEqual(RETENCAO_DIAS, 395)
+        velho = T0 - (RETENCAO_DIAS + 2) * 86400
+        self.b.registrar(self.ev(), agora=velho)
+        self.b.registrar(self.ev(), agora=T0)
+        self.b.limpar(agora=T0)
+        horas = [h for (h,) in sqlite3.connect(self.caminho).execute("select hora from agregados")]
+        self.assertEqual(horas, ["2026-12-06T14"])
+
+    def test_consultas_do_painel(self):
+        for _ in range(30):
+            self.b.registrar(self.ev(), agora=T0)
+        for _ in range(6):
+            self.b.registrar(self.ev(canal="cantigas", plataforma="app"), agora=T0)
+        self.b.registrar(self.ev(tipo="erro_player", codigo=150), agora=T0)
+        self.b.registrar(self.ev(tipo="erro_player", codigo=150), agora=T0)
+        self.b.registrar(self.ev(tipo="sintonia"), agora=T0)
+        # 14:30 → 30 min decorridos na hora: 30 minutos assistidos = 1 espectador médio
+        agora = dict(self.b.audiencia_agora(agora=T0))
+        self.assertAlmostEqual(agora["musica"], 1.0)
+        self.assertAlmostEqual(agora["cantigas"], 0.2)
+        self.assertEqual(self.b.erros(dias=7, agora=T0), [("musica", 150, 2)])
+        self.assertEqual(dict(self.b.por_plataforma(dias=7, agora=T0)), {"site": 30, "app": 6})
+        self.assertEqual(self.b.top_canais(dias=7, agora=T0)[0], ("musica", 30, 1))
+        self.assertEqual(self.b.por_dia(dias=7, agora=T0, canal="musica")[-1], ("2026-12-06", 30))
+        self.assertEqual(len(self.b.por_dia(dias=7, agora=T0)), 7)
+
+
+class Taxa(unittest.TestCase):
+    def test_limite_por_cliente_e_recupera(self):
+        lim = LimiteTaxa(por_minuto=3)
+        self.assertEqual([lim.permitir("a", agora=0) for _ in range(4)], [True, True, True, False])
+        self.assertTrue(lim.permitir("b", agora=0))
+        self.assertTrue(lim.permitir("a", agora=61))
+
+    def test_nao_guarda_cliente_para_sempre(self):
+        lim = LimiteTaxa(por_minuto=3)
+        for i in range(100):
+            lim.permitir(f"c{i}", agora=0)
+        lim.permitir("x", agora=500)
+        self.assertLessEqual(len(lim._baldes), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

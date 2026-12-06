@@ -21,6 +21,7 @@ test('config aponta a grade para o servidor e mantém o resto', () => {
   const c = JSON.parse(ajustarConfig('{"ads":{"enabled":false}}', S));
   assert.equal(c.grade, `${S}/data/grade.json`);
   assert.equal(c.gradeReserva, 'data/grade.json');
+  assert.equal(c.audiencia, `${S}/api/evento`);
   assert.equal(c.ads.enabled, false);
 });
 

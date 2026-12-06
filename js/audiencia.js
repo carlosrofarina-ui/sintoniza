@@ -1,0 +1,48 @@
+// Medição de audiência anônima (painel do Sintoniza). Sem cookies, sem id, sem IP guardado:
+// cada evento vira +1 num contador por hora/canal no nosso servidor (scripts/painel/coletor.py).
+// Respeita Do Not Track e Global Privacy Control: com eles ligados, nada é enviado.
+// Usa navigator.sendBeacon (não bloqueia a página); em text/plain para não precisar de CORS no app.
+const CODIGOS = new Set([2, 5, 100, 101, 150]);
+const PLAYING = 1;
+
+export function semRastreio(nav = globalThis.navigator, win = globalThis) {
+  return nav?.doNotTrack === '1' || win?.doNotTrack === '1' || nav?.globalPrivacyControl === true;
+}
+
+/**
+ * @param {object} o
+ * @param {string} o.endpoint  URL do coletor ('api/evento' no site; absoluta no app)
+ * @param {string} o.idioma    'pt-BR' | 'es'
+ * @param {() => 'site'|'app'|'tv'} o.plataforma
+ * @param {() => string|null} o.canalAtual
+ * @param {boolean} [o.nativo] app Capacitor: envia app_aberto ao iniciar
+ */
+export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativo = false,
+  nav = globalThis.navigator, win = globalThis, relogio = globalThis } = {}) {
+  const ativo = Boolean(endpoint) && typeof nav?.sendBeacon === 'function' && !semRastreio(nav, win);
+  const lang = idioma === 'es' ? 'es' : 'pt-BR';
+  const enviar = (tipo, extra = {}) => {
+    if (!ativo) return;
+    const canal = 'canal' in extra ? extra.canal : canalAtual?.();
+    const ev = { tipo, ...(canal ? { canal } : {}), plataforma: plataforma?.() ?? 'site', idioma: lang };
+    if (extra.codigo != null) ev.codigo = extra.codigo;
+    try { nav.sendBeacon(endpoint, new Blob([JSON.stringify(ev)], { type: 'text/plain' })); } catch { /* medição nunca quebra o site */ }
+  };
+  let timer = null, caiu = false;
+  const parar = () => { if (timer != null) { relogio.clearInterval(timer); timer = null; } };
+  if (ativo) {
+    win.addEventListener?.('offline', () => { caiu = true; });
+    win.addEventListener?.('online', () => { if (caiu) { caiu = false; enviar('offline', { canal: null }); } });
+    if (nativo) enviar('app_aberto', { canal: null });
+  }
+  return {
+    sintonia: (canal) => enviar('sintonia', { canal }),
+    /** Estado do IFrame API: 1 = tocando. Conta 1 bloco por minuto tocado. */
+    aoEstado(s) {
+      if (!ativo) return;
+      if (s === PLAYING) { if (timer == null) timer = relogio.setInterval(() => enviar('tempo_assistido'), 60_000); }
+      else parar();
+    },
+    erro: (codigo) => { if (CODIGOS.has(codigo)) enviar('erro_player', { codigo }); },
+  };
+}

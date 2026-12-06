@@ -1,0 +1,75 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { criarAudiencia } from '../js/audiencia.js';
+
+function ambiente({ dnt, gpc, beacon = true } = {}) {
+  const enviados = [], ouvintes = {}, timers = [];
+  const nav = { doNotTrack: dnt, globalPrivacyControl: gpc };
+  if (beacon) nav.sendBeacon = (url, blob) => { enviados.push({ url, blob }); return true; };
+  const win = { addEventListener: (t, f) => { ouvintes[t] = f; } };
+  const relogio = { setInterval: (f, ms) => { timers.push({ f, ms, vivo: true }); return timers.length - 1; }, clearInterval: (i) => { timers[i].vivo = false; } };
+  return { nav, win, relogio, enviados, ouvintes, timers };
+}
+const corpo = async (e) => JSON.parse(await e.blob.text());
+const criar = (amb, extra = {}) => criarAudiencia({ endpoint: '/api/evento', idioma: 'es', plataforma: () => 'site', canalAtual: () => 'musica',
+  nav: amb.nav, win: amb.win, relogio: amb.relogio, ...extra });
+
+test('sintonia vai por sendBeacon em text/plain, sem nada além do contrato', async () => {
+  const amb = ambiente();
+  criar(amb).sintonia('musica');
+  assert.equal(amb.enviados.length, 1);
+  assert.equal(amb.enviados[0].url, '/api/evento');
+  assert.equal(amb.enviados[0].blob.type, 'text/plain');
+  assert.deepEqual(await corpo(amb.enviados[0]), { tipo: 'sintonia', canal: 'musica', plataforma: 'site', idioma: 'es' });
+});
+
+test('Do Not Track ou GPC: não envia nada', () => {
+  for (const o of [{ dnt: '1' }, { gpc: true }]) {
+    const amb = ambiente(o);
+    const a = criar(amb, { nativo: true });
+    a.sintonia('musica'); a.erro(150); a.aoEstado(1); amb.ouvintes.online?.();
+    assert.equal(amb.enviados.length, 0);
+    assert.equal(amb.timers.length, 0);
+  }
+});
+
+test('tempo assistido: 1 bloco por minuto só enquanto toca', async () => {
+  const amb = ambiente();
+  const a = criar(amb);
+  a.aoEstado(1);
+  assert.equal(amb.timers[0].ms, 60_000);
+  amb.timers[0].f(); amb.timers[0].f();
+  a.aoEstado(2); // pausa
+  assert.equal(amb.timers[0].vivo, false);
+  a.aoEstado(1); a.aoEstado(1); // não duplica timer
+  assert.equal(amb.timers.filter((t) => t.vivo).length, 1);
+  assert.deepEqual((await Promise.all(amb.enviados.map(corpo))).map((e) => e.tipo), ['tempo_assistido', 'tempo_assistido']);
+});
+
+test('erro do player: só os códigos do contrato', async () => {
+  const amb = ambiente();
+  const a = criar(amb);
+  a.erro(150); a.erro(999); a.erro('x');
+  assert.equal(amb.enviados.length, 1);
+  assert.deepEqual(await corpo(amb.enviados[0]), { tipo: 'erro_player', canal: 'musica', plataforma: 'site', idioma: 'es', codigo: 150 });
+});
+
+test('offline é contado quando a conexão volta; app_aberto só no app', async () => {
+  const amb = ambiente();
+  criar(amb, { nativo: true, plataforma: () => 'app', canalAtual: () => null });
+  assert.deepEqual(await corpo(amb.enviados[0]), { tipo: 'app_aberto', plataforma: 'app', idioma: 'es' });
+  amb.ouvintes.offline(); amb.ouvintes.online(); amb.ouvintes.online();
+  assert.equal(amb.enviados.length, 2);
+  assert.equal((await corpo(amb.enviados[1])).tipo, 'offline');
+  const site = ambiente();
+  criar(site);
+  assert.equal(site.enviados.length, 0);
+});
+
+test('sem sendBeacon ou sem endpoint: no-op silencioso', () => {
+  const amb = ambiente({ beacon: false });
+  assert.doesNotThrow(() => criar(amb).sintonia('musica'));
+  const amb2 = ambiente();
+  criar(amb2, { endpoint: '' }).sintonia('musica');
+  assert.equal(amb2.enviados.length, 0);
+});

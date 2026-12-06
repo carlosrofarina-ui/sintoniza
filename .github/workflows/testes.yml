@@ -28,6 +28,8 @@ jobs:
         run: node tests/ui-anuncios.mjs
       - name: verificar-ui (axe + CSP)
         run: node scripts/verificar-ui.mjs
+      - name: Painel admin (login, axe AA, CSP, capturas claro/escuro)
+        run: node tests/painel-ui.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: shots, if-no-files-found: ignore }
