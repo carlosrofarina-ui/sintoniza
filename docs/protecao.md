@@ -44,8 +44,24 @@ reais e é desfeita por ferramentas públicas em minutos; o ganho real de prote�
 - Android: o release usa R8 (minify + shrinkResources; regras em `app/android/app/proguard-rules.pro` para o
   Capacitor, os plugins próprios — TravaTela, Widget — e o widget) e desliga a inspeção do WebView
   (`BuildConfig.WEBVIEW_DEPURAVEL`). O smoke nativo roda no debug **e** num release com R8 (chave de debug,
-  `-Psmoke`, nunca publicado). O `mapping.txt` do R8 fica nos artefatos do CI (para ler stack traces);
-  não vai para o APK nem para o site.
+  `-Psmoke`, nunca publicado). **O mapping do R8 não é publicado em lugar nenhum:**
+  nem como artefato do Actions, nem no pré-release (que leva só o APK; o AAB embute o mapping em
+  `BUNDLE-METADATA/…/proguard.map` e por isso também não é publicado). Com o repositório público,
+  qualquer usuário do GitHub baixa artefatos e releases, e o mapping desfaz a ofuscação.
+  `deploy/publicar-apk.sh` usa só o APK e não precisa dele.
+
+### Mapping do R8 e Play Console (quando houver)
+
+O mapping só serve para ler stack traces de crashes do app ofuscado. Quando houver Play Console:
+
+1. Gere o AAB num build **local/privado** (`cd app/android && ./gradlew bundleRelease` com a keystore oficial
+   pelas variáveis de ambiente, como no CI) ou num workflow com artefato de **retenção mínima**
+   (`retention-days: 1`) **só depois que o repositório voltar a privado**.
+2. Envie o AAB ao Console: o Console lê o mapping embutido e desofusca os crashes no Android vitals.
+   Se for enviar um APK, suba o `app/build/outputs/mapping/release/mapping.txt` daquele mesmo build em
+   "App bundle explorer → Downloads → ReTrace mapping file".
+3. Guarde o mapping de cada versão publicada fora do GitHub (ex.: `/root/.sintoniza-keys/mappings/<versão>.txt`
+   no servidor, junto da keystore, nunca no repositório). Sem ele, crashes antigos não são legíveis.
 
 ## Servidor (o dono aplica; nada disso foi feito pelo PR)
 
