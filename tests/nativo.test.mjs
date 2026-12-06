@@ -146,3 +146,10 @@ test('voltar: navegador não registra listener; app volta ao canal anterior e sa
   agora = 1000; app.ouvintes.backButton(); await espera();
   assert.deepEqual(app.chamadas.map((c) => c[0]), ['exitApp']);
 });
+
+test('deep links: link que abriu o app a frio (getLaunchUrl) também sintoniza', async () => {
+  const app = falso({ getLaunchUrl: { url: 'sintoniza://canal/102' } }); const abertos = [];
+  ligarLinks(app, { sintonizar: (id) => abertos.push(id), canais: () => canais });
+  await espera();
+  assert.deepEqual(abertos, ['cantigas']);
+});

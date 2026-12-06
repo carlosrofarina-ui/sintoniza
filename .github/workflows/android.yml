@@ -57,8 +57,38 @@ jobs:
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+  nativo:
+    # Smoke BLOQUEANTE dos recursos nativos (TravaTela, deep link, notificação local, KeepAwake) no
+    # emulador API 34 com o APK local. Não depende do YouTube. Retry 1x dentro do script.
+    name: Smoke nativo (emulador API 34)
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: sintoniza-play-debug-local, path: apk }
+      - name: KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash app/scripts/smoke-nativo.sh apk/app-debug.apk smoke-nativo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: smoke-nativo, path: smoke-nativo, if-no-files-found: ignore }
+
   emulador:
-    # Spike/smoke (API 34, x86_64). NÃO bloqueante: o YouTube recusa os IPs do GitHub Actions
+    # Spike/smoke do YouTube (API 34, x86_64). NÃO bloqueante: o YouTube recusa os IPs do GitHub Actions
     # (erro 150, ver docs/app-android.md), então só roda manual/semanal e nunca marca o PR vermelho.
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     name: Emulador API 34 (${{ matrix.variante }})
