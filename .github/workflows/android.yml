@@ -76,7 +76,8 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/release"
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/release/sintoniza-play-$V.apk"
           cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/release/sintoniza-play-$V.aab"
-          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$GITHUB_WORKSPACE/release/sintoniza-play-$V.apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --print-certs "$GITHUB_WORKSPACE/release/sintoniza-play-$V.apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
           echo "$SINTONIZA_VERSION_NAME" > "$GITHUB_WORKSPACE/release/versao.txt"
       - uses: actions/upload-artifact@v4
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
