@@ -21,6 +21,8 @@ test('config aponta a grade para o servidor e mantém o resto', () => {
   const c = JSON.parse(ajustarConfig('{"contato":{"email":"x"}}', S));
   assert.equal(c.grade, `${S}/data/grade.json`);
   assert.equal(c.gradeReserva, 'data/grade.json');
+  assert.deepEqual(c.grades, { 'pt-BR': `${S}/data/grade.json`, es: `${S}/data/grade-es.json` }, 'item 37: grade ES do servidor');
+  assert.deepEqual(c.gradesReserva, { 'pt-BR': 'data/grade.json', es: 'data/grade-es.json' });
   assert.equal(c.audiencia, `${S}/api/evento`);
   assert.equal(c.anuncios, `${S}/api/anuncios`);
   assert.equal(c.contato.email, 'x');
@@ -37,8 +39,9 @@ test('cópia real: sem docs/tests/scripts/deploy, de data só a grade, com index
   await copiarSite({ raiz: resolve(APP, '..'), destino: dest, servidor: S });
   const nomes = await readdir(dest);
   for (const n of ['docs', 'tests', 'scripts', 'deploy', 'app', 'node_modules']) assert.ok(!nomes.includes(n), n);
-  assert.deepEqual(await readdir(join(dest, 'data')), ['grade.json'], 'de data/ só a grade reserva');
+  assert.deepEqual((await readdir(join(dest, 'data'))).sort(), ['grade-es.json', 'grade.json'], 'de data/ só as grades reserva (PT e ES)');
   for (const n of ['index.html', 'js', 'css', 'img', 'nativo', 'config.json', 'sw.js']) assert.ok(nomes.includes(n), n);
-  assert.match(await readFile(join(dest, 'js/saude.js'), 'utf8'), /exemplo\.test\/data\/status\.json/);
+  const saude = await readFile(join(dest, 'js/saude.js'), 'utf8');
+  assert.match(saude, /exemplo\.test\/data\/status\.json/); assert.match(saude, /exemplo\.test\/data\/status-es\.json/);
   assert.match(await readFile(join(dest, 'index.html'), 'utf8'), /nativo\/diagnostico\.js/);
 });

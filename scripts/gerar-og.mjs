@@ -8,8 +8,9 @@ import { escHtml } from './compartilhar-paginas.mjs';
 
 const raiz = new URL('..', import.meta.url);
 const ler = (p) => fs.readFileSync(new URL(p, raiz));
-const grade = JSON.parse(ler('data/grade.json'));
-const cats = JSON.parse(ler('i18n/pt-BR.json')).categorias ?? {};
+// Uma grade por idioma (item 37): PT e ES. Os ids da grade ES terminam em -es, então os arquivos não colidem.
+const GRADES = [['data/grade.json', 'pt-BR'], ['data/grade-es.json', 'es']].filter(([g]) => fs.existsSync(new URL(g, raiz)));
+const VIVO = { 'pt-BR': 'AO VIVO', es: 'EN VIVO' };
 const fonte = (f) => `data:font/woff2;base64,${ler(`fonts/${f}`).toString('base64')}`; // setContent não carrega file://
 const COR = { kids: '#FBBF24', tech: '#22D3EE', ciencia: '#A78BFA', musica: '#F472B6', culinaria: '#FB923C', ambiente: '#4ADE80', games: '#818CF8', esportes: '#A3E635', viagem: '#2DD4BF', bemestar: '#FDA4AF' };
 const icone = ler('img/logo-horizontal.svg').toString().match(/<svg x="0"[\s\S]*?<\/svg>/)[0]; // só o ícone da TV
@@ -41,7 +42,7 @@ body { position: relative; font-family: Manrope, sans-serif; color: #E6F3FF; pad
 `;
 const orbitas = `<svg class="orbitas" viewBox="0 0 512 512" fill="none" stroke="#5EEBFF" stroke-width="6"><ellipse cx="256" cy="262" rx="200" ry="76" transform="rotate(-28 256 262)"/><ellipse cx="256" cy="262" rx="200" ry="76" transform="rotate(28 256 262)"/></svg>`;
 const topo = `<div class="topo">${icone.replace(/<svg x="0" y="0" width="300" height="300"/, '<svg')}<div class="marca">SINTONIZA<span class="selo">PLAY</span></div></div>`;
-const pagina = (cat, corpo, cls = '') => `<!DOCTYPE html><html><head><style>${estilo}</style></head><body class="${cls}" style="--cat:${cat}">${orbitas}${topo}<div class="vivo"><i></i>AO VIVO</div>${corpo}</body></html>`;
+const pagina = (cat, corpo, cls = '', idioma = 'pt-BR') => `<!DOCTYPE html><html><head><style>${estilo}</style></head><body class="${cls}" style="--cat:${cat}">${orbitas}${topo}<div class="vivo"><i></i>${VIVO[idioma]}</div>${corpo}</body></html>`;
 
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
@@ -52,7 +53,12 @@ async function render(nome, html) {
   console.log('ok', `img/og/${nome}.jpg`);
 }
 await render('home', pagina('#22D3EE', `<div class="canal"><h1>Canais do YouTube, ao vivo, como na TV.</h1><p>Tecnologia, ciência, música, games, esportes, viagem e infantil — é só sintonizar.</p></div>`, 'home'));
-for (const c of grade.canais) {
-  await render(c.id, pagina(COR[c.categoria] ?? '#22D3EE', `<div class="canal"><div class="rotulo"><b></b>${escHtml(cats[c.categoria] ?? c.categoria)} · Canal</div><div class="numero">${c.numero}</div><div class="nome">${escHtml(c.nome)}</div></div>`));
+await render('home-es', pagina('#22D3EE', `<div class="canal"><h1>Canales de YouTube, en vivo, como en la tele.</h1><p>Tecnología, ciencia, música, deportes, viajes, cocina e infantil: solo tienes que sintonizar.</p></div>`, 'home', 'es'));
+for (const [arq, idioma] of GRADES) {
+  const grade = JSON.parse(ler(arq));
+  const cats = JSON.parse(ler(`i18n/${idioma}.json`)).categorias ?? {};
+  for (const c of grade.canais) {
+    await render(c.id, pagina(COR[c.categoria] ?? '#22D3EE', `<div class="canal"><div class="rotulo"><b></b>${escHtml(cats[c.categoria] ?? c.categoria)} · Canal</div><div class="numero">${c.numero}</div><div class="nome">${escHtml(c.nome)}</div></div>`, '', idioma));
+  }
 }
 await b.close();

@@ -54,8 +54,10 @@ export function renderizar(status, doc = document) {
 }
 
 if (typeof document !== 'undefined' && document.getElementById('linhas')) {
-  fetch('data/status.json', { cache: 'no-cache' })
+  // item 37: ?lang=es lê o status da grade em espanhol
+  const arqStatus = new URLSearchParams(location.search).get('lang') === 'es' ? 'data/status-es.json' : 'data/status.json';
+  fetch(arqStatus, { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((s) => renderizar(s))
-    .catch(() => { const e = document.getElementById('erro'); e.hidden = false; e.textContent = 'Não foi possível ler data/status.json.'; });
+    .catch(() => { const e = document.getElementById('erro'); e.hidden = false; e.textContent = `Não foi possível ler ${arqStatus}.`; });
 }

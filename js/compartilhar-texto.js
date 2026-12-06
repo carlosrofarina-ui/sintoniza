@@ -11,8 +11,8 @@ export function baseCompartilhar(config = {}, origem = '') {
   return null;
 }
 
-/** Página estática do canal (prévia do WhatsApp/Open Graph), que redireciona para /?canal=<id>. */
-export const linkCanal = (base, id) => `${base.replace(/\/+$/, '')}/c/${encodeURIComponent(id)}/`;
+/** Página estática do canal (prévia do WhatsApp/Open Graph), que redireciona para /?canal=<id>. Em ES: /es/c/<id>/. */
+export const linkCanal = (base, id, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' ? '/es' : ''}/c/${encodeURIComponent(id)}/`;
 
 /** Texto da mensagem; o programa vai em *negrito* do WhatsApp (asteriscos do título são removidos). */
 export function mensagemCompartilhar(t, { canal, programa, link }) {
