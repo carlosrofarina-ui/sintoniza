@@ -1,6 +1,7 @@
 import { eh14, seloIdade } from './classificacao.js';
 import { pontoAtual, pularFalhas, ERROS_PULAR } from './agenda.js';
 import { carregarGrade } from './cache.js';
+import { resumoWidget } from './nativo/widget.js';
 import { CONFIG_PADRAO } from './config.js';
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { Favoritos } from './favoritos.js';
@@ -87,6 +88,13 @@ function sintonizar(id) {
   guia?.definirAtual(c.id);
   zap?.aoSintonizar(c, p); // recurso:zapping
   nativo?.aoSintonizar(c.id); // nativo:voltar (canal anterior)
+  gravarWidget();
+}
+
+/** nativo:widget — resumo do canal atual para o widget da tela inicial (só no app). */
+function gravarWidget() {
+  if (!nativo?.widget?.disponivel || !estado.atual) return;
+  nativo.widget.gravar(resumoWidget(estado.atual, estado.epocaMs, Date.now()));
 }
 
 let avisoTimer;
@@ -231,7 +239,7 @@ function montarAvisoFavoritos() {
     sincronizarAvisosFavoritos();
   });
   sincronizarAvisosFavoritos();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizarAvisosFavoritos(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { sincronizarAvisosFavoritos(); gravarWidget(); } });
 }
 function desenharDias() {
   const box = $('guia-dias'); box.replaceChildren();

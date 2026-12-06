@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget "Agora no Sintoniza": tema claro (values-night = escuro). Mesmas cores do site (css/app.css). -->
+    <color name="widget_fundo">#FFFFFF</color>
+    <color name="widget_borda">#29143264</color>
+    <color name="widget_texto">#071330</color>
+    <color name="widget_texto_2">#3A4A6B</color>
+    <color name="widget_sinal">#0B6A82</color>
+    <color name="widget_numero_fundo">#E1EAF6</color>
+    <color name="widget_trilho">#E1EAF6</color>
+    <bool name="widget_ativo">true</bool>
+    <string name="widget_nome">Agora no Sintoniza</string>
+    <string name="widget_descricao_seletor">Canal que você assistiu por último, com o programa no ar e o próximo</string>
+    <string name="widget_vazio">Abra o app para sintonizar</string>
+    <string name="widget_ate">até %1$s</string>
+    <string name="widget_ao_vivo">ao vivo</string>
+    <string name="widget_depois" translatable="false">%1$s  %2$s</string>
+    <string name="widget_descricao">Canal %1$d, %2$s. Agora: %3$s. Toque para assistir.</string>
+</resources>

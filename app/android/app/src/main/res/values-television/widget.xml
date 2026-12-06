@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android TV não tem widgets na tela inicial: o provider fica desligado. -->
+    <bool name="widget_ativo">false</bool>
+</resources>
