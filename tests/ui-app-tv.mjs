@@ -117,6 +117,27 @@ const TV = { width: 1920, height: 1080 };
   await ctx.close();
 }
 
+// ---------- guia na TV: janela de tempo centrada no agora (também perto da meia-noite) ----------
+for (const [rot, hora] of [['agora', null], ['23:50', [23, 50]], ['00:20', [0, 20]], ['15:00', [15, 0]]]) {
+  const ctx = await b.newContext({ viewport: TV, locale: 'pt-BR', colorScheme: 'dark' });
+  const p = await ctx.newPage();
+  if (hora) { const d = new Date(); d.setHours(...hora, 0, 0); await p.clock.install({ time: d }); }
+  await p.goto(BASE + '?tv=1&canal=lofi', { waitUntil: 'networkidle' }).catch(() => {});
+  await p.waitForTimeout(2000);
+  if (hora) await p.clock.runFor(3000); // relógio falso: deixa os timers/rAF do guia rodarem
+  const blocos = await p.locator('.bloco').count();
+  relatar(`guia desenhado (${rot})`, `${blocos} blocos`, blocos > 50);
+  const pos = await p.evaluate(() => {
+    const r = document.querySelector('.grade-rolagem').getBoundingClientRect(), col = document.querySelector('.regua-canto').getBoundingClientRect().width;
+    const x = document.querySelector('.agulha').getBoundingClientRect().left;
+    return Math.round(((x - r.left - col) / (r.width - col)) * 100);
+  });
+  relatar(`guia centraliza o agora (${rot})`, `agulha a ${pos}% da janela visível`, pos >= 40 && pos <= 60);
+  if (hora) await p.evaluate(() => document.querySelector(".grade-rolagem").scrollIntoView({ block: "center" }));
+  if (hora) await p.screenshot({ path: `${OUT}/app-tv-guia-${rot.replace(':', '')}.png` });
+  await ctx.close();
+}
+
 // ---------- modo cinema por D-pad (botão na faixa) e Voltar sai dele ----------
 {
   const { ctx, p, erros } = await abrir(TV, '?tv=1&canal=lofi');

@@ -39,14 +39,16 @@ export function inicioDoDia(ms) {
   const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime();
 }
 
-/** Abas de dia: hoje + `n - 1` dias, rotuladas via Intl no idioma ativo. */
-export function diasGuia(agoraMs, idioma, rotuloHoje, n = 3) {
+/** Abas de dia: hoje + `n - 1` dias, rotuladas via Intl no idioma ativo.
+ *  folgaFimMs (TV): "hoje" cobre pelo menos [agora − folga, agora + folga], para o agora poder ficar no
+ *  centro também logo depois e logo antes da meia-noite. */
+export function diasGuia(agoraMs, idioma, rotuloHoje, n = 3, folgaFimMs = 0) {
   const fmt = new Intl.DateTimeFormat(idioma, { weekday: 'short', day: 'numeric' });
   const dias = [];
   let ini = inicioDoDia(agoraMs);
   for (let i = 0; i < n; i++) {
     const fim = inicioDoDia(ini + DIA + 3 * 3600_000); // robusto a horário de verão
-    dias.push({ inicioMs: ini, fimMs: fim, rotulo: i === 0 ? rotuloHoje : fmt.format(new Date(ini)) });
+    dias.push({ inicioMs: i === 0 ? Math.min(ini, agoraMs - folgaFimMs) : ini, fimMs: i === 0 ? Math.max(fim, agoraMs + folgaFimMs) : fim, rotulo: i === 0 ? rotuloHoje : fmt.format(new Date(ini)) });
     ini = fim;
   }
   return dias;

@@ -221,7 +221,7 @@ function mostrarDetalhe(d) {
 }
 function montarGuia() {
   guia = new GuiaGrade($('guia-corpo'), {
-    epocaMs: estado.epocaMs, idioma, t, favs,
+    epocaMs: estado.epocaMs, idioma, t, favs, centralizarAgora: raiz.classList.contains('modo-tv'), // recurso:app-tv
     aoSintonizar: (id) => { $('guia-detalhe').replaceChildren(); sintonizar(id); },
     aoFavoritar: alternarFavorito,
     aoDetalhe: mostrarDetalhe,

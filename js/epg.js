@@ -25,7 +25,7 @@ export class GuiaGrade {
   get pxPorMin() { return parseFloat(getComputedStyle(this.grade).getPropertyValue('--px-min')) || 4; }
   get alturaLinha() { return parseFloat(getComputedStyle(this.grade).getPropertyValue('--linha')) || 64; }
   get largCanais() { return this.colCanais.getBoundingClientRect().width || 0; }
-  get dias() { return diasGuia(this.agora(), this.idioma, this.t('guia.hoje')); }
+  get dias() { return diasGuia(this.agora(), this.idioma, this.t('guia.hoje'), 3, this.centralizarAgora ? 3 * 3600_000 : 0); } // recurso:app-tv
   get diaAtual() { return this.dias[this.dia]; }
 
   #montar() {
@@ -60,7 +60,9 @@ export class GuiaGrade {
     const d = this.diaAtual;
     const alvo = ms ?? d.inicioMs;
     this.render(true);
-    const x = ((alvo - d.inicioMs) / MIN) * this.pxPorMin - Math.min(30 * this.pxPorMin, this.rolagem.clientWidth * 0.15);
+    const vis = this.rolagem.clientWidth - this.largCanais;
+    const recuo = this.centralizarAgora ? vis / 2 : Math.min(30 * this.pxPorMin, this.rolagem.clientWidth * 0.15); // recurso:app-tv: TV centraliza
+    const x = ((alvo - d.inicioMs) / MIN) * this.pxPorMin - recuo;
     this.rolagem.scrollTo({ left: Math.max(0, x), behavior: suave && !movimentoReduzido() ? 'smooth' : 'auto' });
     this.render(true);
   }
