@@ -87,7 +87,10 @@ for (const c of casos.filter((x) => !process.env.SO || x.nome.includes(process.e
   const ctx = await b.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, deviceScaleFactor: 1, locale: 'pt-BR' });
   const p = await ctx.newPage();
   const erros = [];
-  p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+  // O iframe do YouTube pede a API compute-pressure, que não delegamos (allow=): o Chrome loga a violação
+  // de Permissions-Policy no documento pai de forma intermitente. É do player de terceiros, não do site.
+  const TERCEIROS = [/^Permissions policy violation: compute-pressure is not allowed in this document\.$/];
+  p.on('console', (m) => { if (m.type() === 'error' && !TERCEIROS.some((r) => r.test(m.text()))) erros.push(m.text()); });
   p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
   await rotear(p, c);
   if (c.aguardar) { await p.goto(c.url).catch(() => {}); await p.waitForSelector(c.aguardar, { timeout: 30000 }).catch(() => erros.push('não apareceu: ' + c.aguardar)); await p.waitForTimeout(500); }
