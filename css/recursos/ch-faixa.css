@@ -48,3 +48,24 @@
 .faixa-meio .aviso-player { background: #050B1F; padding-block: .15rem; }
 @media (max-width: 599px) { .faixa-meio .aviso-player { font-size: .72rem; line-height: 1.12; padding-inline: .5rem; } }
 .faixa-meio:has(> .aviso-player:not([hidden])) > :not(.aviso-player) { visibility: hidden; }
+/* auditoria UX #5: a pílula diz QUAL canal é: número + nome do canal (curto; até 2 linhas, quebrando só entre palavras).
+   "A seguir" e "N pessoas" saem daqui: a coluna auto deles espremia o título até sumir, e os dois já aparecem na
+   coluna de informações e ao lado do selo "Ao vivo". O programa fica numa 2ª linha só entre 700 e 999 px, a única
+   largura sem o título inteiro em outro lugar (≥ 1000 px e TV: coluna de informações; celular: .barra-ep). */
+.faixa-meio .zap-corpo { grid-template-columns: minmax(0, 1fr); row-gap: .1rem; }
+.faixa-meio .zap-seguir, .faixa-meio .zap-aud, .faixa-meio .zap-trilho, .faixa-meio .zap-prog { display: none; }
+.faixa-meio .zap-nome { font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.1; white-space: normal; overflow-wrap: normal;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+@media (min-width: 700px) and (max-width: 999px) {
+  :root:not(.modo-tv) .faixa-meio .zap-prog { display: block; font-size: .85rem; line-height: 1.2; color: var(--nevoa, #C9D3E6); }
+  :root:not(.modo-tv) .faixa-meio .zap-nome { -webkit-line-clamp: 1; line-clamp: 1; }
+}
+/* celular: a pílula é estreita (CH± grandes nas pontas); número em cima, nome embaixo, com a largura toda */
+@media (max-width: 599px) {
+  .faixa-meio .zap-osd { flex-direction: column; justify-content: center; align-items: stretch; gap: .15rem; }
+  .faixa-meio .zap-num { font-size: 1.35rem; align-self: flex-start; }
+  .faixa-meio .zap-corpo { flex: 0 0 auto; }
+  .faixa-meio .zap-nome { font-size: .9rem; -webkit-line-clamp: 1; line-clamp: 1; display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+}
+:root.modo-tv .faixa-meio .zap-num { font-size: 1.6rem; }
+:root.modo-tv .faixa-meio .zap-nome { font-size: .95rem; }
