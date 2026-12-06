@@ -14,8 +14,8 @@ técnico: **o repositório é público**, com o código-fonte legível e o hist�
 | Licença no código (`/*! … CGRFARINA … */`, `LICENSE`) | aviso de titularidade em todo arquivo de build e no HTML | alegação de "não sabia"; base para notificação/DMCA | quem apaga o comentário (mas veja a marca abaixo) |
 | Marca/canary (`sntz-7f3a9c2e-cgrf`, `data-sv` no `<html>`, `marca` na grade) | identificadores únicos que sobrevivem à cópia | **detectar** e **provar** cópias (`scripts/detectar-copia.md`) | quem conhece e remove todas as marcas (raro: copiadores não leem o código) |
 | Grade: rate limit + cabeçalho (`deploy/caddy/protecao.caddy`) | 120 pedidos/min por IP em `/data/*.json`, 300 em `/api/*`; fase 2 exige `X-Sintoniza-Cliente` | raspagem em massa e robôs/curl ingênuos; indexação da grade (`X-Robots-Tag`) | alguém que abre o DevTools e copia o cabeçalho (não é segredo); cópia manual de uma grade |
-| Android: R8 (`minifyEnabled` + `shrinkResources`) — **PR seguinte** | encolhe e ofusca o Java (classes/métodos renomeados), remove código e recursos sem uso | leitura do Java com jadx/apktool | os assets web do APK (são o mesmo `dist/` minificado) |
-| Android: `chrome://inspect` desligado no release — **PR seguinte** | o WebView do APK publicado não aceita depuração remota | inspeção/edição ao vivo do app instalado | extrair o APK e ler os assets |
+| Android: R8 (`minifyEnabled` + `shrinkResources`) | encolhe e ofusca o Java (classes/métodos renomeados), remove código e recursos sem uso | leitura do Java com jadx/apktool | os assets web do APK (são o mesmo `dist/` minificado) |
+| Android: `chrome://inspect` desligado no release | o WebView do APK publicado não aceita depuração remota | inspeção/edição ao vivo do app instalado | extrair o APK e ler os assets |
 | Assinatura do APK | certificado próprio (keystore fora do repo) | APK reempacotado se passar por "oficial" (o certificado muda) | — |
 
 ### Números do build (este PR)
@@ -41,8 +41,11 @@ reais e é desfeita por ferramentas públicas em minutos; o ganho real de prote�
 - O app (`app/scripts/copiar-site.mjs`) usa o mesmo build.
 - CI: job `dist` do workflow Testes roda os testes de navegador (anúncios, verificar-ui, player-limpo,
   recursos, busca, app TV, compartilhar) contra o `dist/`.
-- Android (R8 + shrinkResources, proguard para Capacitor/plugins, inspeção do WebView só em debug, smoke
-  nativo também no release com R8) vem num PR seguinte, separado deste.
+- Android: o release usa R8 (minify + shrinkResources; regras em `app/android/app/proguard-rules.pro` para o
+  Capacitor, os plugins próprios — TravaTela, Widget — e o widget) e desliga a inspeção do WebView
+  (`BuildConfig.WEBVIEW_DEPURAVEL`). O smoke nativo roda no debug **e** num release com R8 (chave de debug,
+  `-Psmoke`, nunca publicado). O `mapping.txt` do R8 fica nos artefatos do CI (para ler stack traces);
+  não vai para o APK nem para o site.
 
 ## Servidor (o dono aplica; nada disso foi feito pelo PR)
 

@@ -59,6 +59,24 @@ jobs:
           name: sintoniza-play-debug-${{ matrix.variante }}
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      # Release com R8 (minify + shrinkResources) assinado com a chave de DEBUG e -Psmoke (inspeção do WebView
+      # ligada só para o CDP do smoke): prova no emulador que as regras do proguard não quebram plugins/widget.
+      # Nunca é publicado.
+      - name: Release de smoke (R8, chave de debug)
+        if: matrix.variante == 'local'
+        working-directory: app/android
+        run: |
+          ./gradlew assembleRelease -Psmoke --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/release-smoke"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/release-smoke/"
+          cp app/build/outputs/mapping/release/mapping.txt "$GITHUB_WORKSPACE/release-smoke/"
+          ls -l app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        if: matrix.variante == 'local'
+        with:
+          name: sintoniza-play-release-smoke-local
+          path: release-smoke/
+          if-no-files-found: error
       # Em PR (e no cron): o MESMO caminho do release — lintVitalRelease + assembleRelease/bundleRelease assinados —
       # com uma keystore descartável gerada aqui (nunca a oficial). Pega antes do merge erros que só o release
       # acusa (ex.: ManifestResource do widget, item 33). Nada é publicado.
@@ -129,16 +147,23 @@ jobs:
   nativo:
     # Smoke BLOQUEANTE dos recursos nativos (TravaTela, deep link, notificação local, KeepAwake) no
     # emulador API 34 com o APK local. Não depende do YouTube. Retry 1x dentro do script.
-    name: Smoke nativo (emulador API 34)
+    name: Smoke nativo (emulador API 34, ${{ matrix.tipo }})
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # debug = APK de desenvolvimento; release = R8/minify/shrinkResources (chave de debug, -Psmoke)
+        include:
+          - { tipo: debug, artefato: sintoniza-play-debug-local, apk: app-debug.apk }
+          - { tipo: release, artefato: sintoniza-play-release-smoke-local, apk: app-release.apk }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
-        with: { name: sintoniza-play-debug-local, path: apk }
+        with: { name: '${{ matrix.artefato }}', path: apk }
       - name: KVM
         working-directory: .
         run: |
@@ -151,10 +176,10 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash app/scripts/smoke-nativo.sh apk/app-debug.apk smoke-nativo
+          script: bash app/scripts/smoke-nativo.sh apk/${{ matrix.apk }} smoke-nativo
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: smoke-nativo, path: smoke-nativo, if-no-files-found: ignore }
+        with: { name: 'smoke-nativo-${{ matrix.tipo }}', path: smoke-nativo, if-no-files-found: ignore }
 
   emulador:
     # Spike/smoke do YouTube (API 34, x86_64). NÃO bloqueante: o YouTube recusa os IPs do GitHub Actions

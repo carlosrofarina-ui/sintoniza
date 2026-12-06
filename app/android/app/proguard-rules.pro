@@ -1,21 +1,20 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 do release (minifyEnabled + shrinkResources; ver docs/protecao.md).
+# O Capacitor acha plugins e métodos por reflexão (anotações): nomes têm de sobreviver.
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class com.getcapacitor.** { *; }
+-keep @com.getcapacitor.annotation.CapacitorPlugin public class * {
+    @com.getcapacitor.PluginMethod public <methods>;
+    public <init>(...);
+}
+-keep public class * extends com.getcapacitor.Plugin { public <methods>; public <init>(...); }
+-keep class org.apache.cordova.** { *; }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-dontwarn org.apache.cordova.**
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Plugins próprios (app.sintonizaplay.plugins) e o widget: o resto do nosso código pode ser ofuscado.
+-keep class app.sintonizaplay.plugins.** { *; }
+-keep class app.sintonizaplay.widget.AgoraWidget { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Stack traces legíveis com o mapping.txt do build (guardado como artefato do CI, nunca publicado).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
