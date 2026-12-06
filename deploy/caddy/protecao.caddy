@@ -1,0 +1,48 @@
+# Proteção contra raspagem — trechos para o Caddyfile (NÃO é carregado sozinho; o dono aplica à mão).
+# Passo a passo completo e limites: docs/protecao.md ("Servidor").
+#
+# PRÉ-REQUISITO: o Caddy padrão (v2.11.9 no servidor) não tem rate limit. Instale o módulo oficial-comunitário
+# github.com/mholt/caddy-ratelimit:  caddy add-package github.com/mholt/caddy-ratelimit
+# (troca o binário por um build com o módulo; `caddy list-modules | grep rate_limit` deve listar http.handlers.rate_limit)
+
+# (A) Opções globais — no topo do Caddyfile, dentro do bloco `{ ... }` (crie-o se não existir):
+{
+	order rate_limit before basic_auth
+}
+
+# (B) DENTRO do bloco `sintoniza.38.49.216.109.sslip.io { ... }`, antes de `file_server`:
+
+	# Limite por IP. Uso normal: a grade é pedida 1–2 vezes por visita (HEAD com ETag + GET), a audiência
+	# manda poucos eventos por minuto. Raspagem em massa bate no limite e recebe 429.
+	# Folga para CGNAT de operadora (muitos celulares no mesmo IP).
+	rate_limit {
+		zone dados {
+			match {
+				path /data/*.json
+			}
+			key {remote_host}
+			events 120
+			window 1m
+		}
+		zone api {
+			match {
+				path /api/*
+			}
+			key {remote_host}
+			events 300
+			window 1m
+		}
+	}
+
+	# Dados não entram em buscadores (dificulta achar e copiar a grade pelo Google).
+	@dados path /data/*
+	header @dados X-Robots-Tag "noindex, nofollow, noarchive"
+
+	# (C) FASE 2 — só depois que o APK com o build novo estiver instalado pelos usuários (ver docs/protecao.md):
+	# a grade passa a exigir o cabeçalho que o site/app mandam (js/cache.js, CABECALHO_CLIENTE).
+	# Descomente as 5 linhas abaixo:
+	# @grade_sem_cliente {
+	# 	path /data/grade.json /data/grade-es.json
+	# 	not header X-Sintoniza-Cliente *
+	# }
+	# respond @grade_sem_cliente "Grade de uso exclusivo do Sintoniza Play. Licenciamento: /termos.html" 403

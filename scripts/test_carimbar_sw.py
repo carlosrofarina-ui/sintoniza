@@ -91,8 +91,10 @@ class PublicarTest(unittest.TestCase):
         sw = (tmp / 'www' / 'sw.js').read_text()
         self.assertNotIn("'sintoniza-dev'", sw)
         self.assertRegex(sw, r'const VERSAO = "sintoniza-[0-9a-f]+-[0-9a-f]{10}"')
-        self.assertIn('"js/recursos/zapping.js"', sw)
-        self.assertIn('"css/recursos/foco-lembretes.css"', sw)
+        # build de produção (scripts/build.mjs): a casca lista os bundles com hash, não os módulos soltos
+        self.assertRegex(sw, r'"js/app-[A-Z0-9]{8}\.js"')
+        self.assertRegex(sw, r'"css/recursos/foco-lembretes-[0-9a-f]{10}\.css"')
+        self.assertNotIn('"js/recursos/zapping.js"', sw)
         self.assertIn("'sintoniza-dev'", (RAIZ / 'sw.js').read_text())
 
 

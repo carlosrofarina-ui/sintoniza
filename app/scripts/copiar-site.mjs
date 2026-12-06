@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Copia o site estático (raiz do repo) para app/www, o webDir do Capacitor.
+// Copia o site de PRODUÇÃO (dist/, gerado por scripts/build.mjs: JS/CSS minificados e com hash) para app/www,
+// o webDir do Capacitor — o mesmo build que o servidor publica.
 // Fica de fora o que não é produto: docs, tests, scripts, deploy, data (grade/status vêm
 // sempre do servidor — só data/grade.json entra, como reserva offline) e a própria pasta app. Depois ajusta a cópia (nunca o site):
 //  - config.json: grade aponta para o servidor (SINTONIZA_SERVIDOR, padrão abaixo — o único lugar da URL)
@@ -24,9 +25,12 @@ export function ajustarCsp(html, origem) {
 
 export function injetarDiagnostico(html) {
   if (html.includes('nativo/diagnostico.js')) return html;
-  return html.replace('<script type="module" src="js/app.js"></script>',
-    '<script type="module" src="nativo/diagnostico.js"></script>\n<script type="module" src="js/app.js"></script>');
+  return html.replace(/<script type="module" src="js\/app(-[\w]+)?\.js"><\/script>/,
+    (m) => `<script type="module" src="nativo/diagnostico.js"></script>\n${m}`);
 }
+
+/** status.json do servidor no bundle da página de saúde (aspas simples no fonte, duplas no minificado). */
+export const ajustarSaude = (js, origem) => js.replace(/(["'])data\/(status(?:-es)?\.json)\1/g, (_, q, arq) => `${q}${origem}/data/${arq}${q}`);
 
 export function ajustarConfig(json, servidor) {
   const c = JSON.parse(json);
@@ -39,6 +43,10 @@ export function ajustarConfig(json, servidor) {
 
 export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) {
   const origem = new URL(servidor).origin;
+  const repo = raiz;
+  raiz = join(repo, 'dist');
+  const { construir } = await import('../../scripts/build.mjs');
+  const { mapa } = await construir({ saida: raiz });
   await rm(destino, { recursive: true, force: true });
   await mkdir(destino, { recursive: true });
   for (const nome of await readdir(raiz)) {
@@ -53,12 +61,11 @@ export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) 
     await writeFile(p, html);
   }
   await mkdir(join(destino, 'data'), { recursive: true });
-  for (const g of ['grade.json', 'grade-es.json']) await cp(join(raiz, 'data', g), join(destino, 'data', g));
+  for (const g of ['grade.json', 'grade-es.json']) await cp(join(repo, 'data', g), join(destino, 'data', g));
   const cfg = join(destino, 'config.json');
   await writeFile(cfg, ajustarConfig(await readFile(cfg, 'utf8'), origem));
-  const saude = join(destino, 'js/saude.js');
-  await writeFile(saude, (await readFile(saude, 'utf8')).replaceAll("'data/status.json'", `'${origem}/data/status.json'`)
-    .replaceAll("'data/status-es.json'", `'${origem}/data/status-es.json'`));
+  const saude = join(destino, mapa['js/saude.js']);
+  await writeFile(saude, ajustarSaude(await readFile(saude, 'utf8'), origem));
   await cp(resolve(dirname(fileURLToPath(import.meta.url)), '../nativo'), join(destino, 'nativo'), { recursive: true });
 }
 

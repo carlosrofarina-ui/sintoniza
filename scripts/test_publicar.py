@@ -53,6 +53,24 @@ class Publicar(unittest.TestCase):
                            "sw.js", "data", "saude.html"):
                 self.assertIn(dentro, www)
             self.assertFalse(any(n.startswith(".env") for n in www))
+            # build de produção: bundles com hash e licença, sem fontes soltas nem source maps
+            js = os.listdir(os.path.join(d, "www", "js"))
+            self.assertNotIn("app.js", js)
+            app = [n for n in js if n.startswith("app-") and n.endswith(".js")]
+            self.assertEqual(len(app), 1, js)
+            with open(os.path.join(d, "www", "js", app[0]), encoding="utf-8") as f:
+                self.assertIn("CGRFARINA SERVIÇOS", f.read(300))
+            with open(os.path.join(d, "www", "index.html"), encoding="utf-8") as f:
+                self.assertIn(f'src="js/{app[0]}"', f.read())
+            for raiz, _, arqs in os.walk(os.path.join(d, "www")):
+                self.assertFalse([a for a in arqs if a.endswith(".map")], raiz)
+            self.assertIn("LICENSE", www)
+
+    def test_grade_publicada_tem_marca(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = self.rodar(d)
+            self.assertTrue(g["marca"].startswith("sntz-7f3a9c2e-cgrf:"))
+            self.assertIn("CGRFARINA", g["licenca"])
 
     @unittest.skipUnless(os.path.exists("/usr/local/bin/node"), "requer /usr/local/bin/node (como no servidor)")
     def test_gera_paginas_de_compartilhar_e_metas_absolutas_da_home(self):

@@ -65,8 +65,16 @@ for suf in "${GRADES[@]}"; do
   if [[ $r -ne 0 ]]; then echo "monitor (grade$suf) terminou com código $r; publicando a última grade boa" >&2; rc=$r; fi
 done
 
-# O que não é site fica em deploy/rsync-excluir.txt (lista única, testada em scripts/test_publicar.py).
-rsync -a --delete --exclude-from "$REPO/deploy/rsync-excluir.txt" "$REPO/" "$DESTINO/"
+# Build de produção (scripts/build.mjs → $REPO/dist: JS/CSS minificados, com hash e licença; ver docs/protecao.md).
+# Publica-se só o dist/. Se o build falhar (ex.: faltou `npm ci` no servidor), a casca publicada fica como está
+# e a grade continua sendo atualizada abaixo.
+NODE="${SINTONIZA_NODE:-/usr/local/bin/node}"
+if "$NODE" "$REPO/scripts/build.mjs" --saida "$REPO/dist"; then
+  # O que não vai para o destino fica em deploy/rsync-excluir.txt (lista única, testada em scripts/test_publicar.py).
+  rsync -a --delete --exclude-from "$REPO/deploy/rsync-excluir.txt" "$REPO/dist/" "$DESTINO/"
+else
+  echo "aviso: build de produção falhou; casca publicada mantida (rode npm ci em $REPO)" >&2
+fi
 # sw.js com versão/casca carimbadas: muda só quando a casca (HTML/JS/CSS/fontes/imagens) muda.
 # O rsync acima não toca em sw.js (evita servir o modelo sem carimbo); escrevemos só no destino, nunca no repositório.
 python3 "$REPO/scripts/carimbar_sw.py" --destino "$DESTINO" --repo "$REPO"
@@ -76,14 +84,18 @@ for suf in "${GRADES[@]}"; do
     cp "$ESTADO/$f" "$DESTINO/data/.$f.tmp" && mv -f "$DESTINO/data/.$f.tmp" "$DESTINO/data/$f"
   done
 done
+# Marca d'água nas grades publicadas (licença + id; scripts/detectar-copia.md). Falha não derruba a publicação.
+for g in "$DESTINO"/data/grade*.json; do
+  [[ -s "$g" ]] && { python3 "$REPO/scripts/marcar_grade.py" "$g" "$g" || echo "aviso: $g sem marca" >&2; }
+done
 # Páginas de compartilhar /c/<id>/ (PT) e /es/c/<id>/ + /es/ (ES): prévia Open Graph do WhatsApp; metas absolutas da home.
 # Falha não derruba a publicação. Node por caminho absoluto: a unit do systemd não define PATH.
 # URL pública: SINTONIZA_URL_PUBLICA (.env.local) ou o padrão.
 BASE_PUBLICA="${SINTONIZA_URL_PUBLICA:-https://sintoniza.38.49.216.109.sslip.io}"
-/usr/local/bin/node "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
+"$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
   --base "$BASE_PUBLICA" || echo "aviso: páginas de compartilhar não geradas" >&2
 if [[ -s "$ESTADO/grade-es.json" ]]; then
-  /usr/local/bin/node "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
+  "$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
     --base "$BASE_PUBLICA" --idioma es || echo "aviso: páginas de compartilhar ES não geradas" >&2
 fi
 chown -R "$DONO" "$DESTINO"

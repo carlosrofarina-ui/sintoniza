@@ -34,6 +34,50 @@ jobs:
         if: always()
         with: { name: screenshots, path: shots, if-no-files-found: ignore }
 
+  # Build de produção (scripts/build.mjs → dist/): os testes de navegador rodam contra o que é publicado.
+  dist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BASE: http://127.0.0.1:8090/
+      SHOTS: ${{ github.workspace }}/shots-dist
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Build de produção
+        run: |
+          npm run build
+          echo "tamanhos (bytes; fonte → dist, gzip):"
+          for d in js css; do
+            printf '%s: %s → %s (gzip %s → %s)\n' $d \
+              "$(find $d -name '*.js' -o -name '*.css' | xargs cat | wc -c)" "$(find dist/$d -type f | xargs cat | wc -c)" \
+              "$(find $d -name '*.js' -o -name '*.css' | xargs cat | gzip -9 | wc -c)" "$(find dist/$d -type f | xargs cat | gzip -9 | wc -c)"
+          done
+          ! find dist -name '*.map' | grep .
+          # como no deploy: páginas /c/<id>/ geradas no destino (usam o CSS com hash do build.json)
+          node scripts/gerar-compartilhar.mjs --destino dist --base https://sintoniza.38.49.216.109.sslip.io --grade data/grade.json
+      - name: Navegadores do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Servidor estático (dist/)
+        run: python3 -m http.server 8090 --bind 127.0.0.1 -d dist >/dev/null 2>&1 &
+      - name: Anúncios
+        run: node tests/ui-anuncios.mjs
+      - name: verificar-ui (axe + CSP + player-limpo)
+        run: node scripts/verificar-ui.mjs
+      - name: Player limpo
+        run: node scripts/player-limpo.mjs
+      - name: Recursos, busca, app TV, compartilhar
+        run: |
+          timeout 300 node tests/ui-recursos.mjs
+          timeout 420 node tests/ui-busca.mjs
+          timeout 300 node tests/ui-app-tv.mjs
+          timeout 300 node tests/ui-compartilhar.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots-dist, path: shots-dist, if-no-files-found: ignore }
+
   # recurso:app-tv — em paralelo ao job "testes" (não alonga o tempo total)
   app-tv:
     runs-on: ubuntu-latest
