@@ -161,6 +161,15 @@ def fonte_publica(f):
     return out
 
 
+def dentro_da_duracao(eps, canal):
+    """duracaoMaxMin do canal (config de fontes): descarta vídeos longos demais (ex.: maratonas de 8 h)."""
+    limite = (canal or {}).get("duracaoMaxMin")
+    return [e for e in eps if e["duracao"] <= limite * 60] if limite else eps
+
+
+CONFIG_MONTAGEM = ("fontes", "paginas", "duracaoMaxMin")
+
+
 def pagina_do_criador(playlist, api, token=None, mod=None, canal=None):
     """Uma página de uploads: (episódios válidos e permitidos pela moderação, próximo token)."""
     params = {"part": "contentDetails", "playlistId": playlist, "maxResults": LOTE}
@@ -169,7 +178,7 @@ def pagina_do_criador(playlist, api, token=None, mod=None, canal=None):
     r = api.get("playlistItems", **params)
     ids = [x["contentDetails"]["videoId"] for x in r.get("items", [])]
     info = consultar_videos(ids, None, api=api)
-    novos = [e for e in (episodio_valido(info[v]) for v in ids if v in info) if e]
+    novos = dentro_da_duracao([e for e in (episodio_valido(info[v]) for v in ids if v in info) if e], canal)
     if mod:
         desc = {v: info[v].get("snippet", {}).get("description", "") for v in ids if v in info}
         novos = mod.filtrar(novos, canal or {}, desc)
@@ -252,7 +261,7 @@ def montar_canal(c, uploads, alvo, api, mod=None, limite_cota=None):
     eps = cortar(ordenar_kids(listas, c.get("kids")), alvo)
     if not eps:
         return None, sem, "sem fontes resolvidas" if not fs else "sem vídeos válidos"
-    canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
+    canal = {k: v for k, v in c.items() if k not in CONFIG_MONTAGEM}
     canal["fontes"] = [fonte_publica(f) for f in fs]
     canal["episodios"] = eps
     if mod:

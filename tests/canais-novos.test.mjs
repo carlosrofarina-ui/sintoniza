@@ -14,13 +14,20 @@ const css = ler('css/app.css');
 
 test('canais novos presentes com números e categorias pedidos', () => {
   const por = Object.fromEntries(fontes.canais.map((c) => [c.numero, c]));
-  for (const [n, cat] of [[303, 'ciencia'], [304, 'ciencia'], [403, 'musica'], [700, 'games'], [800, 'esportes'], [900, 'viagem'], [950, 'bemestar']]) {
+  for (const [n, cat] of [[303, 'ciencia'], [304, 'ciencia'], [403, 'musica'], [700, 'games'], [800, 'esportes'], [900, 'viagem'], [950, 'bemestar'], [960, 'natureza']]) {
     assert.equal(por[n]?.categoria, cat, `canal ${n}`);
     assert.equal(por[n].kids, false);
   }
   assert.ok(por[102].fontes.some((f) => f.nome === 'LUCCAS TOON'));
   assert.ok(por[302].fontes.some((f) => f.nome === 'Minutos Psíquicos'));
   assert.equal(por[900].fontes.find((f) => f.nome === 'Luisito Comunica').idioma, 'es');
+  // 960 Natureza & Relaxar: só a playlist de sons da natureza do criador, sem maratonas
+  assert.deepEqual(por[960].fontes.map((f) => [f.channelId, f.playlistId]), [['UC4lp9Emg1ci8eo2eDkB-Tag', 'PLdhB2hC90YEtzqvf0Tg1yX9WqsRQpUzd4']]);
+  const nat = grade.canais.find((c) => c.id === 'natureza');
+  assert.ok(nat.episodios.every((e) => e.duracao <= 180 * 60), '960: nenhum vídeo > 3 h');
+  assert.ok(!nat.episodios.some((e) => /asmr|whisper|sussurr|christmas|natal|fireplace|lareira/i.test(e.titulo)), '960: sem fala/ASMR/Natal');
+  assert.equal(pt.categorias.natureza, 'Natureza & Relaxar');
+  assert.equal(es.categorias.natureza, 'Naturaleza y relax');
   assert.equal(new Set(fontes.canais.map((c) => c.numero)).size, fontes.canais.length, 'números únicos');
 });
 
@@ -45,7 +52,7 @@ test('grade e status cobrem todos os canais com ≥ 24 h (ou live) e modo kids s
   }
   const kids = filtrarCanaisKids(grade.canais);
   assert.ok(kids.length >= 3 && kids.every((c) => c.kids === true && c.categoria === 'kids'));
-  assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar'].includes(c.categoria)));
+  assert.ok(!kids.some((c) => ['games', 'esportes', 'viagem', 'bemestar', 'natureza'].includes(c.categoria)));
 });
 
 // Item 36: mais canais 24/7 curados (ver docs/curadoria-canais.md).

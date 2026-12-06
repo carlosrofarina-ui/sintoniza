@@ -30,6 +30,9 @@
   },
   {
    "id": "bemestar"
+  },
+  {
+   "id": "natureza"
   }
  ],
  "canais": [
@@ -858,6 +861,22 @@
     {
      "nome": "Chloe Ting",
      "channelId": "UCCgLoMYIyP0U56dEhEL1wXQ"
+    }
+   ]
+  },
+  {
+   "id": "natureza",
+   "numero": 960,
+   "nome": "Natureza & Relaxar",
+   "categoria": "natureza",
+   "idioma": "en",
+   "kids": false,
+   "duracaoMaxMin": 180,
+   "fontes": [
+    {
+     "nome": "Nature Relaxation Films · Signature Films with Nature Sounds",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "playlistId": "PLdhB2hC90YEtzqvf0Tg1yX9WqsRQpUzd4"
     }
    ]
   }

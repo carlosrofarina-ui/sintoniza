@@ -25,8 +25,21 @@ liberadas).
 | NoCopyrightSounds | UC_aEa8K-EOJ3D6gOs7HcyNg | https://www.youtube.com/@NoCopyrightSounds | música (livre de direitos) | 405 Música Livre | instrumental/en | acervo (2,2 mil) | 25/25 | selo oficial de música livre para criadores, 34 mi |
 | StreamBeats by Harris Heller | UCQ6hCusHlsIDXqoTbbTHSUQ | https://www.youtube.com/@streambeatsbyharrisheller | música (livre de direitos) | 405 | instrumental | acervo (mixes longos; último upload 2026-04) | 25/25 | canal oficial do projeto StreamBeats (música livre para streamers) |
 | Biscoito Fino | UC0MFq331Z7_CoSFimP84Mbw | https://www.youtube.com/@biscoitofino | música (MPB) | 406 Brasilidades (MPB) | pt | acervo enorme (9,5 mil) | 25/25 | canal oficial da gravadora de MPB (Chico Buarque, Maria Bethânia…), 1,3 mi |
+| Nature Relaxation Films · playlist "Signature Films with Nature Sounds" _(roadmap v3, grupo 3)_ | UC4lp9Emg1ci8eo2eDkB-Tag (playlist PLdhB2hC90YEtzqvf0Tg1yX9WqsRQpUzd4) | https://www.youtube.com/@NatureRelaxationFilms | natureza (nova) | 960 Natureza & Relaxar | sem fala (sons da natureza) | acervo (85 vídeos na playlist, ~149 h) | 25/25 nos uploads, 49/50 na playlist | filmes próprios do criador (David Huting, 1,07 mi, 677 vídeos, ativo); só a playlist de sons da natureza: sem música licenciada nem ASMR |
 
 **15 fontes novas** (Cafe Music BGM já era fonte; aqui vira também o canal live 404).
+
+## Natureza & Relaxar (960, categoria nova `natureza`)
+- Categoria nova com rótulo pt-BR "Natureza & Relaxar" / es "Naturaleza y relax", cor própria (`--cat-natureza`,
+  escuro `#7DD3FC`, claro `#0369A1`, AA sobre o fundo claro) e imagem OG. Entra no filtro do guia como as demais; no modo kids não aparece.
+- Fonte por `playlistId` (PR #56): só a playlist de sons da natureza, não os uploads (que têm música e cenas de Natal).
+- `duracaoMaxMin: 180` no canal (campo novo de montagem, não vai para a grade): a playlist tem maratonas de 7–12 h que
+  ocupariam o dia todo. Bloqueados em `data/moderacao.json`: `le2vhI3klew` (lareira de Natal) e `auzMNn6xMAI` (cena de
+  Natal com luzes), que não são natureza.
+- Resultado: 20 vídeos, 25,6 h, todos ≤ 2,5 h. Cota: `channels.forHandle` + `playlists.list` + `playlistItems` +
+  `videos` (sem `search`) e 4 montagens `--so-canais natureza`: **~21 unidades**.
+- Descartados: Relaxing White Noise (ruído branco/ventilador, não imagens da natureza); playlists do mesmo criador com
+  música ("Signature Films with Music", "Lounge & Upbeat").
 
 ## Descartados
 

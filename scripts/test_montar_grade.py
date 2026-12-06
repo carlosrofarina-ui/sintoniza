@@ -185,6 +185,16 @@ class TestMontagem(unittest.TestCase):
         grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
         self.assertEqual([e["videoId"] for e in grade["canais"][0]["episodios"]], ["p1", "q1"])
 
+    def test_duracao_max_do_canal_descarta_maratonas(self):
+        api = ApiFalsa([item("p1", canal="UCt", dur="PT1H"), item("p2", canal="UCt", dur="PT8H"),
+                        item("p3", canal="UCt", dur="PT2H")], {}, playlists={"PL": ["p1", "p2", "p3"]})
+        f = self.fontes(fontes=[{"nome": "T", "channelId": "UCt", "playlistId": "PL"}])
+        f["canais"][0]["duracaoMaxMin"] = 180
+        grade, _ = mg.montar(f, "k", http_get=api, hoje="2026-12-05")
+        c = grade["canais"][0]
+        self.assertEqual([e["videoId"] for e in c["episodios"]], ["p1", "p3"])
+        self.assertNotIn("duracaoMaxMin", c)  # é config de montagem, não vai para a grade
+
     def test_validar_grade(self):
         ok = {"versao": 1, "epoca": "2026-01-01T00:00:00Z", "categorias": [],
               "canais": [{"id": "a", "episodios": [{"videoId": "abcdefghijk", "duracao": 10}]}]}

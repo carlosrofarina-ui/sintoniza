@@ -409,6 +409,21 @@
    "motivo": "",
    "classificacao": "livre",
    "filtrados": {}
+  },
+  "natureza": {
+   "nome": "Natureza & Relaxar",
+   "numero": 960,
+   "categoria": "natureza",
+   "estado": "ok",
+   "horasDisponiveis": 25.6,
+   "videos": 20,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-06T03:11:36Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
   }
  },
  "moderacao": {
