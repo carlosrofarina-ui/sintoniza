@@ -29,7 +29,7 @@
 .kids-fim-lua { position: absolute; top: -.6rem; right: -1.4rem; width: 2rem; height: 2rem; fill: #F4D58A; opacity: .85; }
 .kids-fim-tempo .kids-fim-lua { display: none; }
 .kids-fim-pais, .kids-fim-opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: 100%; }
-.kids-tela .botao-leve { color: #EEF3FB; border-color: rgb(238 243 251 / .45); }
+.kids-tela .botao-leve { color: #EEF3FB; background: rgb(255 255 255 / .08); border-color: rgb(238 243 251 / .45); } /* céu é sempre escuro, também no tema claro */
 
 /* formulários dos pais (em linha, não-modais) */
 .perfis-adulto, .perfis-form { width: 100%; max-width: 24rem; text-align: start; display: flex; flex-direction: column; gap: .4rem; }
@@ -70,3 +70,8 @@
   :root:not(.modo-tv) .moldura > .kids-tela:not([hidden]) { display: grid; aspect-ratio: auto; height: 100%; min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .perfis-segurar::before { transition: none; } }
+
+/* Tela calma no lugar do vídeo: nada de CH±, "Ao vivo", cadeado, controles, guia nem painel — só a tela e "Área dos pais".
+   display:none também tira tudo do foco (teclado, D-pad e leitor de tela). */
+:root.kids-parado .faixa-tv, :root.kids-parado .barra-ctrl, :root.kids-parado .controles, :root.kids-parado #controles,
+:root.kids-parado #guia, :root.kids-parado #kids-painel, :root.kids-parado #player-area .info, :root.kids-parado #anuncio-player { display: none !important; }

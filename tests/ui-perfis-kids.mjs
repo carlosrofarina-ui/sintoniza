@@ -4,6 +4,7 @@
 // Capturas celular e TV: perfis, tempo esgotado, dormir, PIN.  Uso: BASE=… SHOTS=… node tests/ui-perfis-kids.mjs
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { sobreposicoes } from '../scripts/player-limpo.mjs';
 import { hashPin, chaveDia, canaisDoPerfil } from '../js/perfis.js';
 import { filtrarCanaisKids } from '../js/kids.js';
@@ -162,4 +163,7 @@ await auditar('quem vai assistir', CEL, { semente: { 'sintoniza:pin': PIN, 'sint
 
 await b.close();
 console.log(falhas ? `\n${falhas} falha(s)` : '\ntudo ok');
-process.exit(falhas ? 1 : 0);
+// Bloqueio sem PIN (tempo esgotado / dormir): roda no mesmo job do CI (job perfis-kids)
+console.log('\n== tests/ui-perfis-bloqueio.mjs ==');
+const bloqueio = spawnSync(process.execPath, [new URL('./ui-perfis-bloqueio.mjs', import.meta.url).pathname], { stdio: 'inherit', env: process.env });
+process.exit(falhas || bloqueio.status !== 0 ? 1 : 0);
