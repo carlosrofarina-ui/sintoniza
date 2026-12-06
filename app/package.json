@@ -1,0 +1,24 @@
+{
+  "name": "sintoniza-play-app",
+  "private": true,
+  "type": "module",
+  "description": "Casca Capacitor do Sintoniza Play (Android celular + TV). Ver docs/app-android.md.",
+  "scripts": {
+    "copiar": "node scripts/copiar-site.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "sync": "npm run copiar && npx cap sync android",
+    "android:debug": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "capacitorPlugins": {
+    "//": "Ponto de extensão W2: plugins Capacitor entram em dependencies e aqui (nome → para quê).",
+    "lista": []
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0"
+  }
+}
