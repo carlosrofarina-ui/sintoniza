@@ -168,7 +168,7 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600, mod=None):
                         break
                     ids.append(v)
                 info = mg.consultar_videos(ids, None, api=api) if ids else {}
-                eps_f = [e for e in (mg.episodio_valido(info[v]) for v in ids if v in info) if e]
+                eps_f = mg.dentro_da_duracao([e for e in (mg.episodio_valido(info[v]) for v in ids if v in info) if e], c)
                 if mod:
                     desc = {v: info[v].get("snippet", {}).get("description", "") for v in ids if v in info}
                     eps_f = mod.filtrar(eps_f, c, desc)
@@ -178,7 +178,7 @@ def atualizar(grade, fontes, api, hoje, alvo=24 * 3600, mod=None):
             if c.get("kids"):
                 todos.sort(key=lambda e: not e.get("madeForKids"))
             eps = mg.cortar(todos, alvo * 1.1) if novos else velho["episodios"]
-            canal = {k: v for k, v in c.items() if k not in ("fontes", "paginas")}
+            canal = {k: v for k, v in c.items() if k not in mg.CONFIG_MONTAGEM}
             canal["fontes"] = [mg.fonte_publica(f) for f in fs]
             canal["episodios"] = eps
         if canal:
