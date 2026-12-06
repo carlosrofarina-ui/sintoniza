@@ -41,3 +41,14 @@
   :root:not(.modo-tv) .guia-tempo, :root:not(.modo-tv) .guia-dias { flex-wrap: nowrap; flex: none; }
   :root:not(.modo-tv) .filtros .botao, :root:not(.modo-tv) .aba-dia, :root:not(.modo-tv) .guia-tempo .botao { white-space: nowrap; }
 }
+
+/* 7. Desempenho (docs/desempenho-2026-12.md): sem layout shift na carga do celular. A linha do título da barra
+      e a linha de categorias do guia são preenchidas por JS depois da grade; reservar a altura evita que o
+      guia "pule" (CLS medido 0,35 no /es). */
+@media (max-width: 699px) {
+  :root:not(.modo-tv) .barra-ctrl > .barra-ep { min-height: calc(.95rem * 1.2 + .8rem * 1.2 + .15rem); }
+  :root:not(.modo-tv) .filtros:empty { min-height: 56px; }
+  :root:not(.modo-tv) .faixa-tv { min-height: 81px; } /* altura final com CH−/CH+ (montados por JS) */
+}
+@media (max-width: 559px) { :root:not(.modo-tv):not(.kids) .guia-topo { min-height: 104px; align-content: flex-start; }
+  :root.kids:not(.modo-tv) .guia-topo { min-height: 160px; align-content: flex-start; } } /* busca + "Ocultar guia" chegam por JS */

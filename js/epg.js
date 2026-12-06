@@ -97,6 +97,7 @@ export class GuiaGrade {
   render(forcar = false) {
     if (!this.canais.length && !forcar) return;
     const d = this.diaAtual, px = this.pxPorMin, agora = this.agora();
+    this.pxRender = px; // tique() reusa: ler --px-min logo após trocar as linhas forçava um recálculo de estilo inteiro (TBT)
     this.grade.style.setProperty('--larg', `${((d.fimMs - d.inicioMs) / MIN) * px}px`);
     this.grade.style.setProperty('--linhas', String(this.canais.length));
     this.grade.setAttribute('aria-rowcount', String(this.canais.length));
@@ -118,15 +119,15 @@ export class GuiaGrade {
     // Linhas visíveis
     this.fimAtualMin = Infinity;
     const linhas = document.createDocumentFragment();
-    for (let i = l0; i < l1; i++) linhas.append(this.#linha(this.canais[i], i, de, ate, agora));
+    for (let i = l0; i < l1; i++) linhas.append(this.#linha(this.canais[i], i, de, ate, agora, px)); // px já lido: getComputedStyle por linha forçava recálculo de estilo (TBT)
     this.linhas.replaceChildren(linhas);
     if (!this.canais.length) this.linhas.append(el('p', 'guia-vazio', this.t('guia.semFavoritos')));
     this.#rovingTab(focoDentro);
     this.tique();
   }
 
-  #linha(c, i, de, ate, agora) {
-    const d = this.diaAtual, px = this.pxPorMin;
+  #linha(c, i, de, ate, agora, px = this.pxPorMin) {
+    const d = this.diaAtual;
     const row = el('div', 'linha' + (c.id === this.atualId ? ' atual' : ''));
     row.setAttribute('role', 'row'); row.setAttribute('aria-rowindex', String(i + 1));
     row.style.setProperty('--y', String(i));
@@ -188,7 +189,7 @@ export class GuiaGrade {
     if (agora >= this.fimAtualMin) { this.render(); return; }
     const hoje = agora >= d.inicioMs && agora < d.fimMs;
     this.agulha.hidden = !hoje;
-    if (hoje) this.agulha.style.setProperty('--x', `${((agora - d.inicioMs) / MIN) * this.pxPorMin}px`);
+    if (hoje) this.agulha.style.setProperty('--x', `${((agora - d.inicioMs) / MIN) * (this.pxRender ?? this.pxPorMin)}px`);
     for (const c of this.linhas.querySelectorAll('.bloco.atual')) {
       c.style.setProperty('--p', String(progresso({ inicio: +c.dataset.col, fim: +c.dataset.fim }, agora)));
     }
