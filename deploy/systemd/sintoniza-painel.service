@@ -1,0 +1,32 @@
+[Unit]
+Description=Sintoniza Play: coletor de audiência (127.0.0.1:8791) e painel admin (127.0.0.1:8792)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/sintoniza/scripts
+ExecStart=/usr/bin/python3 -m painel.servico
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=SINTONIZA_AUDIENCIA_DB=/var/lib/sintoniza/audiencia.db
+Environment=SINTONIZA_GRADE=/var/www/sintoniza/data/grade.json
+Environment=SINTONIZA_ADMIN=/var/lib/sintoniza/painel-admin.json
+Environment=COLETOR_ENDERECO=127.0.0.1:8791
+Environment=PAINEL_ENDERECO=127.0.0.1:8792
+StateDirectory=sintoniza
+Restart=on-failure
+RestartSec=5
+# Endurecimento: só escreve em /var/lib/sintoniza; lê o código e a grade.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sintoniza
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

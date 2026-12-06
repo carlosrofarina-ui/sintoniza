@@ -19,6 +19,7 @@ import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { vigiarAtualizacao } from './atualizacao.js';
 import { montarNativo } from './nativo/index.js';
 import { escolherCanalInicial, lerUltimo, gravarUltimo } from './continuar.js'; // nativo: app Android (no-op no navegador)
+import { criarAudiencia } from './audiencia.js'; // audiência anônima (painel); respeita DNT/GPC
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -32,7 +33,7 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
-let nativo, player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
+let audiencia, nativo, player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -56,6 +57,7 @@ function canalPorId(id) { return estado.canais.find((c) => c.id === id) ?? estad
 function sintonizar(id) {
   const c = canalPorId(id);
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
+  if (estado.atual?.id !== c.id) audiencia?.sintonia(c.id);
   estado.atual = c;
   gravarUltimo(localStorage, c.id); // continuar de onde parou
   chFaixa?.atualizar(estado.canais, c); // recurso:ch-faixa
@@ -123,6 +125,7 @@ function semSinal(c) {
 
 /** Erro do IFrame: live cai para a programação gravada; vídeo ruim pula já para o próximo item. */
 function aoErroPlayer(codigo) {
+  audiencia?.erro(codigo);
   const c = estado.atual, p = estado.ponto;
   if (!c || !p) return;
   if (p.live) { c.live.falhou = true; sintonizar(c.id); avisoPlayer(t('player.liveCaiu')); guia?.render(true); return; }
@@ -346,10 +349,13 @@ async function iniciar() {
   [dic, reserva] = await Promise.all([carregarDicionario(idioma), idioma === 'pt-BR' ? {} : carregarDicionario('pt-BR')]);
   traduzirPagina();
   const config = await carregarConfig();
+  const app = Boolean(globalThis.Capacitor?.isNativePlatform?.());
+  audiencia = criarAudiencia({ endpoint: config.audiencia, idioma, nativo: app, canalAtual: () => estado.atual?.id,
+    plataforma: () => (app ? (raiz.classList.contains('modo-tv') ? 'tv' : 'app') : 'site') });
   player = new Player($('player'), {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
     aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
-    aoEstado: (s) => { trava?.aoEstado(s); nativo?.aoEstado(s); }, // recurso:trava-kids; nativo:tela-acesa
+    aoEstado: (s) => { trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s); }, // recurso:trava-kids; nativo:tela-acesa; audiência
   });
   ligarControles();
   try { estado.grade = await carregarGrade(config.grade, { reserva: config.gradeReserva }); }

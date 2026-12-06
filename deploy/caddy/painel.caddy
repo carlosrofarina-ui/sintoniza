@@ -1,0 +1,32 @@
+# Trechos do Caddyfile para o painel do Sintoniza. NÃO é carregado sozinho: copie à mão
+# (ver docs/painel.md). Portas: coletor 127.0.0.1:8791, painel 127.0.0.1:8792.
+
+# (1) DENTRO do bloco existente `sintoniza.38.49.216.109.sslip.io { ... }`, antes de `file_server`:
+	@evento path /api/evento
+	log_skip @evento
+	request_body @evento {
+		max_size 1KB
+	}
+	reverse_proxy @evento 127.0.0.1:8791 {
+		header_up -Cookie
+		header_up -User-Agent
+		header_up -Referer
+	}
+
+# (2) Bloco NOVO, só na Tailscale (escolha UM).
+# 2a (recomendado) nome MagicDNS com certificado válido da Tailscale.
+#     Requer TS_PERMIT_CERT_UID=caddy em /etc/default/tailscaled + systemctl restart tailscaled.
+carlos.tail2be5ab.ts.net:8443 {
+	bind 100.112.38.104
+	log_skip
+	reverse_proxy 127.0.0.1:8792
+}
+
+# 2b (alternativa sem mexer no tailscaled) IP da tailnet com certificado interno do Caddy
+#     (o navegador avisa até você confiar na raiz local do Caddy).
+# https://100.112.38.104:8443 {
+# 	bind 100.112.38.104
+# 	tls internal
+# 	log_skip
+# 	reverse_proxy 127.0.0.1:8792
+# }

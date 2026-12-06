@@ -67,7 +67,7 @@ test('CMP: desligada enquanto ads.enabled=false; URL usa o pub id', () => {
   assert.equal(urlCmp('ca-pub-123'), 'https://fundingchoicesmessages.google.com/i/pub-123?ers=1');
   const cfg = JSON.parse(fs.readFileSync(new URL('../config.json', import.meta.url), 'utf8'));
   assert.equal(cfg.ads.enabled, false); assert.equal(cfg.consentimento.cmp, false);
-  assert.equal(cfg.contato.email, 'CONTATO_EMAIL');
+  assert.equal(cfg.contato.email, 'fbaixar@gmail.com'); // contato informado pelo dono (CGRFARINA SERVIÇOS)
 });
 
 const ler = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
