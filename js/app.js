@@ -15,6 +15,7 @@ import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
 import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
 import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:compartilhar
+import { montarBusca } from './recursos/busca.js'; // recurso:busca
 import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { vigiarAtualizacao } from './atualizacao.js';
 import { montarNativo } from './nativo/index.js';
@@ -245,7 +246,8 @@ function mostrarDetalhe(d) {
   const fechar = document.createElement('button');
   fechar.type = 'button'; fechar.className = 'botao botao-leve botao-icone detalhe-fechar';
   fechar.setAttribute('aria-label', t('guia.fecharDetalhe')); fechar.textContent = '×';
-  fechar.addEventListener('click', () => box.replaceChildren());
+  box.dataset.voltarPara = d.voltarPara ?? ''; // recurso:busca — fechar devolve o foco a quem abriu
+  fechar.addEventListener('click', () => { box.replaceChildren(); if (d.voltarPara) $(d.voltarPara)?.focus(); });
   box.append(mk('p', 'detalhe-canal', d.canal), mk('p', 'detalhe-quando', d.quando), mk('p', 'detalhe-titulo', d.titulo),
     mk('p', 'detalhe-criador', d.criador), mk('p', 'detalhe-nota', t(d.futuro ? 'guia.detalheFuturo' : 'guia.detalhePassado')), fechar);
   recursos?.aoDetalhe(d, box); // recurso:foco-lembretes
@@ -367,6 +369,8 @@ async function iniciar() {
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
   montarCompartilhar({ t, aviso, config, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
+  montarBusca({ t, idioma, obterCanais: () => estado.canais, epocaMs: () => estado.epocaMs, fimJanela: () => guia.dias.at(-1).fimMs, // recurso:busca
+    sintonizar, mostrarDetalhe, aviso });
   desenharDial(); desenharFiltros(); desenharGuia();
   // continuar de onde parou: deep link > ?tv=1 > último canal (kids só canal kids) > padrão
   const inicial = escolherCanalInicial({ params, canais: estado.canais, ultimo: lerUltimo(), modoKids });

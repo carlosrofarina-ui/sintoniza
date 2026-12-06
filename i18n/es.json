@@ -252,5 +252,25 @@
     "ligado": "Avisos de favoritos activados",
     "desligado": "Avisos de favoritos desactivados",
     "semPermissao": "Sin permiso de notificaciones: actívalo en los ajustes de Android para recibir los avisos."
+  },
+  "busca": {
+    "rotulo": "Buscar canales y programas",
+    "placeholder": "Buscar canal, programa o creador",
+    "abrir": "Buscar",
+    "fechar": "Cerrar búsqueda",
+    "resultados": "Resultados de la búsqueda",
+    "dica": "Escribe para buscar. Las flechas arriba y abajo recorren los resultados; Enter elige.",
+    "canais": "Canales",
+    "programas": "Programas",
+    "nada": "No se encontró nada para “{q}”",
+    "contagem": "{canais} canales y {programas} programas encontrados",
+    "hoje": "hoy {hora}",
+    "canal": "Canal {numero} {nome}",
+    "sintonizando": "Sintonizando el canal {canal}",
+    "selo": {
+      "aovivo": "EN VIVO",
+      "agora": "AHORA",
+      "depois": "MÁS TARDE"
+    }
   }
 }

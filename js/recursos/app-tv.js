@@ -144,6 +144,8 @@ export function montarAppTV({ passo, t, zappingAtivo = false, entrarNoGuia, doc 
     const alvo = e.target;
     if (VOLTAR.has(e.key)) {
       if (e.key === 'Backspace' && emCampo(alvo)) return;
+      // busca: Esc primeiro fecha a lista / limpa / recolhe o campo (o combobox trata); só depois volta ao player
+      if (e.key === 'Escape' && alvo?.matches?.('input[type="search"]') && (alvo.value || alvo.closest('.busca.aberta'))) return;
       if (doc.querySelector('dialog[open]')) return; // o <dialog> fecha sozinho com Esc
       if (doc.body.classList.contains('em-cinema')) { // modo cinema: Voltar sai dele (Esc já é tratado pelo cinema)
         if (e.key !== 'Escape') { e.preventDefault(); doc.getElementById('cinema')?.click(); }
@@ -162,7 +164,8 @@ export function montarAppTV({ passo, t, zappingAtivo = false, entrarNoGuia, doc 
       const detalhe = doc.getElementById('guia-detalhe');
       if (detalhe?.childElementCount && (detalhe.contains(alvo) || alvo?.closest?.('.grade'))) {
         detalhe.replaceChildren();
-        const celula = doc.querySelector('.grade [tabindex="0"]'); // linha pode ter saído da virtualização
+        const origem = detalhe.dataset.voltarPara && doc.getElementById(detalhe.dataset.voltarPara); // ex.: aberto pela busca
+        const celula = origem || doc.querySelector('.grade [tabindex="0"]'); // linha pode ter saído da virtualização
         if (celula) celula.focus({ preventScroll: true, focusVisible: true }); else entrarNoGuia?.();
         return;
       }
@@ -185,6 +188,16 @@ export function montarAppTV({ passo, t, zappingAtivo = false, entrarNoGuia, doc 
     e.preventDefault(); e.stopPropagation();
     moverFoco(dir, doc, { entrarNoGuia });
   }, true);
+
+  // Campo de busca (input type=search): ↑/↓ que o combobox não usou e ←/→ nas pontas do texto saem do campo.
+  doc.addEventListener('keydown', (e) => {
+    const dir = SETAS[e.key], alvo = e.target;
+    if (!dir || e.defaultPrevented || !alvo?.matches?.('input[type="search"]')) return;
+    if (dir === 'esquerda' && alvo.selectionStart !== 0) return;
+    if (dir === 'direita' && alvo.selectionEnd !== alvo.value.length) return;
+    e.preventDefault();
+    moverFoco(dir, doc, { entrarNoGuia });
+  });
 
   // Começa no player, como uma TV ligada.
   if (!doc.activeElement || doc.activeElement === doc.body) moldura.focus({ preventScroll: true, focusVisible: true });
