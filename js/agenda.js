@@ -12,7 +12,7 @@ const DIA_S = 86_400;
 const BLOCO_LIVE_MS = 3 * 3600_000;
 
 /** Códigos de erro do IFrame que fazem pular o item (inexistente, HTML5, removido, não incorporável). */
-export const ERROS_PULAR = new Set([2, 5, 100, 101, 150]);
+export const ERROS_PULAR = new Set([2, 5, 100, 101, 150, 153]); // 153: sem referência de origem (embed recusado)
 
 /** O canal está tocando a live 24h? (no ar segundo o monitor e sem falha neste navegador) */
 export const emLive = (canal) => Boolean(canal?.live?.noAr && canal.live.videoId && !canal.live.falhou);

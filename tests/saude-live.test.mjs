@@ -45,7 +45,7 @@ test('pularFalhas vai ao próximo item válido desde o início; null se o canal 
   assert.equal(q.proximo.videoId, 'c');
   assert.equal(pularFalhas(c, p, new Set(), agora), p);
   assert.equal(pularFalhas(c, p, new Set(['a', 'b', 'c']), agora), null);
-  assert.deepEqual([...ERROS_PULAR].sort((x, y) => x - y), [2, 5, 100, 101, 150]);
+  assert.deepEqual([...ERROS_PULAR].sort((x, y) => x - y), [2, 5, 100, 101, 150, 153]);
 });
 
 test('modo kids: só a faixa infantil 1xx (kids: true)', () => {
@@ -61,5 +61,5 @@ test('saúde: linhas ordenadas por número e resumo por estado', () => {
     a: { numero: 100, nome: 'A', estado: 'ok', horasDisponiveis: 24.1, live: 'no_ar', ultimaChecagem: '2026-12-05T10:00:00Z' },
   } };
   assert.deepEqual(linhasSaude(st).map((l) => l.id), ['a', 'z']);
-  assert.deepEqual(resumoSaude(st), { ok: 1, degradado: 0, fora: 1 });
+  assert.deepEqual(resumoSaude(st), { ok: 1, instavel: 0, fora: 1 });
 });

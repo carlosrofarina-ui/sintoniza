@@ -73,3 +73,11 @@ test('sem sendBeacon ou sem endpoint: no-op silencioso', () => {
   criar(amb2, { endpoint: '' }).sintonia('musica');
   assert.equal(amb2.enviados.length, 0);
 });
+
+test('erro do player: 153 e 900 (travou) entram; video só com formato do YouTube', async () => {
+  const amb = ambiente();
+  const a = criarAudiencia({ endpoint: 'api/evento', idioma: 'pt-BR', plataforma: () => 'site', canalAtual: () => 'musica', ...amb });
+  a.erro(153, 'abcdefghijk'); a.erro(900); a.erro(150, '<script>'); a.erro(150, 'x'.repeat(30));
+  const evs = await Promise.all(amb.enviados.map(corpo));
+  assert.deepEqual(evs.map((e) => [e.codigo, e.video]), [[153, 'abcdefghijk'], [900, undefined], [150, undefined], [150, undefined]]);
+});

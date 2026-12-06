@@ -5,6 +5,7 @@ Privacidade: nada bruto é gravado. Cada evento vira +1 num contador
 cookie ou id de cliente. O IP só é usado, em memória, pelo limite de taxa, e some em poucos minutos.
 """
 import json
+import re
 import sqlite3
 import threading
 import time
@@ -14,8 +15,10 @@ TIPOS = {"sintonia", "tempo_assistido", "erro_player", "offline", "app_aberto"}
 SEM_CANAL = {"offline", "app_aberto"}  # canal opcional
 PLATAFORMAS = {"site", "app", "tv"}
 IDIOMAS = {"pt-BR", "es"}
-CODIGOS = {2, 5, 100, 101, 150}
-CAMPOS = {"tipo", "canal", "plataforma", "idioma", "codigo"}
+CODIGOS = {2, 5, 100, 101, 150, 153, 900}  # 900 = travou sem tocar (código nosso, não do YouTube)
+CAMPOS = {"tipo", "canal", "plataforma", "idioma", "codigo", "video"}
+VIDEO_RE = re.compile(r"[A-Za-z0-9_-]{11}")
+RETENCAO_VIDEO_DIAS = 30  # erros por vídeo só servem à moderação recente
 MAX_CORPO = 512
 RETENCAO_DIAS = 396  # 13 meses
 MINUTOS_POR_BLOCO = 1  # cada tempo_assistido = 1 minuto assistido
@@ -25,8 +28,9 @@ class EventoInvalido(ValueError):
     pass
 
 
-def validar(corpo, canais):
-    """Devolve o evento normalizado ou levanta EventoInvalido. `canais`: ids conhecidos."""
+def validar(corpo, canais, videos=None):
+    """Devolve o evento normalizado ou levanta EventoInvalido. `canais`: ids conhecidos.
+    `videos`: {canal: set(videoIds)} da grade publicada; `video` só é aceito em erro_player e se for do canal."""
     if not corpo or len(corpo) > MAX_CORPO:
         raise EventoInvalido("tamanho")
     try:
@@ -55,8 +59,16 @@ def validar(corpo, canais):
             raise EventoInvalido("codigo")
     elif codigo is not None:
         raise EventoInvalido("codigo fora de erro_player")
-    return {"tipo": tipo, "canal": canal, "plataforma": e["plataforma"], "idioma": e["idioma"],
-            "codigo": codigo or 0}
+    video = e.get("video")
+    if video is not None:
+        if (tipo != "erro_player" or type(video) is not str or not VIDEO_RE.fullmatch(video)
+                or videos is None or video not in videos.get(canal, ())):
+            raise EventoInvalido("video")
+    ev = {"tipo": tipo, "canal": canal, "plataforma": e["plataforma"], "idioma": e["idioma"],
+          "codigo": codigo or 0}
+    if video:
+        ev["video"] = video
+    return ev
 
 
 def _hora(ts):
@@ -76,6 +88,9 @@ class Banco:
             hora text not null, tipo text not null, canal text not null, plataforma text not null,
             idioma text not null, codigo integer not null, n integer not null,
             primary key (hora, tipo, canal, plataforma, idioma, codigo)) without rowid""")
+        self._db.execute("""create table if not exists erros_video (
+            dia text not null, canal text not null, video text not null, codigo integer not null, n integer not null,
+            primary key (dia, canal, video, codigo)) without rowid""")
         self._ultima_limpeza = 0
 
     def fechar(self):
@@ -87,6 +102,9 @@ class Banco:
             self._db.execute("""insert into agregados values (?,?,?,?,?,?,1)
                 on conflict do update set n = n + 1""",
                              (_hora(agora), ev["tipo"], ev["canal"], ev["plataforma"], ev["idioma"], ev["codigo"]))
+            if ev.get("video"):
+                self._db.execute("""insert into erros_video values (?,?,?,?,1) on conflict do update set n = n + 1""",
+                                 (_dia(agora), ev["canal"], ev["video"], ev["codigo"]))
         if agora - self._ultima_limpeza > 3600:
             self.limpar(agora)
 
@@ -95,6 +113,7 @@ class Banco:
         self._ultima_limpeza = agora
         with self._trava:
             self._db.execute("delete from agregados where hora < ?", (_hora(agora - RETENCAO_DIAS * 86400),))
+            self._db.execute("delete from erros_video where dia < ?", (_dia(agora - RETENCAO_VIDEO_DIAS * 86400),))
 
     def _q(self, sql, args=()):
         with self._trava:
@@ -138,6 +157,18 @@ class Banco:
     def erros(self, dias=7, agora=None):
         return self._q("""select canal, codigo, sum(n) from agregados where hora >= ? and tipo = 'erro_player'
                           group by 1, 2 order by 3 desc, 1""", (self._desde(dias, agora),))
+
+    def erros_24h(self, agora=None):
+        """{canal: erros_player nas últimas 24 h (horas cheias)} — agregado público, sem dado pessoal."""
+        agora = time.time() if agora is None else agora
+        return dict(self._q("""select canal, sum(n) from agregados where hora > ? and tipo = 'erro_player'
+                               and canal != '' group by 1""", (_hora(agora - 86400),)))
+
+    def videos_com_erro(self, dias=7, minimo=3, agora=None):
+        """[(canal, video, erros)] com pelo menos `minimo` erros em `dias` dias — insumo para a moderação."""
+        agora = time.time() if agora is None else agora
+        return self._q("""select canal, video, sum(n) from erros_video where dia >= ? group by 1, 2
+                          having sum(n) >= ? order by 3 desc, 1, 2""", (_dia(agora - (dias - 1) * 86400), minimo))
 
     def contagem(self, tipo, dias=7, agora=None):
         r = self._q("select coalesce(sum(n),0) from agregados where hora >= ? and tipo = ?",

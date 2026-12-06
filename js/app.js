@@ -1,5 +1,6 @@
 import { eh14, seloIdade } from './classificacao.js';
 import { pontoAtual, pularFalhas, ERROS_PULAR } from './agenda.js';
+import { criarResiliencia, ERRO_TRAVOU } from './resiliencia.js';
 import { carregarGrade } from './cache.js';
 import { resumoWidget } from './nativo/widget.js';
 import { CONFIG_PADRAO } from './config.js';
@@ -37,6 +38,9 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 const estado = { grade: null, canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
+// pular sozinho: 3 pulos seguidos por canal → sem sinal; live reconecta 1x; travado 15 s sem tocar = falha
+const resil = criarResiliencia({ aoTravar: () => falhaPlayer(ERRO_TRAVOU) });
+let puloAutomatico = false;
 let audiencia, nativo, player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
@@ -65,6 +69,8 @@ function sintonizar(id) {
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
   if (estado.atual?.id !== c.id) audiencia?.sintonia(c.id);
   estado.atual = c;
+  if (!puloAutomatico) resil.zerar(c.id); // o espectador escolheu o canal: nova chance completa
+  resil.desarmar();
   gravarUltimo(localStorage, c.id); // continuar de onde parou
   chFaixa?.atualizar(estado.canais, c); // recurso:ch-faixa
   anuncios?.aplicar(c);
@@ -73,7 +79,7 @@ function sintonizar(id) {
   semSinal(p ? null : c);
   estado.ponto = p;
   if (!p) return;
-  player.tocar(p.episodio.videoId, p.startSeconds).catch(() => aviso(t('player.erroGrade')));
+  player.tocar(p.episodio.videoId, p.startSeconds).then(() => resil.armar(), () => aviso(t('player.erroGrade')));
   const url = new URL(location.href); url.searchParams.set('canal', c.id); history.replaceState(null, '', url);
   $('canal-numero').textContent = t('player.canal', { numero: c.numero });
   $('canal-nome').textContent = c.nome;
@@ -136,16 +142,28 @@ function semSinal(c) {
   aviso(`${t('zapping.semSinal')}. ${p.textContent}`);
 }
 
-/** Erro do IFrame: live cai para a programação gravada; vídeo ruim pula já para o próximo item. */
+/** Erro do IFrame: só os códigos de "não dá para exibir" contam como falha (os demais só vão para a medição). */
 function aoErroPlayer(codigo) {
-  audiencia?.erro(codigo);
+  if (ERROS_PULAR.has(codigo) || estado.ponto?.live) falhaPlayer(codigo);
+  else audiencia?.erro(codigo);
+}
+
+/** Vídeo indisponível ou travado: pula para o próximo item do canal (o relógio da TV segue), até o limite. */
+function falhaPlayer(codigo) {
+  resil.desarmar();
   const c = estado.atual, p = estado.ponto;
-  if (!c || !p) return;
-  if (p.live) { c.live.falhou = true; sintonizar(c.id); avisoPlayer(t('player.liveCaiu')); guia?.render(true); return; }
-  if (!ERROS_PULAR.has(codigo)) return;
-  falhas.add(p.episodio.videoId);
-  sintonizar(c.id);
-  if (estado.ponto?.pulado) avisoPlayer(t('player.erroVideo')); // sem sinal já tem seu próprio OSD
+  if (!c || !p || document.querySelector('.tela-video.sem-sinal-on')) return;
+  audiencia?.erro(codigo, p.episodio.videoId);
+  const acao = resil.falha(c.id, { live: !!p.live });
+  puloAutomatico = true;
+  try {
+    if (acao === 'reconectar') { sintonizar(c.id); avisoPlayer(t('player.liveReconectando')); return; }
+    if (acao === 'desistirLive') { c.live.falhou = true; sintonizar(c.id); if (estado.ponto) avisoPlayer(t('player.liveCaiu')); guia?.render(true); return; }
+    if (acao === 'semSinal') { estado.ponto = null; semSinal(c); return; }
+    falhas.add(p.episodio.videoId);
+    sintonizar(c.id);
+    if (estado.ponto?.pulado) avisoPlayer(t('player.pulando')); // sem sinal já tem seu próprio OSD
+  } finally { puloAutomatico = false; }
 }
 
 function atualizarFav() {
@@ -372,7 +390,11 @@ async function iniciar() {
   player = new Player($('player'), {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
     aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
-    aoEstado: (s) => { trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s); }, // recurso:trava-kids; nativo:tela-acesa; audiência
+    aoEstado: (s) => {
+      trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s);
+      if (!estado.ponto || document.querySelector('.tela-video.sem-sinal-on')) { resil.desarmar(); return; }
+      resil.aoEstado(s); if (s === 1) resil.tocando(estado.atual.id); // tocou de verdade: zera a sequência de pulos
+    }, // recurso:trava-kids; nativo:tela-acesa; audiência
   });
   ligarControles();
   try { estado.grade = await carregarGrade(gradeDoIdioma(config, idioma), { reserva: config.gradesReserva?.[idioma] ?? config.gradeReserva, chave: chaveCacheGrade(idioma) }); }

@@ -2,7 +2,8 @@
 // cada evento vira +1 num contador por hora/canal no nosso servidor (scripts/painel/coletor.py).
 // Respeita Do Not Track e Global Privacy Control: com eles ligados, nada é enviado.
 // Usa navigator.sendBeacon (não bloqueia a página); em text/plain para não precisar de CORS no app.
-const CODIGOS = new Set([2, 5, 100, 101, 150]);
+const CODIGOS = new Set([2, 5, 100, 101, 150, 153, 900]); // 900: travou sem tocar (js/resiliencia.js)
+const VIDEO = /^[A-Za-z0-9_-]{11}$/;
 const PLAYING = 1;
 
 export function semRastreio(nav = globalThis.navigator, win = globalThis) {
@@ -26,6 +27,7 @@ export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativ
     const canal = 'canal' in extra ? extra.canal : canalAtual?.();
     const ev = { tipo, ...(canal ? { canal } : {}), plataforma: plataforma?.() ?? 'site', idioma: lang };
     if (extra.codigo != null) ev.codigo = extra.codigo;
+    if (extra.video) ev.video = extra.video; // id público do YouTube (moderação); o coletor só aceita se for do canal
     try { nav.sendBeacon(endpoint, new Blob([JSON.stringify(ev)], { type: 'text/plain' })); } catch { /* medição nunca quebra o site */ }
   };
   let timer = null, caiu = false;
@@ -43,6 +45,7 @@ export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativ
       if (s === PLAYING) { if (timer == null) timer = relogio.setInterval(() => enviar('tempo_assistido'), 60_000); }
       else parar();
     },
-    erro: (codigo) => { if (CODIGOS.has(codigo)) enviar('erro_player', { codigo }); },
+    /** Erro do player (código do IFrame API ou 900 = travou); `video` opcional, só se tiver o formato do YouTube. */
+    erro: (codigo, video) => { if (CODIGOS.has(codigo)) enviar('erro_player', { codigo, ...(typeof video === 'string' && VIDEO.test(video) ? { video } : {}) }); },
   };
 }

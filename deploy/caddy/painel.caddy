@@ -14,6 +14,14 @@
 		header_up -User-Agent
 		header_up -Referer
 	}
+	# status público agregado (saude.html): só leitura, sem cookies/UA
+	@statuspub path /api/status-publico
+	log_skip @statuspub
+	reverse_proxy @statuspub 127.0.0.1:8791 {
+		header_up -Cookie
+		header_up -User-Agent
+		header_up -Referer
+	}
 
 # (2) Painel admin: EM USO é o `tailscale serve`, sem Caddy (aplicado em 2026-12-06):
 #       tailscale serve --bg --https=8443 http://127.0.0.1:8792
