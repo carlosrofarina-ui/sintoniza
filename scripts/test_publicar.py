@@ -118,5 +118,45 @@ class Publicar(unittest.TestCase):
             self.rodar(d)  # o --delete do rsync não apaga /es
             self.assertTrue(os.path.exists(os.path.join(www, "es", "c", es["canais"][0]["id"], "index.html")))
 
+    def test_modo_site_publica_sem_monitor_e_sem_api(self):
+        """deploy/publicar.sh site: 0 chamadas à YouTube Data API. Um python3 falso no PATH registra cada script
+        chamado; a chave vem preenchida e a rede para a API vai para um proxy morto, e mesmo assim publica."""
+        repo = json.load(open(os.path.join(RAIZ, "data", "grade.json"), encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "estado")); os.makedirs(os.path.join(d, "bin"))
+            log = os.path.join(d, "chamadas.log")
+            real = shutil.which("python3")
+            falso = os.path.join(d, "bin", "python3")
+            with open(falso, "w") as f:
+                f.write(f'#!/bin/sh\necho "$@" >> "{log}"\nexec "{real}" "$@"\n')
+            os.chmod(falso, 0o755)
+            status = os.path.join(d, "estado", "status.json")
+            with open(status, "w") as f:
+                f.write('{"marca": "intocado"}')
+            env = dict(os.environ, SINTONIZA_REPO=RAIZ, SINTONIZA_DESTINO=os.path.join(d, "www"),
+                       SINTONIZA_ESTADO=os.path.join(d, "estado"), SINTONIZA_ENV=os.path.join(d, "nada"),
+                       SINTONIZA_DONO=f"{os.getuid()}:{os.getgid()}", YOUTUBE_API_KEY="chave-que-nao-pode-ser-usada",
+                       HTTPS_PROXY="http://127.0.0.1:9", HTTP_PROXY="http://127.0.0.1:9",
+                       PATH=os.path.join(d, "bin") + os.pathsep + os.environ["PATH"])
+            r = subprocess.run(["bash", SCRIPT, "site"], env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("publicado em", r.stdout)
+            chamadas = open(log).read()
+            self.assertNotIn("monitorar.py", chamadas)
+            self.assertIn("carimbar_sw.py", chamadas)  # o PATH falso foi de fato usado
+            self.assertEqual(open(status).read(), '{"marca": "intocado"}')  # status não foi refeito pelo monitor
+            www = os.path.join(d, "www")
+            g = json.load(open(os.path.join(www, "data", "grade.json"), encoding="utf-8"))
+            self.assertEqual(len(g["canais"]), len(repo["canais"]))
+            self.assertTrue(os.path.isfile(os.path.join(www, "index.html")))
+            self.assertTrue(os.path.isdir(os.path.join(www, "c")))
+            self.assertTrue(os.path.isdir(os.path.join(www, "es", "c")))
+
+    def test_modo_invalido(self):
+        r = subprocess.run(["bash", SCRIPT, "nada"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("site", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

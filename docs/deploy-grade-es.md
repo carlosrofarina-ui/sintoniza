@@ -43,3 +43,20 @@ arquivos estáticos). App Android: o próximo APK já embute `data/grade-es.json
 `git revert` do merge + `systemctl start sintoniza-monitor.service`. Os arquivos `-es` que sobrarem em
 `/var/www/sintoniza` são inofensivos (nada aponta para eles); para limpar: `rm -r /var/www/sintoniza/es
 /var/www/sintoniza/data/{grade,status}-es.json /var/lib/sintoniza/{grade-es.json,status-es.json,.entradas-es.sha256}`.
+
+## Publicar só o site depois de um merge (0 unidades da API)
+
+`deploy/publicar.sh site` refaz o build do `dist/`, publica, carimba o `sw.js` e gera as páginas `/c/` e `/es/c/`
+a partir da última grade boa do ESTADO, com o mesmo lock e as mesmas guardas. **Não** roda `monitorar.py` nem
+fala com a YouTube Data API. Se o merge mudou fontes ou moderação, a grade do repositório é adotada (só cópia
+de arquivo, sem rede), como nos outros modos. Use este modo depois de cada merge; o monitor fica nos timers.
+
+Instalar a unit (uma vez, como root no servidor):
+
+    cp /root/sintoniza/deploy/systemd/sintoniza-publicar-site.service /etc/systemd/system/
+    systemctl daemon-reload
+
+Depois de cada merge:
+
+    git -C /root/sintoniza pull --ff-only && systemctl start sintoniza-publicar-site.service
+    journalctl -u sintoniza-publicar-site.service -n 20 --no-pager

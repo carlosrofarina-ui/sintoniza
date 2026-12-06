@@ -1,0 +1,13 @@
+[Unit]
+Description=Sintoniza Play: refaz o build e publica o site (sem monitor, 0 unidades da API)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/sintoniza
+ExecStart=/root/sintoniza/deploy/publicar.sh site
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=sintoniza
+TimeoutStartSec=15min
+Nice=10
