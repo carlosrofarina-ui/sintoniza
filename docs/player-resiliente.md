@@ -16,19 +16,37 @@
 - Códigos aceitos: + 153 e 900.
 - `video` é opcional, **só em erro_player**, com o formato `[A-Za-z0-9_-]{11}`, e **precisa ser do canal** na grade publicada
   (`Canais.videos()`). Fora disso, o evento recebe 400.
-- Tabela nova `erros_video(dia, canal, video, codigo, n)`, com retenção de 30 dias. Não guarda IP, UA nem id.
+- Tabela `erros_video_hora(hora, canal, video, codigo, n)`, com retenção de 30 dias (a antiga `erros_video`, por dia, só expira). Não guarda IP, UA nem id.
 - `GET /api/status-publico` → `{geradoEm, janelaHoras: 24, erros24h: {canal: n}}`. É público e agregado por canal (nada por vídeo
   ou pessoa) e responde com `Cache-Control: max-age=300`.
 
-## Proposta para o monitor/moderar.py (não implementada aqui)
-1. No início da execução do `sintoniza-monitor`, ler `Banco.videos_com_erro(dias=7, minimo=N)` direto do SQLite do coletor
-   (`SINTONIZA_AUDIENCIA_DB`, só leitura: `file:...?mode=ro`).
-2. Para cada (canal, video) com **N ≥ 5 erros 101/150/153/100 em 7 dias** (códigos "não incorporável/removido"; 900 e 5 só contam
-   com N ≥ 20, porque podem ser rede ruim), **confirmar na API do YouTube** (`videos.list status.embeddable/privacyStatus`,
-   1 unidade a cada 50 ids) antes de agir. Ninguém tira vídeo da grade só porque alguém mandou eventos.
-3. Se confirmado, o vídeo sai da grade na próxima montagem, pelo mesmo caminho dos "removidos" do monitor, e entra em `status.json`
-   como `videosRemovidos`, com o motivo `erros_player`. A curadoria do W2 continua dona do `moderacao.json`; aqui não se escreve nele.
-4. Não confirmado (o erro era do aparelho ou da rede): nada muda; o painel mostra o caso para revisão humana.
+## Moderação automática por erros (implementada: scripts/moderacao_erros.py + monitorar.py)
+- A cada execução do monitor (`publicar.sh monitor|atualizar`, PT e ES), o `monitorar.py` lê **só para leitura**
+  (`sqlite ?mode=ro`) o `audiencia.db` ao lado da grade (`/var/lib/sintoniza`; ou `SINTONIZA_AUDIENCIA_DB` / `--erros-db`).
+  O `publicar.sh` não muda.
+- Regra: **≥ 5 erros 100/101/150 nas últimas 24 h, em ≥ 3 horas distintas** (tabela `erros_video_hora` do coletor).
+  Os códigos 2/5/153/900 não contam (aparelho ou rede).
+- **Trava contra erro sistêmico**: se um canal fosse perder mais de 30% dos vídeos (mínimo 3) de uma vez, nada sai. O monitor
+  registra um aviso no log, porque isso é o player/app ou tráfego de teste, não os vídeos.
+- O vídeo sai da grade na própria execução, com o motivo `errosPlayer` no status. A página de status mostra
+  "fora por erros do player".
+- Estado em **`/var/lib/sintoniza/moderacao-erros.json`**, não em `data/moderacao.json`. As decisões são automáticas e
+  temporárias, ficam fora do git (o rsync/`adotar_grade` não as apagam) e não se misturam com a curadoria do dono.
+- Reversível:
+  - cada bloqueio vale 7 dias desde o último erro; depois o vídeo volta na atualização diária e é testado de novo;
+  - `python3 scripts/moderar.py erros` lista os bloqueios;
+  - `python3 scripts/moderar.py liberar-erros <id>` devolve o vídeo e impede novo bloqueio por 7 dias.
+
+## Pré-grade: região
+- `montar_grade.episodio_valido` também recusa vídeos com `contentDetails.regionRestriction` que bloqueie os países-alvo:
+  **BR** na grade PT, **CO/AR/MX** na grade ES (escolhidos pelo arquivo de fontes, `fontes-es.json`).
+- O monitor retira da grade os vídeos que passarem a ter essa restrição, com o motivo "bloqueado na região".
+  `embeddable=false` e vídeos privados já eram filtrados antes.
+
+## Tráfego de teste
+- `js/audiencia.js` não envia nada em navegador automatizado (`navigator.webdriver`: Playwright e o job "Controle") nem em
+  emulador Android (`sdk_gphone…`/`Android SDK built for…` no user agent: o smoke nativo do CI).
+- Os testes de UI que conferem eventos interceptam o `/api/evento` e simulam um navegador comum.
 
 ## Passos de deploy (manual, fora do repositório vivo)
 1. Atualizar o código do painel e **reiniciar o coletor antes de publicar o site**:

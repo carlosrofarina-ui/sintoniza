@@ -26,6 +26,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import montar_grade as mg  # noqa: E402
 import moderacao  # noqa: E402
+import moderacao_erros  # noqa: E402
 
 HORAS_MIN = 12           # abaixo disso o canal está "degradado"
 LIVE_ITENS = 10          # itens lidos da playlist de lives (1 unidade)
@@ -96,7 +97,8 @@ def checar_videos(ids, api):
         elif not mg.episodio_valido(it):
             st = it.get("status", {})
             mortos[v] = ("privado" if st.get("privacyStatus") != "public" else
-                         "não incorporável" if st.get("embeddable") is not True else "inválido")
+                         "não incorporável" if st.get("embeddable") is not True else
+                         "bloqueado na região" if mg.bloqueado_na_regiao(it, mg.PAISES_ALVO) else "inválido")
     return mortos
 
 
@@ -309,6 +311,28 @@ def ler_json(caminho, padrao=None):
         return padrao
 
 
+def moderar_por_erros(a, env, agora, grade=None):
+    """Atualiza o estado dos bloqueios automáticos (se houver banco do coletor) e devolve os vigentes. Nunca derruba o monitor."""
+    pasta = os.path.dirname(os.path.abspath(a.grade))
+    db = a.erros_db or env.get("SINTONIZA_AUDIENCIA_DB") or os.path.join(pasta, "audiencia.db")
+    arq = a.erros_estado or os.path.join(pasta, "moderacao-erros.json")
+    try:
+        estado = moderacao_erros.ler(arq)
+        if os.path.exists(db):
+            estado = moderacao_erros.atualizar(estado, moderacao_erros.candidatos(db, agora), agora)
+            moderacao_erros.gravar(arq, estado)
+        vig, sistemicos = moderacao_erros.conter_sistemico(moderacao_erros.bloqueados(estado, agora), grade)
+        for cid, n in sistemicos.items():
+            print(f"aviso: {n} vídeos do canal {cid} com erros do player — parece sistêmico (player/app/teste); "
+                  "nada removido automaticamente, revisar", file=sys.stderr)
+        for v, m in vig.items():
+            print(f"  moderação automática: {v} fora da grade ({m})")
+        return vig
+    except Exception as e:  # noqa: BLE001 — moderação automática é extra; o monitor segue sem ela
+        print(f"aviso: moderação por erros ignorada: {type(e).__name__}: {e}", file=sys.stderr)
+        return {}
+
+
 def main(argv=None, env=None, http_get=None, post=None, agora=None):
     env = os.environ if env is None else env
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -318,6 +342,10 @@ def main(argv=None, env=None, http_get=None, post=None, agora=None):
     p.add_argument("--completo", action="store_true", help="atualização diária: puxa uploads novos")
     p.add_argument("--reconstruir", action="store_true", help="com --completo: remonta tudo do zero")
     p.add_argument("--moderacao", default=moderacao.PADRAO)
+    p.add_argument("--erros-db", default=None,
+                   help="banco do coletor (só leitura); padrão: SINTONIZA_AUDIENCIA_DB ou audiencia.db ao lado da grade")
+    p.add_argument("--erros-estado", default=None,
+                   help="bloqueios automáticos por erros do player; padrão: moderacao-erros.json ao lado da grade")
     a = p.parse_args(argv)
     agora = agora or time.time()
     try:
@@ -332,7 +360,9 @@ def main(argv=None, env=None, http_get=None, post=None, agora=None):
     anterior = ler_json(a.status, {})
     fontes = ler_json(a.fontes)
     api = mg.Api(chave, http_get)
+    mg.PAISES_ALVO = mg.paises_das_fontes(a.fontes)  # grade ES: CO/AR/MX; PT: BR
     mod = moderacao.Moderador(moderacao.carregar(a.moderacao))
+    mod.bloqueados_erros = moderar_por_erros(a, env, agora, grade)
     try:
         if a.completo:
             hoje = datetime.date.fromtimestamp(agora).isoformat()

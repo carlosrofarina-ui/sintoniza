@@ -6,6 +6,13 @@ const CODIGOS = new Set([2, 5, 100, 101, 150, 153, 900]); // 900: travou sem toc
 const VIDEO = /^[A-Za-z0-9_-]{11}$/;
 const PLAYING = 1;
 
+// Emuladores Android (CI: smoke nativo) e navegadores automatizados (Playwright/Selenium) nunca medem:
+// eventos de teste no coletor de produção viraram "747 erros no 102 Cantigas" (item 41).
+const EMULADOR = /\bsdk_gphone|Android SDK built for|\bgeneric_x86|\bEmulator\b/i;
+export function ambienteDeTeste(nav = globalThis.navigator) {
+  return nav?.webdriver === true || EMULADOR.test(nav?.userAgent ?? '');
+}
+
 export function semRastreio(nav = globalThis.navigator, win = globalThis) {
   return nav?.doNotTrack === '1' || win?.doNotTrack === '1' || nav?.globalPrivacyControl === true;
 }
@@ -20,7 +27,7 @@ export function semRastreio(nav = globalThis.navigator, win = globalThis) {
  */
 export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativo = false,
   nav = globalThis.navigator, win = globalThis, relogio = globalThis } = {}) {
-  const ativo = Boolean(endpoint) && typeof nav?.sendBeacon === 'function' && !semRastreio(nav, win);
+  const ativo = Boolean(endpoint) && typeof nav?.sendBeacon === 'function' && !semRastreio(nav, win) && !ambienteDeTeste(nav);
   const lang = idioma === 'es' ? 'es' : 'pt-BR';
   const enviar = (tipo, extra = {}) => {
     if (!ativo) return;

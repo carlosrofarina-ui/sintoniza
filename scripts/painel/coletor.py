@@ -88,6 +88,11 @@ class Banco:
             hora text not null, tipo text not null, canal text not null, plataforma text not null,
             idioma text not null, codigo integer not null, n integer not null,
             primary key (hora, tipo, canal, plataforma, idioma, codigo)) without rowid""")
+        # por HORA (não por dia): a moderação automática exige erros em horas distintas (1 aparelho ruim não basta).
+        # A tabela antiga por dia (erros_video) fica só para leitura do histórico e some pela retenção.
+        self._db.execute("""create table if not exists erros_video_hora (
+            hora text not null, canal text not null, video text not null, codigo integer not null, n integer not null,
+            primary key (hora, canal, video, codigo)) without rowid""")
         self._db.execute("""create table if not exists erros_video (
             dia text not null, canal text not null, video text not null, codigo integer not null, n integer not null,
             primary key (dia, canal, video, codigo)) without rowid""")
@@ -103,8 +108,8 @@ class Banco:
                 on conflict do update set n = n + 1""",
                              (_hora(agora), ev["tipo"], ev["canal"], ev["plataforma"], ev["idioma"], ev["codigo"]))
             if ev.get("video"):
-                self._db.execute("""insert into erros_video values (?,?,?,?,1) on conflict do update set n = n + 1""",
-                                 (_dia(agora), ev["canal"], ev["video"], ev["codigo"]))
+                self._db.execute("""insert into erros_video_hora values (?,?,?,?,1) on conflict do update set n = n + 1""",
+                                 (_hora(agora), ev["canal"], ev["video"], ev["codigo"]))
         if agora - self._ultima_limpeza > 3600:
             self.limpar(agora)
 
@@ -114,6 +119,7 @@ class Banco:
         with self._trava:
             self._db.execute("delete from agregados where hora < ?", (_hora(agora - RETENCAO_DIAS * 86400),))
             self._db.execute("delete from erros_video where dia < ?", (_dia(agora - RETENCAO_VIDEO_DIAS * 86400),))
+            self._db.execute("delete from erros_video_hora where hora < ?", (_hora(agora - RETENCAO_VIDEO_DIAS * 86400),))
 
     def _q(self, sql, args=()):
         with self._trava:
@@ -167,7 +173,7 @@ class Banco:
     def videos_com_erro(self, dias=7, minimo=3, agora=None):
         """[(canal, video, erros)] com pelo menos `minimo` erros em `dias` dias — insumo para a moderação."""
         agora = time.time() if agora is None else agora
-        return self._q("""select canal, video, sum(n) from erros_video where dia >= ? group by 1, 2
+        return self._q("""select canal, video, sum(n) from erros_video_hora where hora >= ? group by 1, 2
                           having sum(n) >= ? order by 3 desc, 1, 2""", (_dia(agora - (dias - 1) * 86400), minimo))
 
     def contagem(self, tipo, dias=7, agora=None):

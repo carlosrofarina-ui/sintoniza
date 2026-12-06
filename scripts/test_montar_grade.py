@@ -182,3 +182,39 @@ class TestMontagem(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RegiaoBloqueada(unittest.TestCase):
+    def it(self, rr=None):
+        cd = {"duration": "PT10M", **({"regionRestriction": rr} if rr is not None else {})}
+        return {"id": "abcdefghijk", "status": {"privacyStatus": "public", "embeddable": True},
+                "snippet": {"liveBroadcastContent": "none", "title": "t"}, "contentDetails": cd}
+
+    def test_sem_restricao_passa(self):
+        self.assertTrue(mg.episodio_valido(self.it(), paises=("BR",)))
+        self.assertTrue(mg.episodio_valido(self.it({}), paises=("BR",)))
+
+    def test_bloqueado_no_brasil_sai_da_grade_pt(self):
+        self.assertIsNone(mg.episodio_valido(self.it({"blocked": ["BR", "PT"]}), paises=("BR",)))
+        self.assertTrue(mg.episodio_valido(self.it({"blocked": ["DE"]}), paises=("BR",)))
+
+    def test_lista_de_permitidos(self):
+        self.assertIsNone(mg.episodio_valido(self.it({"allowed": ["US", "CA"]}), paises=("BR",)))
+        self.assertTrue(mg.episodio_valido(self.it({"allowed": ["BR", "US"]}), paises=("BR",)))
+
+    def test_grade_es_exige_os_tres_paises_foco(self):
+        self.assertIsNone(mg.episodio_valido(self.it({"blocked": ["MX"]}), paises=mg.PAISES_ES))
+        self.assertIsNone(mg.episodio_valido(self.it({"allowed": ["CO", "AR"]}), paises=mg.PAISES_ES))
+        self.assertTrue(mg.episodio_valido(self.it({"allowed": ["CO", "AR", "MX", "CL"]}), paises=mg.PAISES_ES))
+
+    def test_paises_pelo_arquivo_de_fontes(self):
+        self.assertEqual(mg.paises_das_fontes("data/fontes.json"), ("BR",))
+        self.assertEqual(mg.paises_das_fontes("/root/sintoniza/data/fontes-es.json"), mg.PAISES_ES)
+
+    def test_padrao_do_modulo_e_usado_sem_argumento(self):
+        antes = mg.PAISES_ALVO
+        try:
+            mg.PAISES_ALVO = ("BR",)
+            self.assertIsNone(mg.episodio_valido(self.it({"blocked": ["BR"]})))
+        finally:
+            mg.PAISES_ALVO = antes

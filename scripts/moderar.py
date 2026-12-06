@@ -6,6 +6,11 @@ Uso:
   python3 scripts/moderar.py desbloquear <videoId|URL>
   python3 scripts/moderar.py listar
   python3 scripts/moderar.py classificar <fonte> livre|14
+  python3 scripts/moderar.py erros [--estado /var/lib/sintoniza/moderacao-erros.json]
+  python3 scripts/moderar.py liberar-erros <videoId|URL> [--estado ...]
+
+"erros"/"liberar-erros": bloqueios AUTOMÁTICOS por erros do player (scripts/moderacao_erros.py), num arquivo
+de estado fora do git. Liberar devolve o vídeo na próxima atualização diária e impede novo bloqueio por 7 dias.
 
 O bloqueio vale na próxima execução de scripts/monitorar.py (a cada 6 h) ou de montar_grade.py.
 """
@@ -16,6 +21,7 @@ import os
 import re
 import sys
 
+ESTADO_ERROS = "/var/lib/sintoniza/moderacao-erros.json"
 PADRAO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "moderacao.json")
 ID = re.compile(r"(?:v=|youtu\.be/|/shorts/|/embed/|/live/)?([\w-]{11})(?:[?&#].*)?$")
 
@@ -40,7 +46,32 @@ def gravar(caminho, cfg):
     os.replace(tmp, caminho)
 
 
-def main(argv=None, hoje=None, out=print):
+def _erros(a, out, agora=None):
+    import time
+    import moderacao_erros as me
+    agora = agora or time.time()
+    estado = me.ler(a.estado)
+    if a.cmd == "erros":
+        vig = me.bloqueados(estado, agora)
+        if not vig:
+            out("nenhum vídeo fora da grade por erros do player")
+        for v, motivo in vig.items():
+            b = estado["bloqueados"][v]
+            out(f"{v}  {b['canal']}  {motivo}  até {b['ate']}")
+        for v, l in (estado.get("liberados") or {}).items():
+            out(f"{v}  liberado à mão até {l['ate']}")
+        return 0
+    try:
+        vid = extrair_id(a.video)
+    except ValueError as e:
+        out(f"ERRO: {e}")
+        return 2
+    me.gravar(a.estado, me.liberar(estado, vid, agora))
+    out(f"liberado: {vid} volta na próxima atualização diária; sem novo bloqueio automático por {me.VALIDADE_DIAS} dias")
+    return 0
+
+
+def main(argv=None, hoje=None, out=print, agora=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--arquivo", default=PADRAO)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -52,7 +83,13 @@ def main(argv=None, hoje=None, out=print):
     c = sub.add_parser("classificar")
     c.add_argument("fonte")
     c.add_argument("nivel", choices=["livre", "14"])
+    sub.add_parser("erros").add_argument("--estado", default=ESTADO_ERROS)
+    le = sub.add_parser("liberar-erros")
+    le.add_argument("video")
+    le.add_argument("--estado", default=ESTADO_ERROS)
     a = p.parse_args(argv)
+    if a.cmd in ("erros", "liberar-erros"):
+        return _erros(a, out, agora)
     cfg = ler(a.arquivo)
     lista = cfg.setdefault("bloqueioVideos", [])
     try:

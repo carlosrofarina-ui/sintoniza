@@ -203,6 +203,46 @@ class Main(unittest.TestCase):
             self.assertEqual([p["canal"] for p in posts], ["morto"])
             self.assertEqual(len(json.load(open(gp))["canais"]), 1)
 
+    def test_moderacao_automatica_por_erros_do_player(self):
+        import time as _t
+        from painel.coletor import Banco
+        t = Monitorar()
+        t.setUp()
+        agora = _t.time()
+        with tempfile.TemporaryDirectory() as d:
+            gp, sp, fp = (os.path.join(d, n) for n in ("g.json", "s.json", "f.json"))
+            m.gravar_json(gp, grade_base())
+            m.gravar_json(fp, t.fontes)
+            b = Banco(os.path.join(d, "audiencia.db"))  # ao lado da grade, como em /var/lib/sintoniza
+            ruim = "v0000000007"
+            for h in range(3):
+                for _ in range(2):
+                    b.registrar({"tipo": "erro_player", "canal": "lofi", "plataforma": "app", "idioma": "pt-BR",
+                                 "codigo": 150, "video": ruim}, agora - h * 3600)
+            b.fechar()
+            rc = m.main(["--grade", gp, "--status", sp, "--fontes", fp], env={"YOUTUBE_API_KEY": "k"},
+                        http_get=FakeHttp(t.vids, {"UC1", "UC2"}, {"UULV1": ["LIVE0000001"]}), post=lambda u, p: None,
+                        agora=agora)
+            self.assertEqual(rc, 0)
+            ids = {e["videoId"] for c in json.load(open(gp))["canais"] for e in c["episodios"]}
+            self.assertNotIn(ruim, ids)
+            self.assertIn("v0000000008", ids)
+            self.assertEqual(json.load(open(sp))["canais"]["lofi"]["filtrados"].get("errosPlayer"), 1)
+            est = json.load(open(os.path.join(d, "moderacao-erros.json")))
+            self.assertEqual(list(est["bloqueados"]), [ruim])
+
+    def test_sem_banco_do_coletor_nada_muda(self):
+        t = Monitorar()
+        t.setUp()
+        with tempfile.TemporaryDirectory() as d:
+            gp, sp, fp = (os.path.join(d, n) for n in ("g.json", "s.json", "f.json"))
+            m.gravar_json(gp, grade_base())
+            m.gravar_json(fp, t.fontes)
+            rc = m.main(["--grade", gp, "--status", sp, "--fontes", fp], env={"YOUTUBE_API_KEY": "k"},
+                        http_get=FakeHttp(t.vids, {"UC1", "UC2"}, {"UULV1": ["LIVE0000001"]}), post=lambda u, p: None)
+            self.assertEqual(rc, 0)
+            self.assertFalse(os.path.exists(os.path.join(d, "moderacao-erros.json")))
+
     def test_sem_chave(self):
         self.assertEqual(m.main(["--grade", "x", "--status", "y"], env={}), 2)
 

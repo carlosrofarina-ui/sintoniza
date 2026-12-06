@@ -158,8 +158,8 @@ class PlayerResiliente(unittest.TestCase):
             b.limpar(T0 + 31 * 86400)
             self.assertEqual(b.videos_com_erro(dias=60, minimo=1, agora=T0 + 31 * 86400), [])
             self.assertEqual(b.contagem("erro_player", dias=60, agora=T0 + 31 * 86400), 5)
-            colunas = {r[1] for r in sqlite3.connect(os.path.join(d, "a.db")).execute("pragma table_info(erros_video)")}
-            self.assertEqual(colunas, {"dia", "canal", "video", "codigo", "n"})  # nada de IP/UA/cliente
+            colunas = {r[1] for r in sqlite3.connect(os.path.join(d, "a.db")).execute("pragma table_info(erros_video_hora)")}
+            self.assertEqual(colunas, {"hora", "canal", "video", "codigo", "n"})  # nada de IP/UA/cliente
             b.fechar()
 
 
