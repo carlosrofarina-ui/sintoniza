@@ -1,10 +1,11 @@
-// Cache da grade: localStorage + HEAD/ETag. Sem rede, usa o que estiver salvo.
+// Cache da grade: localStorage + HEAD/ETag. Sem rede, usa o que estiver salvo; sem nada salvo,
+// a `reserva` (no app: data/grade.json embutido no APK, ver app/scripts/copiar-site.mjs).
 const CHAVE = 'sintoniza:grade';
 
 const ler = (st) => { try { return JSON.parse(st.getItem(CHAVE)); } catch { return null; } };
 const etagDe = (r) => r.headers?.get?.('etag') ?? null;
 
-export async function carregarGrade(url, { fetch: f = globalThis.fetch, storage = globalThis.localStorage } = {}) {
+export async function carregarGrade(url, { fetch: f = globalThis.fetch, storage = globalThis.localStorage, reserva = null } = {}) {
   const salvo = ler(storage);
   try {
     if (salvo?.etag) {
@@ -18,6 +19,9 @@ export async function carregarGrade(url, { fetch: f = globalThis.fetch, storage 
     return dados;
   } catch (e) {
     if (salvo?.dados) return salvo.dados;
+    if (reserva) {
+      try { const r = await f(reserva); if (r.ok) return await r.json(); } catch { /* sem reserva utilizável */ }
+    }
     throw e;
   }
 }

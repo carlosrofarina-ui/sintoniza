@@ -139,3 +139,16 @@ cd .. && ASSENTAR=5 bash app/scripts/smoke-nativo.sh app/android/app/build/outpu
 # avaliar algo avulso no WebView (com o adb forward feito pelo script):
 node app/scripts/cdp-webview.mjs 9222 'Capacitor.Plugins.TravaTela.estado()'
 ```
+
+## Barras do sistema (safe areas) e grade remota
+
+- **Edge-to-edge** (Android 15 força): `capacitor.config.json` → `android.adjustMarginsForEdgeToEdge: "force"`.
+  O WebView recebe margens iguais às barras de status/navegação (gestos ou 3 botões, retrato e paisagem),
+  então nada da página fica atrás delas. O CSS também respeita `env(safe-area-inset-*)` (`viewport-fit=cover`):
+  topo/rodapé/laterais (`css/recursos/app-tv.css`), avisos flutuantes, modo cinema e modo ambiente. No
+  navegador comum os insets valem 0 e nada muda. Teste: `tests/ui-safe-area.mjs` (insets reais via CDP
+  `Emulation.setSafeAreaInsetsOverride`, 390×844 e 844×390, screenshots em `$SHOTS`).
+- **Grade**: o app busca `https://sintoniza.38.49.216.109.sslip.io/data/grade.json` (URL num só lugar:
+  `SERVIDOR_PADRAO`/`SINTONIZA_SERVIDOR` em `app/scripts/copiar-site.mjs`), com cache ETag em localStorage
+  (`js/cache.js`). Sem rede e sem cache, usa a `data/grade.json` embutida no APK (`gradeReserva`). O fetch passa
+  pelo `CapacitorHttp` (nativo), então não precisa de CORS no servidor; a CSP da cópia já inclui a origem.

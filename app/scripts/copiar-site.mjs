@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Copia o site estático (raiz do repo) para app/www, o webDir do Capacitor.
 // Fica de fora o que não é produto: docs, tests, scripts, deploy, data (grade/status vêm
-// sempre do servidor) e a própria pasta app. Depois ajusta a cópia (nunca o site):
-//  - config.json: grade aponta para o servidor (SINTONIZA_SERVIDOR, padrão abaixo);
+// sempre do servidor — só data/grade.json entra, como reserva offline) e a própria pasta app. Depois ajusta a cópia (nunca o site):
+//  - config.json: grade aponta para o servidor (SINTONIZA_SERVIDOR, padrão abaixo — o único lugar da URL)
+//    e gradeReserva para a cópia embutida (usada sem rede e sem cache; js/cache.js);
 //  - js/saude.js: status.json lido do servidor;
 //  - CSP das páginas: connect-src/img-src ganham a origem do servidor;
 //  - index.html: carrega nativo/diagnostico.js (log do estado do player no logcat).
@@ -29,7 +30,7 @@ export function injetarDiagnostico(html) {
 
 export function ajustarConfig(json, servidor) {
   const c = JSON.parse(json);
-  return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json` }, null, 2) + '\n';
+  return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json`, gradeReserva: 'data/grade.json' }, null, 2) + '\n';
 }
 
 export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) {
@@ -47,6 +48,8 @@ export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) 
     if (nome === 'index.html') html = injetarDiagnostico(html);
     await writeFile(p, html);
   }
+  await mkdir(join(destino, 'data'), { recursive: true });
+  await cp(join(raiz, 'data/grade.json'), join(destino, 'data/grade.json'));
   const cfg = join(destino, 'config.json');
   await writeFile(cfg, ajustarConfig(await readFile(cfg, 'utf8'), origem));
   const saude = join(destino, 'js/saude.js');

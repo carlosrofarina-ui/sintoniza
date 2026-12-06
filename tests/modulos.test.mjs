@@ -80,3 +80,16 @@ test('es.json tem as mesmas chaves que pt-BR.json', async () => {
   const faltam = chaves(ler('pt-BR.json')).filter((k) => !es.has(k));
   assert.deepEqual(faltam, []);
 });
+
+test('carregarGrade: offline e sem cache usa a grade reserva (embutida no app); com cache, o cache vence', async () => {
+  const pedidos = [];
+  const f = async (url) => { pedidos.push(url); if (url === 'remota.json') throw new Error('offline'); return { ok: true, headers: new Map(), json: async () => ({ embutida: true }) }; };
+  assert.deepEqual(await carregarGrade('remota.json', { fetch: f, storage: new Mem(), reserva: 'data/grade.json' }), { embutida: true });
+  assert.deepEqual(pedidos, ['remota.json', 'data/grade.json']);
+  const st = new Mem(); st.setItem('sintoniza:grade', JSON.stringify({ etag: null, dados: { cache: true } }));
+  assert.deepEqual(await carregarGrade('remota.json', { fetch: f, storage: st, reserva: 'data/grade.json' }), { cache: true });
+  // erro HTTP também cai na reserva; reserva falhando relança o erro original
+  const f500 = async (url) => (url === 'remota.json' ? { ok: false, status: 500 } : { ok: false, status: 404 });
+  await assert.rejects(carregarGrade('remota.json', { fetch: f500, storage: new Mem(), reserva: 'data/grade.json' }), /HTTP 500/);
+  await assert.rejects(carregarGrade('remota.json', { fetch: f500, storage: new Mem() }), /HTTP 500/);
+});

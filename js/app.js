@@ -314,7 +314,7 @@ async function iniciar() {
     aoEstado: (s) => { trava?.aoEstado(s); nativo?.aoEstado(s); }, // recurso:trava-kids; nativo:tela-acesa
   });
   ligarControles();
-  try { estado.grade = await carregarGrade(config.grade); }
+  try { estado.grade = await carregarGrade(config.grade, { reserva: config.gradeReserva }); }
   catch { $('player').replaceChildren(Object.assign(document.createElement('p'), { className: 'player-msg', textContent: t('player.erroGrade') })); return; }
   estado.epocaMs = Date.parse(estado.grade.epoca);
   estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);

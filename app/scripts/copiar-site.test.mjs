@@ -20,6 +20,7 @@ test('CSP ganha a origem do servidor em connect-src e img-src, sem unsafe-inline
 test('config aponta a grade para o servidor e mantém o resto', () => {
   const c = JSON.parse(ajustarConfig('{"ads":{"enabled":false}}', S));
   assert.equal(c.grade, `${S}/data/grade.json`);
+  assert.equal(c.gradeReserva, 'data/grade.json');
   assert.equal(c.ads.enabled, false);
 });
 
@@ -29,11 +30,12 @@ test('diagnóstico entra antes de app.js, uma vez só', () => {
   assert.equal(r.match(/diagnostico/g).length, 1);
 });
 
-test('cópia real: sem docs/tests/scripts/deploy/data, com index e diagnóstico', async () => {
+test('cópia real: sem docs/tests/scripts/deploy, de data só a grade, com index e diagnóstico', async () => {
   const dest = join(await mkdtemp(join(tmpdir(), 'www-')), 'www');
   await copiarSite({ raiz: resolve(APP, '..'), destino: dest, servidor: S });
   const nomes = await readdir(dest);
-  for (const n of ['docs', 'tests', 'scripts', 'deploy', 'data', 'app', 'node_modules']) assert.ok(!nomes.includes(n), n);
+  for (const n of ['docs', 'tests', 'scripts', 'deploy', 'app', 'node_modules']) assert.ok(!nomes.includes(n), n);
+  assert.deepEqual(await readdir(join(dest, 'data')), ['grade.json'], 'de data/ só a grade reserva');
   for (const n of ['index.html', 'js', 'css', 'img', 'nativo', 'config.json', 'sw.js']) assert.ok(nomes.includes(n), n);
   assert.match(await readFile(join(dest, 'js/saude.js'), 'utf8'), /exemplo\.test\/data\/status\.json/);
   assert.match(await readFile(join(dest, 'index.html'), 'utf8'), /nativo\/diagnostico\.js/);
