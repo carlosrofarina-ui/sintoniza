@@ -10,7 +10,7 @@ muestra de los últimos 25 uploads (`playlistItems` + `videos`): embeddable, `ma
 Grade armada con `scripts/montar_grade.py --fontes data/fontes-es.json --saida data/grade-es.json` (todos los canales
 con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la curaduría + armado: ~480 unidades.
 
-**26 fuentes, 12 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700; fase 3: + Paka Paka y CNTV Infantil en el 102 nuevo, 7–12 años).
+**27 fuentes, 13 canales** (fase 1: 22 fuentes / 10 canales; fase 2: + Fania Records en el 402 nuevo y + El Canal de Boca en el 700; fase 3: + Paka Paka y CNTV Infantil en el 102 nuevo, 7–12 años; fase 4: + Codiscos en el 403 nuevo).
 
 | Nombre | Channel ID | URL | Categoría | Número | Idioma / país | 24/7 | Embeddable (muestra) | Por qué es oficial |
 |---|---|---|---|---|---|---|---|---|
@@ -40,6 +40,7 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
 | Liga BBVA MX | UCq8BPLXtFeiSFOvmJrknWGg | https://www.youtube.com/@ligabbvamx | esportes | 700 | es · MX | acervo | 25/25 | canal oficial de la liga mexicana (1,45 M, 24 mil videos) |
 | El Canal de Boca _(fase 2)_ | UCPlRurmY1Vn_lfwn-vKX6BQ | https://www.youtube.com/@elcanaldeboca | esportes | 700 | es · AR | acervo (3,3 mil) | 50/50; 6/50 con `regionRestriction` (el montaje descarta los bloqueados en CO/AR/MX) | canal oficial del Club Atlético Boca Juniors (desde 2008, 547 mil): lo dice la descripción, coincide con el sitio del club y transmite reserva/femenino del propio club |
 | Fania Records _(fase 2)_ | UC8ZpFsxodudZcJRBLq6aQTA | https://www.youtube.com/@faniarecords | música | 402 Salsa Fania 24h | es/en · salsa (NY/PR) | **sí**: "The Fania YouTube STATION" | 50/50, 0 bloqueados en CO/AR/MX | sello histórico de la salsa (desde 2009, 1,48 M); la live son lyric videos de su propio catálogo, no reuploads |
+| Codiscos _(fase 4)_ | UCMt4GuchIJh48XJFB3iyXQQ | https://www.youtube.com/@Codiscos | música | 403 Música Colombiana | es · CO | acervo (7,7 mil) | 25/25 | sello discográfico de Medellín (desde 1950, 17,3 M): videos oficiales y con letra de su propio catálogo (vallenato, salsa, música popular, tropical) |
 
 ## Descartados
 - **Jauja Cocina Mexicana** (9,5 M): 0/25 embeddable.
@@ -55,6 +56,14 @@ con ≥ 24 h) y `scripts/monitorar.py` (live del 400 al aire). Cuota usada en la
 - Lives 24/7 "latinas" anónimas: sin dueño identificable (mismo criterio del item 36).
 
 ## Observaciones
+- **Fase 4 (2026-12-06), canal de CO/MX:** 403 Música Colombiana con **Codiscos** (CO). Probados antes y descartados:
+  **Canal 22** (MX) y **TV UNAM** (MX), cultura y documentales pero mezclan noticias y política en los uploads
+  (Canal 22 retransmite la conferencia presidencial); **Señal Colombia** y **RTVCPlay** (CO), mismo problema
+  (noticiero RTVC Ahora en los uploads); **Discos Peerless** (MX), solo 109 videos. El montaje usa la playlist de
+  uploads entera (sin filtrar por playlist), por eso las emisoras públicas no sirven. Bloqueados en
+  `data/moderacao.json`: `KbfiLnjNAaA` (live de 7 h que dominaría el canal) y `YMFkhoc4lI0` (título grosero).
+  Verificación con `channels.forHandle` + `playlistItems` + `videos` (sin `search`) + `montar_grade.py --so-canais
+  colombiana-es` (3 veces): **~55 unidades**.
 - 400 usa la live de Lofi Girl (instrumental). **Fase 2:** el sello latino con live 24/7 oficial es **Fania Records**
   (402 Salsa Fania 24h). La live `Gi5a798DMAE` está al aire sin cortes desde **2026-08-07**, es embeddable y está bloqueada
   solo en CH/PT/TR. Antes ya había transmisiones regulares del sello: Raíces (2025-10, 2026-02), Salsa Sundays, tributos a
