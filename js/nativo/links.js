@@ -15,8 +15,9 @@ export function canalDoLink(url, canais) {
 }
 
 export function ligarLinks(app, { sintonizar, canais }) {
-  app?.addListener?.('appUrlOpen', ({ url } = {}) => {
-    const id = canalDoLink(url, canais());
-    if (id) sintonizar(id);
-  });
+  if (!app) return;
+  const abrir = (url) => { const id = url && canalDoLink(url, canais()); if (id) sintonizar(id); };
+  app.addListener?.('appUrlOpen', ({ url } = {}) => abrir(url));
+  // App aberto a frio pelo link: o appUrlOpen já passou antes do listener existir.
+  Promise.resolve(app.getLaunchUrl?.()).then((r) => abrir(r?.url)).catch(() => {});
 }

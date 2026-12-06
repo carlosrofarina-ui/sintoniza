@@ -114,3 +114,28 @@ Camada web em `js/nativo/` (no-op no navegador) + plugins em `app/package.json` 
   mostra o próprio aviso "App fixado" e bloqueia Início/Recentes/notificações. Destravar continua sendo o gesto de
   3 s ou o portão parental → `stopLockTask()`. O usuário também pode soltar pelo gesto do sistema; recomende aos
   pais ligar "Pedir PIN antes de liberar" nas configurações de fixação do Android.
+
+### Smoke test dos recursos nativos (bloqueante no CI)
+
+Job `nativo` do `android.yml`: emulador API 34 com o APK `local`, roda `app/scripts/smoke-nativo.sh`
+(tenta 2x). Não depende do YouTube. Fala com o WebView pelo DevTools (`webContentsDebuggingEnabled`, CDP via
+`adb forward … localabstract:webview_devtools_remote_<pid>` e `app/scripts/cdp-webview.mjs`) e confere:
+
+| | verificação | como |
+|---|---|---|
+| a | abre sem crash, shell carregado | `document.title` contém "Sintoniza Play"; logcat sem `FATAL EXCEPTION` |
+| b | trava de tela | `TravaTela.fixar()` → `estado().fixada === true` (confirma o diálogo de fixação se houver); `soltar()` → `false` |
+| c | deep link | `am start -a VIEW -d sintoniza://canal/102` → URL com `?canal=cantigas` |
+| d | notificação local | `pm grant POST_NOTIFICATIONS`; `LocalNotifications.schedule` em 10 s → aparece no `dumpsys notification` |
+| e | tela acesa | `KeepAwake.keepAwake()` → `isKeptAwake` true (e `KEEP_SCREEN_ON`); `allowSleep()` → false |
+
+Artefato `smoke-nativo`: logcat, dumpsys de notificações e captura de tela (por tentativa, se falhar).
+
+Rodar localmente (máquina com Android SDK e Node 22, emulador ou aparelho com depuração USB ligado):
+
+```sh
+cd app && npm ci && npm run copiar && npx cap sync android && (cd android && ./gradlew assembleDebug)
+cd .. && ASSENTAR=5 bash app/scripts/smoke-nativo.sh app/android/app/build/outputs/apk/debug/app-debug.apk smoke-nativo
+# avaliar algo avulso no WebView (com o adb forward feito pelo script):
+node app/scripts/cdp-webview.mjs 9222 'Capacitor.Plugins.TravaTela.estado()'
+```
