@@ -34,6 +34,9 @@ async function abrir(ctxOpts, url, { bypassCSP = false, relogio = false } = {}) 
   await ctx.route('https://www.youtube.com/iframe_api', (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE_YT }));
   await ctx.route('**/api/evento', (r) => { try { eventos.push(JSON.parse(r.request().postData())); } catch { /* */ } r.fulfill({ status: 204 }); });
   await ctx.route('**/api/status-publico', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ geradoEm: '2026-12-06T12:00:00Z', janelaHoras: 24, erros24h: { dev: 3, lofi: 27 } }) }));
+  // A medição desliga sozinha em navegador automatizado (navigator.webdriver). Aqui o /api/evento é interceptado
+  // pela rota acima (nada sai da máquina), então simulamos um navegador comum para conferir os eventos.
+  await p.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
   if (relogio) await p.clock.install();
   await p.goto(BASE + url, { waitUntil: 'domcontentloaded' });
   if (relogio) { for (let i = 0; i < 40 && /^—?$/.test((await p.textContent('#ep-titulo').catch(() => '')) ?? ''); i++) { await p.waitForTimeout(100); await p.clock.runFor(100); } await p.clock.runFor(200); }
@@ -98,6 +101,17 @@ const avisoVisivel = (p) => p.evaluate(() => { const a = document.querySelector(
   relatar('ES: aviso substitui a pílula', JSON.stringify(r), r.txt === 'Programa no disponible, pasando al siguiente' && !r.visiveis);
   await p.locator('.tela-video').scrollIntoViewIfNeeded();
   await p.screenshot({ path: `${OUT}/pulo-celular-390-es.png` });
+  await ctx.close();
+}
+
+// ---------- navegador automatizado (CI/Playwright) nunca envia para o coletor ----------
+{
+  const ctx = await b.newContext(DESK); const p = await ctx.newPage(); const eventos = [];
+  await ctx.route('https://www.youtube.com/iframe_api', (r) => r.fulfill({ contentType: 'text/javascript', body: FAKE_YT }));
+  await ctx.route('**/api/evento', (r) => { eventos.push(r.request().postData()); r.fulfill({ status: 204 }); });
+  await p.goto(BASE + '?canal=dev'); await p.waitForTimeout(1500);
+  await p.evaluate(() => window.__yt.erro(150)); await p.waitForTimeout(400);
+  relatar('webdriver: nenhum evento de teste sai', `${eventos.length} eventos`, eventos.length === 0);
   await ctx.close();
 }
 

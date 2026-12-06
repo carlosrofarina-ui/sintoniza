@@ -81,3 +81,17 @@ test('erro do player: 153 e 900 (travou) entram; video só com formato do YouTub
   const evs = await Promise.all(amb.enviados.map(corpo));
   assert.deepEqual(evs.map((e) => [e.codigo, e.video]), [[153, 'abcdefghijk'], [900, undefined], [150, undefined], [150, undefined]]);
 });
+
+test('teste/CI nunca mede: navegador automatizado (webdriver) e emulador Android não enviam nada', async () => {
+  const { ambienteDeTeste } = await import('../js/audiencia.js');
+  assert.equal(ambienteDeTeste({ webdriver: true, userAgent: 'Mozilla/5.0 Chrome' }), true);
+  assert.equal(ambienteDeTeste({ userAgent: 'Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.036; wv) AppleWebKit/537.36' }), true);
+  assert.equal(ambienteDeTeste({ userAgent: 'Mozilla/5.0 (Linux; Android 9; Android SDK built for x86 Build/PSR1; wv)' }), true);
+  assert.equal(ambienteDeTeste({ userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-A546E Build/UP1A; wv) AppleWebKit/537.36' }), false);
+  assert.equal(ambienteDeTeste({ userAgent: 'Mozilla/5.0 (Linux; Android 12; BRAVIA 4K VH2 Build/STT; wv)' }), false);
+  const amb = ambiente();
+  amb.nav.webdriver = true;
+  const a = criarAudiencia({ endpoint: 'api/evento', idioma: 'pt-BR', plataforma: () => 'app', canalAtual: () => 'musica', nativo: true, ...amb });
+  a.sintonia('musica'); a.erro(150, 'abcdefghijk'); a.aoEstado(1);
+  assert.equal(amb.enviados.length, 0);
+});

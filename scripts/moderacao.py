@@ -12,7 +12,7 @@ import re
 import unicodedata
 
 PADRAO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "moderacao.json")
-MOTIVOS = ("bloqueado", "palavra", "kidsNaoInfantil", "kidsDuracao")
+MOTIVOS = ("bloqueado", "errosPlayer", "palavra", "kidsNaoInfantil", "kidsDuracao")
 _NAO_ALNUM = re.compile(r"[^0-9a-z+]+")
 
 
@@ -35,6 +35,7 @@ class Moderador:
         cfg = cfg or {}
         self.cfg = cfg
         self.bloqueados = {b["videoId"]: b.get("motivo", "") for b in cfg.get("bloqueioVideos", [])}
+        self.bloqueados_erros = {}  # automáticos por erros do player (scripts/moderacao_erros.py), fora do git
         pal = cfg.get("bloqueioPalavras", {})
         prep = lambda ws: [normalizar(w) for w in ws if normalizar(w).strip()]
         self.pal_todos, self.pal_kids = prep(pal.get("todos", [])), prep(pal.get("kids", []))
@@ -73,6 +74,8 @@ class Moderador:
         """Motivo do bloqueio do episódio no canal, ou None se pode ir ao ar."""
         if ep.get("videoId") in self.bloqueados:
             return "bloqueado"
+        if ep.get("videoId") in self.bloqueados_erros:
+            return "errosPlayer"
         kids = bool(canal.get("kids"))
         texto = normalizar(f"{ep.get('titulo', '')} {descricao or ''}")
         if self._tem(normalizar(ep.get("titulo", "")), self.pal_titulo):

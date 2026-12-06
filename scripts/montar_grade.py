@@ -23,6 +23,22 @@ BASE = "https://www.googleapis.com/youtube/v3"
 API = BASE + "/videos"
 LOTE = 50
 MIN_SEGUNDOS = 60        # abaixo disso é short
+# Países que precisam conseguir assistir (contentDetails.regionRestriction). A grade ES tem foco CO/AR/MX (item 37).
+PAISES_PT = ("BR",)
+PAISES_ES = ("CO", "AR", "MX")
+PAISES_ALVO = PAISES_PT  # definido por main()/monitorar a partir do arquivo de fontes
+
+
+def paises_das_fontes(caminho):
+    """fontes-es.json → países da grade ES; qualquer outro → Brasil."""
+    return PAISES_ES if os.path.basename(str(caminho)).startswith("fontes-es") else PAISES_PT
+
+
+def bloqueado_na_regiao(it, paises):
+    rr = (it.get("contentDetails") or {}).get("regionRestriction") or {}
+    if "allowed" in rr and any(p not in rr["allowed"] for p in paises):
+        return True
+    return any(p in rr.get("blocked", []) for p in paises)
 MAX_PAGINAS = 4          # playlistItems por criador (1 unidade cada)
 KIDS_MAX_PAGINAS = 8     # canais kids filtrados: busca mais fundo, balanceando criadores
 CUSTO = {"search": 100}  # demais endpoints usados custam 1 unidade
@@ -77,10 +93,12 @@ def consultar_videos(ids, chave, http_get=None, api=None):
     return itens
 
 
-def episodio_valido(it):
-    """Retorna o episódio se o vídeo serve para a grade; senão None."""
+def episodio_valido(it, paises=None):
+    """Retorna o episódio se o vídeo serve para a grade; senão None. Bloqueado em algum país-alvo também não serve."""
     st, sn = it.get("status", {}), it.get("snippet", {})
     if st.get("privacyStatus") != "public" or st.get("embeddable") is not True:
+        return None
+    if bloqueado_na_regiao(it, PAISES_ALVO if paises is None else paises):
         return None
     if sn.get("liveBroadcastContent", "none") != "none":
         return None
@@ -297,6 +315,8 @@ def main(argv=None, env=None):
     p.add_argument("--limite-cota", type=int, default=None, help="teto de unidades para as buscas extras dos canais kids")
     p.add_argument("--so-canais", metavar="IDS", help="remonta só estes canais (vírgula); os demais vêm de --saida, moderados")
     a = p.parse_args(argv)
+    global PAISES_ALVO
+    PAISES_ALVO = paises_das_fontes(a.fontes)
     if a.validar:
         with open(a.validar, encoding="utf-8") as f:
             erros = validar_grade(json.load(f))
