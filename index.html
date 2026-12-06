@@ -11,7 +11,16 @@
 <meta name="theme-color" content="#050B1F">
 <meta property="og:title" content="Sintoniza Play — TV ao vivo com canais do YouTube">
 <meta property="og:site_name" content="Sintoniza Play">
-<meta property="og:image" content="img/icone-512.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:description" content="Canais temáticos com programação contínua. Escolha um canal e assista ao que está passando agora.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sintoniza Play — canais do YouTube ao vivo, como na TV">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/og/home.jpg">
 <meta name="application-name" content="Sintoniza Play">
 <meta name="apple-mobile-web-app-title" content="Sintoniza Play">
 <link rel="manifest" href="manifest.webmanifest">
@@ -27,6 +36,7 @@
 <link rel="stylesheet" href="css/recursos/trava-kids.css"><!-- recurso:trava-kids -->
 <link rel="stylesheet" href="css/recursos/cinema.css"><!-- recurso:cinema -->
 <link rel="stylesheet" href="css/recursos/app-tv.css"><!-- recurso:app-tv -->
+<link rel="stylesheet" href="css/recursos/compartilhar.css"><!-- recurso:compartilhar -->
 <script src="js/tema-inicial.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/movimento.js"></script>
@@ -92,7 +102,7 @@
       <button id="fav" class="botao botao-icone" type="button" aria-pressed="false" aria-label="Favoritar">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
       </button>
-      <button id="compartilhar" class="botao botao-icone" type="button" data-i18n-aria="player.compartilhar" aria-label="Copiar link do canal">
+      <button id="compartilhar" class="botao botao-icone" type="button" data-i18n-aria="player.compartilhar" aria-label="Compartilhar canal">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg>
       </button>
       <p class="barra-ep" aria-hidden="true"><span id="barra-titulo" class="barra-titulo">—</span><span id="barra-criador" class="barra-criador"></span></p>

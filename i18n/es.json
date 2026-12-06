@@ -23,8 +23,8 @@
     "semSom": "",
     "favoritar": "",
     "desfavoritar": "",
-    "compartilhar": "",
-    "copiado": "",
+    "compartilhar": "Compartir canal",
+    "copiado": "Enlace copiado",
     "restam": "",
     "aSeguir": "",
     "por": "",
@@ -231,5 +231,16 @@
   },
   "appTv": {
     "areaPlayer": "Reproductor en vivo. Flechas arriba y abajo cambian de canal; a los lados, CH− y CH+."
+  },
+  "compartilhar": {
+    "titulo": "Compartir este canal",
+    "previa": "Vista previa del mensaje",
+    "whatsapp": "Enviar por WhatsApp",
+    "copiarLink": "Copiar enlace",
+    "copiarMensagem": "Copiar mensaje",
+    "copiada": "Mensaje copiado",
+    "fechar": "Cerrar compartir",
+    "mensagem": "📺 Estoy viendo *{programa}* en el Canal {numero} {nome} de Sintoniza Play, en vivo ahora. Ven a verlo: {link}",
+    "mensagemSemPrograma": "📺 Estoy viendo el Canal {numero} {nome} de Sintoniza Play, en vivo ahora. Ven a verlo: {link}"
   }
 }

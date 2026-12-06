@@ -14,6 +14,7 @@ import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
 import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
 import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
+import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:compartilhar
 import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { vigiarAtualizacao } from './atualizacao.js';
 import { montarNativo } from './nativo/index.js'; // nativo: app Android (no-op no navegador)
@@ -297,7 +298,6 @@ function ligarControles() {
     if (document.fullscreenElement) document.exitFullscreen?.(); else m.requestFullscreen?.().catch(() => {});
   });
   $('fav').addEventListener('click', () => alternarFavorito(estado.atual.id));
-  $('compartilhar').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); aviso(t('player.copiado')); } catch { aviso(location.href); } });
   $('timer').addEventListener('change', (e) => { const n = Number(e.target.value); estado.timerFim = n ? Date.now() + n * 60_000 : 0; aviso(n ? t('timer.ativo', { n }) : ''); });
   $('idioma').value = idioma;
   $('idioma').addEventListener('change', (e) => { const u = new URL(location.href); u.searchParams.set('lang', e.target.value); location.href = u; });
@@ -335,6 +335,7 @@ async function iniciar() {
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
   if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on) });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
+  montarCompartilhar({ t, aviso, config, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   desenharDial(); desenharFiltros(); desenharGuia();
   sintonizar(params.get('canal') ?? estado.canais[0].id);

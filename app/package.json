@@ -25,6 +25,9 @@
         "@capacitor/status-bar": "barra de status (cor/visibilidade; uso futuro pela UI)"
       },
       {
+        "@capacitor/share": "compartilhar canal no app (folha de compartilhamento do Android; WebView não tem Web Share) — js/recursos/compartilhar.js"
+      },
+      {
         "TravaTela (local, android/.../plugins/TravaTelaPlugin.java)": "trava infantil com fixação de tela (js/nativo/trava-tela.js)"
       }
     ]
@@ -35,6 +38,7 @@
     "@capacitor/app": "^7.1.2",
     "@capacitor/core": "^7.4.0",
     "@capacitor/local-notifications": "^7.0.7",
+    "@capacitor/share": "^7.0.4",
     "@capacitor/status-bar": "^7.0.6"
   },
   "devDependencies": {

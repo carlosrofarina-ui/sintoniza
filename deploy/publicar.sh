@@ -60,6 +60,10 @@ for f in grade.json status.json; do
   [[ -s "$ESTADO/$f" ]] || continue
   cp "$ESTADO/$f" "$DESTINO/data/.$f.tmp" && mv -f "$DESTINO/data/.$f.tmp" "$DESTINO/data/$f"
 done
+# Páginas de compartilhar /c/<id>/ (prévia Open Graph do WhatsApp) + metas absolutas da home. Falha não derruba a publicação.
+# Node por caminho absoluto: a unit do systemd não define PATH. URL pública: SINTONIZA_URL_PUBLICA (.env.local) ou o padrão.
+/usr/local/bin/node "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
+  --base "${SINTONIZA_URL_PUBLICA:-https://sintoniza.38.49.216.109.sslip.io}" || echo "aviso: páginas de compartilhar não geradas" >&2
 chown -R "$DONO" "$DESTINO"
 echo "publicado em $DESTINO ($MODO)"
 exit $rc

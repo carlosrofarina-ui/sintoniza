@@ -1,5 +1,17 @@
 {
-  "ads": { "enabled": false, "client": "", "slots": { "player": "", "guia": "" } },
-  "consentimento": { "cmp": false },
-  "contato": { "email": "CONTATO_EMAIL" }
+  "ads": {
+    "enabled": false,
+    "client": "",
+    "slots": {
+      "player": "",
+      "guia": ""
+    }
+  },
+  "consentimento": {
+    "cmp": false
+  },
+  "contato": {
+    "email": "CONTATO_EMAIL"
+  },
+  "urlPublica": "https://sintoniza.38.49.216.109.sslip.io"
 }

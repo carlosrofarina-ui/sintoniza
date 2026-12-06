@@ -54,6 +54,19 @@ class Publicar(unittest.TestCase):
                 self.assertIn(dentro, www)
             self.assertFalse(any(n.startswith(".env") for n in www))
 
+    @unittest.skipUnless(os.path.exists("/usr/local/bin/node"), "requer /usr/local/bin/node (como no servidor)")
+    def test_gera_paginas_de_compartilhar_e_metas_absolutas_da_home(self):
+        with tempfile.TemporaryDirectory() as d:
+            grade = self.rodar(d)
+            www = os.path.join(d, "www")
+            for c in grade["canais"]:
+                with open(os.path.join(www, "c", c["id"], "index.html"), encoding="utf-8") as f:
+                    self.assertIn(f'/img/og/{c["id"]}.jpg"', f.read())
+            with open(os.path.join(www, "index.html"), encoding="utf-8") as f:
+                self.assertIn('property="og:image" content="https://', f.read())
+            self.rodar(d)  # 2ª publicação: o --delete do rsync não apaga /c (rsync-excluir.txt)
+            self.assertTrue(os.path.exists(os.path.join(www, "c", grade["canais"][0]["id"], "index.html")))
+
 
 if __name__ == "__main__":
     unittest.main()
