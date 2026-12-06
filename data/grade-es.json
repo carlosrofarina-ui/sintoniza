@@ -12822,6 +12822,2821 @@
    ],
    "classificacao": "livre",
    "deslocamento": 0
+  },
+  {
+   "id": "curiosos-es",
+   "numero": 102,
+   "nome": "Mundo Curioso",
+   "categoria": "kids",
+   "idioma": "es",
+   "kids": true,
+   "idades": [
+    7,
+    12
+   ],
+   "fontes": [
+    {
+     "nome": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ"
+    },
+    {
+     "nome": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "7pAqJg6k8hA",
+     "titulo": "🎭✨ Todos tienen algo especial",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 136,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "bLt7SwTPrHw",
+     "titulo": "¡Hagamos deporte! - Tenis",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 444,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WPS67ybQ-eY",
+     "titulo": "🕵️‍♀️😮 ¡Matilde está en problemas!",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 117,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "eEcUpC3jedY",
+     "titulo": "¡Hagamos deporte! - Taekwondo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 478,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "renHCePMjVE",
+     "titulo": "Las Olinpampas 🏹🔥",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_vF-yaXMJ8o",
+     "titulo": "¡Hagamos deporte! - Kayak",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 474,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0fmJLeZEiq4",
+     "titulo": "🍦 ¿Te animás a probar un helado con sabor a dos veranos? ☀️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PDnZu8waYsE",
+     "titulo": "¡Hagamos deporte! - Hockey",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 473,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5VoDrZQbd6Y",
+     "titulo": "🧪🍬 ¿Cuánta energía puede liberar una gomita?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 150,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PxIMnnLfb3U",
+     "titulo": "¡Hagamos deporte! - Escalada",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 499,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fveTEXLGeGI",
+     "titulo": "🐸👑 Un príncipe que siempre quiere salirse con la suya y una rana con una propuesta muy particular.",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 175,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Vt1zj6RMoIQ",
+     "titulo": "¡Hagamos deporte! - Equitación",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 453,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1JNZ_Sr2EjQ",
+     "titulo": "🌳✨ ¿Y si pudieras conocer todas las versiones de vos que imaginás?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tTWUIUIDzrY",
+     "titulo": "¡Hagamos deporte! - Circo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 466,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5WaAsML8jCw",
+     "titulo": "🌎💧 ¿Sabías que la Tierra es el único planeta conocido con agua líquida en su superficie?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TTuTbo25FRg",
+     "titulo": "¡Hagamos deporte! - Bodyboard",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 454,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1u2Dg33mpqw",
+     "titulo": "👑✨ Cenicienta sueña con asistir al baile del príncipe",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 147,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kktHrpiCRt8",
+     "titulo": "¡Una Tikuemoción! - Admiración",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 407,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ECuWhFWj8PI",
+     "titulo": "🏡💛 ¿Qué hace que un lugar se sienta como un hogar?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 129,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1z-I6nwrb-E",
+     "titulo": "¡Una Tikuemoción! - Envidia",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 346,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HTehpommc4U",
+     "titulo": "🚀🌌 ¿Cómo hacen las naves espaciales para volar?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 99,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "pDoUA2Ht_Q8",
+     "titulo": "¡Una Tikuemoción! - Gratitud",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 341,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4GGmDcIAG4E",
+     "titulo": "¡MARATÓN PETIT! 🐶✨ El nene más curioso y sus travesuras de todos los días | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 3534,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "LIo4qNXV1ek",
+     "titulo": "Recomendaciones curriculares noviembre 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 2079,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "X6MqaxuZwVk",
+     "titulo": "Abejorrito de Oro 🍯🐝",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 155,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "y2ta-xwKELI",
+     "titulo": "¡Una Tikuemoción! - Compasión",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 459,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PAEi89cYyO8",
+     "titulo": "🧟‍♂️ ¡El plan para derrotar a Ciro Todorov!",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "YsSL9hpXLpA",
+     "titulo": "¡Una Tikuemoción! - Aburrimiento",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 382,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Py_VdgNKJRk",
+     "titulo": "¿Para qué necesitarán un refugio tan especial? 🏡❄️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 141,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "y6tqug_f5Pc",
+     "titulo": "¡Hagamos deporte! - Rugby",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 420,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QlZV3puRKVI",
+     "titulo": "🔎 ¿Qué le pasa a Luca? 🐹",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dtQ19HXJDeQ",
+     "titulo": "¡Una Tikuemoción! - Calma",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 464,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GFgG-5RaVrs",
+     "titulo": "👩‍🍳 ¿Qué mejor plan que cocinar con mamá?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AX91RFK0Ne8",
+     "titulo": "¡Una Tikuemoción! - Ansiedad",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 428,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "qTlwi5cWugE",
+     "titulo": "¡Vamos de campamento! ⛺🌲",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 123,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "EN_lJ8z13gk",
+     "titulo": "¡Una Tikuemoción! - Confianza",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 428,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "S2xZy1_tamQ",
+     "titulo": "🏴‍☠️👢 ¿Dónde fueron a parar todas las botas del mar?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 149,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_iI-TlmZOcg",
+     "titulo": "¡Una Tikuemoción! - Ternura",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 409,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZDKMnfdm71I",
+     "titulo": "El Ataque de los Piojos🪲",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 118,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "rLbXG7B-6Yg",
+     "titulo": "¡Una Tikuemoción! - Frustración",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 404,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dcf4FjYH6yY",
+     "titulo": "¡DRÁCULA ATACÓ A LUCY!",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JhkwlcY66Fk",
+     "titulo": "¡Una Tikuemoción! - Celos",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 420,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "h42hUO6ZNEw",
+     "titulo": "¿QUIÉN ES EL SUPERHÉROE?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 110,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JX0H3iMQbWY",
+     "titulo": "¡Una Tikuemoción! - Orgullo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 409,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0HjC11VhV_o",
+     "titulo": "🧙‍♂️✨ ¿Qué estarías dispuesta a dar a cambio de convertirte en humana?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 128,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "b7ysdUVnpeU",
+     "titulo": "¡Una Tikuemoción! - Culpa",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 423,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Xb8jewgW22Y",
+     "titulo": "¿Cómo afecta la música al cerebro?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 114,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_Dlt4fe7ouM",
+     "titulo": "¡Una Tikuemoción! - Vergüenza",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 503,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "k2SliImQzwE",
+     "titulo": "🥐 ¿Sabías que las medialunas tienen una historia de más de 300 años?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 83,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "irVxu6B6nYE",
+     "titulo": "¡Una Tikuemoción! - Asco",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 483,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DkC2S8T1qgE",
+     "titulo": "El misterio del mago Javier",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "okhTI7zNl3c",
+     "titulo": "¡Una Tikuemoción! - Sorpresa",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 443,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "VVKuGsauYJI",
+     "titulo": "⚛️👀 ¿Es posible teletransportar a una persona?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NELxjTqeCYg",
+     "titulo": "¡Una Tikuemoción! - Tristeza",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 447,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IwPY0OpW280",
+     "titulo": ": 🎫🤖 Cuando las entradas se agotan, llega el momento de pensar un nuevo plan.",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 136,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hTUv2l57HFU",
+     "titulo": "Recomendaciones Curriculares Octubre 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 2369,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fMtV2Dx5Gyk",
+     "titulo": "El increíble Jote Real",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kjXdgKqnrow",
+     "titulo": "¡Una Tikuemoción! - Rabia",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 383,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DZomOnH_jiQ",
+     "titulo": "¡Cuidado con los árboles!",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 152,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "920MVaxBGyQ",
+     "titulo": "¡Una Tikuemoción! - Miedo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 459,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zD65GvOIuGs",
+     "titulo": "El entrenamiento de Tadeo",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 138,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "LDgnznaGMUk",
+     "titulo": "¡Una Tikuemoción! - Alegría",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 458,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZJA_im_FHm0",
+     "titulo": "🔥🧪 ¿Qué significa que un material sea inflamable?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wHLqDd2URds",
+     "titulo": "¡Hagamos deporte! - Natación artística",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 467,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "v7rC7B6boS4",
+     "titulo": "🌊 ¿Cómo hacen los calamares para esconderse en el fondo del mar?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DWsn74uYS0A",
+     "titulo": "¡Hagamos deporte! - Vóleibol",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 468,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "D0fqqmAmYeg",
+     "titulo": "La amenaza del Grillo Topo",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 104,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oU391Nnx2y4",
+     "titulo": "¡Hagamos deporte! - Tiro con arco",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 465,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MQgWFAYyJOg",
+     "titulo": "Las mejores canciones de Medialuna, Minimalitos y Los Motorjón 🎤 Karaoke Infantil 🎵 | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 562,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NYA8p_E1dNQ",
+     "titulo": "¡Hagamos deporte! - Skate",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 445,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KdtkwnpfhRc",
+     "titulo": "El ciclo de vida ♥️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "off6bEEZrC0",
+     "titulo": "¡Hagamos deporte! - Palín",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 449,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-H2FPQYy_58",
+     "titulo": "🦅 ¿Conocés la leyenda de Amancay?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PZwHeNZQNnE",
+     "titulo": "¡Hagamos deporte! - Mountain bike",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 450,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ff3LnSNsYlI",
+     "titulo": "¿Sabías que un asteroide no es lo mismo que un planeta? ☄️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 172,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "xCmsQCbw6mE",
+     "titulo": "Recomendaciones curriculares septiembre 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 1955,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NJ61voLVDz4",
+     "titulo": "Cenicienta, Jorinde y Los 12 Cazadores 📜 Historias infantiles | Cuentos de Había una Vez | PAKAPAKA",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 818,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sB2tkgEQOgw",
+     "titulo": "¡Hagamos deporte! - Gimnasia artística",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 451,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "jTthBU1qIe0",
+     "titulo": "🦖 ¿Qué harías para ser más alto que un dinosaurio?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 174,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DO1XE5CzBFM",
+     "titulo": "¡Hagamos deporte! - Atletismo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 424,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RYez9uRjhfo",
+     "titulo": "¿Logrará encontrar a la persona que la está esperando?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 149,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "EZTgIS25ky0",
+     "titulo": "¡Hagamos deporte! - Basquetbol",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 452,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QDCbxXBBq0E",
+     "titulo": "El Conjuro de la lluvia 🌧️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PgOkUZa8Gnw",
+     "titulo": "Manos al experimento - Dibujando con sonidos",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 454,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "8mUCxv0MlmI",
+     "titulo": "¿Qué hace que un globo pueda volar? 🎈",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Hyw2ig9Hf5M",
+     "titulo": "Manos al experimento - La súper Turbina 10 mil",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 529,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MLNUkRKlL0A",
+     "titulo": "¡Elvis perdió su sombra! 👣✨",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 179,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2TFMlYe5uxc",
+     "titulo": "Manos al experimento - La máquina de hacer lluvia",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 406,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5EDr_Uo5tmo",
+     "titulo": "🔭✨ ¿Te imaginás buscar una estrella sin un mapa en el celular?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AGRn02RFaX4",
+     "titulo": "Manos al experimento - ¡Súper edificios anti terremotos!",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "8MyddeZ4eLo",
+     "titulo": "La Bella Durmiente del Bosque  🏰✨",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "edtxWPEnMH4",
+     "titulo": "Manos al experimento - Placas tectónicas chocolatadas",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Re-Q4kJk4as",
+     "titulo": "La Historia de la Atlántida",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 177,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "SIOVDz5QkM0",
+     "titulo": "Manos al experimento - ¡Súper edificios anti terremotos!",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 500,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "qqBMlLATRS0",
+     "titulo": "El genio y la alfombra voladora 🧞‍♂️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-h80B1h-fcQ",
+     "titulo": "Manos al experimento - ¡El súper microscopio de agua!",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "I9wijJ5Q0jw",
+     "titulo": "Tibo y el exceso de Helado 🍦",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5pOcjgQbLxI",
+     "titulo": "Manos al experimento - La fuerza de los imanes",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 112,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "6nV457TJ20Q",
+     "titulo": "🍪 ¿Sabías que las galletitas tienen una historia mucho más larga de lo que imaginás?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sxf7c5WkOwg",
+     "titulo": "Manos al experimento - Placas tectónicas chocolatadas",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 523,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "193sNgpdUWI",
+     "titulo": "🐋✨ Una ballenita tiene hipo… y nadie sabe cómo hacer para que se le pase.",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2GWUjcpYh-o",
+     "titulo": "Manos al experimento - El desafío del huevo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 369,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "n6aPcqrI7jk",
+     "titulo": "Los mosquitos invaden la comarca… y el único que puede frenarlos no aparece. 🦟🐸",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CfsObrx3ji8",
+     "titulo": "Manos al experimento - ¡El súper microscopio de agua!",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 450,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ETSERM1UoTg",
+     "titulo": "🎭 Bubolino, el títere malvado",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 152,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "H645u6tktME",
+     "titulo": "Manos al experimento - ¡La mezcla de líquidos imposible!",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 495,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "VtNnVDgr7Fs",
+     "titulo": "🤧✨ ¿Sabías que estornudar es mucho más importante de lo que parece?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WwLvPATMssM",
+     "titulo": "Manos al experimento - El Súper gravity 5000",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 84,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sLMsr1WaWyg",
+     "titulo": "La HISTORIA de las MASCOTAS del MUNDIAL 1966-2026 | ROBOTIA: La Data Mundial | PakaPaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 115,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_L-lj_cPFXM",
+     "titulo": "Manos al experimento - El Súper gravity 5000",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 391,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RdeFOaM4WUo",
+     "titulo": "🤖 El INSÓLITO pelotazo en la primera final del mundo⚽| ROBOTIA: La Data Mundial | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gU5Yoyi67do",
+     "titulo": "Manos al experimento - El visualizador de sonidos 3000",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 393,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "avcXZXB70oY",
+     "titulo": "Detective de Animales",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 138,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CfPQbNgIhCU",
+     "titulo": "Recomendaciones curriculares agosto 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 2278,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NCYiJvPZzbg",
+     "titulo": "⚽ El sueño de Benja: jugar un Mundial ⚽ | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IVBx73L4224",
+     "titulo": "Manos al experimento - El exterminador de llamas",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 461,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "waeYlTtHH-M",
+     "titulo": "⚽¡Mundial 2026 en CANADÁ! Conocemos a otro de los países sede 🤖| La Data Mundial | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 132,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2vBqU98a7Y8",
+     "titulo": "Manos al experimento - La fuerza de los imanes",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 408,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "3k3MYGH1uLU",
+     "titulo": "¿Qué países DEBUTAN en el Mundial?⚽Todo lo que tenés que saber 🤖| La Data Mundial | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RbPpS9koAMA",
+     "titulo": "Manos al experimento - Una gran, gran implosión",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 383,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "s0bWKaAzEk0",
+     "titulo": "¡OLÉ. OLÉ!⚽El Mundial 2026 junto a nuestros amigos de ROBOTIA 🤖| La Data Mundial | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 506,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wkiLkzd2dTU",
+     "titulo": "Plumín y los pueblos originarios - Civilización Azteca",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 305,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oa24dTHOA0M",
+     "titulo": "La Piedra Perdida 💎",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 125,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "bX0ehc0S-dU",
+     "titulo": "Plumín y los pueblos originarios - Civilización Maya",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DxJJM1c_lnk",
+     "titulo": "☀️❄️ El calor del Sol empieza a derretir a un lémur de nieve.",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 99,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RJ6blx2fHSc",
+     "titulo": "Plumín y los pueblos originarios - Civilización Maya",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 322,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "s05VHdW8bak",
+     "titulo": "¿Qué querés ser cuando seas grande? 🤔✨",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 96,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "yARIEJLygC4",
+     "titulo": "Plumín y los pueblos originarios - Civilización Inca",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 295,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "bwl9NjhjWUQ",
+     "titulo": "¿Sabías que en los Esteros del Iberá algunos animales se ayudan sin darse cuenta? 🐦🦌",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 114,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "lrZzq-fl9JM",
+     "titulo": "Plumín y los pueblos originarios - Civilización Inca",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gez-UKZjcc0",
+     "titulo": "El nacimiento del Jazz🎷",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 82,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "nSS_dO-fEQ0",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Guaraní",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "eJxcwmPRRTs",
+     "titulo": "En los lagos y ríos también hay un mundo por descubrir. 🌊🐟",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CgthzTtvz_Y",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Guaraní",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 326,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7EWIgn87dm4",
+     "titulo": "🌄 Maratón de Alén de Patagonia | Serie Completa para niños | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 3198,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "k8ApF0p4MTE",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Mapuche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Ug0vaugcNxA",
+     "titulo": "🎈💧 ¿Sabías que el aire también cambia con la temperatura?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5PVfTDiPtHc",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Mapuche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 320,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-CnnCaEalMU",
+     "titulo": "¿Batata o membrillo? 🤔🍰",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "L6lqlO3B_Z0",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Quechua",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1BVHF95fBNg",
+     "titulo": "¿Te imaginás viajando sobre un cometa? ☄️🚀",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2XsRpotIqpQ",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Quechua",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 308,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kH3xio8JGf8",
+     "titulo": "🐾✨ Vivir con mascotas también es aprender a cuidarnos.",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 116,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0ypmVPl7hJc",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Rapa Nui",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 311,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "8PdSgp1LpyE",
+     "titulo": "Un misterio aparece… ¡y trae un problema gigante!",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "rHgf4PsaOkE",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Kawéskar",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CtiSk9NMhi0",
+     "titulo": "Magia con el Abuelo...🧙‍♂️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 133,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "z39JBJYBzIE",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Kawéskar",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 367,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Gdk2TzW5qNQ",
+     "titulo": "¿Alguna vez escuchaste a una estatua hablar? 🗿",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 108,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "3yOq4ILD71c",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Pehuenche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ozKPRlN5CfU",
+     "titulo": "¿Sabías que el aire también puede hacer música? 🌬️🎶",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "szh49Egaqu0",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Pehuenche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 306,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tAxVr-ugw_k",
+     "titulo": "El poder de jugar",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "z5qbLQP5yyY",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Diaguita",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "F3eT1pUhwU0",
+     "titulo": "¿Para qué sirve la imaginación?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 107,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "3d0xjn4v1Mc",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Diaguita",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 363,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dnVwP22vDSQ",
+     "titulo": "Ayún en problemas...",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KsRlfCngkq0",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Yagán",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 64,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JiUkC2XKkVk",
+     "titulo": "Jambo ya no aguanta más",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 92,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DZU08SG5y1M",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Yagán",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 341,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JMQ3mcGEs3Y",
+     "titulo": "👸 ¡CUIDADO con el Hechizo! La Bella Durmiente 🪄 Cuentos de Había una Vez | PAKAPAKA",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 795,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dhCm7v9lU-8",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Lickanantay",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "OeWtqGgzm3A",
+     "titulo": "La Transformación de Ciro",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 117,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HFJsTdKNHtA",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Lickanantay",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 370,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JnvXOSXupW8",
+     "titulo": "Mosqueti está en peligro",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "afcJ2Kwhl_0",
+     "titulo": "Recomendaciones curriculares julio 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 1602,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KipSAHQBMVg",
+     "titulo": "¿Qué es una prenda?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 160,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "FjPKZ2vPFoI",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Huilliche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 65,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "qk_hN_wZY8g",
+     "titulo": "Un lago que parece nieve… pero es sal 🧂✨",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 140,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WnuqcaxXCGo",
+     "titulo": "El Parque de los personajes asombrosos - Grete Mostny",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 119,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "EElrFtL5_uU",
+     "titulo": "Princesa Medialuna 👑",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 78,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Dax3ygxjjJQ",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Huilliche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 362,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "n5IN-R3Zwlc",
+     "titulo": "Detectives de animales",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 74,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "uRk_nKqX_aQ",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Kolla",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 67,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "pS7G-J9lX8M",
+     "titulo": "La cocina en la época colonial",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 84,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fFnHeMvgJU0",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Kolla",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 357,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Dh2wiZpNerA",
+     "titulo": "Cazadores de sonidos 🎤🎶",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-qScPA9sRY0",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Aónikenk",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 83,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "FGvG9YcDSsQ",
+     "titulo": "¿Qué pasaría si las ideas más absurdas se volvieran realidad? 🛼🐔",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 75,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sDWMGMBjRDE",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Aónikenk",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 361,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IQfbiqlGhEo",
+     "titulo": "El canto de Inti 🎶",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wYZzJ5kVbJ8",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Chango",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 109,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "va_EvkaCZP8",
+     "titulo": "Misterios Submarinos",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_cGMNOBcbv4",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Chango",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 400,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "suT292Mo5dY",
+     "titulo": "¿Cómo se baila chamamé?🎶💃",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 112,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kVYXXGNSC5I",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Chono",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 64,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "r3P6aGBZTCM",
+     "titulo": "Algo muy rato está pasando...",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1GRTEmWtSw8",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Chinchorro",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 278,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "E2WmJhdCpaM",
+     "titulo": "🎈🔬 ¿Por qué el cuerpo se mueve cuando algo frena de golpe?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 141,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "twvxiUJOwoA",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Chono",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 379,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kZOlabX-prc",
+     "titulo": "¿Sabías que en Argentina viven animales que casi no se dejan ver? 👀🦔",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 92,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "U0rVUPS2m50",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Selknam",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 82,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "yRoXMHDJN0U",
+     "titulo": "El hada de los dientes 🦷",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "lCUu6Xr67JA",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Aymara",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 97,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "68V0q8knomo",
+     "titulo": "Dinopaka 🦖",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 133,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "icLGk7RwhlI",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Selknam",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 397,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "j3EkOTkEZvE",
+     "titulo": "Regalos que no vienen en caja 🎁| A veces sí, a veces no | Paka Paka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 127,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QN0Eo0p-D4w",
+     "titulo": "El Parque de los personajes asombrosos - Alberto Hurtado",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 111,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "p08xWJf6mtI",
+     "titulo": "¿Dónde están los regalos?🎁",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_CgcMQ9oneQ",
+     "titulo": "Plumín y los pueblos originarios - Pueblo Aymara",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 380,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "w0035cLHOQ0",
+     "titulo": "¿Existen mascotas peligrosas?🦮",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 152,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "J4fVWrRu0RE",
+     "titulo": "El Parque de los personajes asombrosos - Alberto Hurtado",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 339,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RRlhjEQ-JXc",
+     "titulo": "Pedir ayuda también es crecer 💗| A veces sí, a veces no | Paka Paka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "K35xmM1N5i8",
+     "titulo": "El Parque de los personajes asombrosos - Enrique Simpson",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 119,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HnAJleDOtp8",
+     "titulo": "Heladería Sorpresa",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TVfQuC8FZE4",
+     "titulo": "El Parque de los personajes asombrosos - Enrique Simpson",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 326,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tqeO4VISEqk",
+     "titulo": "El secreto de la piedra verde",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 115,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sUxiwNXxPOY",
+     "titulo": "Recomendaciones curriculares de junio 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 1904,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7wdMgo0TNJA",
+     "titulo": "La serpiente marina 🐍",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 125,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Oeb_ngJYG_A",
+     "titulo": "El Parque de los personajes asombrosos - Grete Mostny",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 349,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "HsYP92WT8Fo",
+     "titulo": "El origen del arroz 🍚",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 89,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "6l9D9uO6EWQ",
+     "titulo": "El Parque de los personajes asombrosos - Lucho Gatica",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 103,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Fxaw42BwpK8",
+     "titulo": "La historia del cepillo",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 112,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "s_ohc7tDwiA",
+     "titulo": "El Parque de los personajes asombrosos - Lucho Gatica",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 349,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-U2jqfHoO9g",
+     "titulo": "Una aventura sin GPS",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "kObMlyVm2Qw",
+     "titulo": "El Parque de los personajes asombrosos - Teresa Flores",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 116,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_-TIf62G_tw",
+     "titulo": "La historia de Makenbe",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 130,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zZB0HjllkeA",
+     "titulo": "El Parque de los personajes asombrosos - Teresa Flores",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 346,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "H2sl2SrYyLU",
+     "titulo": "🌌 ¿Cómo viajan los mensajes por el espacio?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "P1arXPjRHmc",
+     "titulo": "El Parque de los personajes asombrosos - Pedro León Gallo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 114,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "aANO1JQ5xLk",
+     "titulo": "¿Quién arregló la economía?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AiLfpSFqIKs",
+     "titulo": "El Parque de los personajes asombrosos - Pedro León Gallo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 327,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CN6JltbZQRg",
+     "titulo": "ñoquis caseros con mi abuela 🍝",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "evUpMpIUkJk",
+     "titulo": "El Parque de los personajes asombrosos - Pedro Aguirre Cerda",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hiRXEfjYFCI",
+     "titulo": "¿Qué es la música?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 98,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "UTuExzqQagQ",
+     "titulo": "El Parque de los personajes asombrosos - Pedro Aguirre Cerda",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 334,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Nt7hk49dQJs",
+     "titulo": "Francesca, talento en telas",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 145,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fbzFpvNQVi4",
+     "titulo": "El Parque de los personajes asombrosos - Federico Santa María",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 324,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "uwJ8bdUHpd8",
+     "titulo": "¿Qué es una tormenta solar?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 91,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AeoZsJdhvYY",
+     "titulo": "El Parque de los personajes asombrosos - Federico Santa María",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "d_M04Qe4FYQ",
+     "titulo": "La leyenda del Huemul",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 117,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "z2sPQVkTYUE",
+     "titulo": "El Parque de los personajes asombrosos - Anita Lizana",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 115,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "mkTpdAuEwp0",
+     "titulo": "El anillo mágico 💍",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 149,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9WKmTrMf4qI",
+     "titulo": "El Parque de los personajes asombrosos - Anita Lizana",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 330,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1R4CbasMmsM",
+     "titulo": "La leyenda del gemelo malvado",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "aTLblkp-FPI",
+     "titulo": "El Parque de los personajes asombrosos - Arturo Prat",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 82,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_EIOSlA3mHI",
+     "titulo": "La primavera en el mar",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "C0MDRgWutCo",
+     "titulo": "El Parque de los personajes asombrosos - Elena Caffarena",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 313,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "g3BoKL82R8k",
+     "titulo": "EFECTOS ESPECIALES",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Kp3QVTeS3Iw",
+     "titulo": "El Parque de los personajes asombrosos - Elena Caffarena",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 88,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ioAt7F8BeVI",
+     "titulo": "La melodía de la selva",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "P9sPfIryItE",
+     "titulo": "El Parque de los personajes asombrosos - Lily Garafulic",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "RQ-Y04yuiKY",
+     "titulo": "Los modales de Matilde",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 120,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Rv4pl6AjIOk",
+     "titulo": "El Parque de los personajes asombrosos - Lily Garafulic",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 333,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "3wM34_-Dbyk",
+     "titulo": "¿De quién son estas huellas?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KrVrRdNka8U",
+     "titulo": "El Parque de los personajes asombrosos - Arturo Prat",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 337,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ySHUsDQrPwY",
+     "titulo": "¿Qué es la lluvia violeta?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oz_v49sVkvE",
+     "titulo": "El Parque de los personajes asombrosos - Douglas Tompkins",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "UdMZL_pLTtQ",
+     "titulo": "¿DE QUÉ ESTÁN FORMADAS LAS NUBES MÁS ALTAS?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "jQ6URDqICi0",
+     "titulo": "El Parque de los personajes asombrosos - Douglas Tompkins",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 322,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "qa5Xak6WQrE",
+     "titulo": "Detective de Animales 🕷️",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_5pDoD7L_AY",
+     "titulo": "El Parque de los personajes asombrosos - Raúl Ruiz",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 120,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "X8zNdckiF28",
+     "titulo": "Medialuna está creciendo",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 114,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "vxVaOA3tI_8",
+     "titulo": "El Parque de los personajes asombrosos - Raúl Ruiz",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 327,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "w-zRrBeDg6Y",
+     "titulo": "El pajarito Elvisito",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 144,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "d0VRYvm_WQ0",
+     "titulo": "El Parque de los personajes asombrosos - Walter Helmut Jaeger",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 120,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wX0qcO3GXZc",
+     "titulo": "Cazadores Sonidos 🎶",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 87,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "oQGdfV6R1xM",
+     "titulo": "El Parque de los personajes asombrosos - Walter Helmut Jaeger",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 333,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QlTFJRqBoS8",
+     "titulo": "¿Qué trama el Sultán?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "SBJdkExLKJc",
+     "titulo": "El Parque de los personajes asombrosos - Delfina Fonseca",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 344,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "45ajPtR3dEM",
+     "titulo": "¿Por qué no podemos filmar?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 99,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0RQvw9vqEXw",
+     "titulo": "El Parque de los personajes asombrosos - Delfina Fonseca",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "h6CZDX-Qk6c",
+     "titulo": "El Día Que Todo Cambió",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "maw6LEvDLMY",
+     "titulo": "El Parque de los personajes asombrosos - Santiago Zamora",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 349,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "OXy_3Ld8lHs",
+     "titulo": "Atrapados en un museo",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 159,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JOqXBI0-iU8",
+     "titulo": "Recomendaciones curriculares de mayo 2026",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 1883,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "5glWXEN4924",
+     "titulo": "¿Qué pasaría si los dinosaurios siguieran entre nosotros? 🦕",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 83,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WPcck6x8pFo",
+     "titulo": "El Parque de los personajes asombrosos - Justicia Espada Acuña",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "pby6oJ-Bgws",
+     "titulo": "Lluvia en el desierto",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "OIGmswZGLM4",
+     "titulo": "El Parque de los personajes asombrosos - Justicia Espada Acuña",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 349,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "nKRbSHO6ZNU",
+     "titulo": "Respuestas a las grandes preguntas de los niños 🌎 Maratón de LA GRAN PREGUNTA ❓ | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 2311,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "aTc2kE1ci2Q",
+     "titulo": "El Parque de los personajes asombrosos - Lola Falcón",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 330,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JxPOSX3Na6A",
+     "titulo": "La gran final",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7fd-z4_JZSQ",
+     "titulo": "El Parque de los personajes asombrosos - Marlene Ahrens",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 346,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "P2IN6BcmWAM",
+     "titulo": "Dino gigante 🦖",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "YIKDxpQ4m6c",
+     "titulo": "El cuaderno de aventuras de Len y Guaje - Opinión",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Wos7KKQIS5M",
+     "titulo": "Cómo entender a tu perro 🐕",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 127,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZHnF95DVCks",
+     "titulo": "El cuaderno de aventuras de Len y Guaje - Afiche",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 121,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Dlbak9CEpFQ",
+     "titulo": "El tango de Buenos Aires",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 81,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "P_dzNMsUOb0",
+     "titulo": "El Parque de los personajes asombrosos - Víctor \"Tiburón\" Contreras",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 349,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_vtqiWqPZ-M",
+     "titulo": "El tiburón 🦈",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 110,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ojyzF4StjLI",
+     "titulo": "El Parque de los personajes asombrosos - Víctor \"Tiburón\" Contreras",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 61,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tQ-wvmEH7dg",
+     "titulo": "Las Barbas Salvajes",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 92,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZKVWQJsnHEM",
+     "titulo": "El cuaderno de aventuras de Len y Guaje - Artículo informativo",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0yLSbyzImqU",
+     "titulo": "Un lío divertido",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 63,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IdArFKpgan4",
+     "titulo": "El cuaderno de aventuras de Len y Guaje - Noticias",
+     "canal": "CNTV Infantil",
+     "channelId": "UCau4-kG-esaX6dc3X1g44vg",
+     "duracao": 115,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "51GpXvSuO1g",
+     "titulo": "¿Qué es el arte?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 92,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2QOc66Hv-kY",
+     "titulo": "Un regalo diferente 🎁",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 137,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zXBYndPTkAw",
+     "titulo": "Pan Dulce Casero",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4OaR5UoLBSQ",
+     "titulo": "La noche de Papá Noel",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 80,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ECLR9pI7A2o",
+     "titulo": "Helado Sorpresa 🍦",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CM1RgJ_oEp4",
+     "titulo": "El Guardián y la piedra 💎",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "I7FqoE0lnvk",
+     "titulo": "☀️✨ ¡Llegó el verano a Pakapaka! ✨",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 84,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4-1XJeafGHw",
+     "titulo": "Nada salió como esperaban",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "u_M24y3jLws",
+     "titulo": "Cuando cae la noche 🌙",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 118,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZbMN6XGbBz0",
+     "titulo": "Los Motorjón 🚐 | La luz de la noche | CAPÍTULO COMPLETO | T2EP11 | Pakapaka",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 722,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "EmFpxQHJVMU",
+     "titulo": "La transformación de Matilde",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 119,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ZmHnSzpduPg",
+     "titulo": "Rescate a velocidad turbo",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 143,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WfIIaBvoHWw",
+     "titulo": "¡El Ogro Hambriento!",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "BqmbnffE-fQ",
+     "titulo": "Un viaje impredecible",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 134,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "p3W1MXIfF4I",
+     "titulo": "¿Qué es un pago justo?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 120,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dBfD3v8npMI",
+     "titulo": "¿Por qué se achican los malvaviscos?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "0ODfrZ852Dc",
+     "titulo": "La Música 🎷",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 62,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dbe9kULmoOI",
+     "titulo": "¿A dónde van las abejas? 🐝",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 91,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sHNBToX8WkM",
+     "titulo": "Detectives Animales 🐶",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 173,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-M8elPd69vc",
+     "titulo": "🚀 ¿Cómo se prepara alguien para ir al espacio?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 98,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "BlXk1EhfNOk",
+     "titulo": "Medialuna y una día especial",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 83,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tug-jLXFh_k",
+     "titulo": "¿Dónde está Robonito?",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 174,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DRYTqT3zTEw",
+     "titulo": "EL REY 👑LA PIEZA CON MÁS VALOR  | A Jugar Ajedrez | PAKAPAKA",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 66,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "p4djL2hbcWA",
+     "titulo": "Caperucita Roja",
+     "canal": "Paka Paka",
+     "channelId": "UCVVNYxncuD4EfHpKDlPIYcQ",
+     "duracao": 146,
+     "embeddable": true,
+     "madeForKids": true
+    }
+   ],
+   "classificacao": "livre"
   }
  ],
  "checadoEm": "2026-12-06T11:55:09Z"

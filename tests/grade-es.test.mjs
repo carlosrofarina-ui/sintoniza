@@ -93,6 +93,12 @@ test('grade-es: todos os canais com ≥ 24 h ou live, sem colisão com a grade P
   const kids = filtrarCanaisKids(grade.canais);
   assert.ok(kids.length >= 2);
   assert.ok(kids.every((c) => c.numero >= 100 && c.numero <= 199 && c.kids === true));
+  // faixa 7–12 coberta por canal feito para ela (não só pelo recuo para canais de menores)
+  for (const idade of [7, 10, 12]) assert.ok(kids.some((c) => c.idades?.[0] <= idade && idade <= c.idades?.[1] && c.idades[0] >= 6), `ES sem canal para ${idade} anos`);
+  const curiosos = grade.canais.find((c) => c.id === 'curiosos-es');
+  assert.deepEqual([curiosos?.numero, curiosos?.kids, curiosos?.idades], [102, true, [7, 12]]);
+  assert.ok(curiosos.episodios.every((e) => e.duracao <= 60 * 60), 'kids: ≤ 60 min');
+  assert.ok(!curiosos.episodios.some((e) => e.videoId === 'T39nmKz5L88'), 'vídeo bloqueado na moderação');
 });
 
 test('i18n: es.json tem todas as chaves do pt-BR (nada cai no português)', () => {
