@@ -7,7 +7,7 @@ import { CONFIG_PADRAO } from './config.js';
 import { gradeDoIdioma, chaveCacheGrade, CHAVE_IDIOMA } from './grade-idioma.js'; // item 37: grade por idioma
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { Favoritos } from './favoritos.js';
-import { CARTOES_CAA, filtrarCanaisKids, novoDesafio, conferirPortao, falar } from './kids.js';
+import { CARTOES_CAA, filtrarCanaisKids, falar } from './kids.js';
 import { Player } from './player.js';
 import { GuiaGrade } from './epg.js';
 import { montarAnuncios, carregarConfigAnuncios } from './anuncios.js';
@@ -16,6 +16,8 @@ import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
 import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
 import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
+import { montarPerfisKids } from './recursos/perfis-kids.js'; // recurso:perfis-kids
+import { canaisDoPerfil } from './perfis.js';
 import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
 import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:compartilhar
 import { montarBusca } from './recursos/busca.js'; // recurso:busca
@@ -41,7 +43,7 @@ const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
 // pular sozinho: 3 pulos seguidos por canal → sem sinal; live reconecta 1x; travado 15 s sem tocar = falha
 const resil = criarResiliencia({ aoTravar: () => falhaPlayer(ERRO_TRAVOU) });
 let puloAutomatico = false;
-let audiencia, nativo, player, guia, recursos, zap, anuncios, chFaixa, trava; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
+let audiencia, nativo, player, guia, recursos, zap, anuncios, chFaixa, trava, perfisKids; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
   return (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
@@ -79,7 +81,8 @@ function sintonizar(id) {
   semSinal(p ? null : c);
   estado.ponto = p;
   if (!p) return;
-  player.tocar(p.episodio.videoId, p.startSeconds).then(() => resil.armar(), () => aviso(t('player.erroGrade')));
+  // recurso:perfis-kids — com a tela "Quem vai assistir?"/"acabou o tempo" no lugar do vídeo, nada toca
+  if (!perfisKids?.parado()) player.tocar(p.episodio.videoId, p.startSeconds).then(() => resil.armar(), () => aviso(t('player.erroGrade')));
   const url = new URL(location.href); url.searchParams.set('canal', c.id); history.replaceState(null, '', url);
   $('canal-numero').textContent = t('player.canal', { numero: c.numero });
   $('canal-nome').textContent = c.nome;
@@ -332,15 +335,19 @@ function montarKids() {
     document.querySelector('#prancha .cartao')?.focus({ preventScroll: true });
   });
 
-  const dlg = $('portao'); let desafio;
+  // Sair do modo kids: PIN dos pais (recurso:perfis-kids) ou, sem PIN, a conta de sempre
+  const dlg = $('portao'); const adulto = perfisKids.adulto; const campo = $('portao-resposta');
   $('sair-kids').addEventListener('click', () => {
-    desafio = novoDesafio(); $('portao-pergunta').textContent = t('kids.portaoPergunta', desafio);
-    $('portao-erro').textContent = ''; $('portao-resposta').value = ''; dlg.showModal();
+    $('portao-pergunta').textContent = adulto.pergunta();
+    if (adulto.temPin()) Object.assign(campo, { type: 'password', maxLength: 4, pattern: '[0-9]{4}' }); else Object.assign(campo, { type: 'text', pattern: '.*' });
+    $('portao-erro').textContent = ''; campo.value = ''; dlg.showModal();
   });
   $('portao-cancelar').addEventListener('click', () => dlg.close());
-  $('portao-form').addEventListener('submit', (ev) => {
-    if (conferirPortao(desafio, $('portao-resposta').value)) { location.href = './'; }
-    else { ev.preventDefault(); $('portao-erro').textContent = t('kids.portaoErro'); }
+  $('portao-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const r = await adulto.conferir(campo.value);
+    if (r.ok) { perfisKids.loja.desativar(); location.href = './'; }
+    else { $('portao-erro').textContent = r.erro; campo.value = ''; campo.focus(); }
   });
 }
 
@@ -391,24 +398,27 @@ async function iniciar() {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
     aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
     aoEstado: (s) => {
-      trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s);
+      trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s); perfisKids?.aoEstado(s);
       if (!estado.ponto || document.querySelector('.tela-video.sem-sinal-on')) { resil.desarmar(); return; }
       resil.aoEstado(s); if (s === 1) resil.tocando(estado.atual.id); // tocou de verdade: zera a sequência de pulos
-    }, // recurso:trava-kids; nativo:tela-acesa; audiência
+    }, // recurso:trava-kids; nativo:tela-acesa; audiência; perfis-kids (tempo)
   });
   ligarControles();
   try { estado.grade = await carregarGrade(gradeDoIdioma(config, idioma), { reserva: config.gradesReserva?.[idioma] ?? config.gradeReserva, chave: chaveCacheGrade(idioma) }); }
   catch { $('player').replaceChildren(Object.assign(document.createElement('p'), { className: 'player-msg', textContent: t('player.erroGrade') })); return; }
   estado.epocaMs = Date.parse(estado.grade.epoca);
-  estado.canais = (modoKids ? filtrarCanaisKids(estado.grade.canais) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
   nativo = montarNativo({ t, sintonizar, canais: () => estado.canais });
+  // recurso:perfis-kids — perfil ativo filtra os canais kids pela faixa etária; tempo diário e hora de dormir
+  if (modoKids) perfisKids = montarPerfisKids({ t, moldura: document.querySelector('.moldura'), tela: document.querySelector('.tela-video'),
+    painel: $('kids-painel'), atalhos: $('kids-atalhos'), player, aviso, travaTela: nativo.travaTela, retomar: () => estado.atual && sintonizar(estado.atual.id) });
+  estado.canais = (modoKids ? canaisDoPerfil(filtrarCanaisKids(estado.grade.canais), perfisKids.perfil) : estado.grade.canais).slice().sort((a, b) => a.numero - b.numero);
   anuncios = montarAnuncios(await configAnuncios, modoKids, t, document, { nativo: nativo.nativo, admob: nativo.admob });
   if (modoKids) montarKids();
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
   chFaixa = montarChFaixa({ t }); // recurso:ch-faixa — CH± e ações (cinema/trava) na faixa abaixo do vídeo
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
-  if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on) });
+  if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on), adulto: perfisKids?.adulto });
   montarCinema({ t, barra: chFaixa?.acoes }); // recurso:cinema — botão na .faixa-acoes do A
   montarCompartilhar({ t, aviso, config, idioma, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status

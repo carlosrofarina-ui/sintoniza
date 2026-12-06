@@ -40,6 +40,10 @@
    "categoria": "kids",
    "idioma": "es",
    "kids": true,
+   "idades": [
+    0,
+    5
+   ],
    "fontes": [
     {
      "nome": "CoComelon en Español",
@@ -62,6 +66,10 @@
    "categoria": "kids",
    "idioma": "es",
    "kids": true,
+   "idades": [
+    2,
+    8
+   ],
    "fontes": [
     {
      "nome": "Blippi en Español",

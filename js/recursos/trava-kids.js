@@ -58,15 +58,17 @@ function inertizarEmVolta(manter) {
  *   aoMudar(ativo) — no app Android fixa/solta a tela (js/nativo/trava-tela.js); no navegador não é passado }
  * @returns {{ aoEstado(estado:number):void, travado():boolean }}
  */
-export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, aviso = () => {}, chs = [], trocar = null, atual = () => null, aoMudar = () => {} }) {
+export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, aviso = () => {}, chs = [], trocar = null, atual = () => null, aoMudar = () => {}, adulto = null }) {
+  // recurso:perfis-kids: com PIN dos pais, "destravar" pede o PIN; sem `adulto`, a conta de sempre
+  adulto = adulto ?? (() => { let d; return { temPin: () => false, pergunta: () => { d = novoDesafio(); return t('kids.portaoPergunta', d); }, conferir: async (v) => ({ ok: conferirPortao(d, v), erro: t('kids.portaoErro') }) }; })();
   chs = chs.filter(Boolean);
-  let ativo = false, engolirClique = false, desfazer = null, raf = 0, inicio = 0, desafio = null;
+  let ativo = false, engolirClique = false, desfazer = null, raf = 0, inicio = 0;
   const raiz = document.documentElement;
   const retomador = new Retomador({ retomar: () => player.retomar(), travado: () => ativo });
 
   const grupo = el('div', { class: 'trava-acoes', role: 'group', 'aria-label': t('trava.grupo') });
   const botao = el('button', { id: 'trava-kids', class: 'botao botao-icone trava-botao', type: 'button', 'aria-pressed': 'false', 'aria-label': t('trava.ativar') }, iconeCadeado());
-  const conta = el('button', { class: 'botao trava-conta', type: 'button', hidden: '' }, t('trava.usarConta'));
+  const conta = el('button', { class: 'botao trava-conta', type: 'button', hidden: '' }, t(adulto.temPin() ? 'trava.usarPin' : 'trava.usarConta'));
   const status = el('p', { class: 'sr', role: 'status', 'aria-live': 'polite' });
   grupo.append(botao, conta, status);
   (faixaAcoes ?? barra).append(grupo); // ponto de montagem: .faixa-acoes do recurso ch-faixa
@@ -144,13 +146,16 @@ export function montarTravaKids({ t, player, acoes: faixaAcoes, barra, tela, avi
   cancelar.addEventListener('click', () => dlg.close());
   dlg.addEventListener('close', () => { if (dlg.returnValue === 'travar') travar(); dlg.returnValue = ''; });
   conta.addEventListener('click', () => {
-    desafio = novoDesafio(); pergunta.textContent = t('kids.portaoPergunta', desafio);
+    pergunta.textContent = adulto.pergunta();
+    if (adulto.temPin()) Object.assign(resposta, { type: 'password', maxLength: 4 }); else resposta.type = 'text';
     erro.textContent = ''; resposta.value = ''; abrir(dlgConta, resposta);
   });
   cancelarConta.addEventListener('click', () => dlgConta.close());
-  formConta.addEventListener('submit', (ev) => {
-    if (conferirPortao(desafio, resposta.value)) { dlgConta.close(); destravar(); }
-    else { ev.preventDefault(); erro.textContent = t('kids.portaoErro'); }
+  formConta.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const r = await adulto.conferir(resposta.value);
+    if (r.ok) { dlgConta.close(); destravar(); }
+    else { erro.textContent = r.erro; resposta.value = ''; resposta.focus(); }
   });
 
   return { aoEstado: (s) => retomador.aoEstado(s), travado: () => ativo };

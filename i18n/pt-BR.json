@@ -232,7 +232,8 @@
     "confirmar": "Travar",
     "ativada": "Trava infantil ativada",
     "desativada": "Trava infantil desativada",
-    "canal": "Canal {numero} — {nome}"
+    "canal": "Canal {numero} — {nome}",
+    "usarPin": "Destravar com PIN"
   },
   "nativo": {
     "voltarSair": "Toque em Voltar de novo para sair"
@@ -327,5 +328,81 @@
       "kidsDuracao": "longo demais p/ kids",
       "errosPlayer": "fora por erros do player"
     }
+  },
+  "perfis": {
+    "titulo": "Perfis e limites",
+    "dica": "Cada criança com seu perfil, idade, tempo de TV por dia e hora de dormir. Fica só neste aparelho.",
+    "gerenciar": "Gerenciar perfis",
+    "criarPrimeiro": "Criar perfil",
+    "quem": "Quem vai assistir?",
+    "areaPais": "Área dos pais",
+    "pinPedir": "PIN dos pais",
+    "pinErrado": "PIN incorreto. Tente de novo.",
+    "pinBloqueado": "Muitas tentativas. Tente de novo em {min} min.",
+    "esqueci": "Esqueci o PIN",
+    "redefinirTitulo": "Redefinir o PIN",
+    "redefinirAviso": "Isso apaga o PIN e todos os perfis deste aparelho. Não dá para desfazer.",
+    "redefinirSegurar": "Segure 5 s para apagar",
+    "pinCriarTitulo": "Crie o PIN dos pais",
+    "pinCriarDica": "São 4 números. O PIN protege os perfis, os limites e a saída do modo kids.",
+    "pinNovo": "PIN",
+    "pinRepetir": "Repita o PIN",
+    "pinCriar": "Criar PIN",
+    "pinFormato": "Use exatamente 4 números.",
+    "pinDiferente": "Os dois PINs não são iguais.",
+    "semLimite": "Sem limite",
+    "faixa": {
+      "0-3": "0 a 3 anos",
+      "4-6": "4 a 6 anos",
+      "7-9": "7 a 9 anos",
+      "10-12": "10 a 12 anos"
+    },
+    "avatar": {
+      "foguete": "Foguete",
+      "estrela": "Estrela",
+      "planeta": "Planeta",
+      "lua": "Lua",
+      "nuvem": "Nuvem",
+      "peixe": "Peixe",
+      "gato": "Gato",
+      "cometa": "Cometa"
+    },
+    "editarTitulo": "Editar {nome}",
+    "novoTitulo": "Novo perfil",
+    "nome": "Nome ou apelido",
+    "avatarRotulo": "Avatar",
+    "faixaRotulo": "Idade",
+    "limiteRotulo": "Tempo de TV por dia",
+    "usarDormir": "Usar hora de dormir",
+    "dormir": "Dorme às",
+    "acordar": "Acorda às",
+    "salvar": "Salvar perfil",
+    "invalido": {
+      "nome": "Escreva um nome com até 20 letras.",
+      "avatar": "Escolha um avatar.",
+      "faixa": "Escolha a idade.",
+      "limiteMin": "Escolha o tempo por dia.",
+      "dormir": "Confira a hora de dormir.",
+      "acordar": "Confira a hora de acordar."
+    },
+    "dormirTitulo": "Boa noite, {nome}!",
+    "dormirTexto": "A TV foi dormir também. Ela acorda às {hora}.",
+    "tempoTitulo": "A TV de hoje acabou, {nome}!",
+    "tempoTexto": "Amanhã tem mais.",
+    "estender": "Mais {n} min hoje",
+    "estendido": "Mais {n} minutos liberados hoje",
+    "trocar": "Trocar perfil",
+    "avisoFim": "Faltam {min} min de TV hoje, {nome}.",
+    "editorTitulo": "Perfis neste aparelho",
+    "editar": "Editar",
+    "remover": "Remover",
+    "removerRotulo": "Remover {nome}",
+    "dormeAs": "dorme às {hora}",
+    "semDormir": "sem hora de dormir",
+    "novo": "Novo perfil",
+    "maximo": "No máximo {n} perfis.",
+    "fechar": "Concluir",
+    "nenhum": "Ainda não há perfis.",
+    "chip": "Perfil de {nome}. Trocar ou editar pede o PIN dos pais."
   }
 }
