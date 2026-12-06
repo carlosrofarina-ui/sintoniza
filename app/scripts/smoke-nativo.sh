@@ -6,6 +6,7 @@
 #  c) deep link sintoniza://canal/102 → canal 102 (cantigas) sintonizado
 #  d) LocalNotifications.schedule em 10 s → notificação no dumpsys (POST_NOTIFICATIONS via pm grant)
 #  e) KeepAwake.keepAwake() → isKeptAwake() true (e FLAG_KEEP_SCREEN_ON na janela); allowSleep() → false
+#  f) aviso de favoritos ligado (localStorage) → notificações tipo 'favorito' pendentes + alarme no dumpsys alarm
 # Uso: smoke-nativo.sh <apk> <pasta-saida>. Exit 0 = tudo ok. Tenta 2x (emulador do CI é instável).
 set -u
 APK="$1"; OUT="$2"; PKG=app.sintonizaplay; PORTA=9222
@@ -100,6 +101,19 @@ tentativa() {
   k2=$(cdp 'Capacitor.Plugins.KeepAwake.allowSleep().then(() => Capacitor.Plugins.KeepAwake.isKeptAwake()).then((r) => r.isKeptAwake)')
   if [ "$k1" = true ] && [ "$k2" = false ]; then log "e) ok: keepAwake → true (KEEP_SCREEN_ON na janela: $flag); allowSleep → false"
   else falha "e) keepAwake → $k1; allowSleep → $k2"; ok=1; fi
+
+  # f) aviso de favoritos ligado → notificações de "programa começou" agendadas (getPending + dumpsys alarm)
+  cdp "(localStorage.setItem('sintoniza:favoritos', JSON.stringify(['dev'])), localStorage.setItem('sintoniza:avisoFavoritos', '1'), location.reload(), true)" >/dev/null 2>&1
+  sleep 3; ligar_cdp >/dev/null 2>&1
+  nfav=0
+  for _ in $(seq 1 45); do
+    nfav=$(cdp "Capacitor.Plugins.LocalNotifications.getPending().then((r) => r.notifications.filter((n) => n.extra && n.extra.tipo === 'favorito').length)" 2>/dev/null || echo 0)
+    [ "${nfav:-0}" -gt 0 ] 2>/dev/null && break; sleep 1
+  done
+  adb shell dumpsys alarm > "$OUT/alarm.txt" 2>&1
+  nalarm=$(grep -c "$PKG" "$OUT/alarm.txt" | tr -d '\r')
+  if [ "${nfav:-0}" -gt 0 ] 2>/dev/null && [ "${nalarm:-0}" -gt 0 ]; then log "f) ok: $nfav aviso(s) de favorito pendentes; $nalarm linha(s) de alarme do app no dumpsys alarm"
+  else falha "f) avisos de favorito pendentes: $nfav; alarmes do app no dumpsys: $nalarm"; ok=1; fi
 
   # a) de novo, no fim: nenhum crash durante todo o teste
   adb logcat -d > "$OUT/logcat.txt"

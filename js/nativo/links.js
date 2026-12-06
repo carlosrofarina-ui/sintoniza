@@ -14,10 +14,11 @@ export function canalDoLink(url, canais) {
   return c?.id ?? null;
 }
 
+/** @returns {Promise<string|null>} canal do link que abriu o app a frio (getLaunchUrl), ou null. */
 export function ligarLinks(app, { sintonizar, canais }) {
-  if (!app) return;
+  if (!app) return Promise.resolve(null);
   const abrir = (url) => { const id = url && canalDoLink(url, canais()); if (id) sintonizar(id); };
   app.addListener?.('appUrlOpen', ({ url } = {}) => abrir(url));
   // App aberto a frio pelo link: o appUrlOpen já passou antes do listener existir.
-  Promise.resolve(app.getLaunchUrl?.()).then((r) => abrir(r?.url)).catch(() => {});
+  return Promise.resolve(app.getLaunchUrl?.()).then((r) => { const id = r?.url ? canalDoLink(r.url, canais()) : null; if (id) sintonizar(id); return id; }).catch(() => null);
 }

@@ -17,7 +17,8 @@ import { montarCinema } from './recursos/cinema.js'; // recurso:cinema
 import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:compartilhar
 import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { vigiarAtualizacao } from './atualizacao.js';
-import { montarNativo } from './nativo/index.js'; // nativo: app Android (no-op no navegador)
+import { montarNativo } from './nativo/index.js';
+import { escolherCanalInicial, lerUltimo, gravarUltimo } from './continuar.js'; // nativo: app Android (no-op no navegador)
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -56,6 +57,7 @@ function sintonizar(id) {
   const c = canalPorId(id);
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
   estado.atual = c;
+  gravarUltimo(localStorage, c.id); // continuar de onde parou
   chFaixa?.atualizar(estado.canais, c); // recurso:ch-faixa
   anuncios?.aplicar(c);
   const agora = Date.now();
@@ -198,6 +200,34 @@ function alternarFavorito(id) {
   if (id === estado.atual?.id) atualizarFav();
   guia.render(true);
   if (estado.filtro === 'favoritos') desenharGuia();
+  sincronizarAvisosFavoritos();
+}
+
+// Aviso de favoritos (só no app Android, opt-in; nunca no modo kids). No navegador a chave não aparece.
+const CHAVE_AVISO_FAV = 'sintoniza:avisoFavoritos';
+const avisoFavLigado = () => { try { return localStorage.getItem(CHAVE_AVISO_FAV) === '1'; } catch { return false; } };
+function sincronizarAvisosFavoritos() {
+  if (modoKids || !nativo?.favoritos.disponivel || !estado.epocaMs) return;
+  nativo.favoritos.sincronizar({ ligado: avisoFavLigado(), favoritos: favs.lista(), epocaMs: estado.epocaMs }).catch(() => {});
+}
+function montarAvisoFavoritos() {
+  if (!nativo?.favoritos.disponivel) return;
+  const caixa = document.createElement('div'); caixa.className = 'fav-aviso';
+  const rotulo = document.createElement('label'); rotulo.className = 'fav-aviso-rotulo';
+  const chave = Object.assign(document.createElement('input'), { type: 'checkbox', id: 'fav-aviso', className: 'fav-aviso-chave', checked: avisoFavLigado() });
+  chave.setAttribute('role', 'switch'); chave.setAttribute('aria-describedby', 'fav-aviso-nota');
+  const texto = Object.assign(document.createElement('span'), { textContent: t('favAviso.chave') });
+  const nota = Object.assign(document.createElement('p'), { id: 'fav-aviso-nota', className: 'fav-aviso-nota', textContent: t('favAviso.nota') });
+  rotulo.append(chave, texto); caixa.append(rotulo, nota);
+  $('filtros').after(caixa);
+  chave.addEventListener('change', async () => {
+    if (chave.checked && !(await nativo.favoritos.pedirPermissao())) { chave.checked = false; aviso(t('favAviso.semPermissao')); return; }
+    try { localStorage.setItem(CHAVE_AVISO_FAV, chave.checked ? '1' : '0'); } catch { /* ignora */ }
+    aviso(t(chave.checked ? 'favAviso.ligado' : 'favAviso.desligado'));
+    sincronizarAvisosFavoritos();
+  });
+  sincronizarAvisosFavoritos();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizarAvisosFavoritos(); });
 }
 function desenharDias() {
   const box = $('guia-dias'); box.replaceChildren();
@@ -338,7 +368,12 @@ async function iniciar() {
   montarCompartilhar({ t, aviso, config, obter: () => ({ canal: estado.atual, programa: estado.ponto?.episodio?.titulo }) }); // recurso:compartilhar
   montarAppTV({ passo, t, zappingAtivo: !!zap, entrarNoGuia: () => estado.atual && guia.focarCanal(estado.atual.id) }); // recurso:app-tv — app nativo, Android TV (D-pad), cor da barra de status
   desenharDial(); desenharFiltros(); desenharGuia();
-  sintonizar(params.get('canal') ?? estado.canais[0].id);
+  // continuar de onde parou: deep link > ?tv=1 > último canal (kids só canal kids) > padrão
+  const inicial = escolherCanalInicial({ params, canais: estado.canais, ultimo: lerUltimo(), modoKids });
+  sintonizar(inicial.id);
+  // aberto a frio por deep link (getLaunchUrl): o link vence e o "Voltando…" não aparece (sem pisca)
+  if (inicial.retomado) nativo.linkInicial.then((link) => { if (!link) aviso(t('player.voltando', { numero: estado.atual.numero, nome: estado.atual.nome })); });
+  if (!modoKids) montarAvisoFavoritos();
   guia.irPara(0, Date.now()); desenharDias();
   if (!modoKids) montarRecursos({ idioma, moldura: document.querySelector('.moldura'), controles: $('controles') ?? document.querySelector('.controles'), sintonizar, lembretesNativos: nativo.lembretes, // recurso:foco-lembretes
     info: () => estado.ponto && { proximo: estado.ponto.proximo.titulo, proximoMs: estado.ponto.inicioMs + estado.ponto.episodio.duracao * 1000 } }).then((r) => { recursos = r; }).catch(() => {});

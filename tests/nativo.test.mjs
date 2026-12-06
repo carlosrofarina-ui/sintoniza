@@ -89,7 +89,8 @@ test('lembretes: navegador no-op; app cancela os antigos, agenda e abre o canal 
   assert.deepEqual(ln.chamadas.map((c) => c[0]), ['requestPermissions', 'schedule', 'cancel']);
   assert.deepEqual(ln.chamadas[2][1], { notifications: [{ id: idNotificacao('k@9') }] });
   ln.ouvintes.localNotificationActionPerformed({ notification: { extra: { canalId: 'k' } } });
-  assert.deepEqual(abertos, ['k']);
+  ln.ouvintes.localNotificationActionPerformed({ notification: { extra: { tipo: 'favorito', canalId: 'z' } } });
+  assert.deepEqual(abertos, ['k'], 'aviso de favorito não é tratado aqui');
 });
 
 const canais = [{ id: 'kids', numero: 100 }, { id: 'cantigas', numero: 102 }];
@@ -152,4 +153,11 @@ test('deep links: link que abriu o app a frio (getLaunchUrl) também sintoniza',
   ligarLinks(app, { sintonizar: (id) => abertos.push(id), canais: () => canais });
   await espera();
   assert.deepEqual(abertos, ['cantigas']);
+});
+
+test('deep links: ligarLinks devolve o canal do link a frio (ou null) para pular o "Voltando…"', async () => {
+  assert.equal(await ligarLinks(null, { sintonizar() {}, canais: () => canais }), null);
+  assert.equal(await ligarLinks(falso({ getLaunchUrl: { url: 'sintoniza://canal/102' } }), { sintonizar() {}, canais: () => canais }), 'cantigas');
+  assert.equal(await ligarLinks(falso({ getLaunchUrl: { url: 'sintoniza://canal/999' } }), { sintonizar() {}, canais: () => canais }), null);
+  assert.equal(await ligarLinks(falso({}), { sintonizar() {}, canais: () => canais }), null);
 });
