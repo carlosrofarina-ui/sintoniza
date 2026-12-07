@@ -34,8 +34,10 @@ async function abrir({ permissao, resposta = permissao, semApi = false, url = '?
   return { ctx, p, erros };
 }
 async function lembrarFuturo(p, n = 0) {
-  const col = await p.evaluate((n) => [...new Set([...document.querySelectorAll('.bloco.futuro:not(.live)')].map((e) => Number(e.dataset.col)))]
+  const achar = () => p.evaluate((n) => [...new Set([...document.querySelectorAll('.bloco.futuro:not(.live)')].map((e) => Number(e.dataset.col)))]
     .filter((c) => c > Date.now() + 10 * 60_000).sort((x, y) => x - y)[n], n);
+  let col = await achar(); // perto da meia-noite a janela visível pode não ter bloco futuro: avança o guia
+  for (let i = 0; i < 12 && col == null; i++) { await p.click('#guia-avancar'); await p.waitForTimeout(200); col = await achar(); }
   await p.locator(`.bloco.futuro[data-col="${col}"]`).first().click();
   await p.locator('.rec-lembrar').click();
   await p.waitForFunction(() => document.querySelector('.rec-lembrar')?.getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => {});
