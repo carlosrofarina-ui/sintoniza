@@ -128,7 +128,7 @@ tentativa() {
     nw=$(cdp 'Capacitor.Plugins.Widget.estado().then((r) => r.widgets)' 2>/dev/null || echo 0)
     [ "${nw:-0}" -ge 1 ] 2>/dev/null && break
     adb shell uiautomator dump --compressed /sdcard/ui.xml >/dev/null 2>&1
-    alvo=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oiE 'text="(Add to home screen|Add automatically|Add|Adicionar)"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
+    alvo=$(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oiE 'text="(Add to home screen|Add automatically|Add|Adicionar|Adicionar automaticamente|Adicionar à tela inicial|Adicionar à tela de início)"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1)
     if [ -n "$alvo" ]; then set -- $(echo "$alvo" | grep -oE '[0-9]+' | tail -4); adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); fi
     sleep 1
   done
