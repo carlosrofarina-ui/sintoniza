@@ -96,7 +96,10 @@
     "agoraPassando": "Ahora en el canal {numero}, {nome}: {titulo}",
     "voltar": "Atrás",
     "avancar": "Adelante",
-    "aoVivo24": "24h en vivo"
+    "aoVivo24": "24h en vivo",
+    "compartilharPrograma": "Compartir programa",
+    "linkProgramaCopiado": "Enlace del programa copiado.",
+    "linkPrograma": "Enlace del programa: {url}"
   },
   "categorias": {
     "kids": "Infantil",

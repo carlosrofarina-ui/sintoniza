@@ -85,6 +85,27 @@ class Publicar(unittest.TestCase):
             self.rodar(d)  # 2ª publicação: o --delete do rsync não apaga /c (rsync-excluir.txt)
             self.assertTrue(os.path.exists(os.path.join(www, "c", grade["canais"][0]["id"], "index.html")))
 
+    @unittest.skipUnless(os.path.exists("/usr/local/bin/node"), "requer /usr/local/bin/node (como no servidor)")
+    def test_gera_paginas_por_programa_pt_e_es_e_remove_antigas(self):
+        with tempfile.TemporaryDirectory() as d:
+            grade = self.rodar(d)
+            www = os.path.join(d, "www")
+            vids = {e["videoId"] for c in grade["canais"] for e in c.get("episodios", []) if e.get("embeddable") is not False and e.get("duracao", 0) > 0}
+            geradas = set(os.listdir(os.path.join(www, "p")))
+            self.assertTrue(geradas and geradas <= vids, "só programas da grade atual")
+            v = sorted(geradas)[0]
+            with open(os.path.join(www, "p", v, "index.html"), encoding="utf-8") as f:
+                html = f.read()
+            self.assertIn(f'href="https://', html)
+            self.assertIn(f"/p/{v}/", html)
+            self.assertNotIn('src="/js/programa.js"', html, "usa o JS com hash do build")
+            self.assertTrue(os.listdir(os.path.join(www, "es", "p")))
+            velha = os.path.join(www, "p", "VELHOVELHO1")
+            os.makedirs(velha)
+            self.rodar(d)  # 2ª publicação: /p sobrevive ao --delete e a página antiga sai
+            self.assertFalse(os.path.exists(velha))
+            self.assertEqual(set(os.listdir(os.path.join(www, "p"))), geradas)
+
     def test_publica_tambem_a_grade_es_com_adocao_independente(self):
         repo_es = json.load(open(os.path.join(RAIZ, "data", "grade-es.json"), encoding="utf-8"))
         with tempfile.TemporaryDirectory() as d:
