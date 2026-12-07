@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-07T00:25:26Z",
+ "geradoEm": "2026-12-07T00:29:40Z",
  "modo": "checagem",
  "cota": {
-  "execucao": 4,
-  "ultimaChecagem": 4,
+  "execucao": 9,
+  "ultimaChecagem": 9,
   "ultimaCompleta": 115,
-  "estimadaDia": 131
+  "estimadaDia": 151
  },
  "canais": {
   "lofi-en": {
@@ -18,7 +18,67 @@
    "videosRemovidos": 0,
    "removidosNestaChecagem": 0,
    "live": "no_ar",
-   "ultimaChecagem": "2026-12-07T00:25:26Z",
+   "ultimaChecagem": "2026-12-07T00:29:40Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
+  },
+  "kids-en": {
+   "nome": "Nursery Rhymes",
+   "numero": 100,
+   "categoria": "kids",
+   "estado": "ok",
+   "horasDisponiveis": 24.3,
+   "videos": 133,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-07T00:29:40Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
+  },
+  "science-en": {
+   "nome": "Science Explained",
+   "numero": 300,
+   "categoria": "ciencia",
+   "estado": "ok",
+   "horasDisponiveis": 24.3,
+   "videos": 86,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-07T00:29:40Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
+  },
+  "documentaries-en": {
+   "nome": "Wildlife Documentaries",
+   "numero": 301,
+   "categoria": "ciencia",
+   "estado": "ok",
+   "horasDisponiveis": 24.7,
+   "videos": 29,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-07T00:29:40Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
+  },
+  "nature-en": {
+   "nome": "Nature & Relax",
+   "numero": 960,
+   "categoria": "natureza",
+   "estado": "ok",
+   "horasDisponiveis": 25.6,
+   "videos": 20,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "n/a",
+   "ultimaChecagem": "2026-12-07T00:29:40Z",
    "motivo": "",
    "classificacao": "livre",
    "filtrados": {}

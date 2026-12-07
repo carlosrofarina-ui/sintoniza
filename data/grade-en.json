@@ -32,7 +32,7 @@
     "videoId": "rFZHOHl-L8A",
     "titulo": "lofi hip hop radio 📚 beats to relax/study to",
     "canal": "Lofi Girl",
-    "verificadoEm": "2026-12-07T00:25:26Z"
+    "verificadoEm": "2026-12-07T00:29:40Z"
    },
    "fontes": [
     {
@@ -80,7 +80,2516 @@
    ],
    "classificacao": "livre",
    "deslocamento": 0
+  },
+  {
+   "id": "kids-en",
+   "numero": 100,
+   "nome": "Nursery Rhymes",
+   "categoria": "kids",
+   "idioma": "en",
+   "kids": true,
+   "idades": [
+    2,
+    6
+   ],
+   "fontes": [
+    {
+     "nome": "Super Simple Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q"
+    },
+    {
+     "nome": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ"
+    },
+    {
+     "nome": "Little Baby Bum",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "-3AsLwDYFKs",
+     "titulo": "Top 20 Kids Christmas Songs | 🎁🎄🎅 Happy Holidays from Super Simple Songs!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3081,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "cQMp_6XyCmg",
+     "titulo": "Ol' MacDonald | JJ and Bingo Meet the Farm Animals | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 339,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tjtlL1GUX8I",
+     "titulo": "How Tall Are You? 🦒📏 Measure Your Height Song | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 91,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "16LdAdVN0q0",
+     "titulo": "We Are Elves | @NoodleAndPals make toys in Santa's workshop! | Christmas Song | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "seDeVYHihLs",
+     "titulo": "Wheels on the Santa Bus 🎅🛞 | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 328,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Rgo3rOpMZm0",
+     "titulo": "Dance and Play! Wind The Bobbin Up🧵🧶 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 411,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PIWYVP6hBEM",
+     "titulo": "Scrubbity Rubbity Doo 🧼 | Wash Your Hands & Face | Fun Kids Hygiene Song | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 128,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fUexCd2jzdU",
+     "titulo": "Bingo’s Secret Adventure | Super Hero Dog | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 161,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "xht-kvfbHKo",
+     "titulo": "A Magical First Christmas 🎄 Christmas is Coming! | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 281,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Ne-ZcF58px4",
+     "titulo": "Halloween Night | 🍕 Dress Up As Food You Like for Halloween Night! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "mOUpTWXMitM",
+     "titulo": "Home Sweet Home | Big Brother Cody’s House Tour | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 333,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Hj2csSDl5Pw",
+     "titulo": "Candy Land Dance Party! 🍭Sing and Dance | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "LuJe0ad1Ygk",
+     "titulo": "When We Play Hockey 🏒 | Super Simple Songs & ‪@NHL Hockey Song for Kids",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-ZPvyJIcFC4",
+     "titulo": "What Should We Wear? 👕 Dress Up for Different Weather! 🌦️ #cocomelon #kids #shorts",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GpF4LPveJxk",
+     "titulo": "Square vs Circle 🟥 🟡 Let's Learn Shapes!  | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GzIObE7uR8Q",
+     "titulo": "Top 20 Anniversary Hit Songs 🎶 | \"20 Years of Super Simple\" now on Vinyl!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2871,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "auAcsvBCIN0",
+     "titulo": "Are We There Yet? | Family Road Trip | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 331,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Z_623Vc9KEE",
+     "titulo": "Fun Baking Song! 🍪👩‍🍳 Cookies & Cakes for #Thanksgivingday  | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 278,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "uBweptmCYZg",
+     "titulo": "Our Listening Ears 👂 | Animal Sounds & Guessing Game for Kids! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 139,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "K14Xy6Ntd7w",
+     "titulo": "Happy & You Know It | JJ & Boba’s Snow Day Fun! ⛄| CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 164,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Yvpolw98M_g",
+     "titulo": "It’s Your Happy Place! 🎈 #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 125,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "iB2JoKjhOGE",
+     "titulo": "Happy Super Simple Day! #supersimple20thanniversary #supersimplesongs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Gm_HjftxXKY",
+     "titulo": "Wheels on the Bus Challenge: JJ vs. Cody! | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 345,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2lOLO-LXw58",
+     "titulo": "Brave Heroes! Fire Truck Adventure 🚒 #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 119,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2QtoaV22rpY",
+     "titulo": "Top 20 Circle Time Songs ⭕️ | Kids Classroom Favorites | Super Simple's 20th Anniversary!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2817,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wuuvy_CZg7s",
+     "titulo": "Train Song | Grandma and Grandpa Save the Day | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 315,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PFO-TZWxoIM",
+     "titulo": "Twinkle Twinkle Little Star Princess ✨ #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 126,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "iHP8FGwzjJg",
+     "titulo": "🎉 Everybody Celebrate 🎉 | Best Celebration Song for Kids | 20 Years of Super Simple Songs!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 153,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4YNfO31yRP8",
+     "titulo": "Cooking Dinner Song | Making a Mess with JJ | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 167,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NPTDtIxy3_g",
+     "titulo": "We Are Friends Together on the Train 🤝 #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "LLgTFZP3IQQ",
+     "titulo": "Top 20 Back To School Songs | 🍎 📚 Learn and Sing ABCs + More! | Super Simple’s 20th Anniversary!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3302,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "XOWwmMLMjaQ",
+     "titulo": "Snowy Holiday Ski Race ! JJ VS CODY | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 335,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1XTiL9bJhUA",
+     "titulo": "Big Dreams, Bright Wishes Song 🌟 #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "YaFSwBg1qvg",
+     "titulo": "Put on Your Shoes | Featuring Tobee and the Super Simple Puppets! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 185,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "errlt2XtceI",
+     "titulo": "Tale of 3 Friends | World Children Day Special | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 355,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MHytkunLX0E",
+     "titulo": "Kindness Around the World 💛 #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 99,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "BG8HLIvuK24",
+     "titulo": "Top 20 Counting Songs | Numbers Practice for Preschool + Up | 20th Anniversary of Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2974,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "jKxIHF74HF4",
+     "titulo": "JJ and Family Indoor Playground Peekaboo Adventure 🛝🎉 |  CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ulSyE_ANBJQ",
+     "titulo": "Hello My Friends! 🌍 #WorldChildrensDay | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 96,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "-HOQGg7uuQQ",
+     "titulo": "Counting Up To 20 | Sea Animals Kids Math Song with @NoodleAndPals | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 154,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JciwN7x6mB8",
+     "titulo": "CoComelon: The Movie | Official New Trailer",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 103,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MU2UNK8zWnQ",
+     "titulo": "Little Baby Bum Friends Learn to Play & Run on Sports Day! 🏆",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "jZnBNf0GJyU",
+     "titulo": "Top 20 Book Songs 📚 | Super Simple’s 20th Anniversary! | Let's Read!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3417,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "rATB1IYWsI4",
+     "titulo": "CoComelon: The Movie | Official New Trailer",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 103,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "sAuNQ1spflM",
+     "titulo": "Big Tractor Harvesting! 🚜🍂 #Thanksgiving | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 207,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wtX9hMdLuew",
+     "titulo": "I'm Going On A Trip | 🗺️ 🎒 Pack your bag for your adventure! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 196,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "phh2aer6aTc",
+     "titulo": "Finger Family + More Classic CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 313,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PqNz5MWJux0",
+     "titulo": "Cooking with Little Baby Bum! 🍰 Kitchen Safety & Baking Song",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "q1DinydBRNE",
+     "titulo": "Top 20 Summer Songs 🌞 | Best of Super Simple Hits of 2026!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3047,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "AqjC8fVcmDY",
+     "titulo": "Bingo and the Obstacle Maze | B.I.N.G.O | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 162,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "wUQhWLkWmCw",
+     "titulo": "Peekaboo Song Collection 1 2 3! 🙈👀 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 397,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hDqWTltrGJ8",
+     "titulo": "Shapes I See At The Beach 🏖️ | Oval, Star, Rectangle | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 175,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "dwZD7wyzDts",
+     "titulo": "JJ's Halloween Costume Machine! 🎃👻 What Will He Dress Up As? #Shorts",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "A_v0rVYhZWs",
+     "titulo": "Baby Max & Friends Make Twinkling Diwali Diyas! 🪔✨ | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 131,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "N8gOM-A3cUw",
+     "titulo": "Top 20 Active Songs! | Super Simple’s 20th Anniversary! | Let's Move!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3182,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Tm9cf72nqsk",
+     "titulo": "Halloween Day At School | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 405,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "c9ocRXR8B18",
+     "titulo": "Can You Solve This Giant Dot-To-Dot Puzzle? ✏️🧩 Connect The Dots! | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 98,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CXb9llX_LoU",
+     "titulo": "Sports! | Kids Song | Song of Summer ⚽️ | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 163,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WvNh5WNFQ2U",
+     "titulo": "Humpty Dumpty Mix | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 311,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "YQFYomuMYNI",
+     "titulo": "Warm Milk & Sound Sleep 🥛🌟 Bedtime Song | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 199,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "L1C9NJpQMRk",
+     "titulo": "Top 20 Food Songs 🍕| Celebrating 20 Years of Kids Music With Super Simple Songs!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2667,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "xuL-dHmgsLI",
+     "titulo": "Pat-A-Cake | Muddy Cakes Outside with JJ & Cody! | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GMHfJeuAApc",
+     "titulo": "No to Peer Pressure! 🛝 Staying True to Yourself | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DDjOLRNby20",
+     "titulo": "Fruit Is Yummy | High Contrast Kids Video 🥝🥭🍍 | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Kvt49zcGcow",
+     "titulo": "Yes Yes I'm Thankful for Vegetables | Picnic & Thank You | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 375,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_YLHEgCV_yY",
+     "titulo": "Peek A Boo! Play Hide and Seek with Animal Friends 🙈✨ | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 380,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "_nfCulGTBvM",
+     "titulo": "Top 20 Healthy Kids Routines Songs 🧼🪥 | Super Simple’s 20th Anniversary! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2687,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "4WD3nEZKsD8",
+     "titulo": "CoComelon's Fastest Car Race | JJ VS Friends | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 359,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "mNSrKwd7ipY",
+     "titulo": "Spooky Halloween Dress Up! 🎃👻 Dress Up Song Collection | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 338,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "tjT_nFtKTas",
+     "titulo": "Healthy Eating Song for Kids | I Love Eating Vegetables 🥕 | Bumble Nums & Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 129,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "zwFEN1z8Xag",
+     "titulo": "Waking Up Mom & Dad! Good Morning Song | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 174,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "doRVrKsoE6g",
+     "titulo": "Mia & Jacus Mix Giant Paint Colors! 🎨 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 85,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "8msljf_aMDs",
+     "titulo": "Top 20 Family Songs | Super Simple’s 20th Anniversary! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2819,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WWzralQqx0U",
+     "titulo": "Wheels on the Camper | Family Camping Trip | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 377,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "940u91MpuPU",
+     "titulo": "Halloween Monsters! 🟢 Five Little Monsters & No monsters | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 502,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ecm9HEFcfdQ",
+     "titulo": "The Family Tree 🌳 | Learn & Sing Family Words! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 128,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hGWWFr-P8o4",
+     "titulo": "Help JJ and Friends Solve the Mystery! 🔍🍎🕵️ Food Scavenger Hunt Toy Play #cocomelon #kids #shorts",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1KSTSKCWJ-s",
+     "titulo": "Outer Space Countdown! 🚀 ABC and Science | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 454,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "MC7yXLjtmiU",
+     "titulo": "Top 20 Underwater Songs 🌊 | Super Simple’s 20th Anniversary! | Splash Around!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3056,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "xBCVrp90wjY",
+     "titulo": "Fire Trucks for Kids | Play Pretend and Sing | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 354,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TYBLzzYHBKU",
+     "titulo": "North East South West! 🧭 Learn the Compass!",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 104,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "j9PpVDuoVAo",
+     "titulo": "I’m a Baby Fish 🐟 | Sing Along Under the Sea with the Finny Babies! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 217,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "fL2NbHrE7TI",
+     "titulo": "Old MacDonald Had A Farm | Real Animals VS Toys | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 165,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "II6W-H6uQrs",
+     "titulo": "Halloween Bus Special! 🎃🚌 Wheels on the Bus | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 390,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "qLlnJuaza5A",
+     "titulo": "Top 20 Nature Songs | 🌳 Super Simple’s 20th anniversary collection | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3211,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TUlyqtYQtRY",
+     "titulo": "Row Row Row Your Boat | Little Ants Big Adventure | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 338,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "mSRt15Lzq4I",
+     "titulo": "Animal Sounds Song 🐶🍎 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 289,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PmpJzVCIisc",
+     "titulo": "There's An Animal That I See | Explore and Discover Animals! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 181,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "gHm61z1kUuw",
+     "titulo": "Itsy Bitsy Spider Adventure | Lemonade Stand Disaster | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 350,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "6l-lniDxVMo",
+     "titulo": "It's the Fall Season! 🍂 🍁 Four Seasons Song! | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 87,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "lryBhooR8gE",
+     "titulo": "Lofi Lullaby Medley | EXTENDED VERSION | 20 Minute Kids Bedtime Routine | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 1292,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IeHRi_xqTmc",
+     "titulo": "Color Song | Best Color Run - Obstacle Course | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 163,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "1OIqNRMHtHo",
+     "titulo": "Kindness Song 💖Friend Song Collection | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 409,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "hSdG4A-pUro",
+     "titulo": "Top 20 Duck Songs | This mix really flaps! | Kids Songs | Super Simple's 20th Anniversary!",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3259,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "eNo3X23tFn0",
+     "titulo": "Ten in the Bed Counting Song & Five Little Animals! | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 338,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "IzfZNhQXDCM",
+     "titulo": "Pumpkin Painting & Carving Kids Songs 🎨🎃 | Halloween DIY Crafts & Rhymes | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "NcE4XUUXDhU",
+     "titulo": "20 Little Ducks | Quack! 🦆 Preschool Spring Counting Song | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 142,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "idzvY4nyK3k",
+     "titulo": "Halloween Dance Song | Spooky Mix For Kids  | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 315,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "pQw5YEv_RE4",
+     "titulo": "Counting By Two! 2 Number Song 🔢🎶 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 102,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "CbBsx-dCI88",
+     "titulo": "Top 20 Nature Songs! | Toddler Spring Season Fun at Preschool 🌷 | Super Simple’s 20th anniversary",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3560,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KPh2Efv66Aw",
+     "titulo": "Mary Had a Little Lamb | Adventure on the Farm | CoComelon Nursery Rhymes and Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 176,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "d_Xj3WZ1mxg",
+     "titulo": "ABC & Color Balloons 🎈🔤 Alphabet Song & Learn Colors | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 353,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "k765VI7gWx0",
+     "titulo": "Hunting For Eggs 🐣 | Fun Easter Song for Toddlers & Preschoolers | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 135,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WjZ2f71dFck",
+     "titulo": "Jump in the Puddles | Rainy Day with Toddlers | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 378,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "2zKGKARPTiE",
+     "titulo": "Bath Song 🛁 Bedtime & Healthy Habits | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 299,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "ecVQvgnKDug",
+     "titulo": "Top 20 Animal Songs 🐻 | Quack along to Super Simple Songs 20th Anniversary 🎉",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3065,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9hZfmOvSXv8",
+     "titulo": "Which Dinos Do You Know? 🦕🦖🎶 My Favorite Dinosaur Song #cocomelon #kids #shorts",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 60,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "6NEZZtYoCCM",
+     "titulo": "Cars Song 🚗🚗 Explore the City at Night! | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 106,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "pZ7H3XuEFkQ",
+     "titulo": "Where Is The Cat? 🐱 | Peekaboo! | Practice Prepositions! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 137,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "O7-GZ_xOAg8",
+     "titulo": "Finger Family + Emmy's Haunted House | CoComelon Halloween Mix | Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 327,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "GppT9neo31I",
+     "titulo": "A Day as a Teacher! 🏫 Count the Students | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 308,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "l3Wfm8zRs3g",
+     "titulo": "Top 20 Farm Songs! | Moo! 🐮 Quack! 🦆 Neigh! 🐴 | Super Simple’s 20th anniversary | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3261,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Goau5pVgjTM",
+     "titulo": "My Best Friend - Boba Bear Helps JJ's Boo Boos | CoComelon Nursery Rhymes and Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 169,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9dfd4aiUE0I",
+     "titulo": "Triangle, Square & Circle 🔺⏺️🟦 | Learning Shapes & Nursery Rhymes  | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 291,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "9FcCV286-gA",
+     "titulo": "The Animals On The Farm (Remake) | Make Animal Sounds! Quack! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 188,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "Dq2mT4C1B30",
+     "titulo": "Wheels on the Halloween Bus | Costume Party for Kids | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 375,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "qrO82JpccVU",
+     "titulo": "Hello, Teacher! 🏫 Learn ABCs & Letters | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 233,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TR1bXXQVKtY",
+     "titulo": "Top 20 Feelings Songs | ❤️ Best Toddler Songs About Emotions | Super Simple Songs 20th Anniversary 🎉",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3128,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "6j38CYnpq9g",
+     "titulo": "CeCe's Bubble Bath Mix | Bathtime Fun | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 330,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "DjgBzdkjHDY",
+     "titulo": "The Moon Song 🌙 Autumn Song Collection for Kids | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 390,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "l7QHIxqi6kM",
+     "titulo": "I Love My Pet 🐾 | Celebrate Cute Animals! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 138,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "UjZtlE_7PMo",
+     "titulo": "I like to Wiggle & Dance | Mommy & Baby JJ Play Time | CoComelon Nursery Rhymes and Kids Song",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 175,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "uSiIogqK9u0",
+     "titulo": "Lion Song Collection 🦁 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 265,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WQtbFDPOdT8",
+     "titulo": "Super Simple Lullaby Medley | Relaxing Lofi Music 😴 & Sensory Visuals | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 255,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "PxvLQcW0tJU",
+     "titulo": "Twinkle Star is in Trouble! ⭐ Night Time Songs 😴 | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 370,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "7OAtWP4tDSg",
+     "titulo": "Don't Talk To Strangers 🚫👤 | Safety Songs for Kids | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "j6_CZXNAmAw",
+     "titulo": "I Love My Garbage Truck 🚛 | Favorite Toy Song! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 172,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "h5SVBuetBSA",
+     "titulo": "Learn Your ABCs with JJ and Bella! 🩷 | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 338,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "QwGF-MERsAE",
+     "titulo": "Learn to Count 1-10! 🔢 1, 2, What Shall We Do? | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 290,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "JegZYWlaq8w",
+     "titulo": "Top 20 Songs! | Best Toddler Songs & Fan Favorite Hits! | Super Simple Songs 20th Anniversary 🎉",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 3158,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "WMtSPnsgr1U",
+     "titulo": "The Farmer in the Dell | Farm Animals Play Pretend | CoComelon Nursery Rhymes & Kids Songs",
+     "canal": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ",
+     "duracao": 160,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "TmbYw0BP2Go",
+     "titulo": "Day & Night Yoga for Kids! 🧘 | Little Baby Bum",
+     "canal": "Little Baby Bum - Nursery Rhymes & Kids Songs",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q",
+     "duracao": 244,
+     "embeddable": true,
+     "madeForKids": true
+    },
+    {
+     "videoId": "KuMdgPu4HEI",
+     "titulo": "Best of 2025! ⭐️ | Wrapped Fan Favorite Songs of the Year! | Super Simple Songs",
+     "canal": "Super Simple Songs - Kids Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "duracao": 2902,
+     "embeddable": true,
+     "madeForKids": true
+    }
+   ],
+   "classificacao": "livre",
+   "deslocamento": 0
+  },
+  {
+   "id": "science-en",
+   "numero": 300,
+   "nome": "Science Explained",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Kurzgesagt",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q"
+    },
+    {
+     "nome": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA"
+    },
+    {
+     "nome": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA"
+    },
+    {
+     "nome": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "Lz9FwIaCNIE",
+     "titulo": "There Is a Secret World Beneath Your Feet!",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 77,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Cg6ROOBmBOk",
+     "titulo": "This Rock is Made of Asbestos…",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 76,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "J5xUnREwFhw",
+     "titulo": "New Weather Balloons Are MINDBLOWING - Smarter Every Day 318",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 4374,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y5uNG-0_HpA",
+     "titulo": "The mystery behind one of the world’s deadliest diseases - Cella Wright",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 426,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_Jm620Z6wyo",
+     "titulo": "This AI Company Is Ripping Us Off",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 395,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EAuscabJPAk",
+     "titulo": "Why do astronauts on the International Space Station float?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 69,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "pXypQ6d_iDg",
+     "titulo": "INSIDE a Nuclear Reactor Core - Smarter Every Day 317",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2612,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "o5S5YWSfoK4",
+     "titulo": "What is borderline personality disorder? - Anees Bahji",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 346,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "or7HNFrK3Lg",
+     "titulo": "Something Is Very Wrong Inside Neptune",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 840,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "t81DrYDi3As",
+     "titulo": "Can a roll of tape really make X-rays?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 95,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vS6HEes8daw",
+     "titulo": "The PROBLEM with Capitalism - Smarter Every Day 316",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 3331,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1IVlILdETAw",
+     "titulo": "What happens if you accidentally eat moldy food? - Josephine Wee",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 337,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3X0UcSRQOY4",
+     "titulo": "Something in Your Kitchen Could Save Millions of Lives!",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 70,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WbM7GP7QoEM",
+     "titulo": "Scientists Said This Wave Was Impossible",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 1684,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5lCWqEFVzbY",
+     "titulo": "They Call it \"The Taco Turn\" and it's Genius - Smarter Every Day 315",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2367,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fqL9dt6QHWg",
+     "titulo": "5 of the most dangerous scientific discoveries - Shannon Odell",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 376,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hCkyIuXEGGk",
+     "titulo": "What Happens If We Spin the Earth Twice as Fast?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 83,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "HZjRoKgDnow",
+     "titulo": "Does adding helium reduce a balloon’s mass?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 93,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "WtQ64nSbdY4",
+     "titulo": "What Everyone Sees... But I Don't (The Johari Window) - Smarter Every Day 314",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1750,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dkocGur84i8",
+     "titulo": "The three words that power every device you own - Lane Gunderman",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 351,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "39Hc0MZtE4w",
+     "titulo": "How Many People Can You Feed with a Dollar?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 78,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "uXuQF_PPg5U",
+     "titulo": "Randomness is a lie. Let me explain",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 2328,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "-0JKHuzJ67A",
+     "titulo": "Everything About Disc Golf Aerodynamics - Smarter Every Day 313",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 5530,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aDblEBU41nA",
+     "titulo": "Why is pepper such a popular spice? - Carolyn Beans",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 296,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NKeZ_HRk_O8",
+     "titulo": "Cool Down Your Room... With a FRIDGE?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "LDloLvb3yno",
+     "titulo": "This is not a thread...",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 100,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "XwBZx1cXEdM",
+     "titulo": "Why Do Spinning Things Do This? - Smarter Every Day 312",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1214,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nBVuemyrMgE",
+     "titulo": "Is salt the most important ingredient in history? - Carolyn Beans",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 309,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Y1vEGsnNYek",
+     "titulo": "What Is Food Fortification?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "V8rT6UI3Crg",
+     "titulo": "Making Gunpowder From Scratch",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 64,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "v0afQ6w3Bjw",
+     "titulo": "Refueling a NUCLEAR REACTOR - Smarter Every Day 311",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 6368,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bw5tzcoEG88",
+     "titulo": "How to effectively use visuals in your presentation",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 299,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fEjvSbI_PT4",
+     "titulo": "Dying Is Complicated",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 840,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "2QSkkhbl3v4",
+     "titulo": "Why you can't trust a test that's 99% accurate",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 90,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "dt_CG_xRnrY",
+     "titulo": "Pompeii Changed How I Think About The Roman Empire - Smarter Every Day 310",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 3227,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8EtdC9Bjubk",
+     "titulo": "Can you solve the Billy Bonka riddle? - Edwin F. Meyer",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 373,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KBfIo9sZbC4",
+     "titulo": "How Does Ketamine Work?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "rL0qEmTRI-I",
+     "titulo": "Why do deserts get cold at night?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 86,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "cRaKMTK7ea0",
+     "titulo": "I Went Into a Nuclear Plant and It Changed How I Think About Radiation - Smarter Every Day 309",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2542,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8RPK5KwYhgA",
+     "titulo": "What if you didn’t brush your teeth for a year? - Justin Merritt",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 330,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5_Fayfx2NUM",
+     "titulo": "How I Survived Late-Stage Cancer (A Fun Story)",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 894,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KfODG5REyss",
+     "titulo": "I finally saw quantum physics with my own eyes... (It's spookier than I expected)",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 3956,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "3ZTGwcHQfLY",
+     "titulo": "I Tried To Make Something In America (The Smarter Scrubber Experiment) - Smarter Every Day 308",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2933,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nXvKDYRvTno",
+     "titulo": "Scary stories to watch in the dark (if you dare…)",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 2060,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "35No369rmq0",
+     "titulo": "What If We Cool Down the Sun?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 79,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xlNKNnXdtN4",
+     "titulo": "These ponds help support half the people on Earth",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 113,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8nilP--GFLY",
+     "titulo": "The Unsolved Mystery of Impact Flashes - Smarter Every Day 307",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2833,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "a_4eFB8pPwI",
+     "titulo": "5 sneaky ways stores get you to spend more",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 382,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "PXbVn-f_wuM",
+     "titulo": "You Will Only Like Half of This Video",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 214,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zEmabFZvdqA",
+     "titulo": "What happens if I lower this weight into the water?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 74,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JVROsxtjoCw",
+     "titulo": "I Explored the World's First Nuclear Power Plant (and How It Works) - Smarter Every Day 306",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2578,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NPJ9KZqrl50",
+     "titulo": "This animal could live forever… and you’ve never heard of it - Raymond Adkins",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 351,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "_y9JuojAIg0",
+     "titulo": "We Finally Know More About Humanity’s First Civilization",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 1051,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Kap7mRzr13w",
+     "titulo": "Why doesn't your heart get tired like other muscles do?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "lylCYkgC63Q",
+     "titulo": "The Backwards Brain Tractor - Smarter Every Day 305",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 598,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "av3zdxYvCp8",
+     "titulo": "3 things to never do with a credit card",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 358,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ujkD4SxPKOI",
+     "titulo": "AI Just Crossed the Terrifying Line - Now What?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 1304,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "eyZEqSPeMwg",
+     "titulo": "Relativity is so much weirder than we thought...",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 2068,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jDusS--bZZA",
+     "titulo": "The Incredibly Unique Triple Barreled Pistol...  - Smarter Every Day 304",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1179,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "1uTRlM6MbMo",
+     "titulo": "How to present your ideas effectively",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 394,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "b1EMX3wyqCY",
+     "titulo": "Your Brain on Magic Mushrooms",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "6U6Z6pb6ewI",
+     "titulo": "When you lose weight where does it go?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 70,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JJofuF2zcTE",
+     "titulo": "I Called the Space Station - Smarter Every Day 303",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2058,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "h6CmKF-mN2U",
+     "titulo": "Which is better: Buying or renting a home? - Ella Feldman",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 364,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oNTaHYXQ4MM",
+     "titulo": "Humans Can Regrow an Organ",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 74,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NiCgcUTL9_Q",
+     "titulo": "Fiber Optics are so much cooler than I thought",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 2072,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "sEK6wZWMbCY",
+     "titulo": "Climbing Kilimanjaro - Smarter Every Day 302",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1534,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JjhrN0FcHpM",
+     "titulo": "Why is Queen Victoria so controversial? - Carolyn Harris",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 380,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RQprZZJIb6Y",
+     "titulo": "Your Skeleton Is Electric",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 72,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "j9p3Sn8ROL4",
+     "titulo": "What is edge dislocation?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "frbLIoqDIO8",
+     "titulo": "How Disc Golf Discs Are Made (MVP Manufacturing Tour) - Smarter Every Day 301",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 2000,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "G3hXvByzLHs",
+     "titulo": "6 ways to be more persuasive",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 363,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "QW_jlUn4gA8",
+     "titulo": "This Is What a Godlike Civilization Would Look Like",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 852,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IHkp5Kq72ro",
+     "titulo": "How Dangerous Are Non-Stick Pans?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 101,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VPSm9gJkPxU",
+     "titulo": "Nature's Incredible ROTATING MOTOR (It’s Electric!) - Smarter Every Day 300",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1777,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "z3Y-gsBKChc",
+     "titulo": "Why are AI data centers using so much electricity? - Sajan Saini",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 397,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0NY2gAftzJE",
+     "titulo": "This Woman Cured Her Cancer with an Insane Method",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 914,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ONAuUyml0yI",
+     "titulo": "We're trying something new...",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 308,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TWc48iVC8u8",
+     "titulo": "How Do Cicadas Make Noise? (In Slow Motion)  - Smarter Every Day 299",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1394,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "jG7ULeWUfDw",
+     "titulo": "Do we actually know how magnets work? - Rachel Yang",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 347,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "NIifnIP_NnQ",
+     "titulo": "How ADHD Medication Works",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "VKlulHwMxgU",
+     "titulo": "What happens to these balloons when you open the valve?",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 94,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "bQF51mqzrY4",
+     "titulo": "I Accidentally Photographed Something Unknown During the Eclipse - Smarter Every Day 298",
+     "canal": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA",
+     "duracao": 1421,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "N2uQWfV6Jr4",
+     "titulo": "4 ways to fix your attention span - Shannon Odell",
+     "canal": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA",
+     "duracao": 326,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "hiIIGMeMEuE",
+     "titulo": "What If You Never Slept?",
+     "canal": "Kurzgesagt – In a Nutshell",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q",
+     "duracao": 71,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "JsBZOcqZerk",
+     "titulo": "The Insane Real Engineering of the Nazi Enigma Machine",
+     "canal": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA",
+     "duracao": 2862,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre",
+   "deslocamento": 0
+  },
+  {
+   "id": "documentaries-en",
+   "numero": 301,
+   "nome": "Wildlife Documentaries",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Free Documentary Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "S0Y2NCKGnpQ",
+     "titulo": "Moody Beasts | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3000,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aHuLeiTBR_U",
+     "titulo": "The Banda Sea: The Deepest Sea on Earth | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3021,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ApunUhUyoMY",
+     "titulo": "King of the Beasts: The World's Deadliest Cats | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3002,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "5xdZNHf5T2k",
+     "titulo": "Indonesia’s Komodo: Land of Dragons | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3004,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "47sPJSEgk8I",
+     "titulo": "Mexico Untamed: Life in Wilderness of Mexico | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2885,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "MGWxPFAm8ig",
+     "titulo": "Raja Ampat: Life in the Coral Kingdom | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3011,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "xJ9_I1JtV-w",
+     "titulo": "Mexico's Wild Side: The Heart of the Wild | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2885,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vHmL6xdkdAg",
+     "titulo": "Forgotten Islands: The Last Coral Paradise | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3010,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KT7qDgGe46w",
+     "titulo": "Mexico Untamed: At the Crossroads of the Wild | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2885,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oGBANl1PV18",
+     "titulo": "Under Cover: Every Body Needs A Coat | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3001,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "yidzaqr6PhM",
+     "titulo": "Madagascar's Legendary Lemurs | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2883,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "blScLWNLRpc",
+     "titulo": "Bee Wild: A Hive in the Wild | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3030,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "D8uGCdzHCsY",
+     "titulo": "Zebras: Stars With Stripes | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3017,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fPXdpzU-XQQ",
+     "titulo": "A Wolf’s Journey: The Wolf With Golden Eyes | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 5205,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "X9eDQXod3gU",
+     "titulo": "The Secret Life Of Seals | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3015,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "kmsV1iT7T_Q",
+     "titulo": "Our Nature: Call of the Wild | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2945,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Xeqf3jQbzNA",
+     "titulo": "Prairie Dogs: Life in the Wild West | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3104,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ign2VmA-LHo",
+     "titulo": "The Mystery of Water: Nature’s Strangest Liquid | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3456,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "ZgCo04RNjIc",
+     "titulo": "Wild Malaysia: Life on the Emerald Islands | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3366,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "EnkWqUk2aA8",
+     "titulo": "Wonder Shore: Africa’s Most Spectacular Coastline | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3112,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8qLu1xnLRmA",
+     "titulo": "Rumble in the Jungle | Wildest Survival | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2880,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "d7qSqK9tjy8",
+     "titulo": "Africa’s Wildest Coast: Life At The Sweeping Edge | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3121,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "wPWizlEtfKE",
+     "titulo": "Nature’s Smartest Animals | Wildest Survival | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2880,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zZBQ-JGY2PM",
+     "titulo": "Wonder Shore: Africa’s Wild Paradise | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 3121,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "8LYmId3c5TI",
+     "titulo": "Nature’s Social Network | Wildest Survival | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2880,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Q4dtGQtqYZI",
+     "titulo": "Destination Wild: The Sahara | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2655,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "aynticr6rr0",
+     "titulo": "Call of the Wild | Wildest Survival | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2880,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "iLqK9IvGtqI",
+     "titulo": "Destination Wild: Ethiopia - Animal Kingdom | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2655,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0caXgaHJG48",
+     "titulo": "Extreme Nature: Earth’s Wildest Frontiers | Wildest Survival | Free Documentary Nature",
+     "canal": "Free Documentary - Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg",
+     "duracao": 2880,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre",
+   "deslocamento": 0
+  },
+  {
+   "id": "nature-en",
+   "numero": 960,
+   "nome": "Nature & Relax",
+   "categoria": "natureza",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Nature Relaxation Films · Signature Films with Nature Sounds",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "playlistId": "PLdhB2hC90YEtzqvf0Tg1yX9WqsRQpUzd4"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "nPqMXGkqU9M",
+     "titulo": "A Calming Storm | 4k Tropical Rain for Deep Sleep, Study, Focus",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3600,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "B2qq5Uhfrm8",
+     "titulo": "(4K) Breathtaking Colorful Birds of the Rainforest PART IV 1HR Wildlife Nature Film + Jungle Sounds",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3915,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "IjJ_uuLn0PQ",
+     "titulo": "BIRDS OF THE RAINFOREST 3 (4K) Ambient Nature Relaxation™ Film",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3628,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "0WO5uUWHz3o",
+     "titulo": "Pacific Beach Vista [8K Nature Scene] San Diego 2HR Real-Time Video - Sony Alpha1",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 6814,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "BCKwWsbhwW4",
+     "titulo": "Relaxing Lake Tahoe Shoreline Waves - 4K Nature Scene with Water Sounds for Relaxation, Focus, Study",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3600,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "RWJGj4Xp_do",
+     "titulo": "(4K) Breathtaking Colorful Birds of the Rainforest 2 Wildlife Nature Film + Jungle Sounds 90 Minutes",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 5338,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "oLE_b5KSgF4",
+     "titulo": "Mountains of Majesty [2020 Remaster] Canadian Rockies Escape: Banff & Jasper National Park, Alberta",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3623,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Qbtq-SWOxBE",
+     "titulo": "\"Spring in California: 4K 1 Hour Dynamic Real-Time Ambient Nature Film + Ocean Sounds for Relaxation",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3800,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "o5qImpBxzrI",
+     "titulo": "Backyard Birds (4K) 2 Hour Ambient Nature Film with Real Bird Sounds - Washington State",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 7185,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "OvjGRZFZ82A",
+     "titulo": "Flying Over Oahu (4K) NO MUSIC Aerial Nature Relaxation™ Drone Film - Waikiki to North Shore Flight",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 5852,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "tbodhmmqa-g",
+     "titulo": "(4K) Breathtaking Colorful Birds of the Rainforest - 1HR Wildlife Nature Film + Jungle Sounds in UHD",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3576,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "DlZWHITZ1No",
+     "titulo": "\"A Day in Big Sur [Remastered]” 2 HR Dynamic Nature Film - California Coast in 2008",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 6417,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "gUnK_xeUPgg",
+     "titulo": "The Perfect Paradise Beach Scene in 4K: White Sand, Blue Water & Waves - Two Hours",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 7253,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "zC5RkeEptNI",
+     "titulo": "4K Golden Hour in Paradise (No Music) 1 HR of Sunrises & Sunsets - Nature Relaxation Signature Film",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3620,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "TCt0fHvBZls",
+     "titulo": "Moraine Lake in 4K (+ Lake Sounds) Banff National Park, Alberta - 1HR Ambient Nature Relaxation Film",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3608,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "fO4yJPkaGBc",
+     "titulo": "Scotland Highlands by Drone! (4K - No Music) 10 Min Nature Relaxation™ Aerial Film - Isle of Sky",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 574,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "FGHHKT1cWtQ",
+     "titulo": "McWay Falls, Big Sur in 4K (Wide View) 1 HOUR Static Nature Scene + Wave Sounds for Relaxation",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3660,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "KyK3FNz9l6I",
+     "titulo": "1 Hour Coastal Sunset in 4K + Ocean Sounds by Nature Relaxation™ - Washington State",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3596,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "Zg46yi9KL6s",
+     "titulo": "\"SOOTHING RELAXATION\" 200+ Amazing Nature Scenes in 4K  (w/Pure Nature Sounds) Ambient Film",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 3582,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "y1f3OBcdeaU",
+     "titulo": "Spirit Lake Relaxation: 2.5 HR Ambient 4K Nature Film (with Lake Sounds) Mt St Helens, Washington",
+     "canal": "Nature Relaxation Films",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "duracao": 9005,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre",
+   "deslocamento": 0
   }
  ],
- "checadoEm": "2026-12-07T00:25:26Z"
+ "checadoEm": "2026-12-07T00:29:40Z"
 }

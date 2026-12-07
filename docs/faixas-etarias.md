@@ -18,6 +18,7 @@ ritmo dos vídeos e o vocabulário. Na dúvida, a faixa mais conservadora (míni
 | PT | 103 Desenhos & Canções | `desenhos` | 0–7 | CoComelon, Little Baby Bum, Blippi, Discovery Kids, Bluey: de canções para bebês a desenhos de pré-escola. |
 | ES | 100 Canciones Infantiles | `infantil-es` | 0–5 | CoComelon en Español, Little Baby Bum en Español, El Reino Infantil: canções de berçário e pré-escola. |
 | ES | 101 Aventuras Kids | `aventuras-es` | 2–8 | Blippi en Español, El Payaso Plim Plim: exploração e valores para pré-escola e primeiros anos. |
+| EN | 100 Nursery Rhymes | `kids-en` | 2–6 | Super Simple Songs, Cocomelon, Little Baby Bum: canções de berçário e pré-escola em inglês. |
 | ES | 102 Mundo Curioso | `curiosos-es` | 7–12 | Paka Paka (canal público infantil da Argentina) e CNTV Infantil (Conselho Nacional de TV do Chile): ciência, história, povos originários, esportes e emoções, em séries educativas para o ensino fundamental. |
 
 Cobertura por faixa:
