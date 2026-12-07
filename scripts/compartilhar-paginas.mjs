@@ -2,6 +2,8 @@
 // (Open Graph/Twitter Card) precisa estar no HTML. Cada página redireciona na hora para /?canal=<id>
 // com meta refresh (sem script inline: CSP 'none' para scripts). Funções puras, testadas em tests/compartilhar.test.mjs.
 
+import { jsonLd, ldCanal } from './seo.mjs';
+
 export const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const limpar = (b) => b.replace(/\/+$/, '');
 // Textos por idioma (pt-BR padrão; es = espanhol latino neutro, item 37; en = inglês, roadmap v3).
@@ -61,6 +63,7 @@ export function paginaCanal({ canal, base, categoria, programa, hora, live = fal
 <title>${escHtml(titulo)}</title>
 <meta name="description" content="${escHtml(desc)}">
 <link rel="canonical" href="${escHtml(b + destino)}">
+<link rel="alternate" hreflang="${x.lang}" href="${escHtml(`${b}${prefixo(idioma)}/c/${id}/`)}">
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 ${m('og:type', 'website')}
 ${m('og:site_name', 'Sintoniza Play')}
@@ -76,6 +79,7 @@ ${m('twitter:card', 'summary_large_image', 'name')}
 ${m('twitter:title', titulo, 'name')}
 ${m('twitter:description', desc, 'name')}
 ${m('twitter:image', img, 'name')}
+${jsonLd(ldCanal({ canal, base: b, idioma, categoria }))}
 <link rel="stylesheet" href="/${css}">
 </head>
 <body>

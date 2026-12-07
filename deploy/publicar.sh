@@ -112,6 +112,9 @@ for idi in es en; do
   "$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade-$idi.json" --destino "$DESTINO" \
     --base "$BASE_PUBLICA" --idioma "$idi" || echo "aviso: páginas de programa ${idi^^} não geradas" >&2
 done
+# SEO: sitemap.xml + robots.txt (lista /c/, /es/c/, /en/c/ e, se existirem, /p/, /es/p/, /en/p/). Fica por último, depois de
+# todo gerador de páginas. Sem rede; falha não derruba a publicação.
+"$NODE" "$REPO/scripts/gerar-sitemap.mjs" --destino "$DESTINO" --base "$BASE_PUBLICA" || echo "aviso: sitemap não gerado" >&2
 chown -R "$DONO" "$DESTINO"
 echo "publicado em $DESTINO ($MODO)"
 exit $rc
