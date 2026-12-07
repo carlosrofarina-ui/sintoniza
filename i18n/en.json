@@ -96,7 +96,10 @@
     "agoraPassando": "Now on channel {numero}, {nome}: {titulo}",
     "voltar": "Back",
     "avancar": "Forward",
-    "aoVivo24": "24h live"
+    "aoVivo24": "24h live",
+    "compartilharPrograma": "Share show",
+    "linkProgramaCopiado": "Show link copied.",
+    "linkPrograma": "Show link: {url}"
   },
   "categorias": {
     "kids": "Kids",

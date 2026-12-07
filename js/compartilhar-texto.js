@@ -23,5 +23,5 @@ export function mensagemCompartilhar(t, { canal, programa, link }) {
 
 export const urlWhatsApp = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 
-/** Página estática do programa (/p/<videoId>/; ES: /es/p/<videoId>/), gerada no publicar por scripts/gerar-programas.mjs. */
-export const linkPrograma = (base, videoId, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' ? '/es' : ''}/p/${encodeURIComponent(videoId)}/`;
+/** Página estática do programa (/p/<videoId>/; ES/EN: /es/p/, /en/p/<videoId>/), gerada no publicar por scripts/gerar-programas.mjs. */
+export const linkPrograma = (base, videoId, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' || idioma === 'en' ? `/${idioma}` : ''}/p/${encodeURIComponent(videoId)}/`;

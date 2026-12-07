@@ -6,10 +6,11 @@ import fs from 'node:fs';
 import { escolherIdioma, IDIOMAS } from '../js/i18n.js';
 import { gradeDoIdioma, statusDoIdioma, chaveCacheGrade } from '../js/grade-idioma.js';
 import { CONFIG_PADRAO } from '../js/config.js';
-import { linkCanal } from '../js/compartilhar-texto.js';
+import { linkCanal, linkPrograma } from '../js/compartilhar-texto.js';
 import { linkAbrirNaTv } from '../js/na-tv.js';
 import { paginaCanal, paginaHome, alternativasHome } from '../scripts/compartilhar-paginas.mjs';
 import { filtrarCanaisKids } from '../js/kids.js';
+import { paginaPrograma, linkCanalApp } from '../scripts/programa-paginas.mjs';
 
 const txt = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const ler = (p) => JSON.parse(txt(p));
@@ -44,6 +45,17 @@ test('página de compartilhar e prévia da home em inglês, com hreflang', () =>
   assert.match(home, /img\/og\/home-en\.jpg/);
   for (const [l, u] of alternativasHome('https://s.io')) assert.ok(home.includes(`hreflang="${l}" href="${u}"`), l);
   assert.doesNotMatch(home, /<script/);
+});
+
+test('página por programa em inglês: /en/p/<videoId>/, lang en e link ?lang=en', () => {
+  assert.equal(linkCanalApp('en', 'lofi-en'), '/?lang=en&canal=lofi-en');
+  assert.equal(linkPrograma('https://s.io/', 'abcdefghijk', 'en'), 'https://s.io/en/p/abcdefghijk/');
+  const h = paginaPrograma({ programa: { videoId: 'abcdefghijk', titulo: 'Rainy night', criador: 'Lofi Girl', canais: ['lofi-en'] },
+    canais: { 'lofi-en': { id: 'lofi-en', numero: 400, nome: 'Lo-fi 24h' } }, base: 'https://s.io', idioma: 'en' });
+  assert.match(h, /<html lang="en">/);
+  assert.match(h, /\/en\/p\/abcdefghijk\//);
+  assert.match(h, /Watch on the channel/);
+  assert.doesNotMatch(h, /Assistir|Ver en el canal/);
 });
 
 test('index.html: seletor com EN, og:locale en_US e hreflang de cada idioma', () => {
