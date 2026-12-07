@@ -42,7 +42,7 @@
 	# a grade passa a exigir o cabeçalho que o site/app mandam (js/cache.js, CABECALHO_CLIENTE).
 	# Descomente as 5 linhas abaixo:
 	# @grade_sem_cliente {
-	# 	path /data/grade.json /data/grade-es.json
+	# 	path /data/grade.json /data/grade-es.json /data/grade-en.json
 	# 	not header X-Sintoniza-Cliente *
 	# }
 	# respond @grade_sem_cliente "Grade de uso exclusivo do Sintoniza Play. Licenciamento: /termos.html" 403

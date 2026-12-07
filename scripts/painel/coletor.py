@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 TIPOS = {"sintonia", "tempo_assistido", "erro_player", "offline", "app_aberto"}
 SEM_CANAL = {"offline", "app_aberto"}  # canal opcional
 PLATAFORMAS = {"site", "app", "tv"}
-IDIOMAS = {"pt-BR", "es"}
+IDIOMAS = {"pt-BR", "es", "en"}
 CODIGOS = {2, 5, 100, 101, 150, 153, 900}  # 900 = travou sem tocar (código nosso, não do YouTube)
 CAMPOS = {"tipo", "canal", "plataforma", "idioma", "codigo", "video"}
 VIDEO_RE = re.compile(r"[A-Za-z0-9_-]{11}")

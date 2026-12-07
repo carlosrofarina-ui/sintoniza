@@ -29,7 +29,7 @@ export function montarCompartilhar({ t, aviso, config = {}, idioma = 'pt-BR', ob
   const dados = () => {
     const { canal, programa } = obter();
     const b = base();
-    const link = b ? linkCanal(b, canal.id, idioma) : new URL(`?${idioma === 'es' ? 'lang=es&' : ''}canal=${encodeURIComponent(canal.id)}`, location.href).href;
+    const link = b ? linkCanal(b, canal.id, idioma) : new URL(`?${idioma === 'es' || idioma === 'en' ? `lang=${idioma}&` : ''}canal=${encodeURIComponent(canal.id)}`, location.href).href;
     return { link, texto: mensagemCompartilhar(t, { canal, programa, link }), titulo: `Canal ${canal.numero} ${canal.nome} | Sintoniza Play` };
   };
 

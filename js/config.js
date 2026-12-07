@@ -6,7 +6,7 @@ export const CONFIG_PADRAO = Object.freeze({
   contato: Object.freeze({ email: 'CONTATO_EMAIL' }),
   grade: 'data/grade.json',
   // Grade própria por idioma (item 37); idioma sem entrada usa `grade`.
-  grades: Object.freeze({ 'pt-BR': 'data/grade.json', es: 'data/grade-es.json' }),
+  grades: Object.freeze({ 'pt-BR': 'data/grade.json', es: 'data/grade-es.json', en: 'data/grade-en.json' }),
   urlPublica: '', // base dos links de compartilhar (/c/<id>/); vazio = origem do site
   // Coletor de audiência anônima (mesmo domínio, via Caddy → 127.0.0.1:8791). '' desliga.
   audiencia: 'api/evento',

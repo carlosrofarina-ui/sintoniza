@@ -20,7 +20,7 @@ export function semRastreio(nav = globalThis.navigator, win = globalThis) {
 /**
  * @param {object} o
  * @param {string} o.endpoint  URL do coletor ('api/evento' no site; absoluta no app)
- * @param {string} o.idioma    'pt-BR' | 'es'
+ * @param {string} o.idioma    'pt-BR' | 'es' | 'en'
  * @param {() => 'site'|'app'|'tv'} o.plataforma
  * @param {() => string|null} o.canalAtual
  * @param {boolean} [o.nativo] app Capacitor: envia app_aberto ao iniciar
@@ -30,7 +30,7 @@ export function semRastreio(nav = globalThis.navigator, win = globalThis) {
 export function criarAudiencia({ endpoint, idioma, plataforma, canalAtual, nativo = false, modoKids = false, canalInfantil = () => false,
   nav = globalThis.navigator, win = globalThis, relogio = globalThis } = {}) {
   const ativo = !modoKids && Boolean(endpoint) && typeof nav?.sendBeacon === 'function' && !semRastreio(nav, win) && !ambienteDeTeste(nav);
-  const lang = idioma === 'es' ? 'es' : 'pt-BR';
+  const lang = idioma === 'es' || idioma === 'en' ? idioma : 'pt-BR';
   const enviar = (tipo, extra = {}) => {
     if (!ativo) return;
     const canal = 'canal' in extra ? extra.canal : canalAtual?.();

@@ -1,0 +1,28 @@
+{
+  "recursos": { "grupo": "Focus, ambient and reminders" },
+  "foco": {
+    "abrir": "Focus mode", "titulo": "Focus mode", "atalho": "Focus mode (Alt+Shift+F)", "fechar": "Close focus mode",
+    "iniciar": "Start focus", "pausar": "Pause", "retomar": "Resume", "zerar": "Reset",
+    "fase": { "foco": "Focus", "pausa": "Break" }, "ciclos": "{n} cycles",
+    "ajustes": "Adjust times", "minFoco": "Focus minutes", "minPausa": "Break minutes", "som": "Beep when the phase changes",
+    "fimFoco": "Focus done. Time for a break.", "fimPausa": "Break over. Back to focus.",
+    "tarefas": "Tasks", "semTarefas": "Write down up to 7 tasks for this session.", "tarefaExemplo": "E.g. review chapter 3",
+    "novaTarefa": "New task", "adicionar": "Add", "remover": "Remove task: {tarefa}"
+  },
+  "ambiente": {
+    "abrir": "Ambient mode", "atalho": "Ambient mode (Alt+Shift+A)", "sair": "Leave ambient mode (Esc)",
+    "aSeguir": "Up next, {hora}: {titulo}"
+  },
+  "lembretes": {
+    "botao": "My reminders", "botaoN": "My reminders ({n})", "titulo": "My reminders", "fechar": "Close",
+    "vazio": "No reminders. In the guide, open a show that hasn't started yet and choose “Remind me”.",
+    "limitacao": "Alerts arrive 5 minutes before, only while Sintoniza is open in a tab.",
+    "lembrar": "Remind me", "lembrado": "Reminder on (cancel)",
+    "cancelar": "Cancel", "cancelarRotulo": "Cancel reminder for {titulo}", "cancelado": "Reminder canceled: {titulo}",
+    "criado": "Reminder set: we'll alert you {min} minutes before {titulo}.",
+    "criadoSemNotificacao": "Reminder set: the alert for {titulo} shows up here on the site {min} minutes before. Keep the tab open.",
+    "notificacaoTitulo": "Sintoniza: starting soon",
+    "comecouTitulo": "Sintoniza: starting now",
+    "emMinutos": "{titulo} starts in {min} min on channel {canal}.", "comecou": "{titulo} is starting on channel {canal}."
+  }
+}

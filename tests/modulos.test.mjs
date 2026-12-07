@@ -12,8 +12,9 @@ class Mem { constructor() { this.m = new Map(); } getItem(k) { return this.m.has
 test('escolherIdioma: parâmetro > navegador > padrão', () => {
   assert.equal(escolherIdioma('?lang=es', ['pt-BR']), 'es');
   assert.equal(escolherIdioma('', ['es-AR']), 'es');
-  assert.equal(escolherIdioma('?lang=fr', ['en-US']), 'pt-BR');
-  assert.deepEqual(IDIOMAS, ['pt-BR', 'es']);
+  assert.equal(escolherIdioma('?lang=fr', ['de-DE']), 'pt-BR');
+  assert.deepEqual(IDIOMAS, ['pt-BR', 'es', 'en']);
+  assert.equal(escolherIdioma('', ['en-GB']), 'en');
 });
 
 test('traduzir com fallback e interpolação', () => {

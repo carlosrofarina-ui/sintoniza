@@ -11,8 +11,8 @@ export function baseCompartilhar(config = {}, origem = '') {
   return null;
 }
 
-/** Página estática do canal (prévia do WhatsApp/Open Graph), que redireciona para /?canal=<id>. Em ES: /es/c/<id>/. */
-export const linkCanal = (base, id, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' ? '/es' : ''}/c/${encodeURIComponent(id)}/`;
+/** Página estática do canal (prévia do WhatsApp/Open Graph), que redireciona para /?canal=<id>. Em ES/EN: /es/c/<id>/, /en/c/<id>/. */
+export const linkCanal = (base, id, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' || idioma === 'en' ? `/${idioma}` : ''}/c/${encodeURIComponent(id)}/`;
 
 /** Texto da mensagem; o programa vai em *negrito* do WhatsApp (asteriscos do título são removidos). */
 export function mensagemCompartilhar(t, { canal, programa, link }) {
@@ -23,5 +23,5 @@ export function mensagemCompartilhar(t, { canal, programa, link }) {
 
 export const urlWhatsApp = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 
-/** Página estática do programa (/p/<videoId>/; ES: /es/p/<videoId>/), gerada no publicar por scripts/gerar-programas.mjs. */
-export const linkPrograma = (base, videoId, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' ? '/es' : ''}/p/${encodeURIComponent(videoId)}/`;
+/** Página estática do programa (/p/<videoId>/; ES/EN: /es/p/, /en/p/<videoId>/), gerada no publicar por scripts/gerar-programas.mjs. */
+export const linkPrograma = (base, videoId, idioma = 'pt-BR') => `${base.replace(/\/+$/, '')}${idioma === 'es' || idioma === 'en' ? `/${idioma}` : ''}/p/${encodeURIComponent(videoId)}/`;

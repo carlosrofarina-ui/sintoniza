@@ -27,8 +27,11 @@ __pycache__
 /data/status.json
 /data/grade-es.json
 /data/status-es.json
+/data/grade-en.json
+/data/status-en.json
 # páginas /c/<id>/ geradas no destino por scripts/gerar-compartilhar.mjs (o --delete não as apaga)
 /c
 /es
+/en
 # páginas /p/<videoId>/ geradas no destino por scripts/gerar-programas.mjs (ele mesmo remove as antigas)
 /p

@@ -79,7 +79,7 @@ async function iniciar() {
   document.querySelectorAll('[data-i18n-aria]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
   if (idioma !== 'pt-BR') document.querySelectorAll('a[href="./"]').forEach((a) => { a.href = `./?lang=${idioma}`; });
   const json = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const [st, pub] = await Promise.allSettled([json(idioma === 'es' ? 'data/status-es.json' : 'data/status.json'), json('api/status-publico')]); // item 37: grade ES tem status próprio
+  const [st, pub] = await Promise.allSettled([json({ es: 'data/status-es.json', en: 'data/status-en.json' }[idioma] ?? 'data/status.json'), json('api/status-publico')]); // grades ES/EN têm status próprio (literais: app/scripts/copiar-site.mjs troca pelo servidor)
   if (st.status !== 'fulfilled') { const e = document.getElementById('erro'); e.hidden = false; e.textContent = t('saude.semStatus'); return; }
   const erros = pub.status === 'fulfilled' && pub.value && typeof pub.value.erros24h === 'object' ? pub.value.erros24h : null;
   renderizar(st.value, { t, idioma, erros });

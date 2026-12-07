@@ -1,0 +1,38 @@
+{
+ "epoca": "2026-01-01T00:00:00Z",
+ "categorias": [
+  {
+   "id": "musica"
+  },
+  {
+   "id": "natureza"
+  },
+  {
+   "id": "ciencia"
+  },
+  {
+   "id": "kids"
+  }
+ ],
+ "canais": [
+  {
+   "id": "lofi-en",
+   "numero": 400,
+   "nome": "Lo-fi 24h",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow"
+    }
+   ],
+   "live": {
+    "nome": "Lofi Girl",
+    "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+    "preferir": "lofi hip hop radio"
+   }
+  }
+ ]
+}
