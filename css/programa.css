@@ -1,0 +1,23 @@
+/* Página por programa (/p/<videoId>/): ficha de programação, estilo "listagem de TV". Usa os tokens de css/app.css.
+   Miniatura estática (img), nunca player embutido. */
+.pagina-programa { min-height: 100vh; }
+.prog-topo { padding: 1rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid var(--borda); }
+.prog-marca { color: var(--sinal-texto); font-family: var(--condensada); font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+.prog-marca:hover { text-decoration: underline; text-underline-offset: .2em; }
+.prog { width: 100%; max-width: 1080px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+  display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 800px) { .prog { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.prog-capa { margin: 0; border-radius: var(--r-2); overflow: hidden; aspect-ratio: 16 / 9; background: var(--solido);
+  box-shadow: 0 0 0 1px var(--borda-forte), 0 30px 70px -40px var(--brilho); }
+.prog-capa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prog-titulo { font-family: var(--condensada); font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.12; margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.prog-criador { margin: 0 0 1.25rem; color: var(--texto-2); }
+.prog-quando { margin: 0 0 1.25rem; padding: .8rem 1rem; border-left: 4px solid var(--sinal); border-radius: var(--r-1); background: var(--superficie); }
+.prog-rotulo { display: block; font-size: .85rem; font-weight: 700; color: var(--sinal-texto); }
+#prog-quando-txt { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.prog-assistir { font-size: 1.05rem; padding-inline: 1.4rem; min-height: 48px; }
+.prog-sub { font-size: .95rem; margin: 1.75rem 0 .5rem; color: var(--texto-2); }
+.prog-canais { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.prog-canais a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--borda); border-radius: 999px;
+  color: var(--texto); text-decoration: none; background: var(--superficie); }
+.prog-canais a:hover { background: var(--superficie-2); }

@@ -8,6 +8,7 @@ import { resumoWidget } from './nativo/widget.js';
 /* global __SINTONIZA_MARCA__ */
 document.documentElement.dataset.sv = typeof __SINTONIZA_MARCA__ === 'string' ? __SINTONIZA_MARCA__ : 'dev';
 import { CONFIG_PADRAO, canalInfantil } from './config.js';
+import { baseCompartilhar, linkPrograma } from './compartilhar-texto.js'; // página do programa
 import { gradeDoIdioma, chaveCacheGrade, CHAVE_IDIOMA } from './grade-idioma.js'; // item 37: grade por idioma
 import { escolherIdioma, traduzir, carregarDicionario } from './i18n.js';
 import { Favoritos } from './favoritos.js';
@@ -46,6 +47,7 @@ const minhaGrade = new MinhaGrade((() => { try { return localStorage; } catch { 
 let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
+let configSite = CONFIG_PADRAO;
 const estado = { grade: null, base: [], canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
 // pular sozinho: 3 pulos seguidos por canal → sem sinal; live reconecta 1x; travado 15 s sem tocar = falha
@@ -305,6 +307,19 @@ function mostrarDetalhe(d) {
   box.append(mk('p', 'detalhe-canal', d.canal), mk('p', 'detalhe-quando', d.quando), mk('p', 'detalhe-titulo', d.titulo),
     mk('p', 'detalhe-criador', d.criador), mk('p', 'detalhe-nota', t(d.futuro ? 'guia.detalheFuturo' : 'guia.detalhePassado')), fechar);
   recursos?.aoDetalhe(d, box); // recurso:foco-lembretes
+  if (!modoKids && d.videoId) fechar.before(botaoCompartilharPrograma(d)); // página estática /p/<videoId>/ (fora do kids)
+}
+function botaoCompartilharPrograma(d) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'botao detalhe-compartilhar';
+  b.textContent = t('guia.compartilharPrograma');
+  b.addEventListener('click', async () => {
+    const url = linkPrograma(baseCompartilhar(configSite, location.origin) ?? location.origin, d.videoId, idioma);
+    try {
+      if (navigator.share) { await navigator.share({ title: d.titulo, url }); return; }
+      await navigator.clipboard.writeText(url); aviso(t('guia.linkProgramaCopiado'));
+    } catch (e) { if (e?.name !== 'AbortError') aviso(t('guia.linkPrograma', { url })); }
+  });
+  return b;
 }
 function montarGuia() {
   guia = new GuiaGrade($('guia-corpo'), {
@@ -407,7 +422,7 @@ function ligarControles() {
 async function iniciar() {
   [dic, reserva] = await Promise.all([carregarDicionario(idioma), idioma === 'pt-BR' ? {} : carregarDicionario('pt-BR')]);
   traduzirPagina();
-  const config = await carregarConfig();
+  const config = await carregarConfig(); configSite = config;
   const configAnuncios = carregarConfigAnuncios(config.anuncios); // em paralelo com a grade; falha → desligado
   const app = Boolean(globalThis.Capacitor?.isNativePlatform?.());
   audiencia = criarAudiencia({ endpoint: config.audiencia, idioma, nativo: app, canalAtual: () => estado.atual?.id,

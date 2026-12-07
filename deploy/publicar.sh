@@ -102,6 +102,13 @@ if [[ -s "$ESTADO/grade-es.json" ]]; then
   "$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
     --base "$BASE_PUBLICA" --idioma es || echo "aviso: páginas de compartilhar ES não geradas" >&2
 fi
+# Páginas por programa /p/<videoId>/ e /es/p/<videoId>/: só a grade atual (as antigas são removidas). Sem API.
+"$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
+  --base "$BASE_PUBLICA" || echo "aviso: páginas de programa não geradas" >&2
+if [[ -s "$ESTADO/grade-es.json" ]]; then
+  "$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
+    --base "$BASE_PUBLICA" --idioma es || echo "aviso: páginas de programa ES não geradas" >&2
+fi
 chown -R "$DONO" "$DESTINO"
 echo "publicado em $DESTINO ($MODO)"
 exit $rc

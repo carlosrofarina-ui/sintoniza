@@ -150,6 +150,8 @@ jobs:
         run: python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
       - name: Compartilhar (mensagem, WhatsApp, Web Share, nativo, OG das páginas, axe, CSP, player-limpo)
         run: timeout 300 node tests/ui-compartilhar.mjs
+      - name: Página por programa (/p/<videoId>/ gerada, próximo horário, axe, CSP, compartilhar do guia)
+        run: timeout 300 node tests/ui-programa.mjs
       - name: Na TV (painel, QR, YouTube com tempo, oculto kids/TV, ES, axe claro/escuro, CSP, player-limpo)
         run: timeout 300 node tests/ui-na-tv.mjs
       - uses: actions/upload-artifact@v4

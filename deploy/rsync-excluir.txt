@@ -30,3 +30,5 @@ __pycache__
 # páginas /c/<id>/ geradas no destino por scripts/gerar-compartilhar.mjs (o --delete não as apaga)
 /c
 /es
+# páginas /p/<videoId>/ geradas no destino por scripts/gerar-programas.mjs (ele mesmo remove as antigas)
+/p
