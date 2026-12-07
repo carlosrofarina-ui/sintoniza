@@ -12,7 +12,7 @@ const ler = (p) => fs.readFileSync(new URL(p, raiz));
 const GRADES = [['data/grade.json', 'pt-BR'], ['data/grade-es.json', 'es']].filter(([g]) => fs.existsSync(new URL(g, raiz)));
 const VIVO = { 'pt-BR': 'AO VIVO', es: 'EN VIVO' };
 const fonte = (f) => `data:font/woff2;base64,${ler(`fonts/${f}`).toString('base64')}`; // setContent não carrega file://
-const COR = { kids: '#FBBF24', tech: '#22D3EE', ciencia: '#A78BFA', musica: '#F472B6', culinaria: '#FB923C', ambiente: '#4ADE80', games: '#818CF8', esportes: '#A3E635', viagem: '#2DD4BF', bemestar: '#FDA4AF', natureza: '#7DD3FC', radicais: '#FDE047' };
+const COR = { kids: '#FBBF24', tech: '#22D3EE', ciencia: '#A78BFA', musica: '#F472B6', culinaria: '#FB923C', ambiente: '#4ADE80', games: '#818CF8', esportes: '#A3E635', viagem: '#2DD4BF', bemestar: '#FDA4AF', natureza: '#7DD3FC', radicais: '#FDE047', aulas: '#F0ABFC' };
 const icone = ler('img/logo-horizontal.svg').toString().match(/<svg x="0"[\s\S]*?<\/svg>/)[0]; // só o ícone da TV
 
 const estilo = `

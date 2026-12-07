@@ -54,6 +54,18 @@ liberadas).
 - Resultado: 210 vídeos, 24,0 h. Cota: `channels.forHandle` + `playlists.list` + `playlistItems` + `videos` (sem `search`)
   e 2 montagens `--so-canais radicais`: **~75 unidades**.
 
+## Aulas & Cursos (250, categoria nova `aulas`)
+- Categoria nova: pt-BR "Aulas & Cursos", es "Clases y cursos"; cor escura `#F0ABFC`, clara `#A21CAF` (AA); sem ícone; fora do kids.
+- Fontes por `playlistId`: **Khan Academy Brasil** (UCXj2oSzwg6G0iBjKg33joMQ, ONG, 657 mil, aulas próprias e gratuitas) com
+  Matemática avançada, Física EM, Biologia EM, Química EM, Álgebra, Probabilidade, Ciências Ambientais e Ciências EM: Evolução;
+  **UNIVESP** (UCBL2tfrwhEhX52Dze_aO3zA, universidade pública de SP, 1,45 mi) com Inglês (Ciclo Básico, com Libras).
+  `duracaoMaxMin: 60`. Resultado: 198 vídeos, 24,0 h.
+- Os uploads da Khan foram descartados: misturam tutoriais da plataforma (Khanmigo, "criando uma turma") e ações de
+  secretarias de educação. As demais playlists de disciplina da UNIVESP têm vídeos **não listados** (o montador só aceita
+  públicos). Professor Ferretto e similares: vendem cursos nos vídeos. Finanças pessoais e programação básica ficaram sem
+  fonte pública própria de qualidade nesta rodada.
+- Cota: `channels.forHandle` + `playlists.list` + `playlistItems` + `videos` (sem `search`) e 3 montagens: **~76 unidades**.
+
 ## Descartados
 
 - **Vila Sésamo** (@vila_sesamo, oficial, embed 25/25): nenhum vídeo passou no filtro kids na montagem (acervo recente de

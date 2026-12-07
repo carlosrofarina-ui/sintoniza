@@ -36,6 +36,9 @@
   },
   {
    "id": "radicais"
+  },
+  {
+   "id": "aulas"
   }
  ],
  "canais": [
@@ -941,6 +944,62 @@
      "nome": "Red Bull · Backyards",
      "channelId": "UCblfuW_4rakIf2h6aqANefA",
      "playlistId": "PLnuf8iyXggLHwf4jUr5peixk-tFx8kW80"
+    }
+   ]
+  },
+  {
+   "id": "aulas",
+   "numero": 250,
+   "nome": "Aulas & Cursos",
+   "categoria": "aulas",
+   "idioma": "pt",
+   "kids": false,
+   "duracaoMaxMin": 60,
+   "fontes": [
+    {
+     "nome": "Khan Academy Brasil · Matemática avançada",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCl7DF5-pl4ya-Gd434Lme0q"
+    },
+    {
+     "nome": "Khan Academy Brasil · Física EM",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCmT_K8Q7a54dKmMjFNYRt5c"
+    },
+    {
+     "nome": "Khan Academy Brasil · Biologia EM",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCkhdxdRQZxI0Km1Um8k0DYh"
+    },
+    {
+     "nome": "Khan Academy Brasil · Álgebra",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCmfihnZoCVaThXVEBIvKEW3"
+    },
+    {
+     "nome": "Khan Academy Brasil · Probabilidade",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbClX9xzz92TDgzZsQ1Q6E8PU"
+    },
+    {
+     "nome": "Khan Academy Brasil · Química EM",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbClYq1ylv5CcSP2yC451vd2z"
+    },
+    {
+     "nome": "Khan Academy Brasil · Ciências Ambientais",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbCkEQPzdTsfJvhJTKQePdVnc"
+    },
+    {
+     "nome": "Khan Academy Brasil · Ciências EM: Evolução",
+     "channelId": "UCXj2oSzwg6G0iBjKg33joMQ",
+     "playlistId": "PLTtZUJqLYbClxqml0fLJLCEG7ladbJJQn"
+    },
+    {
+     "nome": "UNIVESP · Inglês (Ciclo Básico)",
+     "channelId": "UCBL2tfrwhEhX52Dze_aO3zA",
+     "playlistId": "PLPutmrnyo8N8"
     }
    ]
   }
