@@ -4,7 +4,7 @@
 
 export const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const limpar = (b) => b.replace(/\/+$/, '');
-// Textos por idioma (pt-BR padrão; es = espanhol latino neutro, item 37).
+// Textos por idioma (pt-BR padrão; es = espanhol latino neutro, item 37; en = inglês, roadmap v3).
 const TX = {
   'pt-BR': { lang: 'pt-BR', locale: 'pt_BR', resumo: 'Programação contínua de canais do YouTube, como na TV.', aoVivo: 'ao vivo 24h agora',
     noAr: (h) => `no ar às ${h}`, titulo: (n, nome) => `Canal ${n} ${nome} ao vivo | Sintoniza Play`, assistir: 'Assistir agora no Sintoniza Play',
@@ -12,10 +12,24 @@ const TX = {
   es: { lang: 'es', locale: 'es_419', resumo: 'Programación continua de canales de YouTube, como en la tele.', aoVivo: 'en vivo 24 h ahora',
     noAr: (h) => `al aire a las ${h}`, titulo: (n, nome) => `Canal ${n} ${nome} en vivo | Sintoniza Play`, assistir: 'Ver ahora en Sintoniza Play',
     home: 'Sintoniza Play — TV en vivo con canales de YouTube', homeDesc: 'Canales temáticos con programación continua. Elige un canal y mira lo que está en el aire ahora.' },
+  en: { lang: 'en', locale: 'en_US', resumo: 'Nonstop programming of YouTube channels, like TV.', aoVivo: 'live 24h now',
+    noAr: (h) => `on air at ${h}`, titulo: (n, nome) => `Channel ${n} ${nome} live | Sintoniza Play`, assistir: 'Watch now on Sintoniza Play',
+    home: 'Sintoniza Play — Live TV with YouTube channels', homeDesc: "Themed channels with nonstop programming. Pick a channel and watch what's on now." },
 };
+/** Idiomas com páginas próprias em /<idioma>/ (a home PT fica na raiz). */
+export const IDIOMAS_PREFIXO = ['es', 'en'];
 const tx = (idioma) => TX[idioma] ?? TX['pt-BR'];
-const prefixo = (idioma) => (idioma === 'es' ? '/es' : '');
-const destinoDe = (idioma, canal) => (idioma === 'es' ? `/?lang=es${canal ? `&canal=${canal}` : ''}` : (canal ? `/?canal=${canal}` : '/'));
+const comPrefixo = (idioma) => IDIOMAS_PREFIXO.includes(idioma);
+const prefixo = (idioma) => (comPrefixo(idioma) ? `/${idioma}` : '');
+const destinoDe = (idioma, canal) => (comPrefixo(idioma) ? `/?lang=${idioma}${canal ? `&canal=${canal}` : ''}` : (canal ? `/?canal=${canal}` : '/'));
+const imgHome = (idioma) => (comPrefixo(idioma) ? `home-${idioma}` : 'home');
+
+/** hreflang da home: uma versão por idioma + x-default (PT). */
+export function alternativasHome(base) {
+  const b = limpar(base);
+  return [['pt-BR', `${b}/`], ['es', `${b}/es/`], ['en', `${b}/en/`], ['x-default', `${b}/`]];
+}
+const linksAlternativos = (b) => alternativasHome(b).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${escHtml(u)}">`).join('\n');
 
 export function descricaoCanal({ categoria, programa, hora, live = false, idioma = 'pt-BR' }) {
   const x = tx(idioma);
@@ -24,6 +38,7 @@ export function descricaoCanal({ categoria, programa, hora, live = false, idioma
 }
 
 export function metasHome(base) {
+  // (hreflang da home PT: ver alternativasHome)
   const b = limpar(base);
   return { 'og:url': `${b}/`, 'og:image': `${b}/img/og/home.jpg`, 'twitter:image': `${b}/img/og/home.jpg` };
 }
@@ -74,7 +89,7 @@ ${m('twitter:image', img, 'name')}
 `;
 }
 
-/** Prévia da home num idioma (/es/index.html): metas no idioma e redirecionamento para /?lang=es. */
+/** Prévia da home num idioma (/es/index.html, /en/index.html): metas no idioma e redirecionamento para /?lang=<idioma>. */
 export function paginaHome({ base, idioma = 'es', css = 'css/legal.css' }) {
   const b = limpar(base), x = tx(idioma), destino = destinoDe(idioma);
   const m = (k, v, attr = 'property') => `<meta ${attr}="${k}" content="${escHtml(v)}">`;
@@ -88,6 +103,7 @@ export function paginaHome({ base, idioma = 'es', css = 'css/legal.css' }) {
 <title>${escHtml(x.home)}</title>
 <meta name="description" content="${escHtml(x.homeDesc)}">
 <link rel="canonical" href="${escHtml(b + destino)}">
+${linksAlternativos(b)}
 <link rel="icon" href="/img/icone.svg" type="image/svg+xml">
 ${m('og:type', 'website')}
 ${m('og:site_name', 'Sintoniza Play')}
@@ -95,13 +111,13 @@ ${m('og:locale', x.locale)}
 ${m('og:title', x.home)}
 ${m('og:description', x.homeDesc)}
 ${m('og:url', `${b}${prefixo(idioma)}/`)}
-${m('og:image', `${b}/img/og/${idioma === 'es' ? 'home-es' : 'home'}.jpg`)}
+${m('og:image', `${b}/img/og/${imgHome(idioma)}.jpg`)}
 ${m('og:image:width', '1200')}
 ${m('og:image:height', '630')}
 ${m('twitter:card', 'summary_large_image', 'name')}
 ${m('twitter:title', x.home, 'name')}
 ${m('twitter:description', x.homeDesc, 'name')}
-${m('twitter:image', `${b}/img/og/${idioma === 'es' ? 'home-es' : 'home'}.jpg`, 'name')}
+${m('twitter:image', `${b}/img/og/${imgHome(idioma)}.jpg`, 'name')}
 <link rel="stylesheet" href="/${css}">
 </head>
 <body>

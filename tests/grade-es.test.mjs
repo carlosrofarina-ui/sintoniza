@@ -18,7 +18,8 @@ test('idioma: ?lang > salvo > navegador > pt-BR', () => {
   assert.equal(escolherIdioma('', ['es-AR', 'pt-BR'], null), 'es');
   assert.equal(escolherIdioma('', ['es-MX'], 'xx'), 'es', 'valor salvo inválido é ignorado');
   for (const l of ['es-CO', 'es-AR', 'es-MX', 'es-419', 'es']) assert.equal(escolherIdioma('', [l]), 'es', l);
-  assert.equal(escolherIdioma('', ['en-US']), 'pt-BR');
+  assert.equal(escolherIdioma('', ['en-US']), 'en', 'inglês tem grade própria (roadmap v3)');
+  assert.equal(escolherIdioma('', ['fr-FR']), 'pt-BR');
   assert.equal(CHAVE_IDIOMA, 'sintoniza:idioma');
 });
 

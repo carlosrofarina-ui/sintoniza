@@ -20,7 +20,7 @@ export function segundosNoVideo({ tempoPlayer, ponto }, agoraMs = Date.now()) {
 /** Link para abrir o Sintoniza já no modo TV, no canal atual (QR lido pelo celular e mandado para a TV, ou digitado). */
 export function linkAbrirNaTv(base, canalId, idioma) {
   const b = String(base).replace(/\/+$/, '');
-  return `${b}/?${idioma === 'es' ? 'lang=es&' : ''}canal=${encodeURIComponent(canalId)}&tv=1`;
+  return `${b}/?${idioma === 'es' || idioma === 'en' ? `lang=${idioma}&` : ''}canal=${encodeURIComponent(canalId)}&tv=1`;
 }
 
 /** Matriz booleana do QR (nível M, versão automática). */

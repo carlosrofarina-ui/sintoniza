@@ -4,7 +4,7 @@
 #   deploy/publicar.sh atualizar   # atualização diária: uploads novos (~110 unidades por grade)
 #   deploy/publicar.sh site        # só build + publicação a partir da última grade boa do ESTADO: 0 unidades
 #                                  # (não roda monitorar.py nem fala com a YouTube Data API; use depois de um merge)
-# Grades: PT (data/fontes.json) e ES (data/fontes-es.json), no mesmo lock e nos mesmos timers.
+# Grades: PT (data/fontes.json), ES (data/fontes-es.json) e EN (data/fontes-en.json), no mesmo lock e nos mesmos timers.
 # Variáveis (padrões de produção):
 #   SINTONIZA_REPO=/root/sintoniza      checkout que acompanha a main
 #   SINTONIZA_DESTINO=/var/www/sintoniza  pasta servida pelo Caddy
@@ -32,9 +32,10 @@ if ! flock -w 900 9; then echo "outra execução do Sintoniza ainda está rodand
 
 if [[ -f "$ENV_FILE" ]]; then set -a; . "$ENV_FILE"; set +a; fi
 # Uma grade por idioma (item 37): sufixo "" = PT (data/fontes.json → grade.json/status.json) e
-# "-es" = espanhol (data/fontes-es.json → grade-es.json/status-es.json). Moderação compartilhada.
+# "-es" = espanhol (data/fontes-es.json → grade-es.json/status-es.json) e "-en" = inglês (fontes-en.json →
+# grade-en.json/status-en.json). Moderação compartilhada.
 # Cada grade tem seu próprio hash de entradas no ESTADO; um idioma que falha não impede o outro.
-GRADES=("" "-es")
+GRADES=("" "-es" "-en")
 
 # Merge com canais novos ou moderação nova vale já na próxima execução (não só no "atualizar" diário):
 # adota a grade do repositório se fontes/moderação mudaram desde a última vez
@@ -92,23 +93,25 @@ done
 for g in "$DESTINO"/data/grade*.json; do
   [[ -s "$g" ]] && { python3 "$REPO/scripts/marcar_grade.py" "$g" "$g" || echo "aviso: $g sem marca" >&2; }
 done
-# Páginas de compartilhar /c/<id>/ (PT) e /es/c/<id>/ + /es/ (ES): prévia Open Graph do WhatsApp; metas absolutas da home.
+# Páginas de compartilhar /c/<id>/ (PT), /es/c/<id>/ + /es/ (ES) e /en/c/<id>/ + /en/ (EN): prévia Open Graph do WhatsApp; metas absolutas da home.
 # Falha não derruba a publicação. Node por caminho absoluto: a unit do systemd não define PATH.
 # URL pública: SINTONIZA_URL_PUBLICA (.env.local) ou o padrão.
 BASE_PUBLICA="${SINTONIZA_URL_PUBLICA:-https://sintoniza.38.49.216.109.sslip.io}"
 "$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
   --base "$BASE_PUBLICA" || echo "aviso: páginas de compartilhar não geradas" >&2
-if [[ -s "$ESTADO/grade-es.json" ]]; then
-  "$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
-    --base "$BASE_PUBLICA" --idioma es || echo "aviso: páginas de compartilhar ES não geradas" >&2
-fi
-# Páginas por programa /p/<videoId>/ e /es/p/<videoId>/: só a grade atual (as antigas são removidas). Sem API.
+for idi in es en; do
+  [[ -s "$ESTADO/grade-$idi.json" ]] || continue
+  "$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-$idi.json" --destino "$DESTINO" \
+    --base "$BASE_PUBLICA" --idioma "$idi" || echo "aviso: páginas de compartilhar ${idi^^} não geradas" >&2
+done
+# Páginas por programa /p/<videoId>/, /es/p/<videoId>/ e /en/p/<videoId>/: só a grade atual (as antigas são removidas). Sem API.
 "$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
   --base "$BASE_PUBLICA" || echo "aviso: páginas de programa não geradas" >&2
-if [[ -s "$ESTADO/grade-es.json" ]]; then
-  "$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade-es.json" --destino "$DESTINO" \
-    --base "$BASE_PUBLICA" --idioma es || echo "aviso: páginas de programa ES não geradas" >&2
-fi
+for idi in es en; do
+  [[ -s "$ESTADO/grade-$idi.json" ]] || continue
+  "$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade-$idi.json" --destino "$DESTINO" \
+    --base "$BASE_PUBLICA" --idioma "$idi" || echo "aviso: páginas de programa ${idi^^} não geradas" >&2
+done
 chown -R "$DONO" "$DESTINO"
 echo "publicado em $DESTINO ($MODO)"
 exit $rc

@@ -26,12 +26,16 @@ MIN_SEGUNDOS = 60        # abaixo disso é short
 # Países que precisam conseguir assistir (contentDetails.regionRestriction). A grade ES tem foco CO/AR/MX (item 37).
 PAISES_PT = ("BR",)
 PAISES_ES = ("CO", "AR", "MX")
+PAISES_EN = ("US", "GB", "CA")  # grade EN (roadmap v3)
 PAISES_ALVO = PAISES_PT  # definido por main()/monitorar a partir do arquivo de fontes
 
 
 def paises_das_fontes(caminho):
-    """fontes-es.json → países da grade ES; qualquer outro → Brasil."""
-    return PAISES_ES if os.path.basename(str(caminho)).startswith("fontes-es") else PAISES_PT
+    """fontes-es.json → países da grade ES; fontes-en.json → EN; qualquer outro → Brasil."""
+    nome = os.path.basename(str(caminho))
+    if nome.startswith("fontes-es"):
+        return PAISES_ES
+    return PAISES_EN if nome.startswith("fontes-en") else PAISES_PT
 
 
 def bloqueado_na_regiao(it, paises):

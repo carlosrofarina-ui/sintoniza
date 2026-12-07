@@ -1,4 +1,4 @@
-// Página estática por programa (/p/<videoId>/ e /es/p/<videoId>/): título, criador, canais, miniatura do YouTube,
+// Página estática por programa (/p/<videoId>/, /es/p/<videoId>/ e /en/p/<videoId>/): título, criador, canais, miniatura do YouTube,
 // botão "Assistir no canal" (abre o canal ao vivo; nenhum player embutido aqui), og:/twitter: e canonical.
 // O "próximo horário" é calculado no cliente (js/programa.js) a partir da grade publicada. Função pura (tests/programa.test.mjs).
 import { escHtml } from './compartilhar-paginas.mjs';
@@ -12,13 +12,17 @@ const TX = {
     proxima: 'Próxima emisión', calculando: 'Calculando el próximo horario…', semJs: 'Abre el canal para ver lo que está al aire ahora.',
     titulo: (t) => `${t} | Sintoniza Play`, desc: (t, c, canais) => `${t}${c ? ` — de ${c}` : ''}. En la programación de ${canais} en Sintoniza Play, tele en vivo con canales de YouTube.`,
     miniatura: (t) => `Miniatura de “${t}” en YouTube`, voltar: 'Ir a Sintoniza Play', canal: (n, nome) => `Canal ${n} ${nome}` },
+  en: { lang: 'en', locale: 'en_US', assistir: 'Watch on the channel', por: (c) => `by ${c}`, passaEm: 'Airs on',
+    proxima: 'Next airing', calculando: 'Working out the next time…', semJs: "Open the channel to see what's on now.",
+    titulo: (t) => `${t} | Sintoniza Play`, desc: (t, c, canais) => `${t}${c ? ` — by ${c}` : ''}. On the ${canais} schedule at Sintoniza Play, live TV with YouTube channels.`,
+    miniatura: (t) => `Thumbnail of “${t}” on YouTube`, voltar: 'Go to Sintoniza Play', canal: (n, nome) => `Channel ${n} ${nome}` },
 };
 
-export const linkCanalApp = (idioma, id) => (idioma === 'es' ? `/?lang=es&canal=${encodeURIComponent(id)}` : `/?canal=${encodeURIComponent(id)}`);
+export const linkCanalApp = (idioma, id) => (idioma === 'es' || idioma === 'en' ? `/?lang=${idioma}&canal=${encodeURIComponent(id)}` : `/?canal=${encodeURIComponent(id)}`);
 
 export function paginaPrograma({ programa, canais, base, idioma = 'pt-BR', css = ['css/app.css', 'css/programa.css'], js = 'js/programa.js' }) {
   const x = TX[idioma] ?? TX['pt-BR'], b = base.replace(/\/+$/, '');
-  const pre = idioma === 'es' ? '/es' : '';
+  const pre = idioma === 'es' || idioma === 'en' ? `/${idioma}` : '';
   const vid = encodeURIComponent(programa.videoId);
   const url = `${b}${pre}/p/${vid}/`;
   const img = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
@@ -58,7 +62,7 @@ ${css.map((c) => `<link rel="stylesheet" href="/${escHtml(c)}">`).join('\n')}
 <script type="module" src="/${escHtml(js)}"></script>
 </head>
 <body class="pagina-programa">
-<header class="prog-topo"><a class="prog-marca" href="${idioma === 'es' ? '/?lang=es' : '/'}">${escHtml(x.voltar)}</a></header>
+<header class="prog-topo"><a class="prog-marca" href="${idioma === 'es' || idioma === 'en' ? `/?lang=${idioma}` : '/'}">${escHtml(x.voltar)}</a></header>
 <main class="prog" id="programa" data-video="${escHtml(programa.videoId)}" data-canais="${escHtml(programa.canais.join(' '))}" data-idioma="${x.lang}">
 <figure class="prog-capa"><img src="${escHtml(img)}" width="480" height="360" alt="${escHtml(x.miniatura(titulo))}" decoding="async"></figure>
 <div class="prog-ficha">

@@ -8,9 +8,10 @@ import { escHtml } from './compartilhar-paginas.mjs';
 
 const raiz = new URL('..', import.meta.url);
 const ler = (p) => fs.readFileSync(new URL(p, raiz));
-// Uma grade por idioma (item 37): PT e ES. Os ids da grade ES terminam em -es, então os arquivos não colidem.
-const GRADES = [['data/grade.json', 'pt-BR'], ['data/grade-es.json', 'es']].filter(([g]) => fs.existsSync(new URL(g, raiz)));
-const VIVO = { 'pt-BR': 'AO VIVO', es: 'EN VIVO' };
+// Uma grade por idioma (item 37): PT, ES e EN. Os ids das grades ES/EN terminam em -es/-en, então os arquivos não colidem.
+const GRADES = [['data/grade.json', 'pt-BR'], ['data/grade-es.json', 'es'], ['data/grade-en.json', 'en']].filter(([g]) => fs.existsSync(new URL(g, raiz)));
+const VIVO = { 'pt-BR': 'AO VIVO', es: 'EN VIVO', en: 'LIVE' };
+const CANAL = { 'pt-BR': 'Canal', es: 'Canal', en: 'Channel' };
 const fonte = (f) => `data:font/woff2;base64,${ler(`fonts/${f}`).toString('base64')}`; // setContent não carrega file://
 const COR = { kids: '#FBBF24', tech: '#22D3EE', ciencia: '#A78BFA', musica: '#F472B6', culinaria: '#FB923C', ambiente: '#4ADE80', games: '#818CF8', esportes: '#A3E635', viagem: '#2DD4BF', bemestar: '#FDA4AF', natureza: '#7DD3FC', radicais: '#FDE047', aulas: '#F0ABFC' };
 const icone = ler('img/logo-horizontal.svg').toString().match(/<svg x="0"[\s\S]*?<\/svg>/)[0]; // só o ícone da TV
@@ -54,11 +55,12 @@ async function render(nome, html) {
 }
 await render('home', pagina('#22D3EE', `<div class="canal"><h1>Canais do YouTube, ao vivo, como na TV.</h1><p>Tecnologia, ciência, música, games, esportes, viagem e infantil — é só sintonizar.</p></div>`, 'home'));
 await render('home-es', pagina('#22D3EE', `<div class="canal"><h1>Canales de YouTube, en vivo, como en la tele.</h1><p>Tecnología, ciencia, música, deportes, viajes, cocina e infantil: solo tienes que sintonizar.</p></div>`, 'home', 'es'));
+await render('home-en', pagina('#22D3EE', `<div class="canal"><h1>YouTube channels, live, like TV.</h1><p>Music, nature, science and kids: just tune in.</p></div>`, 'home', 'en'));
 for (const [arq, idioma] of GRADES) {
   const grade = JSON.parse(ler(arq));
   const cats = JSON.parse(ler(`i18n/${idioma}.json`)).categorias ?? {};
   for (const c of grade.canais) {
-    await render(c.id, pagina(COR[c.categoria] ?? '#22D3EE', `<div class="canal"><div class="rotulo"><b></b>${escHtml(cats[c.categoria] ?? c.categoria)} · Canal</div><div class="numero">${c.numero}</div><div class="nome">${escHtml(c.nome)}</div></div>`, '', idioma));
+    await render(c.id, pagina(COR[c.categoria] ?? '#22D3EE', `<div class="canal"><div class="rotulo"><b></b>${escHtml(cats[c.categoria] ?? c.categoria)} · ${CANAL[idioma]}</div><div class="numero">${c.numero}</div><div class="nome">${escHtml(c.nome)}</div></div>`, '', idioma));
   }
 }
 await b.close();

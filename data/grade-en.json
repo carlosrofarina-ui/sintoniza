@@ -1,0 +1,86 @@
+{
+ "versao": 1,
+ "epoca": "2026-01-01T00:00:00Z",
+ "validadoEm": "2026-12-07",
+ "categorias": [
+  {
+   "id": "musica"
+  },
+  {
+   "id": "natureza"
+  },
+  {
+   "id": "ciencia"
+  },
+  {
+   "id": "kids"
+  }
+ ],
+ "canais": [
+  {
+   "id": "lofi-en",
+   "numero": 400,
+   "nome": "Lo-fi 24h",
+   "categoria": "musica",
+   "idioma": "en",
+   "kids": false,
+   "live": {
+    "nome": "Lofi Girl",
+    "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+    "preferir": "lofi hip hop radio",
+    "noAr": true,
+    "videoId": "rFZHOHl-L8A",
+    "titulo": "lofi hip hop radio 📚 beats to relax/study to",
+    "canal": "Lofi Girl",
+    "verificadoEm": "2026-12-07T00:25:26Z"
+   },
+   "fontes": [
+    {
+     "nome": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow"
+    }
+   ],
+   "episodios": [
+    {
+     "videoId": "suoo5_h3KWU",
+     "titulo": "christmas lofi 🎄 8 hours of cozy holiday music",
+     "canal": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 28800,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "nx32Ue0AAA0",
+     "titulo": "a rainy night 🌧️ lofi rain for deep focus",
+     "canal": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 28800,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "d3QQHqRmvH4",
+     "titulo": "The Christmas gift that started it all (animated clip)",
+     "canal": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 73,
+     "embeddable": true,
+     "madeForKids": false
+    },
+    {
+     "videoId": "vadHXNBy4jQ",
+     "titulo": "8h of halloween lofi 🎃 spooky ambience to get chills to",
+     "canal": "Lofi Girl",
+     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+     "duracao": 28800,
+     "embeddable": true,
+     "madeForKids": false
+    }
+   ],
+   "classificacao": "livre",
+   "deslocamento": 0
+  }
+ ],
+ "checadoEm": "2026-12-07T00:25:26Z"
+}

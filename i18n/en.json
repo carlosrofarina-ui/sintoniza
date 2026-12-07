@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "titulo": "Sintoniza Play — Live TV with YouTube channels",
+    "descricao": "Themed channels with nonstop programming. Pick a channel and watch what's on now."
+  },
+  "nav": {
+    "pular": "Skip to the program guide",
+    "tema": "Switch between light and dark theme",
+    "temaClaro": "Use light theme",
+    "temaEscuro": "Use dark theme",
+    "kids": "Kids mode",
+    "idioma": "Language"
+  },
+  "player": {
+    "regiao": "Channel on air",
+    "aoVivo": "Live",
+    "sincronizar": "Back to live",
+    "sincronizado": "On schedule",
+    "anterior": "previous channel",
+    "proximo": "next channel",
+    "som": "Turn sound on",
+    "semSom": "Mute",
+    "favoritar": "Add {canal} to favorites",
+    "desfavoritar": "Remove {canal} from favorites",
+    "compartilhar": "Share channel",
+    "copiado": "Link copied",
+    "restam": "{min} min left",
+    "aSeguir": "Up next at {hora}: {titulo}",
+    "por": "by {criador}",
+    "carregando": "Tuning in…",
+    "erroVideo": "This video can't be shown here. Moving on to the next one.",
+    "erroGrade": "Couldn't load the schedule. Check your connection and reload the page.",
+    "canal": "Channel {numero}",
+    "legendas": "Captions",
+    "telaCheia": "Full screen",
+    "controles": "Player controls",
+    "maisControles": "Channel and sleep timer",
+    "liveSeguir": "24-hour live stream",
+    "liveCaiu": "The live stream dropped. Going back to the channel's schedule.",
+    "canalFalhou": "No video on channel {numero} {nome} can be shown right now.",
+    "sugerir": "Go to channel {numero} {nome}",
+    "cinema": "Cinema mode",
+    "cinemaSair": "Leave cinema mode",
+    "voltando": "Back to Channel {numero} — {nome}",
+    "pulando": "Show unavailable, moving on to the next one",
+    "liveReconectando": "The live stream dropped. Reconnecting…"
+  },
+  "dial": {
+    "rotulo": "Choose channel"
+  },
+  "timer": {
+    "rotulo": "Turn the TV off in",
+    "nunca": "Don't turn off",
+    "min": "{n} min",
+    "desligada": "The sleep timer turned the TV off. Pick a channel to come back.",
+    "ativo": "The TV turns off in {n} min"
+  },
+  "guia": {
+    "titulo": "Program guide",
+    "todos": "All",
+    "favoritos": "Favorites",
+    "semFavoritos": "You don't have favorite channels yet. Use the star on the player.",
+    "agora": "Now",
+    "assistir": "Watch {canal}",
+    "filtro": "Filter by category",
+    "assistirCurto": "Watch",
+    "programacaoDe": "Schedule for {canal}",
+    "agoraAte": "Now, until {hora}",
+    "hoje": "Today",
+    "canais": "Channels ({n})",
+    "ocultar": "Hide guide",
+    "mostrar": "Show guide",
+    "navTempo": "Move through the schedule",
+    "dias": "Schedule day",
+    "grade": "Schedule by channel and time",
+    "agoraLinha": "Now",
+    "dicaTeclado": "Use the arrow keys to move. Enter tunes in or shows details. F adds the channel to favorites.",
+    "canalRotulo": "Channel {numero}, {nome}, {categoria}{idioma}",
+    "favorito": "favorite",
+    "sintonizado": "tuned in now",
+    "idioma": {
+      "pt": "in Portuguese",
+      "en": "in English",
+      "es": "in Spanish"
+    },
+    "blocoRotulo": "until {fim}, by {criador}. {estado}",
+    "estado": {
+      "atual": "On air. Enter to watch.",
+      "futuro": "Up next. Enter for details.",
+      "passado": "Already aired."
+    },
+    "detalheQuando": "{dia}, {inicio} to {fim}",
+    "detalheFuturo": "Hasn't started yet. Come back at that time to watch.",
+    "detalhePassado": "This show has already aired.",
+    "fecharDetalhe": "Close details",
+    "agoraPassando": "Now on channel {numero}, {nome}: {titulo}",
+    "voltar": "Back",
+    "avancar": "Forward",
+    "aoVivo24": "24h live"
+  },
+  "categorias": {
+    "kids": "Kids",
+    "tech": "Technology",
+    "ciencia": "Science",
+    "musica": "Music",
+    "culinaria": "Cooking",
+    "ambiente": "Ambient",
+    "games": "Games",
+    "esportes": "Sports",
+    "viagem": "Travel",
+    "bemestar": "Wellness",
+    "natureza": "Nature & Relax",
+    "radicais": "Extreme sports",
+    "aulas": "Lessons & Courses"
+  },
+  "kids": {
+    "titulo": "Sintoniza Play Kids",
+    "conforto": "Sensory comfort",
+    "confortoDica": "Soft colors, no animations and lower volume",
+    "prancha": "Communication board",
+    "pranchaDica": "Tap a card to hear the phrase",
+    "sair": "Leave kids mode",
+    "portaoTitulo": "Grown-ups only",
+    "portaoPergunta": "What is {a} + {b}?",
+    "portaoResposta": "Answer",
+    "portaoErro": "Wrong answer. Try again.",
+    "confirmar": "Confirm",
+    "cancelar": "Cancel",
+    "cartoes": {
+      "agua": [
+        "Water",
+        "I want some water"
+      ],
+      "fome": [
+        "Eat",
+        "I'm hungry"
+      ],
+      "banheiro": [
+        "Bathroom",
+        "I need the bathroom"
+      ],
+      "pausa": [
+        "Break",
+        "I want a break"
+      ],
+      "ajuda": [
+        "Help",
+        "I need help"
+      ],
+      "abraco": [
+        "Hug",
+        "I want a hug"
+      ],
+      "sim": [
+        "Yes",
+        "Yes"
+      ],
+      "nao": [
+        "No",
+        "No"
+      ]
+    },
+    "atalhoConforto": "Comfort/ASD",
+    "atalhoComunicar": "Talk",
+    "marca": "SINTONIZA"
+  },
+  "anuncio": {
+    "rotulo": "Advertisement",
+    "amazon": "Support Sintoniza: shop on Amazon",
+    "consentTitulo": "Personalized ads",
+    "consentTexto": "This site shows Google ads. Do you accept personalized ads (with Google cookies)? Without it, we only show non-personalized ads.",
+    "consentSim": "Accept personalized",
+    "consentNao": "Non-personalized only",
+    "consentSaiba": "Learn more"
+  },
+  "rodape": {
+    "aviso": "Videos are public and shown with YouTube's official player. All rights belong to their creators.",
+    "saude": "Channel status",
+    "privacidade": "Privacy",
+    "termos": "Terms of use",
+    "criadores": "For creators",
+    "links": "Site links"
+  },
+  "hero": {
+    "titulo": "YouTube channels, live, like TV.",
+    "sub": "Pick a channel and jump into what's on now. Nonstop programming of music, nature, science and kids.",
+    "cta": "Watch now",
+    "guia": "See the schedule"
+  },
+  "zapping": {
+    "surpreenda": "Surprise me",
+    "digitando": "Channel…",
+    "semSinal": "No signal",
+    "semSinalDica": "Channel {numero} doesn't exist",
+    "aSeguir": "Up next, {hora}: {titulo}",
+    "areaPlayer": "Player. Use the up and down arrows or type the number to change channels"
+  },
+  "audiencia": {
+    "vendo": "{n} people watching now"
+  },
+  "atualizacao": {
+    "disponivel": "New version available",
+    "atualizar": "Update",
+    "depois": "Dismiss"
+  },
+  "legal": {
+    "voltar": "Back to TV",
+    "rascunho": "Draft — review with a lawyer before publishing.",
+    "atualizado": "Last updated",
+    "privacidade": "Privacy policy",
+    "termos": "Terms of use",
+    "criadores": "For creators"
+  },
+  "classificacao": {
+    "selo14": "14+",
+    "rotulo14": "Not recommended for children under 14"
+  },
+  "chFaixa": {
+    "acoes": "Viewing modes"
+  },
+  "trava": {
+    "grupo": "Child lock",
+    "ativar": "Lock touches (child lock)",
+    "segurar": "Lock on. Hold the padlock for 3 seconds to unlock",
+    "usarConta": "Unlock with a sum",
+    "destravar": "Unlock",
+    "titulo": "Lock touches?",
+    "explica": "Buttons and scrolling are locked (only CH− and CH+ still switch between kids channels) and, if the video pauses, it plays again on its own. To unlock, a grown-up holds the padlock for 3 seconds or answers a sum.",
+    "dicaTitulo": "Also lock touches on the video",
+    "dicaIntro": "The YouTube player can't be covered. To lock touches on it, use your device's feature:",
+    "android": "App pinning",
+    "iphone": "Guided Access",
+    "passosAndroid": "Settings › Security › App pinning: turn it on | Open recent apps, tap the Sintoniza icon › Pin | To unpin: hold Back + Recents",
+    "passosIphone": "Settings › Accessibility › Guided Access: turn it on and set a passcode | In Sintoniza, triple-click the side button › Start | To exit: triple-click and enter the passcode",
+    "confirmar": "Lock",
+    "ativada": "Child lock on",
+    "desativada": "Child lock off",
+    "canal": "Channel {numero} — {nome}",
+    "usarPin": "Unlock with PIN"
+  },
+  "nativo": {
+    "voltarSair": "Press Back again to exit"
+  },
+  "appTv": {
+    "areaPlayer": "Live player. Up and down arrows change channels; left and right, CH− and CH+."
+  },
+  "compartilhar": {
+    "titulo": "Share this channel",
+    "previa": "Message preview",
+    "whatsapp": "Send on WhatsApp",
+    "copiarLink": "Copy link",
+    "copiarMensagem": "Copy message",
+    "copiada": "Message copied",
+    "fechar": "Close sharing",
+    "mensagem": "📺 I'm watching *{programa}* on Channel {numero} {nome} on Sintoniza Play, live now. Come watch: {link}",
+    "mensagemSemPrograma": "📺 I'm watching Channel {numero} {nome} on Sintoniza Play, live now. Come watch: {link}"
+  },
+  "favAviso": {
+    "chave": "Alert me when a show starts on my favorites",
+    "nota": "Up to 20 alerts a day, at most 1 per channel every 3 hours and none between 10 pm and 8 am.",
+    "titulo": "Starting on Channel {numero} — {nome}",
+    "corpo": "{titulo}. Tap to watch.",
+    "ligado": "Favorite alerts on",
+    "desligado": "Favorite alerts off",
+    "semPermissao": "No notification permission: turn it on in Android settings to get the alerts."
+  },
+  "busca": {
+    "rotulo": "Search channels and shows",
+    "placeholder": "Search channel, show or creator",
+    "abrir": "Search",
+    "fechar": "Close search",
+    "resultados": "Search results",
+    "dica": "Type to search. Up and down arrows move through the results; Enter picks one.",
+    "canais": "Channels",
+    "programas": "Shows",
+    "nada": "Nothing found for “{q}”",
+    "contagem": "{canais} channels and {programas} shows found",
+    "hoje": "today {hora}",
+    "canal": "Channel {numero} {nome}",
+    "sintonizando": "Tuning in to channel {canal}",
+    "selo": {
+      "aovivo": "LIVE",
+      "agora": "NOW",
+      "depois": "LATER"
+    }
+  },
+  "saude": {
+    "tituloPagina": "Channel status — Sintoniza Play",
+    "voltar": "Back to TV",
+    "sobretitulo": "Schedule signal",
+    "titulo": "Channel status",
+    "sub": "Automatic check every 6 hours: videos that are no longer available leave the schedule without changing what's on now. If a video fails on your device, the player moves on to the next show by itself.",
+    "resumo": "Summary",
+    "resumoOk": "on air",
+    "resumoInstavel": "unstable",
+    "resumoFora": "off air",
+    "ultimaVerificacao": "Last check",
+    "errosFonte": "Player errors in the last 24 h, added up across all viewers (anonymous). With {limiar} or more the channel is unstable.",
+    "errosIndisponivel": "The player error count isn't available right now.",
+    "falhaMonitor": "The last check failed on {quando}; showing the last good schedule.",
+    "semStatus": "Couldn't read channel status right now. Try again in a moment.",
+    "tabela": "Channel table",
+    "legendaTabela": "Status of each channel",
+    "selo14": "Not recommended for children under 14",
+    "motivoErros": "many player errors in the last 24 h",
+    "legenda": "Unstable: under 12 h of programming, a creator with an error or many player errors in the last 24 h. Off air: no valid video. Filtered: videos removed by moderation, by reason.",
+    "col": {
+      "canal": "Channel",
+      "estado": "Status",
+      "erros": "Errors 24 h",
+      "programacao": "Programming",
+      "videos": "Videos",
+      "filtrados": "Filtered (moderation)",
+      "live": "Live",
+      "checagem": "Last check"
+    },
+    "estado": {
+      "ok": "On air",
+      "instavel": "Unstable",
+      "fora": "Off air"
+    },
+    "live": {
+      "no_ar": "24 h live on air",
+      "fora": "Live off air",
+      "na": "—"
+    },
+    "motivos": {
+      "bloqueado": "blocked by the owner",
+      "palavra": "banned word",
+      "kidsNaoInfantil": "not for kids",
+      "kidsDuracao": "too long for kids",
+      "errosPlayer": "removed for player errors"
+    }
+  },
+  "perfis": {
+    "titulo": "Profiles and limits",
+    "dica": "Each child with their own profile, age, daily TV time and bedtime. Stays on this device only.",
+    "gerenciar": "Manage profiles",
+    "criarPrimeiro": "Create profile",
+    "quem": "Who's watching?",
+    "areaPais": "Parents' area",
+    "pinPedir": "Parents' PIN",
+    "pinErrado": "Wrong PIN. Try again.",
+    "pinBloqueado": "Too many tries. Try again in {min} min.",
+    "esqueci": "I forgot the PIN",
+    "redefinirTitulo": "Reset the PIN",
+    "redefinirAviso": "This erases the PIN and every profile on this device. It can't be undone.",
+    "redefinirSegurar": "Hold for 5 s to erase",
+    "pinCriarTitulo": "Create the parents' PIN",
+    "pinCriarDica": "It's 4 numbers. The PIN protects profiles, limits and leaving kids mode.",
+    "pinNovo": "PIN",
+    "pinRepetir": "Repeat the PIN",
+    "pinCriar": "Create PIN",
+    "pinFormato": "Use exactly 4 numbers.",
+    "pinDiferente": "The two PINs don't match.",
+    "semLimite": "No limit",
+    "faixa": {
+      "0-3": "0 to 3 years",
+      "4-6": "4 to 6 years",
+      "7-9": "7 to 9 years",
+      "10-12": "10 to 12 years"
+    },
+    "avatar": {
+      "foguete": "Rocket",
+      "estrela": "Star",
+      "planeta": "Planet",
+      "lua": "Moon",
+      "nuvem": "Cloud",
+      "peixe": "Fish",
+      "gato": "Cat",
+      "cometa": "Comet"
+    },
+    "editarTitulo": "Edit {nome}",
+    "novoTitulo": "New profile",
+    "nome": "Name or nickname",
+    "avatarRotulo": "Avatar",
+    "faixaRotulo": "Age",
+    "limiteRotulo": "TV time per day",
+    "usarDormir": "Use bedtime",
+    "dormir": "Goes to sleep at",
+    "acordar": "Wakes up at",
+    "salvar": "Save profile",
+    "invalido": {
+      "nome": "Type a name of up to 20 letters.",
+      "avatar": "Pick an avatar.",
+      "faixa": "Pick the age.",
+      "limiteMin": "Pick the time per day.",
+      "dormir": "Check the bedtime.",
+      "acordar": "Check the wake-up time."
+    },
+    "dormirTitulo": "Good night, {nome}!",
+    "dormirTexto": "The TV went to sleep too. It wakes up at {hora}.",
+    "tempoTitulo": "That's all the TV for today, {nome}!",
+    "tempoTexto": "There's more tomorrow.",
+    "estender": "{n} more min today",
+    "estendido": "{n} more minutes allowed today",
+    "trocar": "Switch profile",
+    "avisoFim": "{min} min of TV left today, {nome}.",
+    "editorTitulo": "Profiles on this device",
+    "editar": "Edit",
+    "remover": "Remove",
+    "removerRotulo": "Remove {nome}",
+    "dormeAs": "goes to sleep at {hora}",
+    "semDormir": "no bedtime",
+    "novo": "New profile",
+    "maximo": "At most {n} profiles.",
+    "fechar": "Done",
+    "nenhum": "No profiles yet.",
+    "chip": "{nome}'s profile. Switching or editing asks for the parents' PIN."
+  },
+  "naTv": {
+    "botao": "Watch on TV",
+    "titulo": "Watch on TV",
+    "fechar": "Close",
+    "appTitulo": "With the Sintoniza app on your TV",
+    "appTexto": "Sintoniza Play has an app for Android TV and Google TV (including Chromecast with Google TV), with the same channels, the guide and the remote.",
+    "qrTexto": "Point your phone camera or open this address on the TV; it opens TV mode on this channel:",
+    "qrRotulo": "QR code to open {link}",
+    "youtubeTitulo": "Cast just this video with YouTube",
+    "youtubeTexto": "Opens the current show on YouTube, where it's at. There, use YouTube's own Cast button.",
+    "abrirYoutube": "Open this video on YouTube",
+    "youtubeNota": "The TV plays only this video; after that it follows YouTube's suggestions, not the Sintoniza schedule."
+  },
+  "minhaGrade": {
+    "titulo": "My lineup",
+    "ligada": "on",
+    "dica": "Pick the channels and their order. With “Only my lineup” on, CH+/CH−, numbers, the guide and the remote go through them only.",
+    "so": "Only my lineup",
+    "usarFavoritos": "Add favorites",
+    "escolhidos": "In my lineup",
+    "outros": "Other channels",
+    "vazia": "No channels yet. Add them below or use your favorites.",
+    "subir": "Move {canal} up",
+    "descer": "Move {canal} down",
+    "remover": "Remove {canal} from my lineup",
+    "adicionar": "Add {canal} to my lineup",
+    "posicao": "{canal} is now no. {n}",
+    "removido": "{canal} left my lineup",
+    "adicionado": "{canal} joined my lineup",
+    "anuncioLigada": "Only my lineup: on. CH+ and CH− go through your channels only.",
+    "anuncioDesligada": "Only my lineup: off. All channels are back."
+  }
+}

@@ -26,7 +26,7 @@ class Validacao(unittest.TestCase):
 
     def test_rejeita_campos_e_valores_desconhecidos(self):
         for kw in ({"extra": 1}, {"tipo": "clique"}, {"canal": "inexistente"}, {"plataforma": "ios"},
-                   {"idioma": "en"}, {"tipo": "erro_player", "codigo": 999}, {"tipo": "erro_player"},
+                   {"idioma": "fr"}, {"tipo": "erro_player", "codigo": 999}, {"tipo": "erro_player"},
                    {"codigo": 150}, {"tipo": "sintonia", "canal": None}, {"uid": "abc"}):
             with self.assertRaises(EventoInvalido, msg=kw):
                 self.ok(**kw)

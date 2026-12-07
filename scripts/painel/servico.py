@@ -5,7 +5,7 @@
 
 Variáveis (padrões de produção):
   SINTONIZA_AUDIENCIA_DB=/var/lib/sintoniza/audiencia.db
-  SINTONIZA_GRADES=/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json
+  SINTONIZA_GRADES=/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json:/var/www/sintoniza/data/grade-en.json
                                                          canais válidos e nomes (todas as grades, ':')
   SINTONIZA_GRADE=...                                    (antiga, uma grade só; vale se GRADES não existir)
   SINTONIZA_ADMIN=/var/lib/sintoniza/painel-admin.json   usuário + hash scrypt (600)
@@ -48,11 +48,11 @@ ERROS_YT = {2: "parâmetro inválido (id do vídeo)", 5: "erro do player HTML5",
 def caminhos_grades(env):
     """Grades cujos canais o coletor aceita (item 37: PT + ES). SINTONIZA_GRADES > SINTONIZA_GRADE > padrão."""
     return env.get("SINTONIZA_GRADES") or env.get("SINTONIZA_GRADE") or \
-        "/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json"
+        "/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json:/var/www/sintoniza/data/grade-en.json"
 
 
 class Canais:
-    """`caminho`: uma grade ou várias separadas por ':' (ids das grades não colidem: ES usa sufixo -es)."""
+    """`caminho`: uma grade ou várias separadas por ':' (ids das grades não colidem: ES/EN usam sufixo -es/-en)."""
     def __init__(self, caminho, validade=300):
         self.caminho, self.validade = caminho, validade
         self.caminhos = [c for c in str(caminho).split(":") if c]

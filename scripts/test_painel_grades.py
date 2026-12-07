@@ -35,7 +35,7 @@ class GradesMultiplas(unittest.TestCase):
     def test_caminhos_por_variavel_com_compatibilidade(self):
         self.assertEqual(caminhos_grades({"SINTONIZA_GRADES": "/a/g.json:/a/g-es.json"}), "/a/g.json:/a/g-es.json")
         self.assertEqual(caminhos_grades({"SINTONIZA_GRADE": "/x/grade.json"}), "/x/grade.json")
-        self.assertEqual(caminhos_grades({}), "/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json")
+        self.assertEqual(caminhos_grades({}), "/var/www/sintoniza/data/grade.json:/var/www/sintoniza/data/grade-es.json:/var/www/sintoniza/data/grade-en.json")
 
 
 if __name__ == "__main__":

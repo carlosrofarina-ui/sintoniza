@@ -5,14 +5,15 @@ import { proximaExibicao } from './programa-logica.js';
 const TX = {
   'pt-BR': { agora: (c) => `Passando agora no ${c}`, em: (q, c) => `${q} no ${c}`, nada: 'Fora da programação nos próximos dias.', canal: (n, nome) => `Canal ${n} ${nome}`, hoje: 'hoje', amanha: 'amanhã', as: 'às' },
   es: { agora: (c) => `Al aire ahora en el ${c}`, em: (q, c) => `${q} en el ${c}`, nada: 'Fuera de la programación en los próximos días.', canal: (n, nome) => `Canal ${n} ${nome}`, hoje: 'hoy', amanha: 'mañana', as: 'a las' },
+  en: { agora: (c) => `On air now on ${c}`, em: (q, c) => `${q} on ${c}`, nada: 'Not on the schedule in the next few days.', canal: (n, nome) => `Channel ${n} ${nome}`, hoje: 'today', amanha: 'tomorrow', as: 'at' },
 };
 
 async function iniciar() {
   const main = document.getElementById('programa'); if (!main) return;
-  const idioma = main.dataset.idioma === 'es' ? 'es' : 'pt-BR', x = TX[idioma];
+  const idioma = TX[main.dataset.idioma] ? main.dataset.idioma : 'pt-BR', x = TX[idioma];
   const txt = document.getElementById('prog-quando-txt');
   let grade;
-  try { const r = await fetch(`/data/${idioma === 'es' ? 'grade-es' : 'grade'}.json`, { cache: 'no-cache' }); if (!r.ok) return; grade = await r.json(); } catch { return; }
+  try { const r = await fetch(`/data/${idioma === 'pt-BR' ? 'grade' : `grade-${idioma}`}.json`, { cache: 'no-cache' }); if (!r.ok) return; grade = await r.json(); } catch { return; }
   const agora = Date.now();
   const p = proximaExibicao(grade, main.dataset.video, agora);
   if (!p) { txt.textContent = x.nada; return; }
@@ -28,6 +29,6 @@ async function iniciar() {
     txt.textContent = x.em(quando.charAt(0).toUpperCase() + quando.slice(1), nomeCanal);
   }
   const a = document.getElementById('prog-assistir');
-  if (a) a.href = idioma === 'es' ? `/?lang=es&canal=${encodeURIComponent(c.id)}` : `/?canal=${encodeURIComponent(c.id)}`;
+  if (a) a.href = idioma === 'pt-BR' ? `/?canal=${encodeURIComponent(c.id)}` : `/?lang=${idioma}&canal=${encodeURIComponent(c.id)}`;
 }
 iniciar();

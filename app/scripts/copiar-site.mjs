@@ -30,14 +30,14 @@ export function injetarDiagnostico(html) {
 }
 
 /** status.json do servidor no bundle da página de saúde (aspas simples no fonte, duplas no minificado). */
-export const ajustarSaude = (js, origem) => js.replace(/(["'])data\/(status(?:-es)?\.json)\1/g, (_, q, arq) => `${q}${origem}/data/${arq}${q}`);
+export const ajustarSaude = (js, origem) => js.replace(/(["'])data\/(status(?:-es|-en)?\.json)\1/g, (_, q, arq) => `${q}${origem}/data/${arq}${q}`);
 
 export function ajustarConfig(json, servidor) {
   const c = JSON.parse(json);
   return JSON.stringify({ ...c, grade: `${servidor}/data/grade.json`, gradeReserva: 'data/grade.json',
     // item 37: uma grade por idioma, do servidor, com a cópia embutida de cada uma como reserva offline
-    grades: { 'pt-BR': `${servidor}/data/grade.json`, es: `${servidor}/data/grade-es.json` },
-    gradesReserva: { 'pt-BR': 'data/grade.json', es: 'data/grade-es.json' },
+    grades: { 'pt-BR': `${servidor}/data/grade.json`, es: `${servidor}/data/grade-es.json`, en: `${servidor}/data/grade-en.json` },
+    gradesReserva: { 'pt-BR': 'data/grade.json', es: 'data/grade-es.json', en: 'data/grade-en.json' },
     audiencia: `${servidor}/api/evento`, anuncios: `${servidor}/api/anuncios` }, null, 2) + '\n';
 }
 
@@ -61,7 +61,7 @@ export async function copiarSite({ raiz, destino, servidor = SERVIDOR_PADRAO }) 
     await writeFile(p, html);
   }
   await mkdir(join(destino, 'data'), { recursive: true });
-  for (const g of ['grade.json', 'grade-es.json']) await cp(join(repo, 'data', g), join(destino, 'data', g));
+  for (const g of ['grade.json', 'grade-es.json', 'grade-en.json']) await cp(join(repo, 'data', g), join(destino, 'data', g));
   const cfg = join(destino, 'config.json');
   await writeFile(cfg, ajustarConfig(await readFile(cfg, 'utf8'), origem));
   const saude = join(destino, mapa['js/saude.js']);

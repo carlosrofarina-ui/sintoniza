@@ -1,0 +1,31 @@
+{
+ "geradoEm": "2026-12-07T00:25:26Z",
+ "modo": "checagem",
+ "cota": {
+  "execucao": 4,
+  "ultimaChecagem": 4,
+  "ultimaCompleta": 115,
+  "estimadaDia": 131
+ },
+ "canais": {
+  "lofi-en": {
+   "nome": "Lo-fi 24h",
+   "numero": 400,
+   "categoria": "musica",
+   "estado": "ok",
+   "horasDisponiveis": 24.0,
+   "videos": 4,
+   "videosRemovidos": 0,
+   "removidosNestaChecagem": 0,
+   "live": "no_ar",
+   "ultimaChecagem": "2026-12-07T00:25:26Z",
+   "motivo": "",
+   "classificacao": "livre",
+   "filtrados": {}
+  }
+ },
+ "moderacao": {
+  "filtradosNestaExecucao": {},
+  "filtradosTotal": {}
+ }
+}

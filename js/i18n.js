@@ -1,4 +1,4 @@
-export const IDIOMAS = ['pt-BR', 'es'];
+export const IDIOMAS = ['pt-BR', 'es', 'en'];
 export const PADRAO = 'pt-BR';
 
 /** Ordem: ?lang > idioma salvo (troca manual no seletor) > idiomas do navegador > pt-BR. */
