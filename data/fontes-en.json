@@ -2,19 +2,86 @@
  "epoca": "2026-01-01T00:00:00Z",
  "categorias": [
   {
-   "id": "musica"
-  },
-  {
-   "id": "natureza"
+   "id": "kids"
   },
   {
    "id": "ciencia"
   },
   {
-   "id": "kids"
+   "id": "musica"
+  },
+  {
+   "id": "natureza"
   }
  ],
  "canais": [
+  {
+   "id": "kids-en",
+   "numero": 100,
+   "nome": "Nursery Rhymes",
+   "categoria": "kids",
+   "idioma": "en",
+   "kids": true,
+   "idades": [
+    2,
+    6
+   ],
+   "fontes": [
+    {
+     "nome": "Super Simple Songs",
+     "channelId": "UCLsooMJoIpl_7ux2jvdPB-Q"
+    },
+    {
+     "nome": "Cocomelon - Nursery Rhymes",
+     "channelId": "UCbCmjCuTUZos6Inko4u57UQ"
+    },
+    {
+     "nome": "Little Baby Bum",
+     "channelId": "UCKAqou7V9FAWXpZd9xtOg3Q"
+    }
+   ]
+  },
+  {
+   "id": "science-en",
+   "numero": 300,
+   "nome": "Science Explained",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "fontes": [
+    {
+     "nome": "Kurzgesagt",
+     "channelId": "UCsXVk37bltHxD1rDPwtNM8Q"
+    },
+    {
+     "nome": "Veritasium",
+     "channelId": "UCHnyfMqiRRG1u-2MsSQLbXA"
+    },
+    {
+     "nome": "SmarterEveryDay",
+     "channelId": "UC6107grRI4m0o2-emgoDnAA"
+    },
+    {
+     "nome": "TED-Ed",
+     "channelId": "UCsooa4yRKGN_zEE8iknghZA"
+    }
+   ]
+  },
+  {
+   "id": "documentaries-en",
+   "numero": 301,
+   "nome": "Wildlife Documentaries",
+   "categoria": "ciencia",
+   "idioma": "en",
+   "kids": false,
+   "duracaoMaxMin": 120,
+   "fontes": [
+    {
+     "nome": "Free Documentary Nature",
+     "channelId": "UCQtW2oz8ec8pHjjxawujNjg"
+    }
+   ]
+  },
   {
    "id": "lofi-en",
    "numero": 400,
@@ -33,6 +100,22 @@
     "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
     "preferir": "lofi hip hop radio"
    }
+  },
+  {
+   "id": "nature-en",
+   "numero": 960,
+   "nome": "Nature & Relax",
+   "categoria": "natureza",
+   "idioma": "en",
+   "kids": false,
+   "duracaoMaxMin": 180,
+   "fontes": [
+    {
+     "nome": "Nature Relaxation Films · Signature Films with Nature Sounds",
+     "channelId": "UC4lp9Emg1ci8eo2eDkB-Tag",
+     "playlistId": "PLdhB2hC90YEtzqvf0Tg1yX9WqsRQpUzd4"
+    }
+   ]
   }
  ]
 }

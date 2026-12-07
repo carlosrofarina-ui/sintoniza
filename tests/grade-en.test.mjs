@@ -95,6 +95,18 @@ test('fontes-en.json e grade-en.json: ids -en, ≥ 24 h (ou live), status e kids
   assert.ok(grade.canais.every((c) => c.episodios.every((e) => e.embeddable)));
 });
 
+test('fase 2: mix de música, kids 2–6, ciência, documentários de natureza e natureza & relaxar', () => {
+  const grade = ler('data/grade-en.json');
+  const por = Object.fromEntries(grade.canais.map((c) => [c.numero, c]));
+  assert.deepEqual([100, 300, 301, 400, 960].map((n) => por[n]?.categoria), ['kids', 'ciencia', 'ciencia', 'musica', 'natureza']);
+  const kids = por[100];
+  assert.deepEqual([kids.kids, kids.idades], [true, [2, 6]]);
+  assert.ok(kids.episodios.every((e) => e.madeForKids && e.duracao <= 60 * 60), 'kids: madeForKids e ≤ 60 min');
+  assert.ok(por[960].episodios.every((e) => e.duracao <= 180 * 60), '960: sem maratonas');
+  const docs = por[300].episodios.concat(por[301].episodios);
+  assert.ok(!docs.some((e) => /trump|biden|election|politic|gaza|ukrain|hitler|third reich|news/i.test(e.titulo)), 'sem notícias/política/guerra em destaque');
+});
+
 test('deploy: publicar.sh, rsync e painel conhecem a grade EN', () => {
   assert.match(txt('deploy/publicar.sh'), /GRADES=\("" "-es" "-en"\)/);
   assert.match(txt('deploy/publicar.sh'), /for idi in es en/);
