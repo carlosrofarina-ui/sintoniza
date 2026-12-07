@@ -69,8 +69,11 @@ await cenario('ambiente-ocioso', '?canal=lofi', { width: 1440, height: 900 }, 'd
 await cenario('lembretes', '', { width: 1440, height: 900 }, 'dark', async (p) => {
   await p.evaluate(() => localStorage.clear());
   // bloco que começa daqui a ≥ 10 min (o 1º futuro pode virar "atual" no meio do teste) e espera por estado, não por tempo
-  const col = await p.evaluate(() => [...document.querySelectorAll('.bloco.futuro:not(.live)')].map((e) => Number(e.dataset.col))
+  // perto da meia-noite a janela visível pode não ter bloco futuro: avança o guia até achar (CI às 23:47 UTC falhou)
+  const achar = () => p.evaluate(() => [...document.querySelectorAll('.bloco.futuro:not(.live)')].map((e) => Number(e.dataset.col))
     .filter((c) => c > Date.now() + 10 * 60_000).sort((x, y) => x - y)[0]);
+  let col = await achar();
+  for (let i = 0; i < 12 && col == null; i++) { await p.click('#guia-avancar'); await p.waitForTimeout(200); col = await achar(); }
   await p.locator(`.bloco.futuro[data-col="${col}"]`).first().click();
   await p.locator('.rec-lembrar').click();
   await p.waitForFunction(() => document.querySelector('.rec-lembrar')?.getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => {});

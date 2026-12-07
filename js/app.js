@@ -447,7 +447,8 @@ async function iniciar() {
     sintonizar, mostrarDetalhe, aviso });
   // recurso:minha-grade — com "Só minha grade", CH±, números, guia e D-pad passam só pelos canais escolhidos
   estado.canais = canaisDaGrade(estado.base, minhaGrade);
-  montarMinhaGrade({ t, grade: minhaGrade, base: () => estado.base, favoritos: () => favs.lista(), aoMudar: aplicarMinhaGrade });
+  if (!modoKids) montarMinhaGrade({ // kids: editor escondido; vale a grade escolhida pelo adulto
+    t, grade: minhaGrade, base: () => estado.base, favoritos: () => favs.lista(), aoMudar: aplicarMinhaGrade });
   desenharDial(); desenharFiltros(); desenharGuia();
   // continuar de onde parou: deep link > ?tv=1 > último canal (kids só canal kids) > padrão
   const inicial = escolherCanalInicial({ params, canais: estado.canais, ultimo: lerUltimo(), modoKids });

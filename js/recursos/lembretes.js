@@ -39,13 +39,13 @@ export function montarLembretes({ t, idioma, botoes, st, sintonizar, nativo = nu
     }
   }
 
-  function avisar(l) {
-    const minutos = Math.max(0, Math.round((l.inicio - Date.now()) / 60_000));
+  function avisar(l, comecou = false) {
+    const minutos = comecou ? 0 : Math.max(0, Math.round((l.inicio - Date.now()) / 60_000));
     const corpo = minutos ? t('lembretes.emMinutos', { titulo: l.titulo, canal: l.canal, min: minutos }) : t('lembretes.comecou', { titulo: l.titulo, canal: l.canal });
     let mostrado = Boolean(nativo?.ativo); // no app a notificação local já foi agendada pelo sistema
     if (!mostrado && temNotificacao() && Notification.permission === 'granted') {
       try {
-        const n = new Notification(t('lembretes.notificacaoTitulo'), { body: corpo, tag: l.id, icon: 'img/icone.svg' });
+        const n = new Notification(t(comecou ? 'lembretes.comecouTitulo' : 'lembretes.notificacaoTitulo'), { body: corpo, tag: l.id, icon: 'img/icone.svg' });
         n.onclick = () => { globalThis.focus?.(); sintonizar(l.canalId); n.close(); };
         mostrado = true;
       } catch { /* alguns navegadores móveis exigem service worker: cai no toast */ }
@@ -57,6 +57,8 @@ export function montarLembretes({ t, idioma, botoes, st, sintonizar, nativo = nu
   function agendar() {
     clearTimeout(timer);
     const agora = Date.now();
+    // "começou agora" primeiro: se os dois vencem juntos (aba voltou tarde), só ele aparece
+    for (const l of lembretes.comecando(agora)) { avisar(l, true); lembretes.marcarComecou(l.id); }
     for (const l of lembretes.devidos(agora)) { avisar(l); lembretes.marcarAvisado(l.id); }
     lembretes.limpar(agora); rotular();
     nativo?.sincronizar(lembretes.lista, agora);
@@ -77,7 +79,7 @@ export function montarLembretes({ t, idioma, botoes, st, sintonizar, nativo = nu
       else {
         let permitido = false;
         if (nativo?.ativo) permitido = await nativo.pedirPermissao();
-        else if (temNotificacao() && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch { /* ignora */ } }
+        else if (!lembretes.lista.length && temNotificacao() && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch { /* ignora */ } } // permissão só ao criar o 1º lembrete; nunca ao abrir o site
         lembretes.adicionar({ canalId: d.canalId, canal: d.canal, titulo: d.titulo, inicio: d.inicio }, Date.now());
         const semPermissao = nativo?.ativo ? !permitido : !temNotificacao() || Notification.permission !== 'granted';
         toast(t(semPermissao ? 'lembretes.criadoSemNotificacao' : 'lembretes.criado', { titulo: d.titulo, min: ANTECEDENCIA_MS / 60_000 }));

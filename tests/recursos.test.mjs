@@ -93,6 +93,8 @@ test('Lembretes: vencidos a avisar, limpeza e próximo atraso', () => {
   assert.deepEqual(devidos.map((x) => x.titulo), ['Cedo']);
   l.marcarAvisado(devidos[0].id);
   assert.deepEqual(l.devidos(agora), []);
+  assert.equal(proximoAtraso(l.lista, agora), 3 * MIN, 'próximo: "começou agora" do Cedo');
+  l.marcarComecou(devidos[0].id);
   assert.equal(proximoAtraso(l.lista, agora), 55 * MIN);
   l.limpar(66 * MIN);
   assert.deepEqual(l.lista, []);
@@ -105,4 +107,20 @@ test('i18n dos recursos: es.json tem todas as chaves de pt-BR', async () => {
   const ler = (i) => JSON.parse(fs.readFileSync(new URL(`../i18n/recursos/${i}.json`, import.meta.url)));
   const chaves = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? chaves(v, `${p}${k}.`) : [`${p}${k}`]));
   assert.deepEqual(chaves(ler('es')).sort(), chaves(ler('pt-BR')).sort());
+});
+
+test('Lembretes: "começou agora" dispara no início, uma vez, e entra no próximo atraso', () => {
+  const st = new Mem(); const l = new Lembretes(st); const agora = 1_000_000_000_000;
+  l.adicionar({ canalId: 'a', canal: 'A', titulo: 'X', inicio: agora + 10 * MIN }, agora);
+  const t1 = agora + 6 * MIN; // aviso de 5 min antes já saiu
+  assert.equal(l.devidos(t1).length, 1); l.marcarAvisado('a@' + (agora + 10 * MIN));
+  assert.equal(l.comecando(t1).length, 0, 'ainda não começou');
+  assert.equal(proximoAtraso(l.lista, t1), 4 * MIN, 'próximo evento: o início');
+  const t2 = agora + 10 * MIN + 1000;
+  assert.deepEqual(l.comecando(t2).map((x) => x.titulo), ['X']);
+  l.marcarComecou('a@' + (agora + 10 * MIN));
+  assert.equal(l.comecando(t2).length, 0, 'não repete');
+  assert.equal(new Lembretes(st).lista[0].comecou, true, 'persistido');
+  assert.equal(proximoAtraso(l.lista, t2), null);
+  assert.equal(l.comecando(agora + 30 * MIN).length, 0, 'começou há muito: não avisa');
 });

@@ -22,6 +22,7 @@
     "criado": "Lembrete criado: avisaremos {min} minutos antes de {titulo}.",
     "criadoSemNotificacao": "Lembrete criado: o aviso de {titulo} aparece aqui no site {min} minutos antes. Mantenha a aba aberta.",
     "notificacaoTitulo": "Sintoniza: vai começar",
+    "comecouTitulo": "Sintoniza: começou agora",
     "emMinutos": "{titulo} começa em {min} min no canal {canal}.", "comecou": "{titulo} está começando no canal {canal}."
   }
 }
