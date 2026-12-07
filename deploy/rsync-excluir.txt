@@ -35,3 +35,6 @@ __pycache__
 /en
 # páginas /p/<videoId>/ geradas no destino por scripts/gerar-programas.mjs (ele mesmo remove as antigas)
 /p
+# sitemap.xml e robots.txt gerados no destino por scripts/gerar-sitemap.mjs
+/sitemap.xml
+/robots.txt

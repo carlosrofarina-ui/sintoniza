@@ -60,7 +60,8 @@ test('página do canal: Open Graph + Twitter Card completos e absolutos', () => 
 test('página do canal: redireciona já para /?canal=<id> sem JS (CSP sem inline) e tem link visível', () => {
   assert.match(html, /<meta http-equiv="refresh" content="0; url=\/\?canal=dev">/);
   assert.match(html, /<a href="\/\?canal=dev">/);
-  assert.doesNotMatch(html, /<script|\sstyle=|\son\w+=/i);
+  // único <script> permitido: JSON-LD (bloco de dados, não executa; a CSP não se aplica)
+  assert.doesNotMatch(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /<script|\sstyle=|\son\w+=/i);
   assert.match(html, /Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'/);
   assert.match(html, /<link rel="canonical" href="https:\/\/sintoniza\.exemplo\.com\/\?canal=dev">/);
   assert.match(html, /<html lang="pt-BR">/);
