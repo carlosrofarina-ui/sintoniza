@@ -43,7 +43,9 @@
     "cinemaSair": "Leave cinema mode",
     "voltando": "Back to Channel {numero} — {nome}",
     "pulando": "Show unavailable, moving on to the next one",
-    "liveReconectando": "The live stream dropped. Reconnecting…"
+    "liveReconectando": "The live stream dropped. Reconnecting…",
+    "ultimoCanal": "Last channel",
+    "voltarCanal": "Back to channel {numero}, {nome} (Backspace)"
   },
   "dial": {
     "rotulo": "Choose channel"

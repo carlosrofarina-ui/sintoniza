@@ -28,6 +28,7 @@ import { montarCompartilhar } from './recursos/compartilhar.js'; // recurso:comp
 import { montarNaTv } from './recursos/na-tv.js'; // recurso:na-tv
 import { montarBusca } from './recursos/busca.js'; // recurso:busca
 import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
+import { CanalAnterior, ehTeclaAnterior } from './canal-anterior.js'; // canal anterior (2 últimos)
 import { MinhaGrade, canaisDaGrade } from './minha-grade.js'; // recurso:minha-grade
 import { montarMinhaGrade } from './recursos/minha-grade-ui.js'; // recurso:minha-grade
 import { vigiarAtualizacao } from './atualizacao.js';
@@ -49,6 +50,7 @@ const t = (k, v) => traduzir(dic, k, v, reserva);
 
 let configSite = CONFIG_PADRAO;
 const estado = { grade: null, base: [], canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
+const historicoCanais = new CanalAnterior();
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
 // pular sozinho: 3 pulos seguidos por canal → sem sinal; live reconecta 1x; travado 15 s sem tocar = falha
 const resil = criarResiliencia({ aoTravar: () => falhaPlayer(ERRO_TRAVOU) });
@@ -81,6 +83,7 @@ function sintonizar(id) {
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
   if (estado.atual?.id !== c.id) audiencia?.sintonia(c.id);
   estado.atual = c;
+  historicoCanais.registrar(c.id); atualizarVolta();
   if (!puloAutomatico) resil.zerar(c.id); // o espectador escolheu o canal: nova chance completa
   resil.desarmar();
   gravarUltimo(localStorage, c.id); // continuar de onde parou
@@ -179,6 +182,19 @@ function falhaPlayer(codigo) {
   } finally { puloAutomatico = false; }
 }
 
+/** Botão "Último canal": habilitado só quando o anterior está na lista ativa (Minha grade, kids). */
+function atualizarVolta() {
+  const b = $('canal-volta'); if (!b) return;
+  const a = historicoCanais.anterior(estado.canais);
+  b.disabled = !a;
+  if (a) b.setAttribute('aria-label', t('player.voltarCanal', { numero: a.numero, nome: a.nome })); else b.removeAttribute('aria-label');
+}
+function voltarCanal() {
+  const a = historicoCanais.anterior(estado.canais);
+  if (a) sintonizar(a.id);
+  return Boolean(a);
+}
+
 function atualizarFav() {
   const c = estado.atual; const fav = favs.tem(c.id);
   $('fav').setAttribute('aria-pressed', String(fav));
@@ -226,6 +242,7 @@ function aplicarMinhaGrade() { // recurso:minha-grade
   if (!estado.atual) return;
   if (!estado.canais.includes(estado.atual)) { sintonizar(estado.canais[0].id); return; }
   document.querySelectorAll('.dial-botao').forEach((d) => d.setAttribute('aria-current', String(d.dataset.id === estado.atual.id)));
+  atualizarVolta();
   chFaixa?.atualizar(estado.canais, estado.atual); // CH± mostram os vizinhos dentro da grade
 }
 
@@ -395,6 +412,7 @@ function centrarNoDial(b) {
 function ligarControles() {
   $('ch-menos').addEventListener('click', () => passo(-1));
   $('ch-mais').addEventListener('click', () => passo(1));
+  $('canal-volta').addEventListener('click', voltarCanal);
   $('sync').addEventListener('click', () => { sintonizar(estado.atual.id); aviso(t('player.sincronizado')); });
   $('som').addEventListener('click', () => { const on = player.alternarSom(); $('som').setAttribute('aria-pressed', String(on)); $('som').setAttribute('aria-label', t(on ? 'player.semSom' : 'player.som')); });
   $('legendas').addEventListener('click', () => { const on = player.alternarLegendas(); gravarLegendas(localStorage, on); $('legendas').setAttribute('aria-pressed', String(on)); });
@@ -416,6 +434,7 @@ function ligarControles() {
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, select, textarea, dialog, .grade')) return;
     if (e.key === 'PageUp') passo(1); else if (e.key === 'PageDown') passo(-1);
+    else if (ehTeclaAnterior(e) && !e.target.isContentEditable && voltarCanal()) e.preventDefault();
   });
 }
 

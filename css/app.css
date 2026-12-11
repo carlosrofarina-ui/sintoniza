@@ -488,3 +488,6 @@ select { border-radius: 12px; background: var(--solido); }
 .consentimento h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
 .consentimento p { margin: 0 0 1rem; max-width: 65ch; }
 .consentimento-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+/* Último canal: discreto ao lado de CH±; some de vista quando não há para onde voltar, mas mantém o lugar */
+.botao-discreto { background: transparent; color: var(--texto-2); }
+.botao-discreto:disabled { opacity: .55; cursor: default; }

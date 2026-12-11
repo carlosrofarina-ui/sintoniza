@@ -43,7 +43,9 @@
     "cinemaSair": "Sair do modo cinema",
     "voltando": "Voltando ao Canal {numero} — {nome}",
     "pulando": "Programa indisponível, seguindo para o próximo",
-    "liveReconectando": "A transmissão ao vivo caiu. Reconectando…"
+    "liveReconectando": "A transmissão ao vivo caiu. Reconectando…",
+    "ultimoCanal": "Último canal",
+    "voltarCanal": "Voltar ao canal {numero}, {nome} (Backspace)"
   },
   "dial": {
     "rotulo": "Escolher canal"
