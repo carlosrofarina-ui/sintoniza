@@ -49,6 +49,7 @@ export class Player {
   alternarLegendas() { this.legendas = !this.legendas; this.#aplicarLegendas(); return this.legendas; }
   retomar() { this.yt?.playVideo?.(); }
   parar() { this.yt?.stopVideo?.(); }
+  pausar() { this.yt?.pauseVideo?.(); }
   #aplicarLegendas() {
     if (!this.yt?.loadModule) return;
     if (this.legendas) { this.yt.loadModule('captions'); this.yt.setOption?.('captions', 'track', { languageCode: this.idioma.split('-')[0] }); }
