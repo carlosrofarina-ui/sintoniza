@@ -1,4 +1,5 @@
 // Guia de programação em grade de horários (EPG). Renderiza só a janela visível (tempo × canais).
+import { svgIcone } from './icones.js';
 import { eh14, seloIdade } from './classificacao.js';
 import { programacao, emLive } from './agenda.js';
 import { MEIA_HORA, marcas, posicao, estadoBloco, progresso, diasGuia, faixaVisivel, blocoNoTempo } from './grade-tempo.js';
@@ -150,7 +151,7 @@ export class GuiaGrade {
     const l1 = el('span', 'canal-l1'); l1.append(el('span', 'numero', String(c.numero)), el('span', 'canal-nome', c.nome));
     const l2 = el('span', 'canal-l2');
     if (c.idioma) l2.append(el('span', 'selo-idioma', c.idioma.toUpperCase()));
-    const cat = el('span', 'canal-cat', this.t(`categorias.${c.categoria}`)); cat.dataset.cat = c.categoria;
+    const cat = el('span', 'canal-cat', this.t(`categorias.${c.categoria}`)); cat.dataset.cat = c.categoria; cat.prepend(svgIcone(c.categoria));
     l2.append(cat);
     if (eh14(c)) l2.append(seloIdade(this.t));
     if (emLive(c)) { const s = el('span', 'selo-24h', '24h'); s.title = this.t('guia.aoVivo24'); l2.append(s); }

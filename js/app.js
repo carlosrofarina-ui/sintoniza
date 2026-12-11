@@ -15,6 +15,7 @@ import { Favoritos } from './favoritos.js';
 import { CARTOES_CAA, filtrarCanaisKids, falar } from './kids.js';
 import { Player } from './player.js';
 import { GuiaGrade } from './epg.js';
+import { svgIcone } from './icones.js'; // ícones próprios das categorias
 import { montarAnuncios, carregarConfigAnuncios } from './anuncios.js';
 import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
@@ -236,7 +237,7 @@ function desenharFiltros() {
   for (const [id, rotulo] of opcoes) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'botao'; b.textContent = rotulo;
-    if (!['todos', 'favoritos'].includes(id)) b.dataset.cat = id;
+    if (!['todos', 'favoritos'].includes(id)) { b.dataset.cat = id; b.prepend(svgIcone(id)); }
     b.setAttribute('aria-pressed', String(estado.filtro === id));
     b.addEventListener('click', () => { estado.filtro = id; desenharFiltros(); desenharGuia(); });
     box.append(b);
