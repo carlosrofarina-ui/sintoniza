@@ -104,7 +104,8 @@ for idi in es en; do
   "$NODE" "$REPO/scripts/gerar-compartilhar.mjs" --grade "$ESTADO/grade-$idi.json" --destino "$DESTINO" \
     --base "$BASE_PUBLICA" --idioma "$idi" || echo "aviso: páginas de compartilhar ${idi^^} não geradas" >&2
 done
-# Páginas por programa /p/<videoId>/, /es/p/<videoId>/ e /en/p/<videoId>/: só a grade atual (as antigas são removidas). Sem API.
+# Páginas por programa /p/<videoId>/, /es/p/<videoId>/ e /en/p/<videoId>/: só o que passa nos próximos
+# SINTONIZA_PROGRAMAS_DIAS dias (padrão 3; as demais são removidas). Sem API.
 "$NODE" "$REPO/scripts/gerar-programas.mjs" --grade "$ESTADO/grade.json" --destino "$DESTINO" \
   --base "$BASE_PUBLICA" || echo "aviso: páginas de programa não geradas" >&2
 for idi in es en; do

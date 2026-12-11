@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { programasDaGrade, proximaExibicao } from '../js/programa-logica.js';
+import { programasDaGrade, proximaExibicao, programasNaJanela } from '../js/programa-logica.js';
 import { paginaPrograma } from '../scripts/programa-paginas.mjs';
 import { linkPrograma } from '../js/compartilhar-texto.js';
 
@@ -71,5 +71,35 @@ test('gerar-programas: só a grade atual, remove páginas antigas, não toca no 
   rodar('--idioma', 'es');
   assert.ok(fs.existsSync(path.join(d, 'site/es/p/AAAAAAAAAAA/index.html')));
   assert.equal(fs.readdirSync(path.join(d, 'site/p')).length, 3, 'ES não apaga PT');
+  fs.rmSync(d, { recursive: true });
+});
+
+test('programasNaJanela: só o que passa nos próximos N dias (inclui o que está no ar)', () => {
+  // canal z: ciclo de 5 dias (Z1 2 dias, Z2 2 dias, Z3 1 dia), começa na época.
+  const g = { epoca: '2026-01-01T00:00:00Z', canais: [
+    { id: 'z', numero: 1, nome: 'Z', categoria: 'tech', episodios: [ep('Z1111111111', 48), ep('Z2222222222', 48), ep('Z3333333333', 24)] },
+    { id: 'live', numero: 2, nome: 'L', categoria: 'tech', live: { noAr: true, videoId: 'LLLLLLLLLLL' }, episodios: [ep('DDDDDDDDDDD', 1)] },
+  ] };
+  const ids = (agora, dias) => [...programasNaJanela(g, agora, dias).keys()].sort();
+  assert.deepEqual(ids(E + H, 3), ['Z1111111111', 'Z2222222222'], 'Z1 no ar, Z2 em 47h; Z3 só em 4 dias');
+  assert.deepEqual(ids(E + H, 1), ['Z1111111111']);
+  assert.deepEqual(ids(E + 3 * 24 * H, 3), ['Z1111111111', 'Z2222222222', 'Z3333333333'], 'virada do ciclo volta a Z1');
+  const p = programasNaJanela(g, E + H, 3).get('Z2222222222');
+  assert.deepEqual(p.canais, ['z']);
+  assert.equal(p.titulo, 'T Z2222222222');
+  assert.equal(programasNaJanela({}, E, 3).size, 0);
+});
+
+test('gerar-programas --dias: só gera a janela e remove os que saíram dela', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'prog-janela-'));
+  const g = path.join(d, 'g.json');
+  fs.writeFileSync(g, JSON.stringify({ epoca: '2026-01-01T00:00:00Z', canais: [
+    { id: 'z', numero: 1, nome: 'Z', categoria: 'tech', episodios: [ep('Z1111111111', 48), ep('Z2222222222', 48), ep('Z3333333333', 24)] }] }));
+  const rodar = (...a) => execFileSync(process.execPath, ['scripts/gerar-programas.mjs', '--grade', g, '--destino', path.join(d, 'site'), '--base', 'https://ex.test', ...a], { encoding: 'utf8' });
+  fs.mkdirSync(path.join(d, 'site/p/Z3333333333'), { recursive: true });
+  assert.match(rodar('--agora', '2026-01-01T01:00:00Z'), /programas: 2 páginas .*1 antigas removidas/);
+  assert.deepEqual(fs.readdirSync(path.join(d, 'site/p')).sort(), ['Z1111111111', 'Z2222222222']);
+  rodar('--agora', '2026-01-01T01:00:00Z', '--dias', '1');
+  assert.deepEqual(fs.readdirSync(path.join(d, 'site/p')), ['Z1111111111']);
   fs.rmSync(d, { recursive: true });
 });

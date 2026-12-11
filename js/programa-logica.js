@@ -42,3 +42,30 @@ export function proximaExibicao(grade, videoId, agoraMs) {
   }
   return melhor;
 }
+
+/** Programas que passam (ou estão no ar) entre agoraMs e agoraMs + dias: mesmo formato de programasDaGrade. */
+export function programasNaJanela(grade, agoraMs, dias = 3) {
+  const todos = programasDaGrade(grade), m = new Map();
+  const epocaMs = Date.parse(grade?.epoca);
+  if (!Number.isFinite(epocaMs)) return m;
+  const fimJanela = agoraMs + dias * 86_400_000;
+  for (const c of grade.canais ?? []) {
+    if (c.live?.noAr && c.live.videoId) continue;
+    const vs = validos(c), T = vs.reduce((s, e) => s + e.duracao, 0) * 1000;
+    if (!T) continue;
+    const base = epocaMs + (c.deslocamento ?? 0) * 1000;
+    let ini = base + Math.floor((agoraMs - base) / T) * T;
+    for (const e of vs) {
+      const dur = e.duracao * 1000;
+      // primeira exibição que ainda não terminou (no ciclo atual ou no próximo)
+      const inicio = ini + dur <= agoraMs ? ini + T : ini;
+      if (inicio < fimJanela && todos.has(e.videoId)) {
+        const p = m.get(e.videoId) ?? { ...todos.get(e.videoId), canais: [] };
+        if (!p.canais.includes(c.id)) p.canais.push(c.id);
+        m.set(e.videoId, p);
+      }
+      ini += dur;
+    }
+  }
+  return m;
+}
