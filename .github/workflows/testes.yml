@@ -81,6 +81,7 @@ jobs:
           timeout 300 node tests/ui-app-tv.mjs
           timeout 300 node tests/ui-compartilhar.mjs
           timeout 300 node tests/ui-na-tv.mjs
+          timeout 180 node tests/ui-404.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-dist, path: shots-dist, if-no-files-found: ignore }
@@ -204,6 +205,8 @@ jobs:
         run: timeout 420 node tests/ui-grade-es.mjs
       - name: Páginas estáticas PT/ES (creadores, rodapé/voltar no idioma escolhido, tema, axe claro/escuro, CSP)
         run: timeout 300 node tests/ui-paginas-estaticas.mjs
+      - name: Página 404 (PT/ES/EN, ?lang e Accept-Language, teclado, D-pad, axe claro/escuro, CSP)
+        run: timeout 180 node tests/ui-404.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-grade-es, path: shots, if-no-files-found: ignore }

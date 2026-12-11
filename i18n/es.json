@@ -442,5 +442,15 @@
     "adicionado": "{canal} entró en mi grilla",
     "anuncioLigada": "Solo mi grilla: activado. CH+ y CH− pasan solo por tus canales.",
     "anuncioDesligada": "Solo mi grilla: desactivado. Vuelven todos los canales."
+  },
+  "erro404": {
+    "pular": "Saltar al contenido",
+    "pagina": "Página no encontrada — Sintoniza Play",
+    "sinal": "Sin señal en esta dirección",
+    "titulo": "Esta página salió del aire",
+    "texto": "La dirección no existe o cambió de lugar. La programación sigue: vuelve a la señal en vivo o elige un canal.",
+    "vivo": "Ver en vivo",
+    "guia": "Ver la guía de programación",
+    "canais": "Algunos canales al aire"
   }
 }

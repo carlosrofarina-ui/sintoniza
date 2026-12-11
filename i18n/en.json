@@ -442,5 +442,15 @@
     "adicionado": "{canal} joined my lineup",
     "anuncioLigada": "Only my lineup: on. CH+ and CH− go through your channels only.",
     "anuncioDesligada": "Only my lineup: off. All channels are back."
+  },
+  "erro404": {
+    "pular": "Skip to content",
+    "pagina": "Page not found — Sintoniza Play",
+    "sinal": "No signal at this address",
+    "titulo": "This page went off the air",
+    "texto": "The address doesn't exist or has moved. The programming goes on: go back to live TV or pick a channel.",
+    "vivo": "Watch live",
+    "guia": "See the TV guide",
+    "canais": "Some channels on air"
   }
 }

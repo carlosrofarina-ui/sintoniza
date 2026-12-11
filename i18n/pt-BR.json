@@ -442,5 +442,15 @@
     "adicionado": "{canal} entrou na minha grade",
     "anuncioLigada": "Só minha grade: ligado. CH+ e CH− passam só pelos seus canais.",
     "anuncioDesligada": "Só minha grade: desligado. Todos os canais de volta."
+  },
+  "erro404": {
+    "pular": "Pular para o conteúdo",
+    "pagina": "Página não encontrada — Sintoniza Play",
+    "sinal": "Sem sinal neste endereço",
+    "titulo": "Esta página saiu do ar",
+    "texto": "O endereço não existe ou mudou de lugar. A programação continua: volte para o ao vivo ou escolha um canal.",
+    "vivo": "Assistir ao vivo",
+    "guia": "Ver o guia de programação",
+    "canais": "Alguns canais no ar"
   }
 }
