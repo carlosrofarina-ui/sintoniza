@@ -26,6 +26,24 @@ export function sortearCanal(filtrados, todos, atualId, rand = Math.random) {
   return opcoes[Math.min(opcoes.length - 1, Math.floor(rand() * opcoes.length))];
 }
 
+/**
+ * Botão "Surpreenda-me", junto de CH−/CH+: sintoniza um canal aleatório ≠ atual.
+ * `obterCanais` é a lista ativa (idioma, Minha grade, kids → só canais kids); `obterFiltrados`, o filtro de categoria.
+ */
+export function montarSurpresa({ obterCanais, obterFiltrados = obterCanais, obterAtual, sintonizar, t, rand = Math.random }) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = 'zap-surpresa'; b.className = 'botao zap-surpresa';
+  const dado = document.createElement('span'); dado.className = 'zap-dado'; dado.textContent = '⚄'; dado.setAttribute('aria-hidden', 'true');
+  const txt = document.createElement('span'); txt.textContent = t('zapping.surpreenda');
+  b.append(dado, txt);
+  b.addEventListener('click', () => {
+    const c = sortearCanal(obterFiltrados(), obterCanais(), obterAtual()?.id, rand);
+    if (c) sintonizar(c.id);
+  });
+  document.getElementById('ch-mais')?.after(b);
+  return b;
+}
+
 export class BufferNumerico {
   constructor({ esperaMs = ESPERA_DIGITOS_MS, aoMudar = () => {}, aoConfirmar, agendar = (fn, ms) => setTimeout(fn, ms), cancelar = (id) => clearTimeout(id) }) {
     Object.assign(this, { esperaMs, aoMudar, aoConfirmar, agendar, cancelar });
@@ -121,16 +139,7 @@ export function montarZapping({ obterCanais, obterFiltrados, obterAtual, sintoni
     },
   });
 
-  // Botão "Surpreenda-me", junto de CH−/CH+
-  const surpresa = el('button', 'botao zap-surpresa');
-  surpresa.type = 'button'; surpresa.id = 'zap-surpresa';
-  surpresa.append(el('span', 'zap-dado', '⚄'), el('span', null, t('zapping.surpreenda')));
-  surpresa.firstChild.setAttribute('aria-hidden', 'true');
-  surpresa.addEventListener('click', () => {
-    const c = sortearCanal(obterFiltrados(), obterCanais(), obterAtual()?.id);
-    if (c) { sintonizar(c.id); }
-  });
-  document.getElementById('ch-mais')?.after(surpresa);
+  // "Surpreenda-me" é montado à parte (montarSurpresa), também no modo kids.
 
   // A moldura vira um alvo de foco para o zapping por setas (sem quebrar a rolagem da página).
   moldura.tabIndex = 0; moldura.setAttribute('role', 'group'); moldura.setAttribute('aria-label', t('zapping.areaPlayer'));

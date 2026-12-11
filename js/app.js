@@ -19,7 +19,7 @@ import { svgIcone } from './icones.js'; // ícones próprios das categorias
 import { montarAnuncios, carregarConfigAnuncios } from './anuncios.js';
 import { sintonia } from './movimento.js';
 import { montarRecursos } from './recursos/index.js'; // recurso:foco-lembretes
-import { montarZapping } from './recursos/zapping.js'; // recurso:zapping
+import { montarZapping, montarSurpresa } from './recursos/zapping.js'; // recurso:zapping
 import { montarChFaixa, lerLegendas, gravarLegendas } from './recursos/ch-faixa.js'; // recurso:ch-faixa
 import { montarTravaKids } from './recursos/trava-kids.js'; // recurso:trava-kids
 import { montarPerfisKids } from './recursos/perfis-kids.js'; // recurso:perfis-kids
@@ -470,6 +470,7 @@ async function iniciar() {
   if (modoKids) montarKids();
   montarGuia();
   if (!modoKids) zap = montarZapping({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, passo, t, idioma }); // recurso:zapping
+  montarSurpresa({ obterCanais: () => estado.canais, obterFiltrados: canaisFiltrados, obterAtual: () => estado.atual, sintonizar, t }); // Surpreenda-me (também no kids: só canais kids)
   chFaixa = montarChFaixa({ t }); // recurso:ch-faixa — CH± e ações (cinema/trava) na faixa abaixo do vídeo
   // recurso:trava-kids — cadeado em .faixa-acoes (faixa abaixo do vídeo); diálogos na barra; nada sobre o iframe
   if (modoKids) trava = montarTravaKids({ t, player, chs: [$('ch-menos'), $('ch-mais')], trocar: (d) => { passo(d); return estado.atual; }, atual: () => estado.atual, acoes: chFaixa.acoes, barra: document.querySelector('.barra-ctrl'), tela: document.querySelector('.tela-video'), aviso, aoMudar: (on) => nativo.travaTela.aoMudar(on), adulto: perfisKids?.adulto });
