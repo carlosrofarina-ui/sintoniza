@@ -1,11 +1,13 @@
 // Verificação visual + axe + CSP dos recursos foco/ambiente/lembretes. Requer playwright + axe-core e servidor estático.
-// Uso: BASE=http://localhost:8080/ SHOTS=/caminho node tests/ui-recursos.mjs
+// Uso: BASE=http://localhost:8080/ SHOTS=/caminho [RELOGIO=2026-12-10T23:59:00Z] node tests/ui-recursos.mjs
+// RELOGIO fixa o relógio da página (page.clock) no cenário de lembretes para reproduzir horários difíceis, como perto da meia-noite.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { esperarTransicoes } from '../scripts/axe-estavel.mjs';
 const axeSrc = fs.readFileSync(new URL(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
 const BASE = process.env.BASE ?? 'http://localhost:8080/';
 const OUT = process.env.SHOTS ?? 'shots';
+const RELOGIO = process.env.RELOGIO ? new Date(process.env.RELOGIO) : null;
 fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch();
 let falhas = 0;
@@ -19,10 +21,11 @@ async function axe(p, nome) {
   relatar(nome, v.length ? v.join(' | ') : 'axe 0 violações', !v.length);
 }
 
-async function cenario(nome, url, vp, scheme, passos) {
+async function cenario(nome, url, vp, scheme, passos, { relogio = null } = {}) {
   // contexto com CSP real para console/CSP
   const ctx = await b.newContext({ viewport: vp, colorScheme: scheme, locale: 'pt-BR' });
   const p = await ctx.newPage(); const erros = [];
+  if (relogio) await p.clock.setFixedTime(relogio);
   p.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
   p.on('pageerror', (e) => erros.push('pageerror: ' + e.message));
   await p.goto(BASE + url, { waitUntil: 'networkidle' }).catch(() => {});
@@ -33,7 +36,7 @@ async function cenario(nome, url, vp, scheme, passos) {
   relatar(nome, `CSP ${csp.length}; erros de console: ${erros.filter((e) => !/youtube|ERR_|net::/i.test(e)).join(' / ') || 'nenhum'}`, !csp.length);
   // axe sem CSP (para injetar o script do axe), no mesmo estado
   const ca = await b.newContext({ viewport: vp, colorScheme: scheme, locale: 'pt-BR', bypassCSP: true });
-  const pa = await ca.newPage(); await pa.goto(BASE + url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);
+  const pa = await ca.newPage(); if (relogio) await pa.clock.setFixedTime(relogio); await pa.goto(BASE + url, { waitUntil: 'networkidle' }).catch(() => {}); await pa.waitForTimeout(2500);
   await passos(pa); await axe(pa, nome);
   await ctx.close(); await ca.close();
 }
@@ -69,11 +72,18 @@ await cenario('ambiente-ocioso', '?canal=lofi', { width: 1440, height: 900 }, 'd
 await cenario('lembretes', '', { width: 1440, height: 900 }, 'dark', async (p) => {
   await p.evaluate(() => localStorage.clear());
   // bloco que começa daqui a ≥ 10 min (o 1º futuro pode virar "atual" no meio do teste) e espera por estado, não por tempo
-  // perto da meia-noite a janela visível pode não ter bloco futuro: avança o guia até achar (CI às 23:47 UTC falhou)
+  // Perto da meia-noite o dia atual do guia pode não ter bloco futuro (CI às 23:47 e 23:55 UTC falhou): procura no dia
+  // atual avançando a janela e, se não houver, passa para os dias seguintes (#guia-dias). Prova com RELOGIO=…T23:59:00Z.
   const achar = () => p.evaluate(() => [...document.querySelectorAll('.bloco.futuro:not(.live)')].map((e) => Number(e.dataset.col))
     .filter((c) => c > Date.now() + 10 * 60_000).sort((x, y) => x - y)[0]);
   let col = await achar();
-  for (let i = 0; i < 12 && col == null; i++) { await p.click('#guia-avancar'); await p.waitForTimeout(200); col = await achar(); }
+  const dias = await p.locator('#guia-dias button').count();
+  const hoje = await p.locator('#guia-dias button[aria-pressed="true"]').evaluate((b) => [...b.parentNode.children].indexOf(b)).catch(() => 0);
+  for (let d = hoje; d < dias && col == null; d++) {
+    if (d > hoje) { await p.locator('#guia-dias button').nth(d).click(); await p.waitForTimeout(300); col = await achar(); }
+    for (let i = 0; i < 12 && col == null; i++) { await p.click('#guia-avancar'); await p.waitForTimeout(200); col = await achar(); }
+  }
+  relatar('bloco futuro achado', String(col), col != null);
   await p.locator(`.bloco.futuro[data-col="${col}"]`).first().click();
   await p.locator('.rec-lembrar').click();
   await p.waitForFunction(() => document.querySelector('.rec-lembrar')?.getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => {});
@@ -81,7 +91,7 @@ await cenario('lembretes', '', { width: 1440, height: 900 }, 'dark', async (p) =
   await p.locator('.rec-botoes [aria-haspopup=dialog]').click();
   await p.locator('.rec-lembretes li .botao').first().waitFor({ timeout: 5000 }).catch(() => {});
   relatar('lista', `${await p.locator('.rec-lembretes li').count()} item`, (await p.locator('.rec-lembretes li .botao').count()) === 1);
-});
+}, { relogio: RELOGIO });
 // Regressão do job dist (main 8cba4d8): o rodapé [data-revelar] sobe de opacidade ao entrar na tela; axe no meio
 // da transição acusava color-contrast falso. Rola até ele (dispara a revelação) e audita logo depois da espera.
 {
