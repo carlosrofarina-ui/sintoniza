@@ -32,6 +32,7 @@ import { montarAppTV } from './recursos/app-tv.js'; // recurso:app-tv
 import { CanalAnterior, ehTeclaAnterior } from './canal-anterior.js'; // canal anterior (2 últimos)
 import { MinhaGrade, canaisDaGrade } from './minha-grade.js'; // recurso:minha-grade
 import { montarMinhaGrade } from './recursos/minha-grade-ui.js'; // recurso:minha-grade
+import { montarTimerDormir } from './timer-dormir.js'; // timer para dormir (pausa pela API, só nesta sessão)
 import { vigiarAtualizacao } from './atualizacao.js';
 import { montarNativo } from './nativo/index.js';
 import { escolherCanalInicial, lerUltimo, gravarUltimo } from './continuar.js'; // nativo: app Android (no-op no navegador)
@@ -50,12 +51,13 @@ let dic = {}, reserva = {};
 const t = (k, v) => traduzir(dic, k, v, reserva);
 
 let configSite = CONFIG_PADRAO;
-const estado = { grade: null, base: [], canais: [], atual: null, filtro: 'todos', epocaMs: 0, timerFim: 0 };
+const estado = { grade: null, base: [], canais: [], atual: null, filtro: 'todos', epocaMs: 0 };
 const historicoCanais = new CanalAnterior();
 const falhas = new Set(); // vídeos que deram erro no IFrame nesta sessão
 // pular sozinho: 3 pulos seguidos por canal → sem sinal; live reconecta 1x; travado 15 s sem tocar = falha
 const resil = criarResiliencia({ aoTravar: () => falhaPlayer(ERRO_TRAVOU) });
 let puloAutomatico = false;
+let timer; // timer para dormir
 let audiencia, nativo, player, guia, recursos, zap, anuncios, chFaixa, trava, perfisKids; // recurso:foco-lembretes (recursos), recurso:zapping (zap), recurso:ch-faixa (chFaixa), recurso:trava-kids (trava)
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
@@ -81,6 +83,7 @@ function canalPorId(id) { return estado.canais.find((c) => c.id === id) ?? estad
 
 function sintonizar(id) {
   const c = canalPorId(id);
+  timer?.acordar(); // com a TV "dormindo", só o espectador sintoniza (a ressincronização automática fica parada)
   if (estado.atual && estado.atual.id !== c.id) sintonia(document.querySelector('.tela-video'));
   if (estado.atual?.id !== c.id) audiencia?.sintonia(c.id);
   estado.atual = c;
@@ -207,7 +210,7 @@ function passo(delta) {
 }
 
 function tique() {
-  const p = estado.ponto; if (!p) return;
+  const p = estado.ponto; if (!p || timer?.dormindo()) return;
   const decorrido = (Date.now() - p.inicioMs) / 1000;
   if (p.live) {
     $('ep-tempo').textContent = t('guia.aoVivo24'); $('ep-restam').textContent = ''; $('barra').style.width = '100%';
@@ -217,9 +220,6 @@ function tique() {
   $('ep-tempo').textContent = `${fmt(decorrido)} / ${fmt(p.episodio.duracao)}`;
   $('ep-restam').textContent = t('player.restam', { min: Math.ceil((p.episodio.duracao - decorrido) / 60) });
   $('barra').style.width = `${(decorrido / p.episodio.duracao) * 100}%`;
-  if (estado.timerFim && Date.now() >= estado.timerFim) {
-    estado.timerFim = 0; $('timer').value = '0'; player.parar(); aviso(t('timer.desligada'));
-  }
 }
 
 function desenharDial() {
@@ -422,7 +422,8 @@ function ligarControles() {
     if (document.fullscreenElement) document.exitFullscreen?.(); else m.requestFullscreen?.().catch(() => {});
   });
   $('fav').addEventListener('click', () => alternarFavorito(estado.atual.id));
-  $('timer').addEventListener('change', (e) => { const n = Number(e.target.value); estado.timerFim = n ? Date.now() + n * 60_000 : 0; aviso(n ? t('timer.ativo', { n }) : ''); });
+  timer = montarTimerDormir({ select: $('timer'), t, aviso, hora, pausar: () => player.pausar(),
+    sessao: (() => { try { return sessionStorage; } catch { return null; } })(), focarAviso: raiz.classList.contains('modo-tv') });
   $('idioma').value = idioma;
   $('idioma').addEventListener('change', (e) => { // troca manual: persiste e recarrega na grade do idioma
     try { localStorage.setItem(CHAVE_IDIOMA, e.target.value); } catch { /* sem storage: vale só pela URL */ }
@@ -452,6 +453,7 @@ async function iniciar() {
     aoTerminar: () => { if (estado.ponto?.live) estado.atual.live.falhou = true; sintonizar(estado.atual.id); },
     aoErro: aoErroPlayer, idioma, legendas: lerLegendas(localStorage), // recurso:ch-faixa
     aoEstado: (s) => {
+      if (s === 1) timer?.acordar(); // deu play no player: acorda
       trava?.aoEstado(s); nativo?.aoEstado(s); audiencia?.aoEstado(s); perfisKids?.aoEstado(s);
       if (!estado.ponto || document.querySelector('.tela-video.sem-sinal-on')) { resil.desarmar(); return; }
       resil.aoEstado(s); if (s === 1) resil.tocando(estado.atual.id); // tocou de verdade: zera a sequência de pulos

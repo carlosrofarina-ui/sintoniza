@@ -51,11 +51,17 @@
     "rotulo": "Choose channel"
   },
   "timer": {
-    "rotulo": "Turn the TV off in",
-    "nunca": "Don't turn off",
+    "rotulo": "Sleep timer",
+    "nunca": "Off",
     "min": "{n} min",
-    "desligada": "The sleep timer turned the TV off. Pick a channel to come back.",
-    "ativo": "The TV turns off in {n} min"
+    "desligada": "TV paused by the sleep timer. Press play or pick a channel to come back.",
+    "ativo": "The TV pauses in {n} min",
+    "aviso": "The TV pauses in 1 minute.",
+    "mais15": "15 more min",
+    "cancelar": "Cancel timer",
+    "cancelado": "Sleep timer cancelled.",
+    "ate": "until {hora}",
+    "adiado": "15 more min: the TV pauses at {hora}."
   },
   "guia": {
     "titulo": "Program guide",

@@ -51,11 +51,17 @@
     "rotulo": "Escolher canal"
   },
   "timer": {
-    "rotulo": "Desligar TV em",
-    "nunca": "Não desligar",
+    "rotulo": "Timer para dormir",
+    "nunca": "Sem timer",
     "min": "{n} min",
-    "desligada": "TV desligada pelo timer. Escolha um canal para voltar.",
-    "ativo": "A TV desliga em {n} min"
+    "desligada": "TV pausada pelo timer. Dê play ou escolha um canal para voltar.",
+    "ativo": "A TV pausa em {n} min",
+    "aviso": "A TV pausa em 1 minuto.",
+    "mais15": "Mais 15 min",
+    "cancelar": "Cancelar timer",
+    "cancelado": "Timer cancelado.",
+    "ate": "até {hora}",
+    "adiado": "Mais 15 min: a TV pausa às {hora}."
   },
   "guia": {
     "titulo": "Guia de programação",

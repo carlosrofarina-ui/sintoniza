@@ -130,6 +130,8 @@ jobs:
         run: timeout 180 node tests/ui-safe-area.mjs
       - name: Continuar de onde parou + aviso de favoritos (Playwright, app simulado)
         run: timeout 240 node tests/ui-continuar.mjs
+      - name: Timer para dormir (aviso 1 min antes, mais 15 min, cancelar, pausa pela API, sessão, ao vivo, TV, PT/ES/EN, axe, CSP)
+        run: timeout 300 node tests/ui-timer-dormir.mjs
       - name: Minha grade (editor, CH±/números/guia/D-pad, PT/ES, kids, axe, CSP)
         run: timeout 300 node tests/ui-minha-grade.mjs
       - name: Lembretes 'começou agora' (Notification concedida/negada/indisponível, permissão só no 1º lembrete)

@@ -51,11 +51,17 @@
     "rotulo": "Elegir canal"
   },
   "timer": {
-    "rotulo": "Apagar la TV en",
-    "nunca": "No apagar",
+    "rotulo": "Temporizador para dormir",
+    "nunca": "Sin temporizador",
     "min": "{n} min",
-    "desligada": "El temporizador apagó la TV. Elige un canal para volver.",
-    "ativo": "La TV se apaga en {n} min"
+    "desligada": "TV en pausa por el temporizador. Dale play o elige un canal para volver.",
+    "ativo": "La TV se pausa en {n} min",
+    "aviso": "La TV se pausa en 1 minuto.",
+    "mais15": "15 min más",
+    "cancelar": "Cancelar temporizador",
+    "cancelado": "Temporizador cancelado.",
+    "ate": "hasta las {hora}",
+    "adiado": "15 min más: la TV se pausa a las {hora}."
   },
   "guia": {
     "titulo": "Guía de programación",
