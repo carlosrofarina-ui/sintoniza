@@ -32,7 +32,7 @@ function validarLd(html) {
 
 async function destinoFalso({ p = false } = {}) {
   const d = await mkdtemp(join(tmpdir(), 'seo-'));
-  for (const f of ['index.html', 'termos.html', 'terminos.html', 'privacidade.html', 'privacidad.html', 'criadores.html', 'creadores.html', 'saude.html', 'terms.html', 'privacy.html']) await writeFile(join(d, f), 'x');
+  for (const f of ['index.html', 'termos.html', 'terminos.html', 'privacidade.html', 'privacidad.html', 'criadores.html', 'creadores.html', 'saude.html', 'terms.html', 'privacy.html', 'creators.html']) await writeFile(join(d, f), 'x');
   for (const c of ['c/kids', 'c/tech', 'es/c/futbol-es', 'es', 'en', 'en/c/lofi-en']) { await mkdir(join(d, c), { recursive: true }); await writeFile(join(d, c, 'index.html'), 'x'); }
   await mkdir(join(d, 'c/vazio'), { recursive: true }); // sem index.html: fica fora
   if (p) for (const c of ['p/abc123', 'es/p/xyz789', 'en/p/qwe456']) { await mkdir(join(d, c), { recursive: true }); await writeFile(join(d, c, 'index.html'), 'x'); }
@@ -41,7 +41,7 @@ async function destinoFalso({ p = false } = {}) {
 
 test('urlsDoSite: home, /es/, /en/, legais, /c/, /es/c/ e /en/c/; /p/ só se existir; nada de saúde nem pasta vazia', async () => {
   const u = urlsDoSite(await destinoFalso(), B).map((x) => x.loc);
-  for (const esp of ['/', '/es/', '/termos.html', '/terminos.html', '/privacidade.html', '/privacidad.html', '/criadores.html', '/creadores.html', '/terms.html', '/privacy.html', '/c/kids/', '/c/tech/', '/es/c/futbol-es/', '/en/', '/en/c/lofi-en/']) assert.ok(u.includes(B + esp), esp);
+  for (const esp of ['/', '/es/', '/termos.html', '/terminos.html', '/privacidade.html', '/privacidad.html', '/criadores.html', '/creadores.html', '/terms.html', '/privacy.html', '/creators.html', '/c/kids/', '/c/tech/', '/es/c/futbol-es/', '/en/', '/en/c/lofi-en/']) assert.ok(u.includes(B + esp), esp);
   assert.ok(!u.some((x) => /saude|vazio|\/p\//.test(x)));
   const comP = urlsDoSite(await destinoFalso({ p: true }), B).map((x) => x.loc);
   assert.ok(comP.includes(`${B}/p/abc123/`) && comP.includes(`${B}/es/p/xyz789/`) && comP.includes(`${B}/en/p/qwe456/`));
@@ -98,7 +98,7 @@ test('legais/criadores: description e hreflang absolutos (os dois idiomas)', () 
 });
 
 test('terms/privacy (EN): description, hreflang pt-BR/es/en nas três versões, cláusula e rascunho', () => {
-  for (const [pt, es, en] of [['termos.html', 'terminos.html', 'terms.html'], ['privacidade.html', 'privacidad.html', 'privacy.html']]) {
+  for (const [pt, es, en] of [['termos.html', 'terminos.html', 'terms.html'], ['privacidade.html', 'privacidad.html', 'privacy.html'], ['criadores.html', 'creadores.html', 'creators.html']]) {
     for (const f of [pt, es, en]) {
       const h = ler(f);
       for (const [l, arq] of [['pt-BR', pt], ['es', es], ['en', en]]) assert.match(h, new RegExp(`hreflang="${l}" href="${BASE_PADRAO}/${arq}"`), `${f}: ${l}`);
