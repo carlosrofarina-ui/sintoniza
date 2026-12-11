@@ -11,12 +11,12 @@ export const BASE_PADRAO = 'https://sintoniza.38.49.216.109.sslip.io';
 export const EMPRESA = { nome: 'CGRFARINA SERVIÇOS', cnpj: '56.307.067/0001-04' };
 const limpar = (b) => String(b).replace(/\/+$/, '');
 
-/** Grupos de versões por idioma (hreflang no sitemap). Termos e privacidade têm EN; criadores não. */
+/** Grupos de versões por idioma (hreflang no sitemap). Termos, privacidade e criadores têm EN. */
 const GRUPOS = [
   { 'pt-BR': '/', es: '/es/', en: '/en/' },
   { 'pt-BR': '/termos.html', es: '/terminos.html', en: '/terms.html' },
   { 'pt-BR': '/privacidade.html', es: '/privacidad.html', en: '/privacy.html' },
-  { 'pt-BR': '/criadores.html', es: '/creadores.html' },
+  { 'pt-BR': '/criadores.html', es: '/creadores.html', en: '/creators.html' },
 ];
 const FIXAS = GRUPOS.flatMap((g) => Object.values(g));
 /** Idiomas com páginas geradas em /<idioma>/c/ e /<idioma>/p/ (PT na raiz). */

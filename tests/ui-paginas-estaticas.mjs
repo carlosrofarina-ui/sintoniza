@@ -11,7 +11,7 @@ const b = await chromium.launch();
 let falhas = 0;
 const relatar = (nome, msg, ok) => { console.log(`${ok ? 'ok  ' : 'FALHA'} ${nome}: ${msg}`); if (!ok) falhas++; };
 const RODAPE_ES = { saude: 'saude.html?lang=es', priv: 'privacidad.html', termos: 'terminos.html', criadores: 'creadores.html' };
-const RODAPE_EN = ['saude.html?lang=en', 'privacy.html', 'terms.html', 'criadores.html'];
+const RODAPE_EN = ['saude.html?lang=en', 'privacy.html', 'terms.html', 'creators.html'];
 const hrefs = (p) => p.$$eval('.rodape-links a', (as) => as.map((a) => a.getAttribute('href')));
 
 async function abrir(url, { scheme = 'light', salvo = null, bypassCSP = false, vp = { width: 1280, height: 900 } } = {}) {
@@ -57,7 +57,7 @@ for (const pag of ['privacidad.html', 'terminos.html']) {
   await ctx.close();
 }
 // EN: terms.html/privacy.html com rodapé, voltar e contato em EN; PT com idioma EN salvo aponta para EN
-for (const pag of ['privacy.html', 'terms.html']) {
+for (const pag of ['privacy.html', 'terms.html', 'creators.html']) {
   const { ctx, p, erros } = await abrir(pag);
   relatar(`${pag}: rodapé EN`, (await hrefs(p)).join(' '), (await hrefs(p)).join(' ') === RODAPE_EN.join(' '));
   relatar(`${pag}: lang/voltar`, `${await p.getAttribute('html', 'lang')} ${await p.getAttribute('.topo-legal .botao', 'href')}`, (await p.getAttribute('html', 'lang')) === 'en' && (await p.getAttribute('.topo-legal .botao', 'href')) === './?lang=en');
@@ -66,7 +66,7 @@ for (const pag of ['privacy.html', 'terms.html']) {
   relatar(`${pag}: CSP/console`, erros.join(' / ') || '0', !erros.filter((e) => !/404|Failed to load resource/.test(e)).length);
   await ctx.close();
 }
-for (const pag of ['privacidade.html', 'termos.html']) {
+for (const pag of ['privacidade.html', 'termos.html', 'criadores.html']) {
   const { ctx, p } = await abrir(pag, { salvo: 'en' });
   const h = await hrefs(p);
   relatar(`${pag} idioma en: rodapé`, h.join(' '), h.join(' ') === RODAPE_EN.join(' '));
@@ -93,7 +93,7 @@ for (const pag of ['privacidade.html', 'termos.html']) {
   await ctx.close();
 }
 // axe AA claro/escuro + tema salvo respeitado
-for (const pag of ['creadores.html', 'criadores.html', 'privacidad.html', 'terminos.html', 'privacy.html', 'terms.html', 'saude.html?lang=es']) {
+for (const pag of ['creadores.html', 'criadores.html', 'privacidad.html', 'terminos.html', 'privacy.html', 'terms.html', 'creators.html', 'saude.html?lang=es']) {
   for (const scheme of ['light', 'dark']) {
     const { ctx, p } = await abrir(pag, { scheme, bypassCSP: true, vp: { width: 390, height: 844 } });
     await p.addScriptTag({ content: axeSrc });
