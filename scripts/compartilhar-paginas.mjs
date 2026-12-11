@@ -3,6 +3,7 @@
 // com meta refresh (sem script inline: CSP 'none' para scripts). Funções puras, testadas em tests/compartilhar.test.mjs.
 
 import { jsonLd, ldCanal } from './seo.mjs';
+import { svgCategoria } from '../js/icones.js';
 
 export const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const limpar = (b) => b.replace(/\/+$/, '');
@@ -84,7 +85,7 @@ ${jsonLd(ldCanal({ canal, base: b, idioma, categoria }))}
 </head>
 <body>
 <main>
-<h1>${escHtml(`Canal ${canal.numero} ${canal.nome}`)}</h1>
+<h1>${svgCategoria(canal.categoria)}${escHtml(`Canal ${canal.numero} ${canal.nome}`)}</h1>
 <p>${escHtml(desc)}</p>
 <p><a href="${escHtml(destino)}">${x.assistir}</a></p>
 </main>
