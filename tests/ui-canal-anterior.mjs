@@ -45,7 +45,8 @@ async function fluxo(nome, url, opts, rotulo) {
   const outro = ids.find((x) => x !== a);
   await p.click(`.dial-botao[data-id="${outro}"]`);
   relatar(`${nome} rótulo`, `${await p.textContent('#canal-volta')} / ${await p.getAttribute('#canal-volta', 'aria-label')}`,
-    (await p.textContent('#canal-volta')).trim() === rotulo && !(await p.isDisabled('#canal-volta')));
+    (await p.textContent('#canal-volta')).trim() === rotulo && !(await p.isDisabled('#canal-volta'))
+    && (await p.getAttribute('#canal-volta', 'aria-label')).startsWith(rotulo)); // nome acessível contém o texto visível (WCAG 2.5.3)
   await p.click('#canal-volta');
   relatar(`${nome} botão volta`, await canal(p), (await canal(p)) === a);
   await p.locator('body').focus(); await p.keyboard.press('Backspace');

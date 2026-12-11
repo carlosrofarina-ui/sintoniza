@@ -45,7 +45,7 @@
     "pulando": "Show unavailable, moving on to the next one",
     "liveReconectando": "The live stream dropped. Reconnecting…",
     "ultimoCanal": "Last channel",
-    "voltarCanal": "Back to channel {numero}, {nome} (Backspace)"
+    "voltarCanal": "Last channel: {numero}, {nome}"
   },
   "dial": {
     "rotulo": "Choose channel"

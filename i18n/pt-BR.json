@@ -45,7 +45,7 @@
     "pulando": "Programa indisponível, seguindo para o próximo",
     "liveReconectando": "A transmissão ao vivo caiu. Reconectando…",
     "ultimoCanal": "Último canal",
-    "voltarCanal": "Voltar ao canal {numero}, {nome} (Backspace)"
+    "voltarCanal": "Último canal: {numero}, {nome}"
   },
   "dial": {
     "rotulo": "Escolher canal"
