@@ -23,7 +23,7 @@ export const MARCA = 'sntz-7f3a9c2e-cgrf';
 import { readdirSync } from 'node:fs';
 /** Páginas = todo .html da raiz (PT e ES: privacidad.html, terminos.html…). */
 export const PAGINAS = readdirSync(new URL('..', import.meta.url)).filter((n) => n.endsWith('.html')).sort();
-const ENTRADAS_MODULO = ['js/app.js', 'js/movimento.js', 'js/saude.js', 'js/legal.js', 'js/programa.js'];
+const ENTRADAS_MODULO = ['js/app.js', 'js/movimento.js', 'js/saude.js', 'js/legal.js', 'js/programa.js', 'js/pagina-404.js'];
 const CLASSICOS = ['js/tema-inicial.js'];
 /** O que é copiado sem transformar (o resto da raiz não é site). */
 const COPIAR = ['img', 'fonts', 'i18n', 'data', 'manifest.webmanifest', 'config.json', 'sw.js', 'LICENSE'];

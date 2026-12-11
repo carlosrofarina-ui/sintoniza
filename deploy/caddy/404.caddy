@@ -1,0 +1,17 @@
+# Página 404 do site — trecho para o Caddyfile (NÃO é carregado sozinho; o coordenador/dono aplica à mão).
+# Cole DENTRO do bloco `sintoniza.38.49.216.109.sslip.io { ... }` (em qualquer posição; handle_errors é uma rota à parte).
+# O build (scripts/build.mjs) gera /404.html com CSS/JS com hash e <base href="/">, então ela funciona em qualquer
+# profundidade (/x/y/z). O idioma (PT/ES/EN) é escolhido no navegador (?lang, idioma salvo, Accept-Language);
+# o HTML sem JS já é PT. A resposta continua com status 404 (não vira 200) e não entra em cache.
+
+	handle_errors 404 {
+		rewrite * /404.html
+		header Cache-Control no-cache
+		file_server
+	}
+
+# Conferir depois do reload (systemctl reload caddy):
+#   curl -s -o /dev/null -w '%{http_code}\n' https://sintoniza.38.49.216.109.sslip.io/nao/existe   → 404
+#   curl -s https://sintoniza.38.49.216.109.sslip.io/nao/existe | grep -c 'Esta página saiu do ar'   → 1
+#   curl -sI https://sintoniza.38.49.216.109.sslip.io/nao/existe | grep -i content-security-policy  → a CSP do site
+#   /data/*.json, /api/* e os assets que faltam também recebem a página (status 404 igual); o app e o sw.js não dependem disso.

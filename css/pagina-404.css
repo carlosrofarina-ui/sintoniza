@@ -1,0 +1,19 @@
+/* Página 404: "fora do ar" com barras de teste estáticas (sem animação), na paleta da marca. */
+.erro404 { text-align: left; }
+.erro404-tela { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 6; max-width: 34rem; margin: .5rem 0 1.25rem;
+  border-radius: var(--r-2); overflow: hidden; border: 1px solid var(--borda-forte); background: var(--solido); }
+.erro404-barras { position: absolute; inset: 0; opacity: .55;
+  background: linear-gradient(90deg, var(--cat-kids) 0 14.28%, var(--cat-tech) 0 28.57%, var(--cat-ambiente) 0 42.85%, var(--cat-musica) 0 57.14%,
+    var(--cat-culinaria) 0 71.42%, var(--cat-games) 0 85.71%, var(--cat-natureza) 0); }
+.erro404-codigo { position: relative; font-family: var(--condensada); font-weight: 700; font-size: clamp(3.5rem, 14vw, 6.5rem); line-height: 1;
+  letter-spacing: .04em; color: var(--texto); background: var(--solido); padding: .1em .35em; border-radius: var(--r-1); }
+.erro404-sinal { margin: 0; color: var(--sinal-texto); font-family: var(--condensada); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+.erro404-acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.25rem 0 0; }
+.erro404-acoes .botao { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.legal-palco .erro404-acoes .botao { color: inherit; }
+.legal-palco .erro404-acoes .botao-forte { color: var(--sobre-sinal, #03121F); }
+.legal-palco .erro404-canais, .erro404-canais { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .5rem; list-style: none; padding: 0; }
+.erro404-canais a { display: flex; align-items: center; min-height: 44px; padding: .5rem .9rem; border: 1px solid var(--borda); border-radius: var(--r-1);
+  background: var(--superficie-2); text-decoration: none; font-weight: 600; }
+.erro404-canais a:hover { border-color: var(--borda-forte); }
+.erro404 a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
