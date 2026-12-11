@@ -134,6 +134,8 @@ jobs:
         run: timeout 300 node tests/ui-minha-grade.mjs
       - name: Lembretes 'começou agora' (Notification concedida/negada/indisponível, permissão só no 1º lembrete)
         run: timeout 240 node tests/ui-lembretes-notificacao.mjs
+      - name: Canal anterior (botão, Backspace, tecla do controle, PT/ES/EN, kids, axe, CSP)
+        run: timeout 240 node tests/ui-canal-anterior.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots-ui-recursos, path: shots, if-no-files-found: ignore }
