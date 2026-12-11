@@ -63,7 +63,7 @@ const aviso = (msg) => { $('aviso').classList.remove('sr'); $('aviso').textConte
 function traduzirPagina() {
   raiz.lang = idioma;
   document.title = t('meta.titulo');
-  if (idioma === 'es') document.querySelectorAll('[data-href-es]').forEach((a) => { a.href = a.dataset.hrefEs; }); // páginas legais/status em ES
+  if (idioma !== 'pt-BR') document.querySelectorAll(`[data-href-${idioma}]`).forEach((a) => { a.href = a.getAttribute(`data-href-${idioma}`); }); // páginas legais/status no idioma
   document.querySelector('meta[name=description]')?.setAttribute('content', t('meta.descricao'));
   document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
